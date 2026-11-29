@@ -1,0 +1,95 @@
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v1 · 261129
+# 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
+# 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
+#   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
+#   + 검색에는 안 올림(noindex 그대로) · 전화 · 메일은 머리에 안 넣음
+#   + 내리거나 가린 명함은 페이지를 이름 · 사진 없는 빈 판으로 덮음(미리보기로 남지 않게 · 폴더는 지우지 않음)
+#   + 손으로 지은 견본(C-1001 ~ 1003 처럼 표시 줄이 없는 폴더)은 건드리지 않음
+# 명함 목록은 공개 recCardGet 을 번호 차례로 부름(og=1 이면 서버가 열림 수를 세지 않음 · 서버 ①Code v147)
+import json, os, re, sys, hashlib, shutil, urllib.request, urllib.parse
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+MARK = '<!-- card-pages 자동 · build_cards.py -->'
+cfg = open(os.path.join(ROOT, 'lf', 'config.js'), encoding='utf-8').read()
+GAS = re.search(r"rec:\s*'([^']+)'", cfg).group(1)
+TPL = open(os.path.join(ROOT, '404.html'), encoding='utf-8').read()
+BASE = 'https://uriyagi.kr/card/'
+
+def get(no):
+    q = urllib.parse.urlencode({'action': 'recCardGet', 'no': no, 'og': '1'})
+    for _ in range(3):
+        try:
+            r = urllib.request.urlopen(GAS + '?' + q, timeout=40)
+            return json.loads(r.read().decode('utf-8'))
+        except Exception as e:
+            err = e
+    print(no, '못 받음', str(err)[:100]); return None
+
+def esc(s):
+    return str(s or '').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
+
+def draw(path, c):
+    from PIL import Image, ImageDraw, ImageFont
+    fp = None
+    for f in ['/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc']:
+        if os.path.exists(f): fp = f; break
+    if not fp:
+        open('/tmp/card_needfont', 'w').write('1'); return False
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), '#F4EEE4'); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 14], fill='#1E4A76'); d.rectangle([0, H - 14, W, H], fill='#C9A96E')
+    nm = c.get('name') or c.get('co') or ''
+    sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
+    f1 = ImageFont.truetype(fp, 96); f2 = ImageFont.truetype(fp, 44); f3 = ImageFont.truetype(fp, 30)
+    d.text((W / 2, 260), nm, font=f1, fill='#2E3A46', anchor='mm')
+    if sub: d.text((W / 2, 370), sub, font=f2, fill='#7A3520', anchor='mm')
+    d.text((W / 2, 520), '디지털 명함 · uriyagi.kr', font=f3, fill='#1E4A76', anchor='mm')
+    im.save(path, 'PNG', optimize=True); return True
+
+def page(c, img):
+    nm = c.get('name') or c.get('co') or '디지털 명함'
+    sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x]) or '디지털 명함'
+    url = BASE + c['no'] + '/'
+    h = TPL.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
+    h = re.sub(r'<title>[^<]*</title>', '<title>' + esc(nm) + ' · 디지털 명함</title>', h, 1)
+    h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(nm) + ' · 디지털 명함">', h, 1)
+    h = re.sub(r'<meta property="og:description"[^>]*>', '<meta property="og:description" content="' + esc(sub) + '">', h, 1)
+    h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="' + esc(img) + '">\n<meta property="og:url" content="' + url + '">\n<meta property="og:type" content="profile">', h, 1)
+    return h
+
+def mine(no):
+    p = os.path.join(ROOT, 'card', no, 'index.html')
+    if not os.path.exists(p): return None   # 없음
+    return open(p, encoding='utf-8').read().startswith('<!DOCTYPE html>\n' + MARK)
+
+start = int(os.environ.get('CARD_FROM', '1004')); miss = 0; n = start; open_nos = set(); made = 0; gone = 0
+while miss < 30 and n < 1000000:
+    no = 'C-%d' % n; n += 1
+    c = get(no)
+    if c is None: sys.exit('서버에 못 닿음 · 멈춤')   # 지우기 잘못 막음
+    if c.get('status') != 'ok':
+        miss = miss + 1 if c.get('reason') == 'NONE' else 0
+        continue
+    miss = 0; open_nos.add(no)
+    if mine(no) is False: continue   # 손으로 지은 견본
+    d = os.path.join(ROOT, 'card', no); os.makedirs(d, exist_ok=True)
+    img = c.get('front') or c.get('cover') or c.get('face') or ''
+    if not img:
+        key = hashlib.md5(json.dumps([c.get('name'), c.get('co'), c.get('title')], ensure_ascii=False).encode()).hexdigest()[:10]
+        og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
+        if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
+            if draw(og, c): open(kf, 'w').write(key)
+        img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/og-image.png'
+    h = page(c, img); p = os.path.join(d, 'index.html')
+    if not os.path.exists(p) or open(p, encoding='utf-8').read() != h:
+        open(p, 'w', encoding='utf-8').write(h); made += 1
+# 열려 있지 않은 명함의 자동 페이지는 지우지 않고 빈 판(이름 · 사진 없는 404 그대로)으로 덮음
+GEN = '<!DOCTYPE html>\n' + MARK + TPL[len('<!DOCTYPE html>'):]
+for no in os.listdir(os.path.join(ROOT, 'card')):
+    if re.match(r'^C-\d+$', no) and no not in open_nos and mine(no):
+        d = os.path.join(ROOT, 'card', no); p = os.path.join(d, 'index.html')
+        if open(p, encoding='utf-8').read() != GEN:
+            open(p, 'w', encoding='utf-8').write(GEN); gone += 1
+        og = os.path.join(d, 'og.png')
+        if os.path.exists(og) and os.path.exists(os.path.join(d, 'og.key')):
+            shutil.copyfile(os.path.join(ROOT, 'og-image.png'), og); os.remove(os.path.join(d, 'og.key'))
+print('열린 명함', len(open_nos), '· 새로 쓴 페이지', made, '· 빈 판으로 덮은 페이지', gone)
