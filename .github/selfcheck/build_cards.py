@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v1 · 261129
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v2 · 261129 · 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -15,13 +15,15 @@ TPL = open(os.path.join(ROOT, '404.html'), encoding='utf-8').read()
 BASE = 'https://uriyagi.kr/card/'
 
 def get(no):
-    q = urllib.parse.urlencode({'action': 'recCardGet', 'no': no, 'og': '1'})
+    body = json.dumps({'action': 'recCardGet', 'no': no, 'og': '1'}).encode()   # v2 · 방 소개 페이지(fetch_rooms.py)처럼 POST
     for _ in range(3):
+        raw = b''
         try:
-            r = urllib.request.urlopen(GAS + '?' + q, timeout=40)
-            return json.loads(r.read().decode('utf-8'))
+            req = urllib.request.Request(GAS, data=body, headers={'Content-Type': 'text/plain;charset=utf-8'})
+            raw = urllib.request.urlopen(req, timeout=60).read()
+            return json.loads(raw.decode('utf-8'))
         except Exception as e:
-            err = e
+            err = str(e) + ' · ' + raw[:80].decode('utf-8', 'replace')
     print(no, '못 받음', str(err)[:100]); return None
 
 def esc(s):
