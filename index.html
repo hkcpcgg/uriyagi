@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- [우리이야기] 261129 · 유료 방 사진 용량이 다 찼을 때 올리기 누르면 알림(planFullSay) · 카카오 돌아오는 길 state=card_my 는 /card/my/ 로 · 대표 OK 11시 25분 -->
 <!-- ★ 현재 버전 ▶ rec/index.html · v236 · 261126 · [우리이야기] ☰ 맨 아래 「사랑흐름 바로 가기」 밑에 한 줄 「사랑흐름 서비스 ›」 › www.loveflow.ai.kr/use/ (총괄 47번 · 대표 OK 16:47 입구) · 명함 · 모바일 홈페이지 푸터 「사랑흐름」 글자도 /use/ 로 -->
 <!-- (이전) rec/index.html · v235 · 261125 · [우리이야기] 명함 만들기 카카오 돌아오는 길 — state=card_t 면 /card/new/?code=…&t=1 (시험 표 이어 줌 · 대표 실폰 16:08) -->
 <!-- (이전) rec/index.html · v234 · 261125 · [우리이야기] lf/frame.js 사본 글 두 곳(총괄-029) — 「⋮ 메뉴(오른쪽 위)」 · 「링크를 복사했어요」 · frame.js?v=31b 로 새로 받게 함 -->
@@ -2027,6 +2028,7 @@ function boot(){ try{ if(!/[?&]hq=1/.test(location.search)){ bookTop(); } }catch
   PS_OPEN=(sp.get('ps')||'').replace(/[^A-Za-z0-9.-]/g,'').slice(0,240); OPEN_R=(sp.get('r')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20); OPEN_P=(sp.get('p')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);   /* ★v161 누른 사진(묶음 안 몇 번째) */
   var sn=(sp.get('sn')||'').replace(/[^a-z0-9]/g,'').slice(0,8); if(sn&&sn!==sget('lf_shn')){ var olds=!!sget(KEY); sset('lf_shn',sn); sset('lf_shn_st',olds?'old':''); setTimeout(function(){ shLog('열림','',sn); },3000); }   /* ★v165 알림 1단계 — 카톡으로 받은 링크로 열림 · 첫 화면을 다 그린 뒤 보냄 · 이미 이 기기에 방이 있던 분은 입장 · 남김을 세지 않음 */
   var code=(sp.get('code')||'').trim(), kerr=(sp.get('error')||'').trim();
+  if((code||kerr)&&sp.get('state')==='card_my'){ location.replace('/card/my/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')); return; }   /* ★261129 내 명함에서 카카오로 들어온 분은 내 명함으로 돌아옴 */
   if((code||kerr)&&sp.get('state')==='card_o'){ location.replace('/card/order/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')); return; }   /* ★261127 주문 제작 신청(card/order · 시안 v4) 카카오 돌아오는 길 */
   if((code||kerr)&&/^card/.test(sp.get('state')||'')){ location.replace('/card/new/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')+(sp.get('state')==='card_t'?'&t=1':'')); return; }   /* ★v235 state=card_t = 시험 휴대폰 표(?t=1)를 카카오 왕복 뒤에도 이어 줌 */   /* ★v232 디지털 명함 만들기 — 카카오가 돌려보낸 것을 만들기 화면으로 */
   if(code||kerr){ kakaoBack(code,kerr,sp.get('state')||''); return; }
@@ -3112,8 +3114,9 @@ function shareFiles(cb){ if(!window.caches){ cb([]); return; }
     .then(function(fs){ cb(fs||[]); },function(){ cb([]); }); }
 function shareTake(){ shareFiles(function(fs){ shareClear(); if(!fs.length){ toast('공유한 사진을 찾지 못했습니다','사진첩에서 다시 공유해 주십시오'); return; } A=newA(); A.type='사진'; FWD=[]; if(VIEW!=='add'){ go('add'); } PICKMODE='add'; onFile.call({files:fs}); }); }
 function shareKick(){ if(SHK||!shareFlag()){ return; } SHK=1; setTimeout(function(){ if($('dimTop')){ SHK=0; return; } plusPick(null); setTimeout(function(){ var x=$('pkX'); if(x){ var o=x.onclick; x.onclick=function(){ shareClear(); if(o){ o.apply(this,arguments); } }; } },60); },500); }
+function planFullSay(){ var p=ME&&ME.plan; if(!(p&&p.limitMB&&p.pct>=100)){ return; } if(ME.role==='관리자'){ toast('이 방 사진 용량이 다 찼습니다','☰ 이용 · 요금에서 쓴 양을 보고 용량을 늘릴 수 있습니다'); } else { toast('이 방 사진 용량이 다 찼습니다','사진이 올라가지 않으면 방 관리자께 알려 주세요'); } } /* ★261129 유료 방 용량이 다 찼을 때 올리는 분께 알림(올리기 점검 보고 · 대표 OK 11시 25분) */
 function plusGo(x){
-  if(x.here){ if(shareFlag()){ shareTake(); return; } addGo(); return; }
+  if(x.here){ planFullSay(); if(shareFlag()){ shareTake(); return; } addGo(); return; }
   if(x.guest){ vwThen(function(){ plusFlag(true,x.n,1); plusJoin(); }); return; }
   plusFlag(true,x.n,0);
   if(x.k){ roomGo({n:x.n,k:x.k}); return; }
