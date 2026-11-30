@@ -89,7 +89,7 @@ a{color:inherit;text-decoration:none}
 .rpt textarea{width:100%;min-height:80px;margin-top:10px;font:inherit;font-size:15px;border:1px solid #ddd;border-radius:10px;padding:8px}
 </style>
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://kr.object.ncloudstorage.com">
-<link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=7" as="script"><link rel="preload" href="/card/keep.js?v=2" as="script">
+<link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=8" as="script"><link rel="preload" href="/card/keep.js?v=2" as="script">
 <script>window.CARD_SEED={"no": "C-1004", "name": "황규찬", "sub": "사랑흐름 · 대표", "img": "https://kr.object.ncloudstorage.com/uriyagi-photo/n/C-1004/front_6c1d37fe.jpg"};</script>
 <script src="/lf/config.js?v=5"></script>
 </head>
@@ -132,7 +132,7 @@ jsonp({action:'recCardGet',no:NO},function(c){
     var LKK={'인스타그램':'insta','유튜브':'youtube','블로그':'blog','카카오 채널':'kakao','예약':'book','네이버 플레이스':'map'};
     function lkOf(u){ return /instagram\.com/i.test(u)?'insta':/youtube\.com|youtu\.be/i.test(u)?'youtube':/blog\.naver|tistory|brunch|velog/i.test(u)?'blog':/pf\.kakao|open\.kakao/i.test(u)?'kakao':/place\.naver|naver\.me|map\.naver/i.test(u)?'map':/booking|reserv|catchtable|tablenow/i.test(u)?'book':'web'; }
     function ld(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=cb; document.head.appendChild(s); }
-    ld('/card/qrcode.js',function(){ ld('/card/look/look.js?v=7',function(){
+    ld('/card/qrcode.js',function(){ ld('/card/look/look.js?v=8',function(){
       pg.innerHTML='<div id="lkc"></div>'+FT; pg.style.background='transparent';
       LookCard.render(document.getElementById('lkc'),{pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,mail:c.mail,web:c.web,addr:c.addr,url:CU,links:(c.links||[]).map(function(l){ return {k:lkOf(l.u),u:l.u,label:l.label||''}; })},c.th==='lt'?'lt':'dk');
       var lk=document.querySelector('#lkc .lk'), lf=lk&&lk.querySelector('.lk-ft'), kb=document.createElement('div'), kg=document.createElement('div');
