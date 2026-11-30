@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v3 · 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v4 · 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -97,3 +97,18 @@ for no in os.listdir(os.path.join(ROOT, 'card')):
         if os.path.exists(og) and os.path.exists(os.path.join(d, 'og.key')):
             shutil.copyfile(os.path.join(ROOT, 'og-image.png'), og); os.remove(os.path.join(d, 'og.key'))
 print('열린 명함', len(open_nos), '· 새로 쓴 페이지', made, '· 빈 판으로 덮은 페이지', gone)
+# ★v4 견본 두 장(card/sample/ 유료 · card/sample/free/ 무료) — 404.html 이 바뀌면 같이 새로 · 서버에 묻지 않고 window.CARD_DATA 로 그림(404 v18 · 대표 261130 23:47)
+SAMPLES = {
+  'sample': dict(status='ok', no='C-1001', kind='주문 제작', state='열림', co='사랑흐름', name='황규찬', hanja='黃圭燦', title='대표', tel='070-4158-7786', st='010-2355-3565', fax='0303-0940-7140', mail='hkcpcgg@gmail.com', web='https://www.loveflow.ai.kr/', addr='경기도 파주시 매봉길 17-13', intro='좋은 사람들과, 좋은 이야기로 행복한 세상을 만들어가요', face='/card/C-1001/face.jpg', cover='/card/C-1001/photo.jpg', links=[], th='dk', pre='mt', i18n={'en': {'name': 'Hwang KyuChan', 'title': 'CEO', 'co': 'LOVE FLOW', 'addr': '17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea'}, 'zh': {'name': 'Hwang KyuChan', 'title': '代表', 'co': 'LOVE FLOW', 'addr': '17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea'}}),
+  'sample/free': dict(status='ok', no='C-1002', kind='직접 제작', state='열림', co='사랑흐름', name='황규찬', title='대표', tel='070-4158-7786', st='010-2355-3565', mail='hkcpcgg@gmail.com', web='www.loveflow.ai.kr', addr='경기도 파주시 매봉길 17-13', front='/card/C-1002/front.jpg', back='/card/C-1002/back.jpg'),
+}
+for path, cd in SAMPLES.items():
+    d = os.path.join(ROOT, 'card', path); os.makedirs(d, exist_ok=True)
+    nm = cd['name']; sub = ('유료 명함 견본' if cd['kind'] == '주문 제작' else '무료 명함 견본')
+    h = TPL.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- card-pages 자동 견본 · build_cards.py -->', 1)
+    h = re.sub(r'<title>[^<]*</title>', '<title>' + esc(nm) + ' · ' + sub + '</title>', h, 1)
+    h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(nm) + ' · ' + sub + '">', h, 1)
+    h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="https://uriyagi.kr' + (cd.get('face') or cd.get('front')) + '">', h, 1)
+    h = h.replace('<script src="/lf/config.js', '<script>window.CARD_DATA=' + json.dumps(cd, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="/lf/config.js', 1)
+    p = os.path.join(d, 'index.html')
+    if not os.path.exists(p) or open(p, encoding='utf-8').read() != h: open(p, 'w', encoding='utf-8').write(h); print('견본', path)

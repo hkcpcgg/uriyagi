@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 디지털 명함 입구 · card/ · v2 · 261130 · 입구 나누기(대표 23:18 · 23:22 시안): 이 휴대폰에 내 명함 열쇠가 있으면 곧바로 내 명함(/card/my/) · 없거나 ?shop=1 이면 사러 오는 문 = 견본 한 장 · 「유료 명함 만들기」 · 「무료 명함 만들기」 · 견본 · 상품 비교 · 사용 안내 · 설명 글 뺌 · 선물 · 단체 · 전시관은 위 띠 ☰ 안 · (v1) 261127 · 23회차 GPT 도면 E01 · 대표 17:02 「바깥 주소를 달라」 · 만들 명함을 먼저 고르고 로그인은 그다음(각 화면에서) · 무료 card/new · 주문 제작 card/order · 선물 card/order/?gift=1 · 단체 카카오 채널 · 내 명함 관리 card/my -->
+<!-- [우리이야기] 디지털 명함 입구 · card/ · v3 · 261130 · 「견본」 칸 뺌(상품 비교와 같은 곳 · 대표 23:47) · 견본 그림을 누르면 새 견본(card/sample/) · (v2) 261130 · 입구 나누기(대표 23:18 · 23:22 시안): 이 휴대폰에 내 명함 열쇠가 있으면 곧바로 내 명함(/card/my/) · 없거나 ?shop=1 이면 사러 오는 문 = 견본 한 장 · 「유료 명함 만들기」 · 「무료 명함 만들기」 · 견본 · 상품 비교 · 사용 안내 · 설명 글 뺌 · 선물 · 단체 · 전시관은 위 띠 ☰ 안 · (v1) 261127 · 23회차 GPT 도면 E01 · 대표 17:02 「바깥 주소를 달라」 · 만들 명함을 먼저 고르고 로그인은 그다음(각 화면에서) · 무료 card/new · 주문 제작 card/order · 선물 card/order/?gift=1 · 단체 카카오 채널 · 내 명함 관리 card/my -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>디지털 명함 만들기 · 우리 이야기</title>
@@ -29,13 +29,13 @@ h1{font-family:'Noto Serif KR',serif;font-size:26px;color:var(--navy);margin:12p
 .btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;text-decoration:none}
 .navy{background:var(--navy);color:#fff}.gold{background:var(--or);color:#2E3A46}.line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .how{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:14px}
-.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.sm a{text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 4px;font-size:14px;font-weight:700;color:var(--navy);background:#fff;text-decoration:none}
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.sm a{text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 4px;font-size:14px;font-weight:700;color:var(--navy);background:#fff;text-decoration:none}
 .go2{display:grid;gap:8px;margin-top:12px}
 </style><script src="/lf/config.js?v=5"></script><script>(function(){ try{ if(localStorage.getItem('uri_card_ck')&&!/[?&]shop=1/.test(location.search)){ location.replace('/card/my/'); } }catch(e){} })();</script></head><body><div class="ap">
 <div class="body" style="padding-top:12px">
-<a href="/card/tier/" style="display:block;border-radius:18px;overflow:hidden"><img src="/card/tier/paid.jpg?v=3" alt="유료 명함 견본" style="display:block;width:100%"></a>
+<a href="/card/sample/" style="display:block;border-radius:18px;overflow:hidden"><img src="/card/tier/paid.jpg?v=3" alt="유료 명함 견본" style="display:block;width:100%"></a>
 <div class="go2"><a class="btn navy" href="/card/order/">유료 명함 만들기</a><a class="btn line" href="/card/new/">무료 명함 만들기</a></div>
-<div class="sm"><a href="/card/tier/">견본</a><a href="/card/tier/#cmp">상품 비교</a><a href="/card/guide/">사용 안내</a></div>
+<div class="sm"><a href="/card/tier/">상품 비교</a><a href="/card/guide/">사용 안내</a></div>
 </div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </div>
