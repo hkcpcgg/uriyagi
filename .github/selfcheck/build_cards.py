@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v2 · 261129 · 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v3 · 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -56,6 +56,8 @@ def page(c, img):
     h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(nm) + ' · 디지털 명함">', h, 1)
     h = re.sub(r'<meta property="og:description"[^>]*>', '<meta property="og:description" content="' + esc(sub) + '">', h, 1)
     h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="' + esc(img) + '">\n<meta property="og:url" content="' + url + '">\n<meta property="og:type" content="profile">', h, 1)
+    seed = {'no': c['no'], 'name': nm, 'sub': sub if sub != '디지털 명함' else '', 'img': c.get('front') or c.get('cover') or ''}   # v3 빨리 열기 · 이름 · 사진만(연락처 없음 · og 와 같은 것)
+    h = h.replace('<script src="/lf/config.js', '<script>window.CARD_SEED=' + json.dumps(seed, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="/lf/config.js', 1)
     return h
 
 def mine(no):
