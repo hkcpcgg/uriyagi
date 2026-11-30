@@ -63,7 +63,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <a class="see" href="/card/C-1001/">견본 열어 보기 ›</a></div>
 </div>
 
-<h2>무료 명함 · 유료 명함</h2>
+<h2 id="cmp">상품 비교</h2>
 <table><thead><tr><th></th><th>무료 명함</th><th>유료 명함</th></tr></thead><tbody id="tb"></tbody></table>
 
 <h2>값</h2>
@@ -81,5 +81,5 @@ const R=[["명함 모양","종이 명함 사진 그대로","얼굴 · 매장 사
 document.getElementById('tb').innerHTML=R.map(r=>'<tr><td>'+r[0]+'</td>'+[r[1],r[2]].map(v=>'<td class="'+(v==='없음'?'n':'y')+'">'+v+'</td>').join('')+'</tr>').join('');
 }
 </script>
-<script src="/card/bar.js?v=1" defer></script>
+<script src="/card/bar.js?v=2" defer></script>
 </body></html>

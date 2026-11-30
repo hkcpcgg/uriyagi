@@ -1,27 +1,33 @@
-/* [우리이야기] card/bar.js · v1 · 261128 · 명함 쪽 모든 화면 위 띠 「‹ 뒤로 · 만들기 · 내 명함 · 전시관」(흐름도 시안 대표 OK 11월 28일 11시 22분)
-   쓰는 법: 화면 맨 아래에 <script src="/card/bar.js?v=1" defer></script> 한 줄 · 몸 맨 앞에 저절로 붙음
-   명함 화면(/card/C 번호/)에서는 「내 명함」을 카카오로 들어온 주인(명함 열쇠 uri_card_ck)에게만 보임
-   뒤로: 같은 사이트에서 왔으면 앞 화면 · 바깥(카톡 등)에서 바로 열었으면 명함 입구(/card/) */
+/* [우리이야기] card/bar.js · v2 · 261130 · 위 띠를 표준 꼴로: 왼쪽 로고 · 화면 이름 · 오른쪽 ☰ 메뉴 하나(대표 23:18 「만들기 · 내 명함 구분이 안 감」 · 입구 나누기 시안) · 만들기 · 내 명함 · 전시관 · 상품 비교 · 선물 · 단체 · 사용 안내는 ☰ 안으로
+   (v1) 261128 · 「‹ 뒤로 · 만들기 · 내 명함 · 전시관」
+   쓰는 법: 화면 맨 아래에 <script src="/card/bar.js?v=2" defer></script> 한 줄 · 몸 맨 앞에 저절로 붙음
+   로고를 누르면 명함 입구(/card/) · 내 명함이 있는 분은 입구에서 바로 내 명함으로 감 */
 (function(){
   if(document.getElementById('cbar')){ return; }
   var P=location.pathname, isCard=/^\/card\/C-\d+\/?$/i.test(P), ck='';
   try{ ck=localStorage.getItem('uri_card_ck')||''; }catch(e){}
-  var L=[['만들기','/card/',/^\/card\/(index\.html)?$|^\/card\/(new|order)\//],['내 명함','/card/my/',/^\/card\/my\//],['전시관','/card/hall/',/^\/card\/hall\//]];
-  if(isCard&&!ck){ L.splice(1,1); }
+  var T=[[/^\/card\/my\//,'내 명함'],[/^\/card\/new\//,'무료 명함 만들기'],[/^\/card\/order\//,/gift=1/.test(location.search)?'선물 명함':'유료 명함 만들기'],[/^\/card\/hall\//,'명함 전시관'],[/^\/card\/tier\//,'상품 비교'],[/^\/card\/guide\//,'사용 안내'],[/^\/card\/look\//,'디지털 명함']];
+  var title='디지털 명함'; T.forEach(function(x){ if(x[0].test(P)){ title=x[1]; } });
+  var M=[];
+  if(ck){ M.push(['내 명함','/card/my/']); }
+  M.push(['유료 명함 만들기','/card/order/'],['무료 명함 만들기','/card/new/'],['상품 비교','/card/tier/'],['명함 선물하기','/card/order/?gift=1'],['명함 전시관','/card/hall/'],['사용 안내','/card/guide/'],['디지털 명함 입구','/card/?shop=1'],['사랑흐름','https://www.loveflow.ai.kr/']);
   var css='#cbar{position:relative;z-index:30;background:#1E4A76;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}'+
-  '#cbar div{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:2px;padding:0 6px;height:44px}'+
-  '#cbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 11px;border-radius:18px;white-space:nowrap;opacity:.88}'+
-  '#cbar a.on{background:rgba(201,169,110,.28);color:#F3E6CC;opacity:1}'+
-  '#cbar a.bk{font-size:15px;padding:8px 10px 8px 6px;margin-right:auto;opacity:1}'+
-  '#cbar a:focus-visible{outline:2px solid #C9A96E;outline-offset:1px}';
+  '#cbar .cb{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;height:48px}'+
+  '#cbar .lg{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;min-width:0}'+
+  '#cbar .lg img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:0 0 auto}'+
+  '#cbar .lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '#cbar .mn{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:10px}'+
+  '#cbar .mn:focus-visible,#cbar a:focus-visible{outline:2px solid #C9A96E;outline-offset:1px}'+
+  '#cbar .dr{display:none;position:absolute;right:8px;top:48px;background:#fff;border:1px solid #E6DCCB;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.18);min-width:210px;padding:6px;z-index:40}'+
+  '#cbar .dr.on{display:block}'+
+  '#cbar .dr a{display:block;padding:11px 14px;color:#2E3A46;text-decoration:none;font-size:15px;font-weight:700;border-radius:10px}'+
+  '#cbar .dr a.on{background:#F4EEE4;color:#1E4A76}';
   var s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
   var nav=document.createElement('nav'); nav.id='cbar'; nav.setAttribute('aria-label','디지털 명함');
-  var h='<div><a class="bk" href="/card/" id="cbBk">‹ 뒤로</a>';
-  L.forEach(function(x){ h+='<a href="'+x[1]+'"'+(x[2].test(P)?' class="on" aria-current="page"':'')+'>'+x[0]+'</a>'; });
-  nav.innerHTML=h+'</div>';
+  nav.innerHTML='<div class="cb"><a class="lg" href="/card/"><img src="/card/C-1001/logo.png" alt=""><span>'+title+'</span></a><button type="button" class="mn" aria-label="메뉴" aria-expanded="false">☰</button></div>'+
+    '<div class="dr" role="menu">'+M.map(function(x){ var on=x[1].split('?')[0]===P&&!/gift/.test(x[1]); return '<a role="menuitem" href="'+x[1]+'"'+(on?' class="on"':'')+'>'+x[0]+'</a>'; }).join('')+'</div>';
   document.body.insertBefore(nav,document.body.firstChild);
-  document.getElementById('cbBk').onclick=function(e){
-    var same=false; try{ same=document.referrer&&new URL(document.referrer).host===location.host; }catch(x){}
-    if(same&&history.length>1){ e.preventDefault(); history.back(); }
-  };
+  var b=nav.querySelector('.mn'), d=nav.querySelector('.dr');
+  b.onclick=function(e){ e.stopPropagation(); var o=!d.classList.contains('on'); d.classList.toggle('on',o); b.setAttribute('aria-expanded',o?'true':'false'); };
+  document.addEventListener('click',function(e){ if(!nav.contains(e.target)){ d.classList.remove('on'); b.setAttribute('aria-expanded','false'); } });
 })();
