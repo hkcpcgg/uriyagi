@@ -79,9 +79,9 @@ function render(el,d,th){ css(); d=d||{}; var A=acts(d), no=!!d.preview;
    '<div class="lk-nm">'+esc(d.name||'이름')+'</div>'+
    '<div class="lk-ti">'+(d.brand?'<b>'+esc(d.brand)+'</b>':'')+(d.brand&&d.title?' · ':'')+esc(d.title||'')+'</div></div>';
   if(A.length) h+='<nav class="lk-ics">'+A.map(function(x){ var ext=/^https?:/.test(x.u); return '<a href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="lk-ci">'+g(x.k)+'</span>'+esc(x.label||LBL[x.k]||'링크')+'</a>'; }).join('')+'</nav>';
-  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+'연락처에 저장</a>'+
+  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+'연락처 저장</a>'+
      '<button class="lk-bt lk-sd" type="button" data-lk="send">'+g('share')+'내 명함 보내기</button></div>'+
-     '<p class="lk-hp">「연락처에 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다</p>';
+     '<p class="lk-hp">「연락처 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다</p>';
   if(d.intro) h+='<div class="lk-sc"><h2>소개</h2><p>'+esc(d.intro)+'</p></div>';
   var R=[]; if(d.mobile) R.push(['mobile',d.mobile]); if(d.tel) R.push(['call',d.tel]); if(d.mail) R.push(['mail',d.mail]);
   if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,'')]); if(d.addr) R.push(['map',d.addr]);
