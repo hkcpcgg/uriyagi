@@ -27,7 +27,7 @@ var IC={
  share:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
 };
 var LBL={call:'전화',sms:'문자',map:'지도',navi:'내비',web:'홈',mail:'이메일',insta:'인스타',blog:'블로그',kakao:'카카오',youtube:'유튜브',book:'예약'};
-var PRE={mt:['M','T','F','E'],ht:['H','T','F','E'],hp:['HP','TEL','FAX','E-mail'],ko:['휴대폰','전화','팩스','이메일']};
+var PRE={mt:['M','T','F','E','H','A'],hp:['HP','TEL','FAX','E-mail'],ko:['휴대폰','전화','팩스','이메일','홈페이지','주소']};   /* H 는 홈페이지(대표 22:53) */
 var LB2={en:{call:'Call',sms:'SMS',web:'Home',navi:'Navi',map:'Map',mail:'Email',save:'Save contact',send:'Send my card',hp:'Tap 「Save contact」 to save this card to your phone contacts',intro:'About',contact:'Contact',qr:'Scan this QR to open this card',mk:'Make my digital card'},zh:{call:'电话',sms:'短信',web:'主页',navi:'导航',map:'地图',mail:'邮件',save:'保存联系人',send:'发送名片',hp:'点击「保存联系人」，即可将此名片保存到手机通讯录',intro:'介绍',contact:'联系方式',qr:'扫描二维码即可打开此名片',mk:'制作我的数字名片'}};
 var CSS='.lk .lk-lg{position:absolute;top:10px;left:10px;display:flex;background:rgba(0,0,0,.35);border-radius:20px;padding:3px;gap:2px;z-index:2}.lk .lk-lg button{border:0;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:16px;cursor:pointer}.lk .lk-lg button.on{background:#fff;color:#1E4A76}.lk .lk-hj{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:17px;color:var(--sub);letter-spacing:6px;margin-top:2px}.lk .lk-pf{display:inline-block;min-width:28px;font-weight:800;color:var(--ic);font-size:14px;flex:0 0 auto}'+'.lk{--or:#C9A96E;--navy:#1E4A76;max-width:480px;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;transition:background .25s,color .25s}'+
 '.lk.dk{--bg:#16202B;--fg:#F4EFE7;--sub:#B9C0C8;--box:#212D3A;--ln:#2E3B4A;--ic:#C9A96E}'+
@@ -93,13 +93,13 @@ function render(el,d,th){ css(); d=d||{}; var d0=d, I=d.i18n||{}, has=['en','zh'
      '<p class="lk-hp">'+(T?T.hp:'「연락처 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다')+'</p>';
   if(d.intro) h+='<div class="lk-sc"><h2>'+(T?T.intro:'소개')+'</h2><p>'+esc(d.intro)+'</p></div>';
   var PF=PRE[d.pre]||null, R=[]; if(d.mobile) R.push(['mobile',d.mobile,PF&&PF[0]]); if(d.tel) R.push(['call',d.tel,PF&&PF[1]]); if(d.fax) R.push(['fax',d.fax,PF&&PF[2]]); if(d.mail) R.push(['mail',d.mail,PF&&PF[3]]);
-  if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,'')]); if(d.addr) R.push(['map',d.addr]);
+  if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,''),PF&&PF[4]]); if(d.addr) R.push(['map',d.addr,PF&&PF[5]]);
   if(R.length) h+='<div class="lk-sc"><h2>'+(T?T.contact:'연락처')+'</h2>'+R.map(function(r){ return '<div class="lk-rw">'+(r[2]?'<b class="lk-pf">'+esc(r[2])+'</b>':g(r[0]))+'<span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>';
   h+='<div class="lk-sc lk-qr">'+(d.qr?'<img src="'+esc(d.qr)+'" alt="명함 QR">':(d.url&&window.qrcode?'<span class="lk-qv">'+qrSvg(d.url)+'</span>':'<i>확정하면<br>QR이<br>나옵니다</i>'))+
      '<p>'+(T?T.qr:'이 QR을 찍으면 이 명함이 열립니다')+'<br><b>'+esc(d.url?String(d.url).replace(/^https?:\/\//,'').replace(/\/$/,''):'확정하면 명함 주소가 나옵니다')+'</b></p></div>'+
      '<div class="lk-ft"><a class="mk" href="https://uriyagi.kr/card/">'+(T?T.mk:'나도 디지털 명함 만들기')+'</a><br><a href="https://www.loveflow.ai.kr/">사랑흐름</a> · <a href="https://uriyagi.kr/">우리 이야기</a> 디지털 명함</div></div>';
   if(has.length){ h=h.replace('<div class="lk '+(th==='lt'?'lt':'dk')+'">','<div class="lk '+(th==='lt'?'lt':'dk')+'"><div class="lk-lg">'+['ko'].concat(has).map(function(l){ return '<button type="button" data-lg="'+l+'" class="'+(l===LG?'on':'')+'">'+({ko:'한국어',en:'English',zh:'中文'})[l]+'</button>'; }).join('')+'</div>'); }   /* v7 */
-  el.innerHTML=h; [].forEach.call(el.querySelectorAll('[data-lg]'),function(b){ b.onclick=function(){ el.__lg=b.getAttribute('data-lg'); var c0=el.querySelector('.lk'); render(el,d0,c0&&/\blt\b/.test(c0.className)?'lt':'dk'); if(el.__after){ el.__after(); } }; });
+  el.innerHTML=h; [].forEach.call(el.querySelectorAll('[data-lg]'),function(b){ b.onclick=function(){ el.__lg=b.getAttribute('data-lg'); var c0=el.querySelector('.lk'); render(el,d0,c0&&/\blt\b/.test(c0.className)?'lt':'dk'); if(el.__after){ el.__after(el.__lg||'ko'); } }; });
   [].forEach.call(el.querySelectorAll('[data-pk]'),function(b){ b.onclick=function(){ var t=b.getAttribute('data-pk'); theme(el,t); [].forEach.call(el.querySelectorAll('[data-pk]'),function(x){ x.className=x===b?'on':''; }); try{ localStorage.setItem('lk_th',t); }catch(e1){} }; });
   var sv=el.querySelector('[data-lk=save]'), sd=el.querySelector('[data-lk=send]');
   sv.addEventListener('click',function(e){ if(no){ e.preventDefault(); toast('미리 보기입니다 · 발급되면 이 단추로 연락처가 저장됩니다'); return; }
