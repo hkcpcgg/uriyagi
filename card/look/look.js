@@ -1,4 +1,4 @@
-/* [우리이야기] 완성 명함 틀 v7 · card/look/look.js · 261130 · 한자 이름(이름 아래) · 팩스 · 번호 앞 표시 한 벌(d.pre mt · ht · hp · ko · 비면 그림) · 영어 · 중국어(d.i18n · 손님이 쓴 명함에만 왼쪽 위 한국어 · English · 中文 단추 · 짙게 · 밝게와 같은 줄) · 대표 22:40 · 24회차 · (v6) 261130 · 단추 차례 전화 · 문자 · 홈 · 내비 · 지도(홈 가운데 · 대표 22:03) · 내비는 카카오맵(좌표 오면 바로 길안내) · (v5) 261130 · 단추 이름 「홈페이지」 을 「홈」 · 「길찾기」 을 「지도」(대표 15:11 짧은 이름) · (v4) 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
+/* [우리이야기] 완성 명함 틀 v8 · card/look/look.js · 261130 · 차례: 이름 · 단추 줄 · 소개 · 연락처 · 연락처 저장 | 내 명함 보내기(대표 23:29 「소개 · 연락처가 명함의 본 역할」) · (v7) 261130 · 한자 이름(이름 아래) · 팩스 · 번호 앞 표시 한 벌(d.pre mt · ht · hp · ko · 비면 그림) · 영어 · 중국어(d.i18n · 손님이 쓴 명함에만 왼쪽 위 한국어 · English · 中文 단추 · 짙게 · 밝게와 같은 줄) · 대표 22:40 · 24회차 · (v6) 261130 · 단추 차례 전화 · 문자 · 홈 · 내비 · 지도(홈 가운데 · 대표 22:03) · 내비는 카카오맵(좌표 오면 바로 길안내) · (v5) 261130 · 단추 이름 「홈페이지」 을 「홈」 · 「길찾기」 을 「지도」(대표 15:11 짧은 이름) · (v4) 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
    (v3) 261127 · 연락처 저장: 서버 연락처 파일 주소(vcfUrl · ①Code v146 recCardVcf)로 엶 · 카카오톡 안에서는 휴대폰 기본 브라우저로 넘겨 엶(전처럼 연락처 앱으로) · 대표 17:30 「파일 다운로드만 됨」
    (v2) 261127 · 대표 17:23 지적: 다른 화면 칸 이름과 겹쳐 이름이 잘리고 상호가 흐림 · 안쪽 칸 이름을 모두 lk- 로 바꿈 · 맨 위 배경 사진(cover · 매장 사진) · 배경 사진이 있으면 머리 높이 키우고 아래로 어둡게 · 홈페이지 아이콘 겹침 걷음 · 맨 아래 글에 링크(나도 만들기 · 사랑흐름 · 우리 이야기)
    (v1) 261127 · 대표 15:40 OK(시안 v2)
@@ -88,13 +88,13 @@ function render(el,d,th){ css(); d=d||{}; var d0=d, I=d.i18n||{}, has=['en','zh'
    '<div class="lk-nm">'+esc(d.name||'이름')+'</div>'+(d.hanja?'<div class="lk-hj">'+esc(d.hanja)+'</div>':'')+
    '<div class="lk-ti">'+(d.brand?'<b>'+esc(d.brand)+'</b>':'')+(d.brand&&d.title?' · ':'')+esc(d.title||'')+'</div></div>';
   if(A.length) h+='<nav class="lk-ics">'+A.map(function(x){ var ext=/^https?:/.test(x.u); return '<a href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="lk-ci">'+g(x.k)+'</span>'+esc(x.label||(T&&T[x.k])||LBL[x.k]||'링크')+'</a>'; }).join('')+'</nav>';
-  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'연락처 저장')+'</a>'+
-     '<button class="lk-bt lk-sd" type="button" data-lk="send">'+g('share')+(T?T.send:'내 명함 보내기')+'</button></div>'+
-     '<p class="lk-hp">'+(T?T.hp:'「연락처 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다')+'</p>';
   if(d.intro) h+='<div class="lk-sc"><h2>'+(T?T.intro:'소개')+'</h2><p>'+esc(d.intro)+'</p></div>';
   var PF=PRE[d.pre]||null, R=[]; if(d.mobile) R.push(['mobile',d.mobile,PF&&PF[0]]); if(d.tel) R.push(['call',d.tel,PF&&PF[1]]); if(d.fax) R.push(['fax',d.fax,PF&&PF[2]]); if(d.mail) R.push(['mail',d.mail,PF&&PF[3]]);
   if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,''),PF&&PF[4]]); if(d.addr) R.push(['map',d.addr,PF&&PF[5]]);
   if(R.length) h+='<div class="lk-sc"><h2>'+(T?T.contact:'연락처')+'</h2>'+R.map(function(r){ return '<div class="lk-rw">'+(r[2]?'<b class="lk-pf">'+esc(r[2])+'</b>':g(r[0]))+'<span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>';
+  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'연락처 저장')+'</a>'+
+     '<button class="lk-bt lk-sd" type="button" data-lk="send">'+g('share')+(T?T.send:'내 명함 보내기')+'</button></div>'+
+     '<p class="lk-hp">'+(T?T.hp:'「연락처 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다')+'</p>';
   h+='<div class="lk-sc lk-qr">'+(d.qr?'<img src="'+esc(d.qr)+'" alt="명함 QR">':(d.url&&window.qrcode?'<span class="lk-qv">'+qrSvg(d.url)+'</span>':'<i>확정하면<br>QR이<br>나옵니다</i>'))+
      '<p>'+(T?T.qr:'이 QR을 찍으면 이 명함이 열립니다')+'<br><b>'+esc(d.url?String(d.url).replace(/^https?:\/\//,'').replace(/\/$/,''):'확정하면 명함 주소가 나옵니다')+'</b></p></div>'+
      '<div class="lk-ft"><a class="mk" href="https://uriyagi.kr/card/">'+(T?T.mk:'나도 디지털 명함 만들기')+'</a><br><a href="https://www.loveflow.ai.kr/">사랑흐름</a> · <a href="https://uriyagi.kr/">우리 이야기</a> 디지털 명함</div></div>';
