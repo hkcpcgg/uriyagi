@@ -1,4 +1,4 @@
-/* [우리이야기] 완성 명함 틀 v4 · card/look/look.js · 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
+/* [우리이야기] 완성 명함 틀 v5 · card/look/look.js · 261130 · 단추 이름 「홈페이지」 을 「홈」 · 「길찾기」 을 「지도」(대표 15:11 짧은 이름) · (v4) 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
    (v3) 261127 · 연락처 저장: 서버 연락처 파일 주소(vcfUrl · ①Code v146 recCardVcf)로 엶 · 카카오톡 안에서는 휴대폰 기본 브라우저로 넘겨 엶(전처럼 연락처 앱으로) · 대표 17:30 「파일 다운로드만 됨」
    (v2) 261127 · 대표 17:23 지적: 다른 화면 칸 이름과 겹쳐 이름이 잘리고 상호가 흐림 · 안쪽 칸 이름을 모두 lk- 로 바꿈 · 맨 위 배경 사진(cover · 매장 사진) · 배경 사진이 있으면 머리 높이 키우고 아래로 어둡게 · 홈페이지 아이콘 겹침 걷음 · 맨 아래 글에 링크(나도 만들기 · 사랑흐름 · 우리 이야기)
    (v1) 261127 · 대표 15:40 OK(시안 v2)
@@ -24,7 +24,7 @@ var IC={
  save:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
  share:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
 };
-var LBL={call:'전화',sms:'문자',map:'길찾기',web:'홈페이지',mail:'이메일',insta:'인스타',blog:'블로그',kakao:'카카오',youtube:'유튜브',book:'예약'};
+var LBL={call:'전화',sms:'문자',map:'지도',web:'홈',mail:'이메일',insta:'인스타',blog:'블로그',kakao:'카카오',youtube:'유튜브',book:'예약'};
 var CSS='.lk{--or:#C9A96E;--navy:#1E4A76;max-width:480px;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;transition:background .25s,color .25s}'+
 '.lk.dk{--bg:#16202B;--fg:#F4EFE7;--sub:#B9C0C8;--box:#212D3A;--ln:#2E3B4A;--ic:#C9A96E}'+
 '.lk.lt{--bg:#FFFFFF;--fg:#222;--sub:#5C636B;--box:#F6F2EB;--ln:#ECE4D8;--ic:#1E4A76}'+
