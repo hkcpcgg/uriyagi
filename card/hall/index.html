@@ -90,12 +90,12 @@ ol.st{margin:6px 0 0;padding-left:20px}ol.st li{margin:2px 0}
 <div class="pg">
 <header class="cover" style="height:150px"><button type="button" class="shr" id="shr" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button><div class="cv-img" style="background:linear-gradient(160deg,#1E4A76,#2D5A9A)"></div><div class="cv-t"><h1>사랑흐름 명함 전시관</h1><p>사람 · 사업장 · 단체를 만나는 곳</p></div></header>
 <div class="hsr"><label class="mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="이름 · 상호로 찾기"></label></div>
-<div class="chips" id="chips"><button type="button" class="on" data-k="">전체</button><button type="button" data-k="c:사람">사람</button><button type="button" data-k="c:사업장">사업장</button><button type="button" data-k="c:단체">단체</button><button type="button" data-k="c:상품">상품</button><button type="button" class="t2" data-k="t:무료">무료</button><button type="button" class="t2" data-k="t:주문제작">주문제작</button></div>
+<div class="chips" id="chips"><button type="button" class="on" data-k="">전체</button><button type="button" data-k="c:사람">사람</button><button type="button" data-k="c:사업장">사업장</button><button type="button" data-k="c:단체">단체</button><button type="button" data-k="c:상품">상품</button><button type="button" class="t2" data-k="t:무료">무료</button><button type="button" class="t2" data-k="t:주문제작">유료</button></div>
 <div class="mg" id="mg"></div>
 <div id="empty">찾는 명함이 없습니다</div>
 <a class="btn org" href="/card/new/" style="margin-top:18px">나도 디지털 명함 만들기</a>
 <div data-howto="loop,make,room"></div>
-<div class="mini"><a href="https://www.loveflow.ai.kr/use/">서비스 이용 구분 · 무료 · 유료 · 주문제작<i>›</i></a></div>
+<div class="mini"><a href="https://www.loveflow.ai.kr/use/">서비스 이용 구분 · 무료 · 유료<i>›</i></a></div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </div>
 <script>
@@ -116,7 +116,7 @@ var FIX=[
 var ALL=FIX.slice(), K='', Q='';
 function esc(v){ return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function mix(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
-function tag(t){ return '<span class="tagr"><i class="'+(t==='무료'?'f':t==='유료'?'p':'m')+'">'+esc(t)+'</i></span>'; }
+function tag(t){ var w=t==='주문제작'?'유료':t; return '<span class="tagr"><i class="'+(w==='무료'?'f':'p')+'">'+esc(w)+'</i></span>'; }   /* ★ 화면 말은 무료 · 유료 둘(대표 11월 30일 20시 18분) · 서버 값 주문제작은 그대로 받음 */
 function paint(){
  var q=Q.trim().toLowerCase(), list=ALL.filter(function(x){
   if(K){ var p=K.split(':'); if(p[0]==='c'&&x.c!==p[1]){ return false; } if(p[0]==='t'&&x.t!==p[1]){ return false; } }

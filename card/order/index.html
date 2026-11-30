@@ -2,7 +2,7 @@
 <!-- [261128 위 띠 card/bar.js]  [우리이야기] 주문 제작 명함 신청 · card/order · v6 · 261130 · 선물 흐름이 휴대폰에 남아 다음에 주문 제작을 열어도 「선물 명함 만들기」로 뜨던 것 고침 · (v5) 261127 · 꾸미기에 배경 사진(매장 · 가게) 칸 · 자르기 틀 가로 넓게 · 서버 v145 로 보냄 · 명함 틀 v2 · (v4-1) 261127 · 확정이 서버에서 막히면 그 까닭을 단추 아래 빨간 글로 남김(잠깐 뜨는 알림만으로는 안 보임 · 대표 17:17) · (v4) 261127 · 선물 명함(?gift=1): 첫 단계에 받으실 분 이름 · 전할 말 · 동의 문구 「받으실 분의 허락」 · 서버 주문 줄 「메모」에 선물 기록(①Code v143) · 입구 card/ 로 돌아감 · (v3) 261127 · 대표 16:33 OK(22회차 · 시안 v1-1): 일곱 단계를 다섯 단계로(시작 · 사진 · 글자 · 꾸미기 · 확정) · 만드는 내내 완성 명함(card/look 틀)이 아래에 따라 나옴 · 사진 단추(바꾸기 · 돌리기 · 자르기 · 빼기)는 사진 아래 늘 보임 · 짙은 판 · 밝은 판 · 확정 창에 종이 사진 대신 완성 명함 · 확정하면 그 자리에서 명함 번호 · 주소 · QR(①Code v142) · 끝 화면에 「내 명함 보는 곳」 셋 · 단추 글자에 화살표 없음 · (v2) 261127 · 대표 14:57: 글자 확인을 막지 않음 — 읽은 글자가 바로 고칠 수 있는 칸에 들어가고 그 화면에서 고침(「이대로 넣기」 · 「수정하기」 걷음) · 사진 두 장을 앞 · 뒤 가리지 않고 함께 읽어 한 번에 가름(①Code v141 · 주소는 어느 면이든) · 앞 · 뒤 표시 걷음 · 위 단계 표시를 눌러 지난 단계로 왔다 갔다 · (v1) 261127 · 시안 v4 대표 OK(14:23 「버전 4번 가 보자」) · 한 화면 한 단계(7단계) · 위 단계 표시(하는 일을 다 적음) · 아래 이전 · 다음 · 카카오 로그인 중 · 글자 읽는 중 표시 · 사진 앞뒤 작은 칸 + 📷 누르면 바꾸기 · 돌리기 · 자르고 위치 맞추기 · 앞뒤 글자를 함께 읽어 한 표(앞 · 뒤 표시) · 이대로 넣기 → 수정하기 · 링크 종류 알아보기(아이콘 · 이름) · 지도 보기 저절로 · 오시는 길 · 동의(명함 글씨 · 개인정보는 명함 만드는 데에만) · 최종 확인 · 확정(발급되면 끝) · 신청 끝(접수 → 검수 → 제작 → 발급) · 서버 ①Code v140 recCardOrder · 결제는 card/pay.js(값이 0이면 상자 없음) · 카카오 돌아오는 길 state=card_o(첫 화면 index.html 이 넘김) -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>주문 제작 명함 신청 · 사랑흐름</title>
+<title>유료 명함 만들기 · 사랑흐름</title>
 <meta name="robots" content="noindex">
 <style>
 :root{--navy:#1E4A76;--or:#E8B04B;--sub:#666;--line:#E3DACB;--bg:#F7F3EC;--ok:#1D7A5C;--okbg:#E7F4EE;--red:#C0392B}
@@ -91,7 +91,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 </style>
 <script src="/lf/config.js?v=5"></script></head><body>
 <div class="ap">
- <div class="top"><b>주문 제작 명함 신청</b><small>사랑흐름 디지털 명함 · 한 단계씩 진행합니다</small></div>
+ <div class="top"><b>유료 명함 만들기</b><small>사랑흐름 디지털 명함 · 한 단계씩 진행합니다</small></div>
  <div class="bar" id="bar"></div>
  <div class="sn" id="sn"></div>
  <div class="body" id="body"></div>
@@ -163,17 +163,17 @@ function readBoth(){ if(S.reading||!S.front||!S.ck){ return; } S.reading=1; S.re
   S.readErr=n?'':'읽은 글자가 없습니다. 아래 칸에 직접 넣어 주세요.'; save(); paint(); }); }
 
 /* 화면 그리기 */
-function can(){ var a=S.ag; return [!!S.ck&&S.login!==1&&(!S.gift||!!String(S.gto).trim()), !!S.front, !!S.read&&!S.reading, true, a.use&&a.allow&&a.terms&&a.privacy&&!!S.fin, false][S.i]; }
-function why(){ return [S.login===1?'':(S.gift&&!String(S.gto).trim()?'받으실 분 이름을 적어 주세요':'카카오로 로그인하시면 다음으로 갑니다'),'명함 사진을 한 장 올리시면 다음으로 갑니다',S.reading?'글자를 읽는 동안 잠시 기다려 주세요':'','','동의 네 가지와 맨 아래 확인을 눌러 주세요',''][S.i]||''; }
+function can(){ var a=S.ag; return [!!S.ck&&S.login!==1&&(!S.gift||!!String(S.gto).trim()), !!S.front, !!S.read&&!S.reading&&!!(String(S.F.co||'').trim()||String(S.F.name||'').trim()), true, a.use&&a.allow&&a.terms&&a.privacy&&!!S.fin, false][S.i]; }
+function why(){ return [S.login===1?'':(S.gift&&!String(S.gto).trim()?'받으실 분 이름을 적어 주세요':'카카오로 로그인하시면 다음으로 갑니다'),'명함 사진을 한 장 올리시면 다음으로 갑니다',S.reading?'글자를 읽는 동안 잠시 기다려 주세요':(S.read&&!String(S.F.co||'').trim()&&!String(S.F.name||'').trim()?'상호나 이름 가운데 하나는 꼭 적어 주세요':''),'','동의 네 가지와 맨 아래 확인을 눌러 주세요',''][S.i]||''; }
 function fTable(edit){ return '<table class="rt">'+FL.map(function(k){ var v=S.F[k[0]]||'', s=S.src[k[0]]; return '<tr><td>'+k[1]+'</td><td>'+(edit?'<input data-f="'+k[0]+'" value="'+esc(v)+'"'+(k[0]==='tel'||k[0]==='mobile'?' inputmode="tel"':k[0]==='mail'?' inputmode="email"':'')+'>':(v?esc(v):'<span style="color:#aaa">(비어 있음)</span>'))+'</td></tr>'; }).join('')+'</table>'; }
 function paint(){
  var i=S.i, h='', a=S.ag;
- var tb=document.querySelector('.top b'); if(tb){ tb.textContent=S.gift?'선물 명함 만들기':'주문 제작 명함 만들기'; }
+ var tb=document.querySelector('.top b'); if(tb){ tb.textContent=S.gift?'선물 명함 만들기':'유료 명함 만들기'; }
  $('bar').innerHTML=STEPS.map(function(t,j){ return '<span data-go="'+j+'" class="'+(j===i?'on':(j<i||i===END)?'dn':'')+'">'+(j+1)+'. '+t[0]+'<i>'+t[1]+'</i></span>'; }).join('');
  $('sn').textContent=i===END?'다 됐습니다':(i+1)+' / 5 단계 · 위 칸을 누르면 지난 단계로 돌아갑니다';
  if(i===0&&S.gift){ h='<h2>1. 선물 명함 · 누구에게 선물할까요</h2><p class="ex">받으실 분 이름과 전할 말을 적고 카카오로 로그인하세요. 다음 단계에서 받으실 분의 종이 명함 사진을 올리시면 됩니다. <a href="/card/" style="color:#1E4A76">다른 명함 고르기</a></p><div class="f"><label>받으실 분 이름</label><input id="gto" maxlength="20" placeholder="예: 김민수" value="'+esc(S.gto)+'"></div><div class="f"><label>전할 말 (선택)</label><textarea id="gmsg" rows="2" maxlength="100" placeholder="예: 새 출발을 축하합니다">'+esc(S.gmsg)+'</textarea></div><h3>카카오로 로그인</h3>'+
    (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 로그인</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오로 로그인</button>'); }
- else if(i===0){ h='<h2>1. 어떤 명함을 만들까요</h2><p class="ex">아래에서 고르고 카카오로 로그인합니다. 로그인은 만든 분을 알기 위해서이고, 이름 말고 다른 정보는 받지 않습니다.</p><div class="way"><div class="on"><b>새로 만드는 명함<em>주문 제작</em></b><small>사진 · 소개 · 링크 · 지도까지 넣어 새로 짓습니다. 확정하면 바로 명함 주소가 나옵니다.</small></div><a href="/card/new/"><b>지금 명함 그대로<em class="f">무료</em></b><small>종이 명함 사진을 그대로 디지털 명함으로. 누르면 무료 만들기로 갑니다.</small></a><a href="/card/order/?gift=1"><b>다른 분께 선물하기<em>주문 제작</em></b><small>받으실 분의 명함을 대신 만들어 선물합니다.</small></a><a href="'+CHAN+'" target="_blank" rel="noopener"><b>단체 명함<em>단체</em></b><small>명단 엑셀 한 장으로 여러 명을 한꺼번에. 지금은 카카오 채널로 안내드립니다.</small></a></div>'+
+ else if(i===0){ h='<h2>1. 어떤 명함을 만들까요</h2><p class="ex">아래에서 고르고 카카오로 로그인합니다. 로그인은 만든 분을 알기 위해서이고, 이름 말고 다른 정보는 받지 않습니다.</p><div class="way"><div class="on"><b>새로 만드는 명함<em>유료</em></b><small>사진 · 소개 · 링크 · 지도까지 넣어 새로 짓습니다. 확정하면 바로 명함 주소가 나옵니다.</small></div><a href="/card/new/"><b>지금 명함 그대로<em class="f">무료</em></b><small>종이 명함 사진을 그대로 디지털 명함으로. 누르면 무료 만들기로 갑니다.</small></a><a href="/card/order/?gift=1"><b>다른 분께 선물하기<em>유료</em></b><small>받으실 분의 명함을 대신 만들어 선물합니다.</small></a><a href="'+CHAN+'" target="_blank" rel="noopener"><b>단체 명함<em>단체</em></b><small>명단 엑셀 한 장으로 여러 명을 한꺼번에. 지금은 카카오 채널로 안내드립니다.</small></a></div>'+
    (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 로그인</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오로 로그인</button><a class="lnk" href="'+CHAN+'" target="_blank" rel="noopener">로그인 없이 카카오 채널로 상담하기</a>'); }
  if(i===1){ h='<h2>2. 명함 사진 올리기</h2><p class="ex">지금 쓰시는 종이 명함을 찍어 올려 주세요. 양면이면 한 장 더 올리시면 두 장을 함께 읽습니다. 사진 아래 단추로 바꾸기 · 돌리기 · 자르기(크기 · 위치)를 바로 하실 수 있습니다.</p><div class="pics">'+picBox('front','명함 사진','[필수]')+picBox('back','한 장 더','[다른 면이 있으면]')+'</div><p class="ex" style="margin-top:10px;font-size:13px;color:var(--sub)">네 모서리가 다 보이고 글자가 또렷하면 잘 읽힙니다.</p>'; }
  if(i===2){ h='<h2>3. 글자 확인 · 고치기</h2>'+(S.reading?'<div class="wait"><span class="spin"></span>명함 글자를 읽는 중입니다… 10초쯤 걸립니다</div>':
