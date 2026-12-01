@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- [261128 위 띠 card/bar.js]  [우리이야기] 종이 명함 찍어 저장 · card/scan · v1 · 261201 · 대표 14:52 · 15:01 · 15:06 · 15:20 · 15:31 · 이사회 26회차 GPT 회신 · 소통 273번(우리 이야기가 맡음)
+   + 받은 종이 명함을 찍으면 글자를 읽어 칸을 채움 · 고쳐서 「연락처에 저장」 · 마지막 저장 한 번은 휴대폰에서 본인이
+   + 무료(누구나 · 카카오 로그인 없이 동의만): 한 장씩 · 서버 ①Code v153 이 기기 한 시간 10번 · 로그인 없는 길 하루 전체 10장 · 동시에 3건
+   + 유료 명함 주인(카카오 열쇠 · 열린 유료 명함): 여러 장 한 번에 올리기(5장까지 · 한 장씩 차례로 읽음) · 받은 종이 명함첩(이 휴대폰 안에만) · 명함 그림 저장 · v1.1 대표 16:28 「한 번에 하나씩 끝내 · 한 장 더 찍기 빼 · 유료는 한 번에 5장」
+   + 사진 · 읽은 글자는 서버에 남기지 않음 · 명함첩은 이 휴대폰 localStorage 에만(uri_scan_book)
+   + 홈 화면 아이콘 「명함 저장」(manifest) · 저장 끝 화면 「나도 디지털 명함 만들기」 · 「이 도구 알려 주기」 · 맨 아래 사랑흐름 서비스 띠(접힘) -->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이 명함 찍어 저장 · 사랑흐름</title>
+<meta name="description" content="받은 종이 명함을 찍으면 글자를 읽어 휴대폰 연락처에 저장해요. 무료.">
+<meta property="og:title" content="종이 명함 찍어 저장">
+<meta property="og:description" content="받은 종이 명함, 찍기만 하면 휴대폰 연락처로 · 무료">
+<meta property="og:image" content="https://uriyagi.kr/card/scan/icon-512.png">
+<link rel="manifest" href="/card/scan/manifest.webmanifest">
+<meta name="theme-color" content="#1E4A76">
+<link rel="apple-touch-icon" href="/card/scan/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="명함 저장">
+<link rel="icon" href="/card/scan/icon-192.png">
+<script src="/lf/config.js?v=5"></script>
+<style>
+:root{--navy:#1E4A76;--or:#C9A96E;--org:#E8771E;--ink:#2E3A46;--sub:#5C636B;--line:#ECE4D8;--sand:#F4EEE4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--sand)}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.6;font-size:16px}
+.pg{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:10px}
+.hd{padding:20px 18px 6px;text-align:center}.hd h1{margin:0;font-size:23px;font-weight:900;color:var(--navy)}.hd p{margin:6px 0 0;color:var(--sub);font-size:14.5px}
+.sec{padding:12px 18px}
+.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:190px;border:2.5px dashed #CDBFA8;border-radius:18px;background:#FBF8F2;color:var(--navy);font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.shot svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.6}
+.shot small{font-size:13.5px;font-weight:500;color:var(--sub)}
+.alb{display:block;margin:10px auto 0;border:0;background:none;color:var(--navy);font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer}
+.note{font-size:13.5px;color:var(--sub);margin:12px 0 0;line-height:1.6}
+.agree{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:14.5px;background:#F6F2EA;border-radius:12px;padding:10px 12px}
+.agree input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.pv{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.wait{text-align:center;padding:26px 0;color:var(--sub)}
+.f{margin:8px 0}.f label{display:block;font-size:13px;color:var(--sub);margin:0 0 2px}.f input,.f textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #D9D2C5;border-radius:10px;background:#fff;color:var(--ink)}
+.f textarea{min-height:64px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.navy{background:var(--navy);color:#fff}.btn.org{background:var(--or);color:#2E3A46}.btn.ln{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.45}
+.msg{background:#FFF4E5;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:10px 0 0}
+.done{text-align:center;padding:16px 18px 4px}.done h2{margin:6px 0;font-size:21px;color:var(--navy)}.done p{margin:0;color:var(--sub)}
+.done .ck{width:64px;height:64px;border-radius:50%;background:#E8F3EC;color:#1E7A46;display:grid;place-items:center;margin:0 auto;font-size:34px;font-weight:900}
+.book{border-top:8px solid #F6F2EB;padding:14px 18px}.book h3{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;align-items:center;justify-content:space-between}
+.book h3 small{font-size:13px;color:var(--sub);font-weight:500}
+.it{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.it img{width:76px;height:46px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#eee}
+.it .tx{flex:1;min-width:0;font-size:14px;line-height:1.4}.it .tx b{display:block;font-size:15px}.it .tx span{color:var(--sub)}
+.it .bt{display:flex;flex-direction:column;gap:4px}.it .bt button{border:1px solid #D9D2C5;background:#fff;border-radius:8px;padding:5px 8px;font:inherit;font-size:12.5px;color:var(--navy);cursor:pointer}
+.bi{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0}.bh{display:flex;align-items:center;gap:8px}.bh img{width:64px;height:40px;object-fit:cover;border-radius:6px}.bh b{font-size:14.5px}.bh span{flex:1;font-size:12.5px;color:var(--sub)}.bh button{border:1px solid #D9D2C5;background:#fff;border-radius:8px;padding:4px 8px;font:inherit;font-size:12.5px;color:#B3242C;cursor:pointer}
+.up{font-size:13.5px;color:var(--sub);text-align:center;margin:10px 0 0}.up a{color:var(--navy)}
+.home{margin:14px 18px 0;background:#E9EEF5;border-radius:14px;padding:12px 14px;font-size:14px;display:none}.home b{color:var(--navy)}.home button{margin-top:8px;border:0;border-radius:10px;padding:10px 14px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.kk{margin:12px 18px 0;background:#FFF4E5;border-radius:14px;padding:12px 14px;font-size:14.5px;display:none}.kk button{margin-top:8px;border:0;border-radius:10px;padding:10px 14px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.lfbr{margin:18px 18px 0;text-align:center;font-size:12.5px;color:#8A8F96}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1D2433;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;display:none;z-index:99;max-width:90vw}
+</style>
+</head><body>
+<div class="pg">
+  <div class="kk" id="kk">카카오톡 안에서는 연락처 저장 · 홈 화면 아이콘이 잘 되지 않습니다.<br><button type="button" id="kkGo">기본 브라우저로 열기</button></div>
+  <div class="hd"><p>받은 종이 명함, 찍기만 하면 휴대폰 연락처로</p></div>
+  <div id="main"></div>
+  <div class="book" id="book" hidden></div>
+  <div class="home" id="home"><b>홈 화면에 「명함 저장」 아이콘 두기</b><div id="homeTx"></div></div>
+  <div class="lfbr">사랑흐름 · 디지털 명함</div>
+  <div data-lf-svc="scan" style="margin:10px 0 0"></div>
+  <div id="lfFoot"></div>
+</div>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fAlb" accept="image/*" hidden>
+<input type="file" id="fMany" accept="image/*" multiple hidden>
+<div id="toast"></div>
+<script>
+(function(){
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', BK='uri_scan_book', ST={step:'shot',img:'',F:{},err:'',paid:0,agree:0};
+var FL=[['name','이름'],['co','회사 · 상호'],['title','직함'],['mobile','휴대폰'],['tel','전화'],['mail','이메일'],['addr','주소'],['web','홈페이지']];
+function $(i){ return document.getElementById(i); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
+function ls(k,v){ try{ if(v===undefined){ return localStorage.getItem(k)||''; } localStorage.setItem(k,v); }catch(e){ return ''; } }
+function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },2800); }
+function post(o,cb){ if(!GAS){ cb({status:'err',msg:'서버 주소를 읽지 못했습니다.'}); return; } fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(cb).catch(function(){ cb({status:'err',msg:'지금은 연결되지 않습니다. 잠시 후 다시 해 주세요.'}); }); }
+var CK=ls('uri_card_ck'), DV=ls('uri_dv'); if(!DV){ DV='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,12); ls('uri_dv',DV); }
+var UA=navigator.userAgent||'', KAKAO=/KAKAOTALK/i.test(UA), IOS=/iPhone|iPad|iPod/i.test(UA);
+function today(){ var d=new Date(); return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate(); }
+/* 사진 줄이기 */
+function shrink(file,max,cb){ var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){ var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.86)); }; im.onerror=function(){ cb(''); }; im.src=fr.result; }; fr.readAsDataURL(file); }
+/* 연락처 파일 */
+function vl(v){ return String(v||'').replace(/\r?\n/g,' ').replace(/[,;]/g,function(c){ return '\\'+c; }); }
+function vcard(F,memo){ var nm=F.name||F.co||'받은 명함', L=['BEGIN:VCARD','VERSION:3.0','FN:'+vl(nm),'N:'+vl(nm)+';;;;'];
+  if(F.co){ L.push('ORG:'+vl(F.co)); } if(F.title){ L.push('TITLE:'+vl(F.title)); } if(F.mobile){ L.push('TEL;TYPE=CELL:'+F.mobile); } if(F.tel){ L.push('TEL;TYPE=WORK,VOICE:'+F.tel); }
+  if(F.mail){ L.push('EMAIL:'+F.mail); } if(F.addr){ L.push('ADR;TYPE=WORK:;;'+vl(F.addr)+';;;;'); } if(F.web){ L.push('URL:'+F.web); } memo=String(memo||'').replace(/\s*·\s*$/,'').trim(); if(memo){ L.push('NOTE:'+vl(memo)); }
+  L.push('END:VCARD'); return L.join('\r\n'); }
+function down(txt,fn){ var b=new Blob([txt],{type:'text/vcard;charset=utf-8'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+function outKakao(){ var here=location.href; if(/Android/i.test(UA)){ location.href='intent://'+here.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; } else { location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(here); } }
+/* 명함첩 · 이 휴대폰 안에만 */
+function book(){ try{ return JSON.parse(ls(BK)||'[]'); }catch(e){ return []; } }
+function bookSave(a){ try{ localStorage.setItem(BK,JSON.stringify(a)); return true; }catch(e){ toast('이 휴대폰에 자리가 모자랍니다. 오래된 명함을 지워 주세요.'); return false; } }
+function thumb(src,cb){ var im=new Image(); im.onload=function(){ var k=Math.min(1,360/im.naturalWidth),c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.7)); }; im.onerror=function(){ cb(''); }; im.src=src; }
+
+function paint(){ var m=$('main'), h='';
+  if(ST.step==='shot'){
+    h='<div class="sec"><button type="button" class="shot" id="bCam"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.6"/></svg>종이 명함 찍기<small>명함이 화면에 꽉 차게 · 밝은 곳에서</small></button>'+
+      '<button type="button" class="alb" id="bAlb">앨범에서 고르기</button>'+(ST.paid?'<button type="button" class="btn ln" id="bMany">여러 장 한 번에 올리기 · 5장까지</button>':'')+
+      '<label class="agree"><input type="checkbox" id="ag"'+(ST.agree?' checked':'')+'><span>사진은 글자를 읽는 데만 쓰고 보관하지 않습니다. 이에 동의합니다.</span></label>'+
+      '<p class="note">직접 받았거나 저장할 권한이 있는 종이 명함을 촬영해 주세요. 연락처 저장은 본인의 휴대폰에서 직접 완료합니다.</p>'+
+      (ST.err?'<div class="msg">'+esc(ST.err)+'</div>':'')+'</div>';
+  } else if(ST.step==='read'){
+    h='<div class="sec"><img class="pv" src="'+ST.img+'" alt="찍은 명함"><div class="wait">글자를 읽는 중입니다…</div></div>';
+  } else if(ST.step==='edit'){
+    h='<div class="sec"><img class="pv" src="'+ST.img+'" alt="찍은 명함">'+(ST.err?'<div class="msg">'+esc(ST.err)+'</div>':'<p class="note">읽은 글자입니다. 틀린 곳만 고쳐 주세요.</p>')+
+      FL.map(function(k){ return '<div class="f"><label>'+k[1]+'</label><input data-k="'+k[0]+'" value="'+esc(ST.F[k[0]]||'')+'"'+(k[0]==='mail'?' inputmode="email"':/mobile|tel/.test(k[0])?' inputmode="tel"':'')+'></div>'; }).join('')+
+      '<div class="f"><label>메모 · 언제 · 어디서 받았는지</label><textarea id="memo">'+esc(ST.memo||'')+'</textarea></div>'+
+      '<button type="button" class="btn navy" id="bSave">연락처에 저장</button><button type="button" class="btn ln" id="bAgain">다시 찍기</button></div>';
+  } else if(ST.step==='many'){
+    var allDone=ST.B.every(function(x){ return x.st!=='wait'; });
+    h='<div class="sec"><p class="note" style="margin:0 0 6px">'+(allDone?'읽은 글자입니다. 틀린 곳만 고치고, 필요 없는 장은 빼세요.':'한 장씩 차례로 읽는 중입니다…')+'</p>'+
+      ST.B.map(function(x,i){ var F=x.F||{}; return '<div class="bi"><div class="bh"><img src="'+x.img+'" alt=""><b>'+(i+1)+'번째 명함</b><span>'+(x.st==='wait'?'읽는 중…':x.st==='err'?esc(x.err||'못 읽음 · 직접 넣어 주세요'):'')+'</span><button type="button" data-x="'+i+'">빼기</button></div>'+
+        (x.st==='wait'?'':[['name','이름'],['co','회사'],['title','직함'],['mobile','휴대폰'],['tel','전화'],['mail','이메일']].map(function(k){ return '<div class="f"><label>'+k[1]+'</label><input data-b="'+i+'" data-bk="'+k[0]+'" value="'+esc(F[k[0]]||'')+'"></div>'; }).join(''))+'</div>'; }).join('')+
+      (allDone&&ST.B.length?'<div class="f"><label>메모 · 언제 · 어디서 받았는지(모든 장에)</label><textarea id="memo">'+esc(ST.memo||'')+'</textarea></div><button type="button" class="btn navy" id="bAllSave">'+ST.B.length+'장 모두 연락처에 저장</button>':'')+
+      '<button type="button" class="btn ln" id="bAgain">처음으로</button></div>';
+  } else if(ST.step==='done'){
+    h='<div class="sec done"><div class="ck">✓</div><h2>종이 명함을 연락처에 저장했습니다</h2><p>이제 필요할 때 휴대폰 연락처에서 바로 찾을 수 있습니다.</p>'+
+      '<p class="note">'+(IOS?'연락처 카드가 뜨면 맨 아래 「새로운 연락처 생성」을 눌러 주세요.':'내려받은 연락처 파일을 눌러 「연락처」로 열고 저장을 눌러 주세요.')+'</p>'+
+      '<a class="btn org" href="/card/new/?from=scan">나도 디지털 명함 만들기</a>'+
+      '<button type="button" class="btn ln" id="bShare">이 도구 알려 주기</button>'+
+      (ST.paid?'':'<p class="up">유료 명함은 받은 종이 명함을 5장까지 한 번에 올리고 명함첩에 모아 둘 수 있어요 · <a href="/card/tier/">상품 비교 ›</a></p>')+'</div>';
+  }
+  m.innerHTML=h; bind(); drawBook(); }
+function bind(){
+  var c=$('bCam'), a=$('bAlb'), g=$('ag');
+  if(g){ g.onchange=function(){ ST.agree=g.checked?1:0; }; }
+  function need(){ if(!ST.agree){ toast('먼저 동의에 체크해 주세요.'); return false; } return true; }
+  if(c){ c.onclick=function(){ if(need()){ $('fCam').click(); } }; }
+  if(a){ a.onclick=function(){ if(need()){ $('fAlb').click(); } }; }
+  var s=$('bSave'); if(s){ s.onclick=save; }
+  var ag=$('bAgain'); if(ag){ ag.onclick=function(){ ST.step='shot'; ST.err=''; paint(); }; }
+  var mn=$('bMany'); if(mn){ mn.onclick=function(){ if(need()){ $('fMany').click(); } }; }
+  [].forEach.call(document.querySelectorAll('[data-x]'),function(b){ b.onclick=function(){ ST.B.splice(+b.getAttribute('data-x'),1); if(!ST.B.length){ ST.step='shot'; } paint(); }; });
+  [].forEach.call(document.querySelectorAll('[data-bk]'),function(i){ i.oninput=function(){ var x=ST.B[+i.getAttribute('data-b')]; x.F=x.F||{}; x.F[i.getAttribute('data-bk')]=i.value; }; });
+  var as=$('bAllSave'); if(as){ as.onclick=saveMany; }
+  var sh=$('bShare'); if(sh){ sh.onclick=function(){ var d={title:'종이 명함 찍어 저장',text:'받은 종이 명함을 찍으면 휴대폰 연락처에 저장돼요 · 무료',url:'https://uriyagi.kr/card/scan/'}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(d.url).then(function(){ toast('주소를 복사했습니다 · 카톡에 붙여 넣으세요'); }); }catch(e){ toast(d.url); } }; }
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(i){ i.oninput=function(){ ST.F[i.getAttribute('data-k')]=i.value; }; });
+  var me=$('memo'); if(me){ me.oninput=function(){ ST.memo=me.value; }; }
+}
+function got(f){ if(!f){ return; } shrink(f,1600,function(d){ if(!d){ ST.err='사진을 읽지 못했습니다. 다시 찍어 주세요.'; paint(); return; } ST.img=d; ST.step='read'; ST.err=''; paint(); read(); }); }
+$('fCam').onchange=function(){ var f=this.files[0]; this.value=''; got(f); };
+$('fAlb').onchange=function(){ var f=this.files[0]; this.value=''; got(f); };
+/* 유료 · 여러 장 한 번에(5장까지) · 한 장씩 차례로 읽음(서버 동시 3건 · 한 시간 10번) */
+$('fMany').onchange=function(){ var fs=[].slice.call(this.files||[]); this.value=''; if(!fs.length){ return; } if(fs.length>5){ toast('5장까지 한 번에 올릴 수 있어 앞의 5장만 읽습니다'); fs=fs.slice(0,5); }
+  ST.B=[]; ST.memo=today()+' 받음 · '; ST.step='many'; var i=0;
+  (function next(){ if(i>=fs.length){ paint(); return; } var f=fs[i++]; shrink(f,1600,function(d){ if(!d){ next(); return; } var x={img:d,st:'wait',F:{}}; ST.B.push(x); paint();
+    post({action:'recCardOcr',ck:CK,agree:'1',dv:DV,imgs:[d]},function(r){ if(r.status==='ok'){ var g=r.fields||{}; FL.forEach(function(k){ x.F[k[0]]=String(g[k[0]]||'').trim(); }); x.st=r.read?'ok':'err'; } else { x.st='err'; x.err=r.msg; if(r.reason==='MANY'||r.reason==='BUSY'||r.reason==='DAY'){ i=fs.length; toast(r.msg); } } paint(); next(); }); }); })(); };
+function saveMany(){ var ok=ST.B.filter(function(x){ var F=x.F||{}; return (F.name||F.co)&&(F.mobile||F.tel||F.mail); });
+  if(!ok.length){ toast('이름(또는 회사)과 전화 · 이메일 가운데 하나는 넣어 주세요.'); return; }
+  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 기본 브라우저로 엽니다'); setTimeout(outKakao,800); return; }
+  down(ok.map(function(x){ return vcard(x.F,ST.memo); }).join('\r\n'),'받은명함_'+ok.length+'장.vcf');
+  var a=book(), n=0; ok.forEach(function(x){ thumb(x.img,function(t){ a.unshift({t:Date.now(),F:x.F,memo:ST.memo,img:t}); if(++n===ok.length){ bookSave(a.slice(0,200)); drawBook(); } }); });
+  if(ok.length<ST.B.length){ toast((ST.B.length-ok.length)+'장은 이름 · 연락처가 없어 빼고 저장했습니다'); }
+  ST.step='done'; paint(); }
+function read(){ post({action:'recCardOcr',ck:CK,agree:'1',dv:DV,imgs:[ST.img]},function(r){
+  ST.F={}; ST.memo=today()+' 받음 · ';
+  if(r.status==='ok'){ var f=r.fields||{}; FL.forEach(function(k){ ST.F[k[0]]=String(f[k[0]]||'').trim(); }); ST.err=r.read?'':'글자를 읽지 못했습니다. 칸을 직접 채워 주세요.'; }
+  else if(r.reason==='DAY'||r.reason==='BUSY'||r.reason==='MANY'){ ST.step='shot'; ST.err=r.msg; paint(); return; }
+  else { ST.err=(r.msg||'글자를 읽지 못했습니다.')+' 칸을 직접 채워 주셔도 됩니다.'; }
+  ST.step='edit'; paint(); }); }
+function save(){ var F=ST.F; if(!(F.name||F.co)||!(F.mobile||F.tel||F.mail)){ toast('이름(또는 회사)과 전화 · 이메일 가운데 하나는 넣어 주세요.'); return; }
+  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 기본 브라우저로 엽니다'); setTimeout(outKakao,800); return; }
+  down(vcard(F,ST.memo),(F.name||F.co||'명함').replace(/[\\\/:*?"<>|]/g,'')+'.vcf');
+  if(ST.paid){ thumb(ST.img,function(t){ var a=book(); a.unshift({t:Date.now(),F:F,memo:ST.memo,img:t}); a=a.slice(0,200); bookSave(a); drawBook(); }); }
+  ST.step='done'; paint(); }
+/* 유료 · 받은 종이 명함첩 */
+function drawBook(){ var b=$('book'); if(!ST.paid){ b.hidden=true; return; } var a=book(); b.hidden=false;
+  b.innerHTML='<h3>받은 종이 명함첩 <small>'+a.length+'장 · 이 휴대폰 안에만</small></h3>'+(a.length?'':'<p class="note" style="margin:0">찍어 저장한 명함이 여기에 모입니다.</p>')+
+    a.map(function(x,i){ var F=x.F||{}; return '<div class="it">'+(x.img?'<img src="'+x.img+'" alt="">':'<img alt="">')+'<div class="tx"><b>'+esc(F.name||F.co||'이름 없음')+'</b><span>'+esc([F.co&&F.name?F.co:'',F.title].filter(Boolean).join(' · '))+'</span><br><span>'+esc(F.mobile||F.tel||F.mail||'')+'</span></div><div class="bt"><button type="button" data-v="'+i+'">연락처</button><button type="button" data-g="'+i+'">그림</button><button type="button" data-d="'+i+'">지우기</button></div></div>'; }).join('')+
+    (a.length>1?'<button type="button" class="btn navy" id="bAll">'+a.length+'장 모두 연락처로</button>':'');
+  [].forEach.call(b.querySelectorAll('[data-v]'),function(x){ x.onclick=function(){ var it=book()[+x.getAttribute('data-v')]; if(it){ down(vcard(it.F,it.memo),(it.F.name||it.F.co||'명함')+'.vcf'); } }; });
+  [].forEach.call(b.querySelectorAll('[data-g]'),function(x){ x.onclick=function(){ var it=book()[+x.getAttribute('data-g')]; if(it&&it.img){ var a2=document.createElement('a'); a2.href=it.img; a2.download='명함_'+(it.F.name||it.F.co||'')+'.jpg'; document.body.appendChild(a2); a2.click(); a2.remove(); toast('명함 그림을 저장했습니다 · 갤러리 「명함」 앨범에 모아 두세요'); } }; });
+  [].forEach.call(b.querySelectorAll('[data-d]'),function(x){ x.onclick=function(){ var a2=book(); a2.splice(+x.getAttribute('data-d'),1); bookSave(a2); drawBook(); }; });
+  var al=$('bAll'); if(al){ al.onclick=function(){ var a2=book(); down(a2.map(function(it){ return vcard(it.F,it.memo); }).join('\r\n'),'받은명함_'+a2.length+'장.vcf'); toast(IOS?'아이폰은 한 장씩 저장될 수 있습니다':'연락처 파일을 눌러 한 번에 가져오세요'); }; }
+}
+/* 유료 명함 주인인지(카카오 열쇠가 있을 때만 묻기) */
+if(CK){ post({action:'recCardMine',ck:CK},function(r){ if(r&&r.status==='ok'&&(r.cards||[]).some(function(c){ return c.kind==='주문 제작'&&c.state==='열림'; })){ ST.paid=1; paint(); } }); }
+/* 카톡 안 · 홈 화면 아이콘 */
+if(KAKAO){ $('kk').style.display='block'; $('kkGo').onclick=outKakao; }
+else {
+  var standalone=window.matchMedia&&matchMedia('(display-mode: standalone)').matches;
+  if(!standalone){ var hm=$('home'), tx=$('homeTx'), dp=null; hm.style.display='block';
+    tx.innerHTML=IOS?'사파리 아래 <b>공유</b> 단추를 누르고 「홈 화면에 추가」를 누르세요.':'크롬 오른쪽 위 ⋮ 를 누르고 「홈 화면에 추가」를 누르세요.';
+    window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; tx.innerHTML='누르면 홈 화면에 「명함 저장」 아이콘이 생깁니다.<br><button type="button" id="bInst">아이콘 두기</button>'; $('bInst').onclick=function(){ dp.prompt(); dp.userChoice.then(function(){ hm.style.display='none'; }); }; });
+  }
+}
+paint();
+})();
+</script>
+<script src="/card/bar.js?v=2" defer></script>
+<script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
+<script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
+</body></html>
