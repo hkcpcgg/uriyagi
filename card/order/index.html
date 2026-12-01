@@ -89,6 +89,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 .where{display:block;background:#F2F6FB;border:1.5px solid var(--navy);border-radius:12px;padding:12px;margin-top:8px;text-decoration:none;color:#222}.where b{display:block;color:var(--navy);font-size:16px}.where span{font-size:13.5px;color:#444}
 .issued{background:var(--okbg);border:1px solid #BFE3D1;border-radius:14px;padding:14px;text-align:center}.issued b{display:block;font-size:19px;color:var(--ok)}.issued p{margin:6px 0 0;font-size:14.5px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(30,30,30,.9);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:88vw;text-align:center}
+#lfFoot .lfft-links a.pv{display:inline;margin:0 5px;width:auto;border:0;border-radius:0;padding:0;background:none}   /* 사랑흐름 공통 바닥 「개인정보처리방침」(a.pv)이 이 화면의 .pv 꼴을 받지 않게 · 261201 */
 </style>
 <script src="/lf/config.js?v=5"></script></head><body>
 <div class="ap">
@@ -103,7 +104,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <div id="toast"></div>
 <script src="/card/pay.js?v=1"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=10"></script>
+<script src="/card/look/look.js?v=11"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
@@ -288,5 +289,5 @@ else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({act
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=2" defer></script>
+<script src="/card/bar.js?v=2.2" defer></script>
 </body></html>
