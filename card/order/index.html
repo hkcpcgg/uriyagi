@@ -103,7 +103,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <div id="toast"></div>
 <script src="/card/pay.js?v=1"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=9"></script>
+<script src="/card/look/look.js?v=10"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
@@ -168,7 +168,7 @@ function why(){ return [S.login===1?'':(S.gift&&!String(S.gto).trim()?'받으실
 var PRS=[['','없음'],['mt','M · T · F · E · H · A'],['hp','HP · TEL · FAX · E-mail'],['ko','휴대폰 · 전화 · 팩스 · 이메일 · 홈페이지 · 주소']];   /* ★v7 번호 앞 표시 한 벌 */
 function pRow(){ return '<tr><td>번호 앞 표시</td><td><select id="preSel" class="pf">'+PRS.map(function(o){ return '<option value="'+o[0]+'"'+((S.pre||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></td></tr>'; }
 var I18=[['name','이름'],['title','직함'],['co','상호 · 회사'],['addr','주소'],['intro','소개']];
-function lTable(){ S.E=S.E||{en:{},zh:{}}; var any=['en','zh'].some(function(l){ return I18.some(function(k){ return String((S.E[l]||{})[k[0]]||'').trim(); }); }); return '<details class="lg"'+(any?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ S.E[l]=S.E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p><table class="rt">'+I18.map(function(k){ return '<tr><td>'+k[1]+'</td><td><input data-e="'+l+'.'+k[0]+'" value="'+esc(S.E[l][k[0]]||'')+'"></td></tr>'; }).join('')+'</table>'; }).join('')+'</details>'; }
+function lTable(){ S.E=S.E||{en:{},zh:{}}; var any=['en','zh'].some(function(l){ return I18.some(function(k){ return String((S.E[l]||{})[k[0]]||'').trim(); }); }); return '<details class="lg"'+(any?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ S.E[l]=S.E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p><table class="rt">'+I18.map(function(k){ return '<tr><td>'+k[1]+'</td><td><input data-e="'+l+'.'+k[0]+'" value="'+esc(S.E[l][k[0]]||'')+'"'+(l==='zh'&&k[0]==='name'?' placeholder="비우면 한자 이름이 나옵니다"':'')+'></td></tr>'; }).join('')+'</table>'; }).join('')+'</details>'; }
 function fTable(edit){ return '<table class="rt">'+FL.map(function(k){ var v=S.F[k[0]]||'', s=S.src[k[0]]; return (edit&&k[0]==='mobile'?pRow():'')+'<tr><td>'+k[1]+'</td><td>'+(edit?'<input data-f="'+k[0]+'" value="'+esc(v)+'"'+(k[0]==='tel'||k[0]==='mobile'?' inputmode="tel"':k[0]==='mail'?' inputmode="email"':'')+'>':(v?esc(v):'<span style="color:#aaa">(비어 있음)</span>'))+'</td></tr>'; }).join('')+'</table>'; }
 function paint(){
  var i=S.i, h='', a=S.ag;

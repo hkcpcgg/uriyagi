@@ -1,4 +1,4 @@
-/* [우리이야기] 완성 명함 틀 v8 · card/look/look.js · 261130 · 차례: 이름 · 단추 줄 · 소개 · 연락처 · 연락처 저장 | 내 명함 보내기(대표 23:29 「소개 · 연락처가 명함의 본 역할」) · (v7) 261130 · 한자 이름(이름 아래) · 팩스 · 번호 앞 표시 한 벌(d.pre mt · ht · hp · ko · 비면 그림) · 영어 · 중국어(d.i18n · 손님이 쓴 명함에만 왼쪽 위 한국어 · English · 中文 단추 · 짙게 · 밝게와 같은 줄) · 대표 22:40 · 24회차 · (v6) 261130 · 단추 차례 전화 · 문자 · 홈 · 내비 · 지도(홈 가운데 · 대표 22:03) · 내비는 카카오맵(좌표 오면 바로 길안내) · (v5) 261130 · 단추 이름 「홈페이지」 을 「홈」 · 「길찾기」 을 「지도」(대표 15:11 짧은 이름) · (v4) 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
+/* [우리이야기] 완성 명함 틀 v9 · card/look/look.js · 261201 · 중국어 화면 이름은 한자(中文 이름 칸에 한자가 없으면 한자 이름 · 대표 12:44) · 「받은 명함 연락처에 저장」 · 저장 설명 한 줄(대표 13:07) · (v8) 261130 · 차례: 이름 · 단추 줄 · 소개 · 연락처 · 연락처 저장 | 내 명함 보내기(대표 23:29 「소개 · 연락처가 명함의 본 역할」) · (v7) 261130 · 한자 이름(이름 아래) · 팩스 · 번호 앞 표시 한 벌(d.pre mt · ht · hp · ko · 비면 그림) · 영어 · 중국어(d.i18n · 손님이 쓴 명함에만 왼쪽 위 한국어 · English · 中文 단추 · 짙게 · 밝게와 같은 줄) · 대표 22:40 · 24회차 · (v6) 261130 · 단추 차례 전화 · 문자 · 홈 · 내비 · 지도(홈 가운데 · 대표 22:03) · 내비는 카카오맵(좌표 오면 바로 길안내) · (v5) 261130 · 단추 이름 「홈페이지」 을 「홈」 · 「길찾기」 을 「지도」(대표 15:11 짧은 이름) · (v4) 261127 · 보는 분이 짙은 판 · 밝은 판을 골라 봄(d.pick · 맨 위 오른쪽 작은 단추 둘 · 고른 것은 이 휴대폰에 기억) · 대표 17:46
    (v3) 261127 · 연락처 저장: 서버 연락처 파일 주소(vcfUrl · ①Code v146 recCardVcf)로 엶 · 카카오톡 안에서는 휴대폰 기본 브라우저로 넘겨 엶(전처럼 연락처 앱으로) · 대표 17:30 「파일 다운로드만 됨」
    (v2) 261127 · 대표 17:23 지적: 다른 화면 칸 이름과 겹쳐 이름이 잘리고 상호가 흐림 · 안쪽 칸 이름을 모두 lk- 로 바꿈 · 맨 위 배경 사진(cover · 매장 사진) · 배경 사진이 있으면 머리 높이 키우고 아래로 어둡게 · 홈페이지 아이콘 겹침 걷음 · 맨 아래 글에 링크(나도 만들기 · 사랑흐름 · 우리 이야기)
    (v1) 261127 · 대표 15:40 OK(시안 v2)
@@ -28,7 +28,7 @@ var IC={
 };
 var LBL={call:'전화',sms:'문자',map:'지도',navi:'내비',web:'홈',mail:'이메일',insta:'인스타',blog:'블로그',kakao:'카카오',youtube:'유튜브',book:'예약'};
 var PRE={mt:['M','T','F','E','H','A'],hp:['HP','TEL','FAX','E-mail'],ko:['휴대폰','전화','팩스','이메일','홈페이지','주소']};   /* H 는 홈페이지(대표 22:53) */
-var LB2={en:{call:'Call',sms:'SMS',web:'Home',navi:'Navi',map:'Map',mail:'Email',save:'Save contact',send:'Send my card',hp:'Tap 「Save contact」 to save this card to your phone contacts',intro:'About',contact:'Contact',qr:'Scan this QR to open this card',mk:'Make my digital card'},zh:{call:'电话',sms:'短信',web:'主页',navi:'导航',map:'地图',mail:'邮件',save:'保存联系人',send:'发送名片',hp:'点击「保存联系人」，即可将此名片保存到手机通讯录',intro:'介绍',contact:'联系方式',qr:'扫描二维码即可打开此名片',mk:'制作我的数字名片'}};
+var LB2={en:{call:'Call',sms:'SMS',web:'Home',navi:'Navi',map:'Map',mail:'Email',save:'Save to my contacts',send:'Send my card',hp:'Saves this card\'s name, phone and email to your phone contacts',intro:'About',contact:'Contact',qr:'Scan this QR to open this card',mk:'Make my digital card'},zh:{call:'电话',sms:'短信',web:'主页',navi:'导航',map:'地图',mail:'邮件',save:'存入我的通讯录',send:'发送名片',hp:'将此名片的姓名、电话、邮箱存入手机通讯录',intro:'介绍',contact:'联系方式',qr:'扫描二维码即可打开此名片',mk:'制作我的数字名片'}};
 var CSS='.lk .lk-lg{position:absolute;top:10px;left:10px;display:flex;background:rgba(0,0,0,.35);border-radius:20px;padding:3px;gap:2px;z-index:2}.lk .lk-lg button{border:0;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:16px;cursor:pointer}.lk .lk-lg button.on{background:#fff;color:#1E4A76}.lk .lk-hj{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:17px;color:var(--sub);letter-spacing:6px;margin-top:2px}.lk .lk-pf{display:inline-block;min-width:28px;font-weight:800;color:var(--ic);font-size:14px;flex:0 0 auto}'+'.lk{--or:#C9A96E;--navy:#1E4A76;max-width:480px;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;transition:background .25s,color .25s}'+
 '.lk.dk{--bg:#16202B;--fg:#F4EFE7;--sub:#B9C0C8;--box:#212D3A;--ln:#2E3B4A;--ic:#C9A96E}'+
 '.lk.lt{--bg:#FFFFFF;--fg:#222;--sub:#5C636B;--box:#F6F2EB;--ln:#ECE4D8;--ic:#1E4A76}'+
@@ -78,7 +78,7 @@ function acts(d){ var a=[];
   return a.slice(0,6); }
 function render(el,d,th){ css(); d=d||{}; var d0=d, I=d.i18n||{}, has=['en','zh'].filter(function(l){ return I[l]&&Object.keys(I[l]).some(function(k){ return String(I[l][k]||'').trim(); }); }), LG=el.__lg||'ko';
   if(has.indexOf(LG)<0) LG='ko';
-  if(LG!=='ko'){ var o={}; Object.keys(d).forEach(function(k){ o[k]=d[k]; }); ['name','title','addr','intro'].forEach(function(k){ if(String(I[LG][k]||'').trim()) o[k]=I[LG][k]; }); if(String(I[LG].co||'').trim()) o.brand=I[LG].co; o.hanja=''; d=o; }
+  if(LG!=='ko'){ var o={}; Object.keys(d).forEach(function(k){ o[k]=d[k]; }); ['name','title','addr','intro'].forEach(function(k){ if(String(I[LG][k]||'').trim()) o[k]=I[LG][k]; }); if(String(I[LG].co||'').trim()) o.brand=I[LG].co; if(LG==='zh'&&d0.hanja&&!/[\u4e00-\u9fff]/.test(String(I.zh.name||''))){ o.name=d0.hanja; } o.hanja=''; d=o; }   /* ★v9 중국어는 한자 이름 */
   var T=LG==='ko'?null:LB2[LG];
   var A=acts(d), no=!!d.preview;
   var cvs=d.cover?' ph" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45)),url(\''+esc(d.cover)+'\')':'';
@@ -92,9 +92,9 @@ function render(el,d,th){ css(); d=d||{}; var d0=d, I=d.i18n||{}, has=['en','zh'
   var PF=PRE[d.pre]||null, R=[]; if(d.mobile) R.push(['mobile',d.mobile,PF&&PF[0]]); if(d.tel) R.push(['call',d.tel,PF&&PF[1]]); if(d.fax) R.push(['fax',d.fax,PF&&PF[2]]); if(d.mail) R.push(['mail',d.mail,PF&&PF[3]]);
   if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,''),PF&&PF[4]]); if(d.addr) R.push(['map',d.addr,PF&&PF[5]]);
   if(R.length) h+='<div class="lk-sc"><h2>'+(T?T.contact:'연락처')+'</h2>'+R.map(function(r){ return '<div class="lk-rw">'+(r[2]?'<b class="lk-pf">'+esc(r[2])+'</b>':g(r[0]))+'<span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>';
-  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'연락처 저장')+'</a>'+
+  h+='<div class="lk-two"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'받은 명함 연락처에 저장')+'</a>'+
      '<button class="lk-bt lk-sd" type="button" data-lk="send">'+g('share')+(T?T.send:'내 명함 보내기')+'</button></div>'+
-     '<p class="lk-hp">'+(T?T.hp:'「연락처 저장」을 누르면 이 명함 주인 연락처가 내 휴대폰에 저장됩니다')+'</p>';
+     '<p class="lk-hp">'+(T?T.hp:'누르면 이 명함의 이름 · 전화 · 이메일이 내 휴대폰 연락처에 들어갑니다')+'</p>';
   h+='<div class="lk-sc lk-qr">'+(d.qr?'<img src="'+esc(d.qr)+'" alt="명함 QR">':(d.url&&window.qrcode?'<span class="lk-qv">'+qrSvg(d.url)+'</span>':'<i>확정하면<br>QR이<br>나옵니다</i>'))+
      '<p>'+(T?T.qr:'이 QR을 찍으면 이 명함이 열립니다')+'<br><b>'+esc(d.url?String(d.url).replace(/^https?:\/\//,'').replace(/\/$/,''):'확정하면 명함 주소가 나옵니다')+'</b></p></div>'+
      '<div class="lk-ft"><a class="mk" href="https://uriyagi.kr/card/">'+(T?T.mk:'나도 디지털 명함 만들기')+'</a><br><a href="https://www.loveflow.ai.kr/">사랑흐름</a> · <a href="https://uriyagi.kr/">우리 이야기</a> 디지털 명함</div></div>';

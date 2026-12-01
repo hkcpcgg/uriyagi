@@ -119,7 +119,7 @@ function ordLoad(){ post({action:'recCardOrders',ck:CK},function(r){ var L=(r&&r
 var FO=[['co','상호 · 회사'],['name','이름'],['hanja','한자 이름'],['title','직함'],['mobile','휴대폰'],['tel','전화'],['fax','팩스'],['mail','이메일'],['web','홈페이지'],['addr','주소'],['intro','소개']];
 var PRS=[['','없음'],['mt','M · T · F · E · H · A'],['hp','HP · TEL · FAX · E-mail'],['ko','휴대폰 · 전화 · 팩스 · 이메일 · 홈페이지 · 주소']], I18=[['name','이름'],['title','직함'],['co','상호 · 회사'],['addr','주소'],['intro','소개']];   /* ★v14 */
 function edP(c){ return '<div class="f"><label>번호 앞 표시</label><select class="epre">'+PRS.map(function(o){ return '<option value="'+o[0]+'"'+((c.pre||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></div>'; }
-function edL(c){ var E=c.i18n||{}; return '<details class="elg"'+(E.en||E.zh?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ var x=E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p>'+I18.map(function(k){ return '<div class="f"><label>'+k[1]+'</label><input data-e="'+l+'.'+k[0]+'" value="'+esc(x[k[0]]||'')+'"></div>'; }).join(''); }).join('')+'</details>'; }
+function edL(c){ var E=c.i18n||{}; return '<details class="elg"'+(E.en||E.zh?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ var x=E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p>'+I18.map(function(k){ return '<div class="f"><label>'+k[1]+'</label><input data-e="'+l+'.'+k[0]+'" value="'+esc(x[k[0]]||'')+'"'+(l==='zh'&&k[0]==='name'?' placeholder="비우면 한자 이름이 나옵니다"':'')+'></div>'; }).join(''); }).join('')+'</details>'; }
 function edO(c){ return '<div class="ed edo"><h3 class="eh">사진</h3><div class="eph"><label class="epk"><input type="file" accept="image/*" hidden class="nfa">'+(c.face?'<img src="'+esc(c.face)+'" alt="">':'')+'<span>얼굴 · 로고 바꾸기</span></label><label class="epk wide"><input type="file" accept="image/*" hidden class="ncv">'+(c.cover?'<img src="'+esc(c.cover)+'" alt="">':'')+'<span>'+(c.cover?'배경 사진 바꾸기':'배경 · 매장 사진 넣기')+'</span></label></div>'+(c.cover?'<label class="chk" style="margin-top:6px"><input type="checkbox" class="cvd"><span>배경 사진 빼기</span></label>':'')+
   '<h3 class="eh">명함 색</h3><div class="eth"><button type="button" data-t="dk" class="'+(c.th!=='lt'?'on':'')+'">짙은 판</button><button type="button" data-t="lt" class="'+(c.th==='lt'?'on':'')+'">밝은 판</button></div>'+
   '<h3 class="eh">글자</h3>'+FO.map(function(f){ var v=f[0]==='mobile'?(c.mobile||c.st||''):(c[f[0]]||''); return (f[0]==='mobile'?edP(c):'')+'<div class="f"><label>'+f[1]+'</label>'+(f[0]==='intro'?'<textarea data-f="intro" rows="2">'+esc(v)+'</textarea>':'<input data-f="'+f[0]+'" value="'+esc(v)+'">')+'</div>'; }).join('')+edL(c)+
@@ -161,7 +161,7 @@ function ksend(c){ var nm=c.name||c.co||'디지털 명함', CU=c.url, img=c.face
 function hero(cs){ var w=$('hero'); if(!w){ return; } var i=Math.min(HS,cs.length-1), c=cs[i], paid=c.kind==='주문 제작';
   var pick=cs.length>1?'<div class="hpk">'+cs.map(function(x,j){ return '<button type="button" data-h="'+j+'" class="'+(j===i?'on':'')+'">'+(x.kind==='주문 제작'?'유료 · ':'무료 · ')+esc(x.co||x.name||x.no)+'</button>'; }).join('')+'</div>':'';
   var wait=c.state==='결제 기다림';
-  w.innerHTML=pick+(wait?'<div class="hwait">결제를 마치면 명함이 열립니다</div><div class="opay" id="hpay" data-c="'+esc(c.no)+'"></div>':'')+'<div class="hmn"><button type="button" id="hSend">보내기</button><button type="button" id="hEdit">수정</button><a href="/card/hall/">전시관</a></div>'+
+  w.innerHTML=pick+(wait?'<div class="hwait">결제를 마치면 명함이 열립니다</div><div class="opay" id="hpay" data-c="'+esc(c.no)+'"></div>':'')+'<div class="hmn"><button type="button" id="hSend">내 명함 보내기</button><button type="button" id="hEdit">수정</button><a href="/card/hall/">전시관</a></div>'+
     '<div class="hcd" id="hcd">'+(paid?'':(c.front?'<img src="'+esc(c.front)+'" alt="명함 앞면">':'')+(c.back?'<img src="'+esc(c.back)+'" alt="명함 뒷면" loading="lazy">':''))+'</div>';
   if(paid&&window.LookCard){ LookCard.render($('hcd'),{pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.mobile||c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:c.url,links:c.links||[]},c.th==='lt'?'lt':'dk'); }
   [].forEach.call(w.querySelectorAll('[data-h]'),function(b){ b.onclick=function(){ HS=+b.getAttribute('data-h'); hero(cs); }; });
@@ -180,7 +180,7 @@ if(CK){ load(); }
 </script>
 <script src="/card/pay.js?v=1"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=9"></script>
+<script src="/card/look/look.js?v=10"></script>
 <script src="/card/bar.js?v=2" defer></script>
 <script src="/card/howto.js?v=2" defer></script>
 </body></html>
