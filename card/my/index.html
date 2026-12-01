@@ -99,7 +99,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <div data-howto="give,keep,faq"></div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </div>
-<div id="toast"><div><b id="tB"></b><p id="tP"></p><button type="button" id="tX">확인</button></div></div>
+<div id="toast"><div><b id="tB"></b><p id="tP"></p><button type="button" id="tX">닫기</button></div></div>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}
@@ -111,11 +111,11 @@ function post(o,cb){ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plai
 function shrink(file,max,cb){ var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){ var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.86)); }; im.onerror=function(){ cb(''); }; im.src=fr.result; }; fr.readAsDataURL(file); }
 var KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', SPq=new URLSearchParams(location.search);
 function kgo(){ location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_my&scope=profile_nickname'; }
-if(SPq.get('code')){ var kc=SPq.get('code'); history.replaceState(null,'',location.pathname); $('who').textContent='카카오로 들어오는 중…'; post({action:'recCardIn',code:kc,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ $('who').innerHTML='카카오 확인을 다시 해 주세요. <a href="#" id="kgo" style="color:var(--or);font-weight:700">카카오로 들어오기 ›</a>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} load(); }); }
-else if(!CK){ if(SPq.get('kerr')){ history.replaceState(null,'',location.pathname); } $('who').innerHTML=(SPq.get('kerr')?'카카오로 들어오지 못했습니다. ':'')+'카카오로 들어오시면 내 명함이 보입니다. <a href="#" id="kgo" style="color:var(--or);font-weight:700">카카오로 들어오기 ›</a>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; }
+if(SPq.get('code')){ var kc=SPq.get('code'); history.replaceState(null,'',location.pathname); $('who').textContent='카카오 로그인 중…'; post({action:'recCardIn',code:kc,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ $('who').innerHTML='카카오 확인을 다시 해 주세요. <a href="#" id="kgo" style="color:var(--or);font-weight:700">카카오 로그인 ›</a>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} load(); }); }
+else if(!CK){ if(SPq.get('kerr')){ history.replaceState(null,'',location.pathname); } $('who').innerHTML=(SPq.get('kerr')?'카카오 로그인이 되지 않았습니다. ':'')+'카카오 로그인 하시면 내 명함이 보입니다. <a href="#" id="kgo" style="color:var(--or);font-weight:700">카카오 로그인 ›</a>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; }
 var F=[['co','상호 · 회사'],['name','이름'],['title','직함'],['tel','전화(명함에 보임)'],['mobile','휴대폰(내 명함 보내기 문자 받는 번호 · 명함에 안 보임)'],['mail','이메일'],['addr','주소']];
 function ordLoad(){ post({action:'recCardOrders',ck:CK},function(r){ var L=(r&&r.status==='ok'&&r.orders)||[]; L=L.filter(function(o){ return o.state!=='취소'; }); if(!L.length){ $('ords').innerHTML=''; return; } L.reverse();
-  $('ords').innerHTML='<h2>내 주문 · 유료 명함</h2>'+L.map(function(o){ return '<div class="od"><div><b>'+esc(o.no)+'</b> · '+esc(o.goods||'')+'<small>'+(o.pay==='끝'||o.pay==='완료'?'결제 끝':'결제 기다림')+'</small></div><i>'+esc(o.state==='취소'?'취소':(o.stage||'접수'))+'</i></div>'+(o.pay==='기다림'&&o.oid&&o.state!=='취소'&&!o.card?'<div class="opay" data-o="'+esc(o.no)+'"></div>':''); }).join('');
+  $('ords').innerHTML='<h2>내 주문 · 유료 명함</h2>'+L.map(function(o){ return '<div class="od"><div><b>'+esc(o.no)+'</b> · '+esc(o.goods||'')+'<small>'+(o.pay==='끝'||o.pay==='완료'?'결제 완료':'결제 기다림')+'</small></div><i>'+esc(o.state==='취소'?'취소':(o.stage||'접수'))+'</i></div>'+(o.pay==='기다림'&&o.oid&&o.state!=='취소'&&!o.card?'<div class="opay" data-o="'+esc(o.no)+'"></div>':''); }).join('');
   window.ORDS=L; hpay();
   if(window.UriPay){ L.forEach(function(o){ var el=document.querySelector('.opay[data-o="'+o.no+'"]'); if(el){ UriPay.render(el,{item:o.item,no:o.no,oid:o.oid,goods:'사랑흐름 디지털 명함',ck:CK,rec:GAS},function(){}); } }); } }); }   /* ★v17 결제 기다림 주문은 여기서 바로 결제 */   /* ★v8 */
 var FO=[['co','상호 · 회사'],['name','이름'],['hanja','한자 이름'],['title','직함'],['mobile','휴대폰'],['tel','전화'],['fax','팩스'],['mail','이메일'],['web','홈페이지'],['addr','주소'],['intro','소개']];
@@ -177,15 +177,15 @@ function hero(cs){ var w=$('hero'); if(!w){ return; } var i=Math.min(HS,cs.lengt
 }
 function set(no,act,o){ o.action='recCardSet'; o.ck=CK; o.no=no; o.act=act; post(o,function(r){ if(r.status!=='ok'){ toast('하지 못했습니다',r.msg||''); load(); return; } toast(act==='hall'?(o.v==='1'?'명함 전시관에 올렸습니다':'명함 전시관에서 내렸습니다'):act==='off'?'명함을 내렸습니다':act==='on'?'명함을 다시 열었습니다':act==='pk'?'봉투를 정했습니다':'수정한 내용을 저장했습니다',act==='pk'?'받는 분이 명함을 열 때마다 이 봉투가 먼저 뜹니다':act==='edit'?'이미 보내신 것도 다시 열면 바뀐 내용으로 보여요. 저장해 둔 이미지와 카톡 미리보기 그림은 그대로예요.':''); load(); }); }
 function ask(h,p,yes,fn){ $('tB').textContent=h; $('tP').innerHTML=esc(p)+'<button type="button" id="aY" style="display:block;width:100%;margin-top:16px;border:0;border-radius:12px;background:#C9A96E;color:#2E3A46;font:inherit;font-size:17px;font-weight:700;padding:12px 0">'+esc(yes)+'</button>'; var x=$('tX'); x.textContent='취소'; x.style.background='#f3f3f3'; x.style.color='#555'; $('toast').className='on';
-  function reset(){ x.textContent='확인'; x.style.background=''; x.style.color=''; $('toast').className=''; x.onclick=function(){ $('toast').className=''; }; }
+  function reset(){ x.textContent='닫기'; x.style.background=''; x.style.color=''; $('toast').className=''; x.onclick=function(){ $('toast').className=''; }; }
   x.onclick=reset; $('aY').onclick=function(){ reset(); fn(); }; }
-if(new URLSearchParams(location.search).get('bpay')&&window.UriPay){ UriPay.resume({ck:CK,rec:GAS},function(r){ toast(r.state==='paid'?'결제가 끝났어요':'결제가 끝나지 않았어요',r.state==='paid'?'명함이 열렸습니다':(r.msg||'')); if(CK){ load(); } }); }   /* ★v17 토스에서 돌아옴 */
+if(new URLSearchParams(location.search).get('bpay')&&window.UriPay){ UriPay.resume({ck:CK,rec:GAS},function(r){ toast(r.state==='paid'?'결제가 완료됐어요':'결제가 끝나지 않았어요',r.state==='paid'?'명함이 열렸습니다':(r.msg||'')); if(CK){ load(); } }); }   /* ★v17 토스에서 돌아옴 */
 if(CK){ load(); }
 })();
 </script>
 <script src="/card/pay.js?v=1"></script>
 <script src="/card/qrcode.js"></script>
 <script src="/card/look/look.js?v=11"></script>
-<script src="/card/bar.js?v=2.2" defer></script>
+<script src="/card/bar.js?v=2.3" defer></script>
 <script src="/card/howto.js?v=2" defer></script>
 </body></html>

@@ -88,7 +88,7 @@
         + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>을 따라요</p>'
-        + '<button type="button" class="go">결제하기</button></div>';
+        + '<button type="button" class="go">구매하기</button></div>';
       var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
       bt.onclick = function(){

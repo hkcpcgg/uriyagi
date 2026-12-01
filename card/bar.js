@@ -1,4 +1,4 @@
-/* [우리이야기] card/bar.js · v2.2 · 261201 · 아래 ← ⌂ → 저절로(공통 바닥 바로 위 · 홈은 명함 입구 · 대표 16:56) · v2.1 · 261201 · ☰ 에 「종이 명함 찍어 저장」(card/scan · 대표 15:31) · v2 · 261130 · 위 띠를 표준 꼴로: 왼쪽 로고 · 화면 이름 · 오른쪽 ☰ 메뉴 하나(대표 23:18 「만들기 · 내 명함 구분이 안 감」 · 입구 나누기 시안) · 만들기 · 내 명함 · 전시관 · 상품 비교 · 선물 · 단체 · 사용 안내는 ☰ 안으로
+/* [우리이야기] card/bar.js · v2.3 · 261202 · 위 띠 표준 꼴: 왼쪽 ⌂(명함 입구) · 가운데 사랑흐름 로고 · 화면 이름 · 오른쪽 ☰ (총괄 353번 ③ · 대표 7:49) · v2.2 · 261201 · 아래 ← ⌂ → 저절로(공통 바닥 바로 위 · 홈은 명함 입구 · 대표 16:56) · v2.1 · 261201 · ☰ 에 「종이 명함 찍어 저장」(card/scan · 대표 15:31) · v2 · 261130 · 위 띠를 표준 꼴로: 왼쪽 로고 · 화면 이름 · 오른쪽 ☰ 메뉴 하나(대표 23:18 「만들기 · 내 명함 구분이 안 감」 · 입구 나누기 시안) · 만들기 · 내 명함 · 전시관 · 상품 비교 · 선물 · 단체 · 사용 안내는 ☰ 안으로
    (v1) 261128 · 「‹ 뒤로 · 만들기 · 내 명함 · 전시관」
    쓰는 법: 화면 맨 아래에 <script src="/card/bar.js?v=2" defer></script> 한 줄 · 몸 맨 앞에 저절로 붙음
    로고를 누르면 명함 입구(/card/) · 내 명함이 있는 분은 입구에서 바로 내 명함으로 감 */
@@ -12,11 +12,12 @@
   if(ck){ M.push(['내 명함','/card/my/']); }
   M.push(['유료 명함 만들기','/card/order/'],['무료 명함 만들기','/card/new/'],['상품 비교','/card/tier/'],['명함 선물하기','/card/order/?gift=1'],['명함 전시관','/card/hall/'],['종이 명함 찍어 저장','/card/scan/'],['사용 안내','/card/guide/'],['디지털 명함 입구','/card/?shop=1'],['사랑흐름','https://www.loveflow.ai.kr/']);
   var css='#cbar{position:relative;z-index:30;background:#1E4A76;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}'+
-  '#cbar .cb{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;height:48px}'+
-  '#cbar .lg{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;min-width:0}'+
+  '#cbar .cb{max-width:560px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;padding:0 6px;height:48px}'+
+  '#cbar .hm{width:44px;height:44px;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;border-radius:10px}'+
+  '#cbar .lg{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;min-width:0}'+
   '#cbar .lg img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:0 0 auto}'+
   '#cbar .lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-  '#cbar .mn{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:10px}'+
+  '#cbar .mn{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:10px}'+
   '#cbar .mn:focus-visible,#cbar a:focus-visible{outline:2px solid #C9A96E;outline-offset:1px}'+
   '#cbar .dr{display:none;position:absolute;right:8px;top:48px;background:#fff;border:1px solid #E6DCCB;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.18);min-width:210px;padding:6px;z-index:40}'+
   '#cbar .dr.on{display:block}'+
@@ -24,7 +25,7 @@
   '#cbar .dr a.on{background:#F4EEE4;color:#1E4A76}';
   var s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
   var nav=document.createElement('nav'); nav.id='cbar'; nav.setAttribute('aria-label','디지털 명함');
-  nav.innerHTML='<div class="cb"><a class="lg" href="/card/"><img src="/card/C-1001/logo.png" alt=""><span>'+title+'</span></a><button type="button" class="mn" aria-label="메뉴" aria-expanded="false">☰</button></div>'+
+  nav.innerHTML='<div class="cb"><a class="hm" href="/card/" aria-label="명함 입구">&#8962;</a><a class="lg" href="/card/"><img src="/card/C-1001/logo.png" alt=""><span>'+title+'</span></a><button type="button" class="mn" aria-label="메뉴" aria-expanded="false">☰</button></div>'+
     '<div class="dr" role="menu">'+M.map(function(x){ var on=x[1].split('?')[0]===P&&!/gift/.test(x[1]); return '<a role="menuitem" href="'+x[1]+'"'+(on?' class="on"':'')+'>'+x[0]+'</a>'; }).join('')+'</div>';
   document.body.insertBefore(nav,document.body.firstChild);
   var b=nav.querySelector('.mn'), d=nav.querySelector('.dr');
