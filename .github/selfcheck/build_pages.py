@@ -240,7 +240,7 @@ def room_page(d):
 {('<section class="rooms"><h2>이어진 방</h2>' + rel + '</section>') if rel else ''}
 <section class="rooms"><h2>다른 방 둘러보기</h2>{others}</section>
 </main>
-<div data-lf-svc="room" style="margin:18px auto 0;max-width:680px;padding:0 16px"></div><footer>우리 이야기 · uriyagi.kr</footer><script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
+<footer>우리 이야기 · uriyagi.kr</footer>
 </body></html>
 '''
     dd = os.path.join(ROOT, 'room', c); os.makedirs(dd, exist_ok=True)
@@ -272,7 +272,7 @@ def room_hub(made):
 <main><h1>방 둘러보기</h1><p class="lead">누구나 볼 수 있게 열어 둔 방들입니다. 사진을 누르면 그 방 이야기로 갑니다.</p>
 {''.join(cards)}
 <h2 style="font-size:19px;margin:26px 0 10px">태그로 찾기</h2>{tagsec}
-<a class="go" href="/">우리 이야기 마당으로 가기 ›</a></main><div data-lf-svc="room" style="margin:18px auto 0;max-width:680px;padding:0 16px"></div><footer>우리 이야기 · uriyagi.kr</footer><script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script></body></html>
+<a class="go" href="/">우리 이야기 마당으로 가기 ›</a></main><footer>우리 이야기 · uriyagi.kr</footer></body></html>
 '''
     dd = os.path.join(ROOT, 'room'); os.makedirs(dd, exist_ok=True)
     open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)
@@ -317,7 +317,7 @@ def page(path, title, desc, h1, lead, posts, folder, cls, other):
 <section class="rooms"><h2>둘러볼 수 있는 방</h2>{rooms}</section>
 <p style="margin-top:22px;text-align:center"><a href="{other[0]}">{esc(other[1])} ›</a></p>
 </main>
-<div data-lf-svc="room" style="margin:18px auto 0;max-width:680px;padding:0 16px"></div><footer>우리 이야기 · uriyagi.kr</footer><script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
+<footer>우리 이야기 · uriyagi.kr</footer>
 </body></html>
 """
     d = os.path.join(ROOT, path.strip('/'))
