@@ -214,7 +214,7 @@ def room_page(d):
     css2 = '.tags{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:3px 10px;font-size:13px;text-decoration:none;color:#555}.gos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.gob{background:#1E4A76;color:#fff;border-radius:18px;padding:7px 14px;font-size:14px;text-decoration:none}figure{margin:0;flex:0 0 auto}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · {path} · build_pages.py 로 만듦({TODAY}) · 재료 seed/rooms/{c}.json(fetch_rooms.py) · 손으로 고치지 않음 -->
-<html lang="ko"><head><meta charset="UTF-8">
+<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -263,7 +263,7 @@ def room_hub(made):
     css2 = '.rc{display:block;background:#fff;border-radius:16px;margin:0 0 14px;padding:0 0 12px;overflow:hidden;text-decoration:none;color:#1d2433;box-shadow:0 1px 3px rgba(0,0,0,.06)}.rc img{width:100%;height:180px;object-fit:cover;display:block}.rc b{display:block;padding:10px 14px 0;font-size:18px}.rc small{display:block;padding:2px 14px;color:#666}.rc span{display:block;padding:2px 14px;color:#1E4A76;font-size:13px}.tgs{background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14px}.tgs a{margin-right:8px}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · /room/ · build_pages.py 로 만듦({TODAY}) -->
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 --><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="우리 이야기"><meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/uri-og.png">
 <meta name="theme-color" content="#1E4A76"><link rel="icon" type="image/png" sizes="48x48" href="/uri-favicon-48.png?v=261118">
@@ -294,7 +294,7 @@ def page(path, title, desc, h1, lead, posts, folder, cls, other):
         '"' + title.replace('"', '') + '"', '"' + desc.replace('"', '') + '"', url, SITE)
     h = f"""<!DOCTYPE html>
 <!-- 우리 이야기 · {path} · build_pages.py 로 만듦({TODAY}) · 손으로 고치지 말고 build_pages.py 를 고쳐 다시 돌림 -->
-<html lang="ko"><head><meta charset="UTF-8">
+<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
