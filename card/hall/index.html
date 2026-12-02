@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [261128 위 띠 card/bar.js]  [우리이야기] 사랑흐름 명함 전시관 · card/hall · v3.1 · 261202 · 대표 21:25 「보급형」→「국민명함」 · 이름 「견본 전시관」(홈페이지도 들어옴) · v3 · 대표 21:19 「너무 정신없어 · 사각 박스 틀에 · 글 · 꼬리표 줄이고 같은 것은 묶어 · 눌러 보고 싶게」 · 네모 칸 · 그림 + 이름 한 줄 · 묶음 셋(디지털 명함 · 모바일 홈페이지 · 여러분 명함) · 대표 얼굴 사진 안 씀 · 값 없음 · (v2) 261202 견본 먼저 보기 · (v1) 261127 -->
+<!-- [261128 위 띠 card/bar.js]  [우리이야기] 사랑흐름 명함 전시관 · card/hall · v3.2 · 261202 · 대표 21:27 맨 아래 「나도 디지털 명함 만들기」 대신 사랑흐름 서비스 띠(svc-strip · card) · 자동차 영업 칸에도 사진 · v3.1 · 261202 · 대표 21:25 「보급형」→「국민명함」 · 이름 「견본 전시관」(홈페이지도 들어옴) · v3 · 대표 21:19 「너무 정신없어 · 사각 박스 틀에 · 글 · 꼬리표 줄이고 같은 것은 묶어 · 눌러 보고 싶게」 · 네모 칸 · 그림 + 이름 한 줄 · 묶음 셋(디지털 명함 · 모바일 홈페이지 · 여러분 명함) · 대표 얼굴 사진 안 씀 · 값 없음 · (v2) 261202 견본 먼저 보기 · (v1) 261127 -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사랑흐름 디지털 명함 · 모바일 홈페이지 견본">
@@ -38,9 +38,9 @@ h2{margin:24px 16px 10px;font-size:18px;color:var(--navy)}
 <h2>모바일 홈페이지</h2>
 <div class="gr" id="g2"></div>
 <div id="mine"><h2>여러분 명함</h2><div class="gr" id="g3"></div></div>
-<a class="mk" href="/card/new/">나도 디지털 명함 만들기</a>
+<div data-lf-svc="card" style="margin:28px 0 0"></div>
 </div>
-<div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
+<div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 <script>
 {
 const LF='https://www.loveflow.ai.kr';
@@ -58,7 +58,7 @@ const G2=[
  {u:'/home/sample-run/',img:LF+'/rec/seed/sample/bike/b1.jpg',n:'러닝 크루'},
  {u:'/home/sample-org/',img:LF+'/rec/seed/sample/bike/b5.jpg',n:'동네 운동 모임'},
  {u:'/home/sample-insure/',img:LF+'/rec/seed/sample/hike/h1.jpg',n:'보험 설계사'},
- {u:'/home/sample-car/',img:'',n:'자동차 영업'}
+ {u:'/home/sample-car/',img:LF+'/rec/seed/sample/hike/h6.jpg',n:'자동차 영업'}
 ];
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tile=x=>'<a class="tl'+(x.c?' '+x.c:'')+'" href="'+esc(x.u)+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':' style="background-color:#1E4A76"')+'><span>'+(x.k?'<i>'+esc(x.k)+'</i>':'')+'<b>'+esc(x.n)+'</b></span></a>';
