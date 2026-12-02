@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [261128 위 띠 card/bar.js]  [우리이야기] 사랑흐름 명함 전시관 · card/hall · v3.2 · 261202 · 대표 21:27 맨 아래 「나도 디지털 명함 만들기」 대신 사랑흐름 서비스 띠(svc-strip · card) · 자동차 영업 칸에도 사진 · v3.1 · 261202 · 대표 21:25 「보급형」→「국민명함」 · 이름 「견본 전시관」(홈페이지도 들어옴) · v3 · 대표 21:19 「너무 정신없어 · 사각 박스 틀에 · 글 · 꼬리표 줄이고 같은 것은 묶어 · 눌러 보고 싶게」 · 네모 칸 · 그림 + 이름 한 줄 · 묶음 셋(디지털 명함 · 모바일 홈페이지 · 여러분 명함) · 대표 얼굴 사진 안 씀 · 값 없음 · (v2) 261202 견본 먼저 보기 · (v1) 261127 -->
+<!-- [261128 위 띠 card/bar.js]  [우리이야기] 사랑흐름 명함 전시관 · card/hall · v3.3 · 261202 · 대표 21:47 정치인 · 자동차 명함 · 현수막 견본 더함 · v3.2 · 261202 · 대표 21:27 맨 아래 「나도 디지털 명함 만들기」 대신 사랑흐름 서비스 띠(svc-strip · card) · 자동차 영업 칸에도 사진 · v3.1 · 261202 · 대표 21:25 「보급형」→「국민명함」 · 이름 「견본 전시관」(홈페이지도 들어옴) · v3 · 대표 21:19 「너무 정신없어 · 사각 박스 틀에 · 글 · 꼬리표 줄이고 같은 것은 묶어 · 눌러 보고 싶게」 · 네모 칸 · 그림 + 이름 한 줄 · 묶음 셋(디지털 명함 · 모바일 홈페이지 · 여러분 명함) · 대표 얼굴 사진 안 씀 · 값 없음 · (v2) 261202 견본 먼저 보기 · (v1) 261127 -->
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사랑흐름 디지털 명함 · 모바일 홈페이지 견본">
@@ -48,16 +48,20 @@ const G1=[
  {u:'/card/C-1003/',img:'/card/C-1003/m1.jpg',n:'복요리 맛집 다복',k:'패키지형'},
  {u:'/card/C-1001/',img:'/card/C-1001/logo.png',n:'사랑흐름',k:'패키지형',c:'lg'},
  {u:'/card/sample/',img:'/card/C-1001/promo.jpg',n:'국민명함 견본',k:'국민명함'},
- {u:'/card/sample/free/',img:'/card/C-1002/front.jpg',n:'종이 명함 그대로',k:'무료',c:'pp'}
+ {u:'/card/sample/free/',img:'/card/C-1002/front.jpg',n:'종이 명함 그대로',k:'무료',c:'pp'},
+ {u:'/card/sample-car/',img:LF+'/rec/seed/sample/hike/h6.jpg',n:'자동차 영업',k:'디지털 명함'},
+ {u:'/card/sample-banner/',img:LF+'/rec/seed/sample/bike/b6.jpg',n:'현수막 · 전단지',k:'디지털 명함'}
 ];
 const G2=[
  {u:'/home/C-1003/',img:'/card/C-1003/menu1.jpg',n:'복요리 맛집 다복'},
  {u:'/home/C-1001/',img:'/card/C-1001/logo.png',n:'사랑흐름',c:'lg'},
+ {u:'/home/sample-council/',img:LF+'/rec/seed/sample/bike/b4.jpg',n:'정치인'},
  {u:'/home/sample-clan/',img:LF+'/img/era/n06_hanok_room_color.jpg',n:'종친회'},
  {u:'/home/sample-alumni/',img:LF+'/rec/seed/sample/hike/h7.jpg',n:'동창회'},
  {u:'/home/sample-run/',img:LF+'/rec/seed/sample/bike/b1.jpg',n:'러닝 크루'},
  {u:'/home/sample-org/',img:LF+'/rec/seed/sample/bike/b5.jpg',n:'동네 운동 모임'},
  {u:'/home/sample-insure/',img:LF+'/rec/seed/sample/hike/h1.jpg',n:'보험 설계사'},
+ {u:'/home/sample-banner/',img:LF+'/rec/seed/sample/bike/b6.jpg',n:'가게 · 행사'},
  {u:'/home/sample-car/',img:LF+'/rec/seed/sample/hike/h6.jpg',n:'자동차 영업'}
 ];
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

@@ -9,7 +9,7 @@
   var T=[[/^\/card\/my\//,'내 명함'],[/^\/card\/new\//,'무료 명함 만들기'],[/^\/card\/order\//,/gift=1/.test(location.search)?'선물 명함':'유료 명함 만들기'],[/^\/card\/hall\//,'명함 전시관'],[/^\/card\/tier\//,'상품 비교'],[/^\/card\/guide\//,'사용 안내'],[/^\/card\/look\//,'디지털 명함'],[/^\/card\/scan\//,'종이 명함 찍어 저장']];
   var title='디지털 명함'; T.forEach(function(x){ if(x[0].test(P)){ title=x[1]; } });
   var M=[];
-  if(ck){ M.push(['내 명함','/card/my/']); }
+  if(ck){ M.push(['내 명함','/card/my/?m=1']); }
   M.push(['유료 명함 만들기','/card/order/'],['무료 명함 만들기','/card/new/'],['상품 비교','/card/tier/'],['명함 선물하기','/card/order/?gift=1'],['명함 전시관','/card/hall/'],['종이 명함 찍어 저장','/card/scan/'],['사용 안내','/card/guide/'],['디지털 명함 입구','/card/?shop=1'],['사랑흐름','https://www.loveflow.ai.kr/']);
   var css='#cbar{position:relative;z-index:30;background:#1E4A76;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}'+
   '#cbar .cb{max-width:560px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;padding:0 6px;height:48px}'+
