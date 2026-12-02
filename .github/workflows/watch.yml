@@ -1,0 +1,57 @@
+# 우리 이야기 쪽 · 일곱 상품 점검 (v1 · 261203 · 총괄 · 대표 OK 12월 3일 02:59 · 보고서 261202_2355 해결 4번)
+# 이 저장소를 올려 배포가 끝나면 · 명함 · 모바일 홈 · 이야기방 화면을 휴대폰 · 카톡 화면으로 열어 원칙과 견줌
+# 점검기는 사랑흐름 저장소(.github/watch) 한 벌을 받아 씀 · 매일 아침 한 장은 사랑흐름 쪽이 두 사이트 함께 보냄
+# 알림: 열린 알림 글 「일곱 상품 점검 · 우리 이야기」에 어긋남 · 고장이 달라졌을 때만(메일이 감)
+name: 일곱 상품 점검
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: watch
+  cancel-in-progress: true
+jobs:
+  watch:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            card
+            home
+            index.html
+            404.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 준비(점검기는 사랑흐름 저장소 것)
+        run: |
+          mkdir -p /tmp/watch && cd /tmp/watch
+          for f in watch.mjs pages.json; do curl -fsSL "https://raw.githubusercontent.com/hkcpcgg/loveflow/main/.github/watch/$f?t=$(date +%s)" -o "$f"; done
+          npm init -y >/dev/null
+          npm i playwright-core@1.48.2 >/dev/null
+      - name: 배포가 퍼질 때까지 1분
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: 점검
+        run: cd /tmp/watch && REPO_DIR="$GITHUB_WORKSPACE" REPO_NAME=uriyagi SCOPE=uriyagi node watch.mjs
+      - name: 알림 글
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=/tmp/watch/watch.md
+          echo "" >> "$F"; echo "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$F"
+          SIG=$(cat /tmp/watch/watch.sig)
+          T="일곱 상품 점검 · 우리 이야기"
+          N=$(gh issue list -R "${{ github.repository }}" --state open --search "$T in:title" --json number -q '.[0].number')
+          if [ -z "$N" ]; then gh issue create -R "${{ github.repository }}" -t "$T" -F "$F"; exit 0; fi
+          LAST=$( { gh issue view "$N" -R "${{ github.repository }}" --json body -q .body; gh issue view "$N" -R "${{ github.repository }}" --json comments -q '.comments[].body'; } | grep -o 'watch-sig:[0-9a-f]*' | tail -1 | cut -d: -f2)
+          if [ "$SIG" != "$LAST" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then gh issue comment "$N" -R "${{ github.repository }}" -F "$F"; else echo "달라진 것 없음 · 알림 안 보냄"; fi
