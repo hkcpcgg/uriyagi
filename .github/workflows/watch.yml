@@ -1,4 +1,4 @@
-# 우리 이야기 쪽 · 일곱 상품 점검 (v1.2 · 261203 · 성공 신호만 봄 · 배포 완료 신호(deployment_status)로 돎 · v1 workflow_run 은 GitHub 이 안 보냄 · 총괄 · 대표 OK 12월 3일 02:59 · 보고서 261202_2355 해결 4번)
+# 우리 이야기 쪽 · 일곱 상품 점검 (v1.3 · 261203 · 돌던 점검을 끊지 않고 차례로 · 성공 신호만 봄 · 배포 완료 신호(deployment_status)로 돎 · v1 workflow_run 은 GitHub 이 안 보냄 · 총괄 · 대표 OK 12월 3일 02:59 · 보고서 261202_2355 해결 4번)
 # 이 저장소를 올려 배포가 끝나면 · 명함 · 모바일 홈 · 이야기방 화면을 휴대폰 · 카톡 화면으로 열어 원칙과 견줌
 # 점검기는 사랑흐름 저장소(.github/watch) 한 벌을 받아 씀 · 매일 아침 한 장은 사랑흐름 쪽이 두 사이트 함께 보냄
 # 알림: 열린 알림 글 「일곱 상품 점검 · 우리 이야기」에 어긋남 · 고장이 달라졌을 때만(메일이 감)
@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
   issues: write
-concurrency:
-  group: watch
-  cancel-in-progress: true
 jobs:
   watch:
     if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: watch
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
