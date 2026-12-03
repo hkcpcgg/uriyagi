@@ -47,8 +47,8 @@ jobs:
         run: |
           R="${{ github.repository }}"; SHA="${{ github.sha }}"; RE=0
           for i in $(seq 1 40); do
-            ID=$(gh api "repos/$R/deployments?sha=$SHA&environment=github-pages" --jq '.[0].id // empty')
-            ST=$([ -n "$ID" ] && gh api "repos/$R/deployments/$ID/statuses" --jq '.[0].state // empty')
+            ID=$(gh api "repos/$R/deployments?sha=$SHA&environment=github-pages" --jq '.[0].id // empty' || true)
+            ST=$([ -n "$ID" ] && gh api "repos/$R/deployments/$ID/statuses" --jq '.[0].state // empty' || true)
             echo "$i · 배포 $ID · $ST"
             if [ "$ST" = "success" ]; then sleep 45; exit 0; fi
             if [ "$ST" = "failure" ] || [ "$ST" = "error" ]; then
