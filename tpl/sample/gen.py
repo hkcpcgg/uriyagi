@@ -169,7 +169,7 @@ page(dict(id='sample-run', title='견본 · 강변 새벽 러닝 크루', sub='�
 
 # ③ 자동차 영업
 page(dict(id='sample-car', title='견본 · 홍길동 차장', sub='○○자동차 ○○지점 · 새 차 · 리스 · 렌트 상담', desc='자동차 영업 모바일 홈페이지 견본 · 사랑흐름',
-  og=S + 'hike/h6.jpg', cover=cover_svg(CAR_SEDAN, '#9DB7C9', '#1E4A76'), mk=PAY, mini=[('디지털 명함 보기', '/card/sample-car/'), ('사랑흐름으로 더 풍성하게', 'https://www.loveflow.ai.kr/use/')], body=[
+  og=S + 'hike/h6.jpg', cover=cover_svg(CAR_SEDAN, '#9DB7C9', '#1E4A76'), mk=PAY, mini=[('디지털 명함 보기', '/card/sample-v3/car/'), ('사랑흐름으로 더 풍성하게', 'https://www.loveflow.ai.kr/use/')], body=[
   owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#1E4A76"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#1E4A76"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '홍길동', '차장', '출고 1,200대 · 상담은 편하게 (가상)'),
   acts([('call', '전화'), ('sms', '문자'), ('kakao', '카카오톡'), ('map', '지점 위치')]),
   '<h2>판매 차종</h2>' + rows([
