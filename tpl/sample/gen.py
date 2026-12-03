@@ -101,8 +101,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest('[data-s]'
 document.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches('input[data-s]')){ e.target.blur(); sh(); } });
 })();
 </script>
-%(hw)s</body></html>
-''' % dict(hw=('' if p['id'] else '<script src="/card/howto.js?v=1" defer></script>\n'), id=p['id'], desc=e(p['desc']), title=e(p['title']), og=p.get('og', ''), css=CSS, body='\n'.join(body))
+%(hw)s<script src="/card/bar.js?v=3" defer></script><!-- 위 사랑흐름 로고 · 아래 ← ⌂ → (523번 우-12) -->
+</body></html>
+''' % dict(hw=('<script src="/card/howto.js?v=1" defer></script>\n' if p['id'] in ('','hall') else ''), id=p['id'], desc=e(p['desc']), title=e(p['title']), og=p.get('og', ''), css=CSS, body='\n'.join(body))
     d = os.path.join(ROOT, 'home', p['id']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
     print('home/%s' % (p['id'] + '/' if p['id'] else ''))
