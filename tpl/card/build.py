@@ -10,6 +10,8 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,os.path.join(ROOT,'tpl','home')); from build import IC, LBL  # 아이콘 · 이름은 홈페이지 틀과 같은 것
 IC=dict(IC); IC['room']='<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'; LBL=dict(LBL); LBL['room']='우리 이야기 방'; LBL['nori']='그때 그 놀이'
+for _k,_v in list(LBL.items()):
+  if _v=='길찾기': LBL[_k]='내비게이션'   # 487번 라 · 말 사전
 IC['nori']='<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>'
 SHARE='<svg class="shg" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
 def e(v): return html.escape(str(v or ''),quote=True)
@@ -32,7 +34,7 @@ def build(d):
   try:
     import qrcode; qrcode.make(url,box_size=8,border=2).save(os.path.join(od,'qr.png'))
   except Exception as x: print('QR 못 만듦',x)
-  o=['<div class="smpbar">견본 · 이 모양으로 만들어 드립니다 · <a href="/card/new/">디지털 명함 만들기 ›</a></div>' if d.get('sample') else '','<div class="band"></div><div class="front">']
+  o=['<div class="smpbar">견본</div>' if d.get('sample') else '','<div class="band"></div><div class="front">']
   o.append('<div class="brand">'+('<img src="%s" alt="%s" width="110" height="105">'%(e(d['logo']),e(d['brand'])) if d.get('logo') else '')+'<div><div class="k">%s</div>'%e(d['brand'])+('<div class="e">%s</div>'%e(d['brandEn']) if d.get('brandEn') else '')+'</div></div>')
   o.append('<div class="who">'+('<img class="av" src="%s" alt="" width="108" height="108">'%e(d['face']) if d.get('face') else '<span class="av noimg">'+svg('item')+'</span>')+'<div>'+('<div class="ti">%s</div>'%e(d['title']) if d.get('title') else '')+'<div class="nm">%s</div>'%e(d.get('name',''))+('<div class="hj" style="font-family:inherit;letter-spacing:0;font-size:14px">%s</div>'%e(d['line']) if d.get('line') else '')+'</div></div>')
   inf=[]
@@ -47,7 +49,7 @@ def build(d):
   bk=['<section class="back">']
   it=d.get('items')
   if it and it.get('list'):
-    bk.append('<h2>%s</h2><ul class="mn">'%e(it.get('title','대표 상품'))+''.join('<li>'+('<img src="%s" alt="%s" width="72" height="72" loading="lazy">'%(e(x['img']),e(x['name'])) if x.get('img') else '<span class="noimg" style="width:72px;height:72px;border-radius:10px;flex:0 0 auto">'+svg('item')+'</span>')+'<div><b>%s</b>'%e(x['name'])+('<small>%s</small>'%e(x['desc']) if x.get('desc') else '')+('<em>%s</em>'%e(x['price']) if x.get('price') else '')+'</div></li>' for x in it['list'])+'</ul>')
+    bk.append('<h2>%s</h2><ul class="mn">'%e(it.get('title','대표 상품'))+''.join('<li>'+('<img src="%s" alt="%s" width="72" height="72" loading="lazy">'%(e(x['img']),e(x['name'])) if x.get('img') else '<span class="noimg" style="width:72px;height:72px;border-radius:10px;flex:0 0 auto">'+svg('item')+'</span>')+'<div><b>%s</b>'%e(x['name'])+('<small>%s</small>'%e(x['desc']) if x.get('desc') else '')+('<em>%s</em>'%e(x['price']) if x.get('price') and not d.get('sample') else '')+'</div></li>' for x in it['list'])+'</ul>')
   if d.get('note'): bk.append('<p class="note">%s</p>'%e(d['note']))
   if d.get('open'): bk.append('<div class="with"><b>%s</b><span>%s</span></div>'%(e(d['open'].get('title','')),e(d['open'].get('text',''))))
   bk.append('<div class="qrw"><img src="qr.png" alt="이 명함 QR" width="104" height="104"><p><b>%s</b><span>%s</span></p></div></section>'%(e(d['brand']),e(d.get('tag',''))))
@@ -55,12 +57,13 @@ def build(d):
   if d.get('map'): o.append('<div class="gap"></div><div class="map">'+a(d['map'].get('link','#s'),'<img src="%s" alt="오시는 길" loading="lazy">'%e(d['map']['img']))+'</div>')
   lk=d.get('links') or []
   if lk: o.append('<div class="gap"></div><div class="pad"><div class="bund b4" style="grid-template-columns:repeat(%d,1fr)">'%min(4,len(lk))+''.join(a(x['u'],svg(x['k'],'ic')+'<span>'+e(x.get('label') or LBL.get(x['k'],''))+'</span>') for x in lk)+'</div></div>')
-  o.append('<div class="gap"></div><div class="pad"><button class="btn ln" id="share">'+SHARE+'공유하기</button><a class="btn org" href="/card/new/'+(('?from='+str(d.get('id'))) if str(d.get('id','')).startswith('C-') else '')+'">무료 디지털 명함 만들기</a></div>')
+  if d.get('sample'): o.append('<div class="gap"></div><div class="pad"><a class="btn org" href="/card/?shop=1">이 견본으로 디지털 명함 만들기 ›</a></div>')   # 487번 라 · 견본 맨 아래는 이 한 줄
+  else: o.append('<div class="gap"></div><div class="pad"><button class="btn ln" id="share">'+SHARE+'공유하기</button><a class="btn org" href="/card/new/'+(('?from='+str(d.get('id'))) if str(d.get('id','')).startswith('C-') else '')+'">무료 디지털 명함 만들기</a></div>')
   o.append('<footer class="ft"><div class="tx"><a href="https://www.loveflow.ai.kr/use/"><b>사랑흐름</b></a> · 디지털 명함 · 모바일 홈페이지 제작 © 2026 사랑흐름 · LFRI™ · 무단 복제 · 배포 · 상업적 이용 금지 · All rights reserved</div><a class="rp" href="https://pf.kakao.com/_ExndxfX/chat">신고</a></footer>')
   robots='noindex' if d.get('sample') or d.get('noindex') else 'index,follow'
   css=open(os.path.join(HERE,'card.css'),encoding='utf-8').read(); js=open(os.path.join(HERE,'card.js'),encoding='utf-8').read()
   page=('<!DOCTYPE html>\n<!-- [우리이야기] 디지털 명함 · card/%s · 틀 엔진 tpl/card/build.py 로 만듦(손으로 고치지 말고 data/%s.json 을 고친 뒤 다시 돌림) -->\n'%(cid,cid)+
-   '<html lang="ko"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+   '<html lang="ko"><head><meta charset="utf-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
    '<title>%s · 디지털 명함</title>\n<meta name="description" content="%s">\n<meta name="robots" content="%s"><link rel="canonical" href="%s">\n'%(e(d['brand']),e(d.get('desc') or d['brand']),robots,url)+
    '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s">\n'%(e(d['brand']),e(d.get('desc','')),url,e(d.get('og') or 'https://uriyagi.kr/og-image.png'))+
    '<link rel="icon" href="/uri-favicon-48.png">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">\n'

@@ -7,7 +7,7 @@ window.cardToast=toast; document.getElementById('tX').onclick=function(){ docume
 document.getElementById('save').addEventListener('click',function(e){ if(!kakao){ return; } e.preventDefault();
   if(android){ location.href='intent://'+CARD_VCF.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; }
   else if(ios){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(CARD_VCF); } else { location.href=CARD_VCF; } });
-document.getElementById('share').addEventListener('click',function(){ var d={title:CARD_TITLE,url:CARD_URL};
+var _sh=document.getElementById('share'); if(_sh) _sh.addEventListener('click',function(){ var d={title:CARD_TITLE,url:CARD_URL};   // 견본에는 공유 단추 없음(487번 라)
   if(navigator.share){ navigator.share(d).catch(function(){}); return; }
   try{ navigator.clipboard.writeText(CARD_URL).then(function(){ toast('링크를 복사했습니다','카카오톡이나 문자 대화창에 붙여넣기 하세요'); }); }catch(x){ toast('이 링크를 보내 주세요',CARD_URL); } });
 })();

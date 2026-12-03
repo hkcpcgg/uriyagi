@@ -230,11 +230,11 @@ page(dict(id='sample-clan', title='견본 · ○○ 김씨 ○○공파 종친�
   '<h2>총무 · 연락</h2><div class="box" style="margin-top:0"><b>○○ 재실 (가상)</b><span class="sub">시제 · 총회 장소 · 주차 있음</span></div>' + acts([('call', '총무 전화'), ('kakao', '종친 단체방'), ('map', '재실 길찾기'), ('mail', '소식 받기')]),
 ]))
 
-# ── 견본 모음 home/index.html ──
+# ── 견본 모음 home/hall/index.html (261203 487번 마 · home/index.html 은 표준 입구 · 손으로 · lf/intro.js) ──
 LIST = [('단체 · 모임', [('sample-alumni', '학교 동창회', S + 'hike/h7.jpg'), ('sample-org', '동네 운동 모임', S + 'bike/b5.jpg'), ('sample-run', '러닝 크루', S + 'bike/b1.jpg'), ('sample-clan', '종친회', E + 'n06_hanok_room_color.jpg')]),
         ('개인 · 영업', [('sample-car', '자동차 영업', tile(CAR_SEDAN, '#E8F0F8')), ('sample-insure', '보험 설계사', S + 'hike/h1.jpg'), ('sample-council', '지역 의원', S + 'hike/h6.jpg'), ('C-1001', '사랑흐름 대표 황규찬', '/card/C-1001/photo.jpg')])]
 b = ['<div class="smpbar">견본 모음 · 누르면 견본이 열립니다</div>', '<header class="cover" style="height:150px"><div class="cv-img" style="%s"></div><div class="cv-t"><h1>모바일 홈페이지 견본</h1><p>이 모양으로 만들어 드립니다</p></div></header>' % bg(S + 'hike/h5.jpg')]
 for t, xs in LIST:
     b.append('<h2>%s</h2><div class="mg">' % e(t) + ''.join('<a class="mm" href="/home/%s/"><span class="noimg" style="%s"></span><b>%s</b><small>견본 보기 ›</small></a>' % (i, bg(u), e(n)) for i, n, u in xs) + '</div>')
 b.append('<a class="btn org" href="https://uriyagi.kr/card/new/?m=pay" style="margin-top:22px">주문 제작 신청</a><a class="btn ln" href="https://www.loveflow.ai.kr/use/#o">단체 홈페이지</a>')
-page(dict(id='', title='견본 · 모바일 홈페이지', sub='', desc='모바일 홈페이지 견본 모음 · 사랑흐름', og=S + 'hike/h5.jpg', cover='', mk=('https://uriyagi.kr/card/new/', '디지털 명함 만들기'), mini=[('사랑흐름으로 더 풍성하게', 'https://www.loveflow.ai.kr/use/')], body=b))
+page(dict(id='hall', title='견본 · 모바일 홈페이지', sub='', desc='모바일 홈페이지 견본 모음 · 사랑흐름', og=S + 'hike/h5.jpg', cover='', mk=('https://uriyagi.kr/card/new/', '디지털 명함 만들기'), mini=[('사랑흐름으로 더 풍성하게', 'https://www.loveflow.ai.kr/use/')], body=b))

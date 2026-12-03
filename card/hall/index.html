@@ -1,99 +1,17 @@
 <!DOCTYPE html>
-<!-- [261128 위 띠 card/bar.js]  [우리이야기] 사랑흐름 명함 전시관 · card/hall · v4 · 261202 · 대표 22:06 늘어놓지 말고 묶음마다 옆으로 넘기는 칸 하나(한 칸에 하나 · 누르면 들어감) · v3.3 · 261202 · 대표 21:47 정치인 · 자동차 명함 · 현수막 견본 더함 · v3.2 · 261202 · 대표 21:27 맨 아래 「나도 디지털 명함 만들기」 대신 사랑흐름 서비스 띠(svc-strip · card) · 자동차 영업 칸에도 사진 · v3.1 · 261202 · 대표 21:25 「보급형」→「국민명함」 · 이름 「견본 전시관」(홈페이지도 들어옴) · v3 · 대표 21:19 「너무 정신없어 · 사각 박스 틀에 · 글 · 꼬리표 줄이고 같은 것은 묶어 · 눌러 보고 싶게」 · 네모 칸 · 그림 + 이름 한 줄 · 묶음 셋(디지털 명함 · 모바일 홈페이지 · 여러분 명함) · 대표 얼굴 사진 안 씀 · 값 없음 · (v2) 261202 견본 먼저 보기 · (v1) 261127 -->
+<!-- [261128 위 띠 card/bar.js]  [우리이야기] 견본 전시관 · card/hall · v7 · 261203 · 487번(대표 12:25 · 12:34): 한 화면 한 상품 · 명함 견본만(모바일 홈 견본은 /home/) · 강점 먼저 › 견본 › 만들기 · 총괄 표준 틀 lf/intro.js v0.2 · 값 없음 · (v4) 261202 -->
 <html lang="ko"><head><meta charset="utf-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사랑흐름 디지털 명함 · 모바일 홈페이지 견본">
 <meta property="og:title" content="사랑흐름 견본 전시관"><meta property="og:description" content="눌러서 구경해 보세요"><meta property="og:image" content="https://uriyagi.kr/card/C-1003/og.jpg">
 <title>사랑흐름 견본 전시관</title>
 <link rel="icon" href="/uri-favicon-48.png">
-<style>
-:root{--navy:#1E4A76;--gold:#C9A96E;--ivory:#FFFCF7;--sand:#F4EEE4;--ink:#2E3A46}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--sand)}
-body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.5}
-a{color:inherit;text-decoration:none}
-.pg{max-width:560px;margin:0 auto;padding-bottom:24px}
-.hd{background:var(--navy);color:#fff;padding:26px 20px 22px}
-.hd h1{margin:0;font-size:26px;letter-spacing:-.5px}
-.hd p{margin:4px 0 0;color:var(--gold);font-size:15px;font-weight:700}
-h2{margin:24px 16px 10px;font-size:18px;color:var(--navy)}
-.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
-.tl{position:relative;display:block;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#E8E2D6 center/cover no-repeat;box-shadow:0 4px 14px rgba(30,74,118,.12);transition:transform .15s ease}
-.tl:active{transform:scale(.97)}
-.tl.lg{background-size:58%;background-color:#FFFCF7;background-position:center 38%}
-.tl.pp{background-size:86%;background-color:#fff}
-.tl::after{content:'';position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(20,32,48,.78))}
-.tl span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#fff}
-.tl b{display:block;font-size:17px;line-height:1.25;word-break:keep-all}
-.tl i{font-style:normal;font-size:12.5px;color:#F3E3C0;font-weight:700}
-.mk{display:block;margin:28px 16px 0;padding:16px;border-radius:14px;background:var(--gold);color:var(--ink);text-align:center;font-weight:800;font-size:17px}
-#mine{display:none}
-@media(min-width:520px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sw{position:relative}.swr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 8px 20px rgba(30,74,118,.22);-webkit-overflow-scrolling:touch}.swr::-webkit-scrollbar{display:none}
-.swr a{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;height:260px;background:#E8E2D6 center/cover no-repeat;display:block;color:#fff}
-.swr a.lg{background-size:50%;background-color:#FFFCF7;background-position:center 38%}.swr a.pp{background-size:88%;background-color:#fff}
-.swr a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,rgba(20,32,48,.8))}
-.swr span{position:absolute;left:16px;right:16px;bottom:30px;z-index:1}.swr span i{font-style:normal;font-size:13px;color:#F3E3C0;font-weight:800}.swr span b{display:block;font-size:22px;line-height:1.3}.swr span em{position:absolute;right:0;bottom:2px;font-style:normal;font-size:13px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:3px 10px}
-.swd{position:absolute;left:0;right:0;bottom:12px;z-index:2;text-align:center;pointer-events:none}.swd i{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 3px;transition:width .2s}.swd i.on{background:#fff;width:18px;border-radius:4px}
-.swb{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1E4A76;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}.swb.l{left:8px}.swb.r{right:8px}
-.sw{margin:0 16px}
-</style>
+<style>body{margin:0;background:#F4EEE4}</style>
 <script src="/lf/config.js?v=5"></script></head><body>
-<div class="pg">
-<header class="hd"><h1>견본 전시관</h1><p>눌러서 구경해 보세요</p></header>
-<h2>디지털 명함</h2>
-<div class="sw"><div class="swr" id="g1"></div><div class="swd"></div><button type="button" class="swb l" aria-label="앞">‹</button><button type="button" class="swb r" aria-label="뒤">›</button></div>
-<h2>모바일 홈페이지</h2>
-<div class="sw"><div class="swr" id="g2"></div><div class="swd"></div><button type="button" class="swb l" aria-label="앞">‹</button><button type="button" class="swb r" aria-label="뒤">›</button></div>
-<div id="mine"><h2>여러분 명함</h2><div class="gr" id="g3"></div></div>
-<div data-lf-svc="card" style="margin:28px 0 0"></div>
-</div>
+<div id="lfIntro"></div>
+<div data-lf-svc="card" style="margin:20px 0 0"></div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
-<script>
-{
-const LF='https://www.loveflow.ai.kr';
-const G1=[
- {u:'/card/C-1003/',img:'/card/C-1003/m1.jpg',n:'복요리 맛집 다복',k:'패키지'},
- {u:'/card/C-1001/',img:'/card/C-1001/logo-t.png',n:'사랑흐름',k:'패키지',c:'lg'},
- {u:'/card/sample-v3/politician/',img:'/card/sample-v3/politician/thumb.jpg',n:'정치인',k:'패키지'},
- {u:'/card/sample-v3/cafe/',img:'/card/sample-v3/cafe/thumb.jpg',n:'카페',k:'패키지'},
- {u:'/card/sample-v3/car/',img:'/card/sample-v3/car/thumb.jpg',n:'자동차 영업',k:'패키지'},
- {u:'/card/sample/',img:'/card/C-1001/promo.jpg',n:'국민명함 견본',k:'국민명함'},
- {u:'/card/sample/free/',img:'/card/C-1002/front.jpg',n:'종이 명함 그대로',k:'무료',c:'pp'},
- {u:'/card/sample-car/',img:LF+'/rec/seed/sample/hike/h6.jpg',n:'자동차 영업',k:'디지털 명함'},
- {u:'/card/sample-banner/',img:LF+'/rec/seed/sample/bike/b6.jpg',n:'현수막 · 전단지',k:'디지털 명함'}
-];
-const G2=[
- {u:'/home/C-1003/',img:'/card/C-1003/menu1.jpg',n:'복요리 맛집 다복'},
- {u:'/home/C-1001/',img:'/card/C-1001/logo-t.png',n:'사랑흐름',c:'lg'},
- {u:'/home/sample-council/',img:LF+'/rec/seed/sample/bike/b4.jpg',n:'정치인'},
- {u:'/home/sample-clan/',img:LF+'/img/era/n06_hanok_room_color.jpg',n:'종친회'},
- {u:'/home/sample-alumni/',img:LF+'/rec/seed/sample/hike/h7.jpg',n:'동창회'},
- {u:'/home/sample-run/',img:LF+'/rec/seed/sample/bike/b1.jpg',n:'러닝 크루'},
- {u:'/home/sample-org/',img:LF+'/rec/seed/sample/bike/b5.jpg',n:'동네 운동 모임'},
- {u:'/home/sample-insure/',img:LF+'/rec/seed/sample/hike/h1.jpg',n:'보험 설계사'},
- {u:'/home/sample-banner/',img:LF+'/rec/seed/sample/bike/b6.jpg',n:'가게 · 행사'},
- {u:'/home/sample-car/',img:LF+'/rec/seed/sample/hike/h6.jpg',n:'자동차 영업'}
-];
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const tile=x=>'<a class="tl'+(x.c?' '+x.c:'')+'" href="'+esc(x.u)+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':' style="background-color:#1E4A76"')+'><span>'+(x.k?'<i>'+esc(x.k)+'</i>':'')+'<b>'+esc(x.n)+'</b></span></a>';
-const slide=x=>'<a class="'+(x.c||'')+'" href="'+esc(x.u)+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':' style="background-color:#1E4A76"')+'><span>'+(x.k?'<i>'+esc(x.k)+'</i>':'')+'<b>'+esc(x.n)+'</b><em>보기 ›</em></span></a>';
-document.getElementById('g1').innerHTML=G1.map(slide).join('');
-document.getElementById('g2').innerHTML=G2.map(slide).join('');
-const GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'';
-if(GAS){ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardHall'})}).then(r=>r.json()).then(r=>{
-  const L=(r&&r.status==='ok'&&r.cards)||[]; if(!L.length){ return; }
-  document.getElementById('g3').innerHTML=L.map(c=>tile({u:c.url,img:c.img,n:c.co||c.name})).join('');
-  document.getElementById('mine').style.display='block';
-}).catch(()=>{}); }
-}
-</script>
-<script>/* 옆으로 넘기는 칸 · 한 칸에 하나 · 손가락으로 넘김 · 저절로 넘어감(손대면 멈춤) · 261202 대표 22:06 */
-{document.querySelectorAll('.sw').forEach(w=>{const r=w.querySelector('.swr'),a=[...r.children],d=w.querySelector('.swd');if(!a.length){return;}d.innerHTML=a.map(()=>'<i></i>').join('');const dd=[...d.children];let n=0,hold=0;
-const go=k=>{n=(k+a.length)%a.length;r.scrollTo({left:n*r.clientWidth,behavior:'smooth'});};const mark=()=>{n=Math.round(r.scrollLeft/Math.max(1,r.clientWidth));dd.forEach((x,j)=>x.classList.toggle('on',j===n));};
-r.addEventListener('scroll',mark,{passive:true});mark();['touchstart','pointerdown','wheel'].forEach(e=>r.addEventListener(e,()=>{hold=Date.now();},{passive:true}));
-const L=w.querySelector('.swb.l'),R=w.querySelector('.swb.r');if(L){L.onclick=()=>{hold=Date.now();go(n-1);};}if(R){R.onclick=()=>{hold=Date.now();go(n+1);};}
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(Date.now()-hold>6000&&!document.hidden){go(n+1);}},3200);}});}
-</script>
-<script src="/card/bar.js?v=2.4" defer></script>
+<script src="https://www.loveflow.ai.kr/lf/intro.js?v=2"></script>
+<script>if(window.LFIntro){LFIntro.mount("lfIntro",{"color": "#1E4A76", "title": "디지털 명함 견본 전시관", "can": [{"ic": "💬", "t": "카톡 · 문자 · QR로 그 자리에서 건넵니다"}, {"ic": "📇", "t": "받는 분은 한 번 눌러 연락처에 저장"}, {"ic": "✏️", "t": "전화번호 · 링크 · 유튜브를 언제든 고치면 건넨 명함도 바로 바뀝니다"}, {"ic": "🖼", "t": "사진 · 영상 · 지도 · 홈페이지까지 한 장에"}, {"ic": "✉️", "t": "봉투에 담아 보냅니다"}, {"ic": "🔗", "t": "종류를 올려도 주소 · QR은 그대로"}], "samples": [{"img": "/card/C-1003/m1.jpg", "tag": "패키지 명함", "name": "복요리 맛집 다복", "href": "/card/C-1003/"}, {"img": "/card/sample-v3/politician/thumb.jpg", "tag": "패키지 명함", "name": "정치인", "href": "/card/sample-v3/politician/"}, {"img": "/card/sample-v3/cafe/thumb.jpg", "tag": "패키지 명함", "name": "카페", "href": "/card/sample-v3/cafe/"}, {"img": "/card/sample-v3/car/thumb.jpg", "tag": "패키지 명함", "name": "자동차 영업", "href": "/card/sample-v3/car/"}, {"img": "/card/C-1001/logo-t.png", "tag": "패키지 명함", "name": "사랑흐름", "href": "/card/C-1001/", "fit": "contain"}, {"img": "/card/C-1001/promo.jpg", "tag": "국민명함", "name": "국민명함 견본", "href": "/card/sample/"}, {"img": "/card/C-1002/front.jpg", "tag": "무료 명함", "name": "종이 명함 그대로", "href": "/card/sample/free/", "fit": "contain"}], "pair": {"text": "명함 ☰ 에서 내 모바일 홈페이지 · 마음 카드 · 가게 놀이로 바로 이어집니다.", "items": [{"ic": "🏠", "name": "모바일 홈페이지", "href": "/home/C-1003/"}, {"ic": "💌", "name": "마음 카드", "href": "https://www.loveflow.ai.kr/card/"}, {"ic": "🎲", "name": "그때 그 놀이", "href": "https://www.loveflow.ai.kr/nori/about/"}]}, "make": {"label": "디지털 명함 만들기", "href": "/card/?shop=1"}, "fold": [{"t": "세 가지 명함 · 패키지 · 국민명함 · 무료", "html": "<b>패키지 명함</b> · 이름 바로 밑에 움직이는 창(우리 이야기방 사진 · 소개 영상 · 마음 카드 · 놀이) · ☰ 에서 모바일 홈페이지로 · <a href=\"https://pf.kakao.com/_ExndxfX/chat\">패키지 문의 ›</a><br><b>국민명함</b> · 종이 명함을 찍으면 글자를 읽어 칸에 넣어 줌 · 얼굴 · 배경 사진 · 링크 · 영업시간 · 대표 메뉴 · 한국어 · English · 中文 · 1년 동안 언제든 고침 · <a href=\"/card/order/\">국민명함 만들기 ›</a><br><b>무료 명함</b> · 지금 종이 명함 그대로 · 전화 · 문자 · 지도 · 연락처 저장 · 보내기 · 기간 없이 · <a href=\"/card/new/\">무료로 만들기 ›</a>"}], "sampleTitle": "명함 견본"});}</script>
+<script src="/card/bar.js?v=2.5" defer></script>
 </body></html>
