@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v1 · 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v2 · 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -36,9 +36,13 @@
     sc.src = u; sc.onerror = function(){ if (fin) { return; } fin = true; clearTimeout(tm); cl(); done(null); };
     document.body.appendChild(sc);
   }
-  function price(item, cb){
-    jsonp(PAY, { action: 'tossConfirm', op: 'price' }, function(r){ if (!r || r.status !== 'ok') { return cb(0); } cb(Number(r[item]) || 0); });
+  function prices(cb){
+    jsonp(PAY, { action: 'tossConfirm', op: 'price' }, function(r){ cb(r && r.status === 'ok' ? r : null); });
   }
+  function price(item, cb){
+    prices(function(r){ if (!r) { return cb(0, 'timeout'); } var n = Number(r[item]) || 0; cb(n, n > 0 ? '' : 'price0:' + item); });
+  }
+  function fail(why, o){ try{ if (window.gtag) { gtag('event', 'bpay_fail', { reason: why, order: (o && o.no) || '' }); } }catch(e){} }
   function rec(base, body, cb){
     fetch(base, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function(r){ return r.json(); }).then(cb)['catch'](function(){ cb(null); });
@@ -80,10 +84,10 @@
   /* 주문 넣기 뒤 — 결제 상자. cb(그렸는지) */
   function render(el, o, cb){
     cb = cb || function(){};
-    if (!el || !o || !/^LF-B(CARD|HOME|SHOW)-[A-Z0-9]{12}$/.test(o.oid || '')) { return cb(false); }
+    if (!el || !o || !/^LF-B(CARD|HOME|SHOW)-[A-Z0-9]{12}$/.test(o.oid || '')) { fail('oid', o); return cb(false); }
     css();
-    price(o.item, function(n){
-      if (!(n > 0)) { el.innerHTML = ''; return cb(false); }   /* 값을 넣기 전 = 판매 꺼짐 */
+    price(o.item, function(n, why){
+      if (!(n > 0)) { el.innerHTML = ''; fail(why, o); return cb(false); }   /* 값을 넣기 전 = 판매 꺼짐 */
       el.innerHTML = '<div class="lfpo"><h4>' + esc(o.goods) + '</h4>'
         + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
@@ -144,5 +148,5 @@
     confirm(pend, o, cb);
   }
 
-  window.UriPay = { render: render, resume: resume };
+  window.UriPay = { render: render, resume: resume, prices: prices };
 })();
