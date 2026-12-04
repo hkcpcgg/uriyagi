@@ -31,7 +31,7 @@ function toImg(src,cb){ var im=new Image(); im.onload=function(){ cb(im); }; im.
 function shrink(file,max,cb){ var fr=new FileReader(); fr.onload=function(){ toImg(fr.result,function(im){ if(!im){ cb(''); return; } var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.86)); }); }; fr.readAsDataURL(file); }
 function rotate(d,cb){ toImg(d,function(im){ var c=document.createElement('canvas'); c.width=im.naturalHeight; c.height=im.naturalWidth; var x=c.getContext('2d'); x.translate(c.width,0); x.rotate(Math.PI/2); x.drawImage(im,0,0); cb(c.toDataURL('image/jpeg',0.88)); }); }
 /* ① 사진 칸 */
-function photo(box,o){ if(!box){ return; } css(); o=o||{}; var k=o.kind==='cover'?'cover':o.kind==='logo'?'logo':'face', ar=k==='cover'?2.2:1, max=k==='cover'?1400:800, label=o.label||(k==='cover'?'배경 사진':k==='logo'?'가게 로고':'얼굴 사진'), val=o.value||'';
+function photo(box,o){ if(!box){ return; } css(); o=o||{}; var k=o.kind==='cover'?'cover':o.kind==='logo'?'logo':'face', ar=k==='cover'?2.2:1, max=k==='cover'?1400:800, label=o.label||(k==='cover'?'배경 사진':k==='logo'?'로고':'얼굴 사진'), val=o.value||'';
   var fi=document.createElement('input'); fi.type='file'; fi.accept='image/*'; fi.style.display='none';
   function set(d){ val=d; draw(); if(o.onChange){ o.onChange(val); } }
   function draw(){ box.className=(box.className.replace(/\s*upt\b/,'')+' upt').trim();
