@@ -142,7 +142,7 @@ function paint(){ var m=$('main'), h='';
       '<p class="note">'+(IOS?'연락처 카드가 뜨면 맨 아래 「새로운 연락처 생성」을 눌러 주세요.':'연락처 화면이 뜨지 않으면 내려받은 연락처 파일을 눌러 「연락처」로 열고 「저장」을 눌러 주세요.')+(ST.paid?'<br>받은 종이 명함첩에도 넣어 두었습니다.':'')+'</p>'+
       '<a class="btn org" href="/card/new/?from=scan">디지털 명함 만들기</a>'+
       '<button type="button" class="btn ln" id="bShare">공유하기</button>'+
-      (ST.paid?'':'<p class="up">유료 명함은 받은 종이 명함을 5장까지 한 번에 올리고 명함첩에 모아 둘 수 있어요 · <a href="/card/tier/">상품 비교 ›</a></p>')+'</div>';
+      (ST.paid?'':'<p class="up">국민명함은 받은 종이 명함을 5장까지 한 번에 올리고 명함첩에 모아 둘 수 있어요 · <a href="/card/tier/">상품 비교 ›</a></p>')+'</div>';
   }
   m.innerHTML=h; bind(); drawBook(); }
 function bind(){
@@ -220,7 +220,7 @@ else {
 paint();
 })();
 </script>
-<script src="/card/bar.js?v=3" defer></script>
+<script src="/card/bar.js?v=3.1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </body></html>

@@ -9,14 +9,14 @@
   if(document.getElementById('cbar')){ return; }
   var P=location.pathname, isCard=/^\/card\/C-\d+\/?$/i.test(P), ck='';
   try{ ck=localStorage.getItem('uri_card_ck')||''; }catch(e){}
-  var T=[[/^\/card\/my\//,/[?&](m=1|code=|kerr=)/.test(location.search)?'내 명함 관리':'디지털 명함'],[/^\/card\/new\//,'무료 명함 만들기'],[/^\/card\/order\//,/gift=1/.test(location.search)?'선물 명함':'유료 명함 만들기'],[/^\/card\/hall\//,'견본 전시관'],[/^\/card\/tier\//,'상품 비교'],[/^\/card\/guide\//,'사용 안내'],[/^\/card\/look\//,'디지털 명함'],[/^\/card\/scan\//,'종이 명함 찍어 저장']];
+  var T=[[/^\/card\/my\//,/[?&](m=1|code=|kerr=)/.test(location.search)?'내 명함 관리':'디지털 명함'],[/^\/card\/new\//,'무료 명함 만들기'],[/^\/card\/order\//,/gift=1/.test(location.search)?'선물 명함':'국민명함 만들기'],[/^\/card\/hall\//,'견본 전시관'],[/^\/card\/tier\//,'상품 비교'],[/^\/card\/guide\//,'사용 안내'],[/^\/card\/look\//,'디지털 명함'],[/^\/card\/scan\//,'종이 명함 찍어 저장']];
   var HOMEPG=/^\/home\//.test(P), SV=HOMEPG?{home:'/home/',name:'모바일 홈페이지 홈',aria:'모바일 홈페이지'}:{home:'/card/my/',name:'명함 홈',aria:'디지털 명함'};   /* ★v3 서비스 홈 */
   T.push([/^\/home\/$/,'모바일 홈페이지'],[/^\/home\/hall\//,'모바일 홈페이지 견본'],[/^\/home\/sample-/,'모바일 홈페이지 견본']);
   var title='디지털 명함'; T.forEach(function(x){ if(x[0].test(P)){ title=x[1]; } });
   var M=[];
   if(HOMEPG){ M.push(['모바일 홈페이지','/home/'],['모바일 홈페이지 견본','/home/hall/'],['디지털 명함','/card/my/']); }
-  else { if(ck){ M.push(['내 명함','/card/my/?m=1']); }
-  M.push(['유료 명함 만들기','/card/order/'],['무료 명함 만들기','/card/new/'],['상품 비교','/card/tier/'],['명함 선물하기','/card/order/?gift=1'],['명함 전시관','/card/hall/'],['종이 명함 찍어 저장','/card/scan/'],['사용 안내','/card/guide/'],['디지털 명함 입구','/card/?shop=1'],['사랑흐름','https://www.loveflow.ai.kr/']); }
+  else { M.push(['디지털 명함 입구','/card/my/']); if(ck){ M.push(['내 명함 관리','/card/my/?m=1']); }
+  M.push(['패키지 명함 상담','https://pf.kakao.com/_ExndxfX/chat'],['국민명함 만들기','/card/order/'],['무료 명함 만들기','/card/new/'],['상품 비교','/card/tier/'],['명함 선물하기','/card/order/?gift=1'],['명함 전시관','/card/hall/'],['종이 명함 찍어 저장','/card/scan/'],['사용 안내','/card/guide/'],['사랑흐름','https://www.loveflow.ai.kr/']); }   /* ★v3.1 261206 대표 「1 ~ 8」 · 입구 한 줄 · 「내 명함 관리」 · 패키지 · 국민명함 이름 · 옛 입구 줄 뺌 */
   var css='#cbar{position:relative;z-index:30;background:#1E4A76;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}'+
   '#cbar .cb{max-width:560px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;padding:0 6px;height:54px}'+
   '#cbar .hm{width:44px;height:44px}'+
@@ -39,7 +39,8 @@
   document.addEventListener('click',function(e){ if(!nav.contains(e.target)){ d.classList.remove('on'); b.setAttribute('aria-expanded','false'); } });
   /* ★v2.2 아래 ← ⌂ → (사랑흐름 공통 차례: 알맹이 › 서비스 띠 › ← ⌂ → › 공통 바닥 · 총괄 275번 · 대표 16:56 「하단 홈 · 뒤로 가기도 없고」) · 모양은 사랑흐름 lf/frame.js 와 같음 · 홈 = 명함 입구 */
   var wc=document.createElement('style'); wc.textContent='.cway .cwh{position:relative;display:grid;justify-items:center}.cway .cwh small{position:absolute;top:47px;white-space:nowrap;font-size:11.5px;font-weight:800;color:#1E4A76}.cway{margin-bottom:26px !important}.cway{display:flex;justify-content:center;gap:26px;margin:22px 0 10px;clear:both}.cway button{width:44px;height:44px;border-radius:50%;border:0;background:#1E4A76;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;padding:0}.cway button:active{opacity:.6}@media print{.cway{display:none!important}}'; document.head.appendChild(wc);
-  function way(){ if(document.getElementById('cway')){ return true; } var at=document.getElementById('lfFoot')||document.querySelector('footer.ft'); if(!at||!at.parentNode){ if(document.readyState!=='complete'){ return false; } var e=document.createElement('div'); document.body.appendChild(e); at=e; }
+  var STEPPG=/^\/card\/(order|new)\//.test(P);   /* ★v3.1 261206 대표 「1 ~ 8」 6번 · 단계 화면(국민명함 주문 · 무료 만들기)은 「다음」 · 「이전」만 · 아래 ← ⌂ → 숨김(띠 모양은 그대로) */
+  function way(){ if(STEPPG){ return true; } if(document.getElementById('cway')){ return true; } var at=document.getElementById('lfFoot')||document.querySelector('footer.ft'); if(!at||!at.parentNode){ if(document.readyState!=='complete'){ return false; } var e=document.createElement('div'); document.body.appendChild(e); at=e; }
     var w=document.createElement('div'); w.className='cway'; w.id='cway'; w.innerHTML='<button type="button" aria-label="앞 화면">&#8592;</button><span class="cwh"><button type="button" aria-label="'+SV.name+'">&#8962;</button><small>'+SV.name+'</small></span><button type="button" aria-label="앞으로">&#8594;</button>';
     var bs=w.getElementsByTagName('button'); bs[0].onclick=function(){ if(history.length>1&&document.referrer){ history.back(); } else { location.href='https://www.loveflow.ai.kr/'; } }; bs[1].onclick=function(){ location.href=SV.home; }; bs[2].onclick=function(){ history.forward(); };
     at.parentNode.insertBefore(w,at); return true; }
