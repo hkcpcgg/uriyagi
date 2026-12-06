@@ -1,4 +1,4 @@
-/* [우리이야기] 불러오기 창 · card/my/pick.js · v1 · 261206
+/* [우리이야기] 불러오기 창 · card/my/pick.js · v1.1 · 261206 · &back= 받음 · v1 · 261206
    상품 공사 부탁(대표 20:01 전달) · 대표 20:25 「지어서 보여 줘 1 ~ 8」 · 결정지 261206 권고대로
    쓰는 곳: 다른 상품 만들기 첫 화면(lf/biz.js)이 작은 창으로 https://uriyagi.kr/card/my/?pick=1 을 엶
    하는 일: 카카오로 시작 → 열린 내 명함 목록 → 「이 명함 정보로 채우기」 → 서버 recBizTok {ck,no} 로 한 번 쓰는 표(10분)
@@ -31,6 +31,7 @@
   document.documentElement.className += ' lfpick';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
   /* 처음 들어온 주소(돌아갈 곳) · 카카오를 다녀와도 남게 이 창 안에만 둠 */
+  try { var bk = Q.get('back') || ''; if (bk && ALLOW.some(function (o) { return bk.indexOf(o + '/') === 0; })) { sessionStorage.setItem('lfPickBack', bk.split('#')[0]); } } catch (e) {}   /* v1.1 상품 공사 618번 · biz.js v0.5 가 &back= 을 붙여 엶 · 세 곳(넷 주소)에 들 때만 */
   try { var rf = document.referrer || ''; if (rf && ALLOW.some(function (o) { return rf.indexOf(o + '/') === 0; }) && !sessionStorage.getItem('lfPickBack')) { sessionStorage.setItem('lfPickBack', rf.split('#')[0]); } } catch (e) {}
 
   function $(i) { return document.getElementById(i); }
