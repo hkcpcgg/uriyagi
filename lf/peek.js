@@ -4,7 +4,7 @@
  *
  * 쓰는 법: <script src="/lf/peek.js?v=0.1" defer></script>
  *   LFPeek.watch('#lfIntro .swr a, a[data-peek]')   ← 누르면 안에서 열 링크(같은 사이트 주소만 · 다른 사이트는 그대로)
- *   LFPeek.open('/card/sample-v3/cafe/', '카페 견본')  ← 직접 열기
+ *   LFPeek.open('/card/sample-v3/florist/', '꽃집 견본')  ← 직접 열기
  * 하는 일: 화면 위에 휴대폰 한 장 크기 창을 띄워 그 견본을 보여 줌 · 맨 위 「‹ 닫기」 · 뒤로 가기 단추도 닫기로 · 닫으면 보던 자리 그대로
  * © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
  */
