@@ -1,6 +1,6 @@
 /* [우리이야기] card/bar.js · v3 · 261203 · 총괄 508 · 513 · 523번 화면 이동 규칙: 위 가운데 사랑흐름 로고(누르면 사랑흐름 메인) · 로고 아래 작은 글 「사랑흐름 홈」 · 위 왼쪽 ⌂ 뺌 · 아래 ← ⌂ → 의 ⌂ = 그 서비스 홈(명함 › /card/my/ · 모바일 홈페이지 › /home/) · ⌂ 아래 작은 글 「명함 홈」 · 「모바일 홈페이지 홈」 · 모바일 홈 입구 · 견본 모음 · 견본에도 씀(우-12) · 바닥글이 없는 화면은 맨 아래에 붙임 · v2.5 · 261203 · 총괄: 공통 부품 「늘 새 화면」(lf/fresh.js) 불러옴 · 그 밖 v2.4 그대로 · (이전) v2.4 · 261202 · 대표 22:06 입구 이름 「디지털 명함」(관리 ?m=1 은 「내 명함 관리」) · 전시관 「견본 전시관」 · v2.3 · 261202 · 위 띠 표준 꼴: 왼쪽 ⌂(명함 입구) · 가운데 사랑흐름 로고 · 화면 이름 · 오른쪽 ☰ (총괄 353번 ③ · 대표 7:49) · v2.2 · 261201 · 아래 ← ⌂ → 저절로(공통 바닥 바로 위 · 홈은 명함 입구 · 대표 16:56) · v2.1 · 261201 · ☰ 에 「종이 명함 찍어 저장」(card/scan · 대표 15:31) · v2 · 261130 · 위 띠를 표준 꼴로: 왼쪽 로고 · 화면 이름 · 오른쪽 ☰ 메뉴 하나(대표 23:18 「만들기 · 내 명함 구분이 안 감」 · 입구 나누기 시안) · 만들기 · 내 명함 · 전시관 · 상품 비교 · 선물 · 단체 · 사용 안내는 ☰ 안으로
    (v1) 261128 · 「‹ 뒤로 · 만들기 · 내 명함 · 전시관」
-   쓰는 법: 화면 맨 아래에 <script src="/card/bar.js?v=2" defer></script> 한 줄 · 몸 맨 앞에 저절로 붙음
+   쓰는 법: 화면 맨 아래에 <script src="/card/bar.js?v=3.2" defer></script> 한 줄 · 몸 맨 앞에 저절로 붙음
    로고를 누르면 명함 입구(/card/) · 내 명함이 있는 분은 입구에서 바로 내 명함으로 감 */
 /* 늘 새 화면(총괄 261203) — 이 부품을 쓰는 새 화면도 저절로 */
 (function () { try { if (!window.LF_FRESH && !document.querySelector('script[src*="lf/fresh.js"]')) { var f = document.createElement('script'); f.src = '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
@@ -35,6 +35,9 @@
     '<div class="dr" role="menu">'+M.map(function(x){ var on=x[1].split('?')[0]===P&&!/gift/.test(x[1]); return '<a role="menuitem" href="'+x[1]+'"'+(on?' class="on"':'')+'>'+x[0]+'</a>'; }).join('')+'</div>';
   document.body.insertBefore(nav,document.body.firstChild);
   var b=nav.querySelector('.mn'), d=nav.querySelector('.dr');
+  /* ★v3.2 261208 맨 위 사랑흐름 로고 · 바로 넘기지 않고 「사랑흐름 홈으로 갈까요?」 창(card/top.js 와 같은 창 · 새 창 · 머물기) · 대표 261207 19:09 */
+  var lw=nav.querySelector('.lw'); if(lw){ lw.addEventListener('click',function(e){ e.preventDefault(); var go=function(){ window.uriGoAsk('사랑흐름',lw.href,!document.querySelector('.tb, .lk, #lk'));};
+    if(window.uriGoAsk){ go(); return; } var sc=document.createElement('script'); sc.src='/card/top.js?v=3'; sc.onload=go; sc.onerror=function(){ location.href=lw.href; }; document.head.appendChild(sc); }); }
   b.onclick=function(e){ e.stopPropagation(); var o=!d.classList.contains('on'); d.classList.toggle('on',o); b.setAttribute('aria-expanded',o?'true':'false'); };
   document.addEventListener('click',function(e){ if(!nav.contains(e.target)){ d.classList.remove('on'); b.setAttribute('aria-expanded','false'); } });
   /* ★v2.2 아래 ← ⌂ → (사랑흐름 공통 차례: 알맹이 › 서비스 띠 › ← ⌂ → › 공통 바닥 · 총괄 275번 · 대표 16:56 「하단 홈 · 뒤로 가기도 없고」) · 모양은 사랑흐름 lf/frame.js 와 같음 · 홈 = 명함 입구 */

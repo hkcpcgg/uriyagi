@@ -72,7 +72,7 @@ def build(d):
    '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s">\n'%(e(d['title']),e(d.get('sub','')),url,e(d.get('og') or 'https://uriyagi.kr/og-image.png'))+
    '<link rel="icon" href="/uri-favicon-48.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1E4A76"><link rel="apple-touch-icon" href="%s">\n'%e(d.get('icon') or '/uri-apple-180.png')+
    '<style>\n'+CSS+'</style></head>\n<body><div class="pg">\n')
-  page=head+'\n'.join(o)+'\n</div>\n<div id="stt" hidden>견본입니다 · 실제 홈페이지에서는 이 단추가 바로 연결됩니다</div>\n<script>\n'+JS+'</script>\n'+('<script src="/card/bar.js?v=3" defer></script><!-- 위 사랑흐름 로고 · 아래 ← ⌂ → (523번 우-12 · 견본만) -->\n' if d.get('sample') else '')+'</body></html>\n'
+  page=head+'\n'.join(o)+'\n</div>\n<div id="stt" hidden>견본입니다 · 실제 홈페이지에서는 이 단추가 바로 연결됩니다</div>\n<script>\n'+JS+'</script>\n'+('<script src="/card/bar.js?v=3.2" defer></script><!-- 위 사랑흐름 로고 · 아래 ← ⌂ → (523번 우-12 · 견본만) -->\n' if d.get('sample') else '')+'</body></html>\n'
   od=os.path.join(ROOT,'home',hid); os.makedirs(od,exist_ok=True)
   open(os.path.join(od,'index.html'),'w',encoding='utf-8').write(page)
   ic=d.get('icon192') or '/uri-icon-192.png'
