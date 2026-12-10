@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- [우리이야기] 패키지 명함 · 어떻게 만들까요 · 견적 문의 · card/package/make · v1 · 261209
      대표 261209 「값은 맨 마지막 · 직접 제작 · 주문 제작 · 단체 제작(견적 문의) · 직접 제작으로 이끎」 · 시안 WjL6pXzGsHpC3M9q6NuR7S ② · ②-1
-     직접 만들기 걸음 1 ~ 5 는 짓는 중 → 지금은 국민명함으로 먼저 시작하는 길 · 견적 문의는 글이 채워진 문자(빈 카톡 아님) · 서버에 남기는 길(recCardAsk)은 사랑흐름 쪽 부탁 -->
+     직접 만들기 걸음 1 ~ 5 는 짓는 중 → 지금은 국민명함으로 먼저 시작하는 길 · 견적 문의는 카카오 채널(글 복사 뒤 상담방 열림 · v1.1 대표 261210 「카카오 채널로」 · 문자 뺌) · 서버에 남기는 길(recCardAsk)은 사랑흐름 쪽 부탁 -->
 <html lang="ko"><head><meta charset="utf-8"><script src="/lf/fresh.js?v=2" async></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>패키지 명함 만들기 · 사랑흐름 디지털 명함</title>
@@ -99,11 +99,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <div id="grpRow" hidden><label for="fCnt">몇 분 명함인가요</label><input id="fCnt" inputmode="numeric" placeholder="예: 12"></div>
 <label for="fMsg">바라시는 것 (짧게)</label><textarea id="fMsg" placeholder="예: 메뉴 사진 정리부터 맡기고 싶어요"></textarea>
 <p class="err" id="fErr" role="alert"></p>
-<button type="button" class="btn p" id="send">견적 문의 보내기</button>
+<button type="button" class="btn k" id="send">카카오톡으로 문의 보내기</button>
 
 <div class="box ok" id="sent" hidden>
-<b>문의 글이 준비됐어요.</b> 문자 창이 열리면 「보내기」만 눌러 주세요.<br>문자가 안 열리면 아래 카카오톡으로 보내 주셔도 돼요.
-<button type="button" class="btn k" id="sendKakao">카카오톡으로 보내기 (글이 복사돼요)</button>
+<b>문의 글이 복사됐어요.</b><br>열린 카카오톡 대화창 <b>글 쓰는 칸을 꾹 눌러 「붙여넣기」</b> 하고 보내기만 누르세요.<br>대화창이 안 열렸으면 아래를 눌러 주세요.
+<button type="button" class="btn o" id="sendKakao" style="margin-top:10px">카카오톡 대화창 다시 열기</button>
 </div>
 
 <a class="nudge" href="#self" id="nudgeSelf"><span><b>직접 만들면 10분</b> · 오늘 바로 시작할 수 있어요. 한번 해 보실래요?</span><b>직접 ›</b></a>
@@ -114,7 +114,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <script src="/card/bar.js?v=3.2" defer></script>
 <script>
 (function(){
-  var TO='01023553565';                       /* 견적 문의 받는 번호(사랑흐름 대표 휴대폰 · 명함 C-1001 에 공개된 번호) · 바꾸려면 여기 한 곳 */
   var KK='https://pf.kakao.com/_ExndxfX/chat';
   function $(i){ return document.getElementById(i); }
   var kind='order';
@@ -139,20 +138,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       '(uriyagi.kr 패키지 명함 만들기에서 보냄)';
     return t;
   }
+  function copyOpen(t){
+    var go=function(){ window.open(KK,'_blank','noopener'); };
+    var done=function(){ $('sent').hidden=false; $('sent').scrollIntoView({behavior:'smooth',block:'center'}); go(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ fallback(t); done(); }); }
+    else { fallback(t); done(); }
+  }
+  function fallback(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){} }
   $('send').addEventListener('click',function(){
     var n=$('fName').value.trim(), p=$('fTel').value.replace(/[^0-9]/g,'');
     if(!n){ $('fErr').textContent='상호나 이름을 적어 주세요.'; $('fName').focus(); return; }
     if(p.length<9){ $('fErr').textContent='연락받을 전화번호를 적어 주세요.'; $('fTel').focus(); return; }
     $('fErr').textContent='';
-    var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-    $('sent').hidden=false;
-    location.href='sms:'+TO+(ios?'&':'?')+'body='+encodeURIComponent(text());
+    copyOpen(text());
   });
-  $('sendKakao').addEventListener('click',function(){
-    var t=text(), go=function(){ window.open(KK,'_blank','noopener'); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('문의 글이 복사됐어요 · 대화창을 꾹 눌러 붙여 넣고 보내 주세요'); go(); },function(){ go(); }); }
-    else { go(); }
-  });
+  $('sendKakao').addEventListener('click',function(){ copyOpen(text()); });
   if(location.hash==='#ask'){ show('ask'); }
   else if(location.hash==='#self'){ openSelf(); }
   var q=new URLSearchParams(location.search).get('k'); if(q==='group'||q==='order'){ setKind(q); }
