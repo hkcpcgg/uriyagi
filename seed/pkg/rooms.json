@@ -48,7 +48,8 @@
      "pic": "pkg/dental/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0301"
   },
   {
    "key": "hanbang",
@@ -94,7 +95,8 @@
      "pic": "pkg/hanbang/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0302"
   },
   {
    "key": "fitness",
@@ -140,7 +142,8 @@
      "pic": "pkg/fitness/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0303"
   },
   {
    "key": "florist",
@@ -186,7 +189,8 @@
      "pic": "pkg/florist/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0304"
   },
   {
    "key": "pottery",
@@ -232,7 +236,8 @@
      "pic": "pkg/pottery/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0305"
   },
   {
    "key": "pension",
@@ -278,7 +283,8 @@
      "pic": "pkg/pension/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0306"
   },
   {
    "key": "photo",
@@ -324,7 +330,8 @@
      "pic": "pkg/photo/p5"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0307"
   },
   {
    "key": "leader",
@@ -370,7 +377,8 @@
      "pic": "pkg/leader/p5"
     }
    ],
-   "frame": "F-03"
+   "frame": "F-03",
+   "com": "C-0308"
   },
   {
    "key": "politician",
@@ -416,7 +424,8 @@
      "pic": "pkg/politician/p5"
     }
    ],
-   "frame": "F-03"
+   "frame": "F-03",
+   "com": "C-0309"
   },
   {
    "key": "cafe",
@@ -455,7 +464,8 @@
      "img": "https://uriyagi.kr/seed/pkg/cafe/p4.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0310"
   },
   {
    "key": "car",
@@ -494,7 +504,8 @@
      "img": "https://uriyagi.kr/seed/pkg/car/p4.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0311"
   }
  ]
 }
