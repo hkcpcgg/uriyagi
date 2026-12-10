@@ -1,4 +1,4 @@
-/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.1 · 261203
+/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
  * 받는 분 화면 「대표 창 하나 + 나머지는 누르면 펼침」 (대표님 12월 3일 13시 46분 · 소통 대장 510 · 512번)
  *   명함 · 모바일 홈 · 받는 카드 · 놀이 · 전단지 어디서나 같은 꼴로 쓰게 지음 · 각 방은 표시만 붙임(부품 안은 고치지 않음)
  *
@@ -31,6 +31,9 @@
     [].forEach.call(box.querySelectorAll('[data-src]'), function (e) { e.setAttribute('src', e.getAttribute('data-src')); e.removeAttribute('data-src'); });
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
+  /* v0.2 · 261210 · 대표 「하나씩 펼치고 닫고」: body 에 data-fold-one 이 있으면 하나를 펼칠 때 나머지는 닫힘 · data-fold-play 칸은 펼치는 순간 영상 재생 · 닫히면 영상 멈춤 */
+  function stop(box) { [].forEach.call(box.querySelectorAll('video'), function (v) { try { v.pause(); } catch (x) {} }); }
+  function shut(o) { o.classList.remove('on'); var bb = o.firstChild; bb.setAttribute('aria-expanded', 'false'); bb.lastChild.textContent = '펼치기 ▾'; stop(o); }
   function fold(el) {
     if (el.getAttribute('data-fold-done')) return;
     el.setAttribute('data-fold-done', '1');
@@ -39,10 +42,13 @@
     w.innerHTML = '<button type="button" aria-expanded="' + (open ? 'true' : 'false') + '"><b>' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</b><i>' + (open ? '접기 ▴' : '펼치기 ▾') + '</i></button><div></div>';
     el.parentNode.insertBefore(w, el); w.lastChild.appendChild(el);
     var b = w.firstChild;
-    b.onclick = function () { var on = !w.classList.contains('on'); w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾'; if (on) wake(w); };
+    b.onclick = function () { var on = !w.classList.contains('on');
+      if (on && document.body.hasAttribute('data-fold-one')) { [].forEach.call(document.querySelectorAll('.lff.on'), function (o) { if (o !== w) shut(o); }); }
+      w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾';
+      if (on) { wake(w); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
     if (open) wake(w);
   }
   function run() { css(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  window.LFFold = { run: run, ver: '0.1' };
+  window.LFFold = { run: run, ver: '0.2' };
 })();
