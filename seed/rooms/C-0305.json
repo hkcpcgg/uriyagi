@@ -1,0 +1,72 @@
+{
+ "com": "C-0305",
+ "name": "(견본) 흙결 공방",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「손으로 빚은 그릇에 하루를 담아요」 흙결 공방의 수강생 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/pottery/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000765",
+   "title": "함께하는 사람",
+   "text": "도예가이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0305/R-000765.jpg"
+   ]
+  },
+  {
+   "id": "R-000764",
+   "title": "맞춤 그릇 · 선물 주문",
+   "text": "맞춤 그릇 · 선물 주문 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0305/R-000764.jpg"
+   ]
+  },
+  {
+   "id": "R-000763",
+   "title": "주말 도예반",
+   "text": "주말 도예반 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0305/R-000763.jpg"
+   ]
+  },
+  {
+   "id": "R-000762",
+   "title": "원데이 물레 체험",
+   "text": "원데이 물레 체험 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0305/R-000762.jpg"
+   ]
+  },
+  {
+   "id": "R-000761",
+   "title": "흙결 공방에 오신 것을 반겨요",
+   "text": "「손으로 빚은 그릇에 하루를 담아요」\n흙결 공방 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0305/R-000761.jpg"
+   ]
+  }
+ ]
+}

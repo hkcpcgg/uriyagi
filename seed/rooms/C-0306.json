@@ -1,0 +1,72 @@
+{
+ "com": "C-0306",
+ "name": "(견본) 산마루 펜션",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「산 공기 한가득, 쉬어 가세요」 산마루 펜션의 다녀간 분 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/pension/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000770",
+   "title": "함께하는 사람",
+   "text": "주인이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0306/R-000770.jpg"
+   ]
+  },
+  {
+   "id": "R-000769",
+   "title": "계곡 산책길",
+   "text": "계곡 산책길 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0306/R-000769.jpg"
+   ]
+  },
+  {
+   "id": "R-000768",
+   "title": "바비큐 마당",
+   "text": "바비큐 마당 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0306/R-000768.jpg"
+   ]
+  },
+  {
+   "id": "R-000767",
+   "title": "가족 방 · 커플 방",
+   "text": "가족 방 · 커플 방 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0306/R-000767.jpg"
+   ]
+  },
+  {
+   "id": "R-000766",
+   "title": "산마루 펜션에 오신 것을 반겨요",
+   "text": "「산 공기 한가득, 쉬어 가세요」\n산마루 펜션 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0306/R-000766.jpg"
+   ]
+  }
+ ]
+}

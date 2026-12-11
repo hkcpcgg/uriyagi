@@ -1,0 +1,72 @@
+{
+ "com": "C-0312",
+ "name": "(견본) 든든라이프 보험설계",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「필요할 때 곁에 있는 보험」 든든라이프 보험설계의 고객 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/insurance/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000798",
+   "title": "함께하는 사람",
+   "text": "최은정이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0312/R-000798.jpg"
+   ]
+  },
+  {
+   "id": "R-000797",
+   "title": "보험금 청구 도와드림",
+   "text": "보험금 청구 도와드림 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0312/R-000797.jpg"
+   ]
+  },
+  {
+   "id": "R-000796",
+   "title": "실손 · 암 · 건강 보험",
+   "text": "실손 · 암 · 건강 보험 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0312/R-000796.jpg"
+   ]
+  },
+  {
+   "id": "R-000795",
+   "title": "보장 분석 · 맞춤 설계",
+   "text": "보장 분석 · 맞춤 설계 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0312/R-000795.jpg"
+   ]
+  },
+  {
+   "id": "R-000794",
+   "title": "든든라이프 보험설계에 오신 것을 반겨요",
+   "text": "「필요할 때 곁에 있는 보험」\n든든라이프 보험설계 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0312/R-000794.jpg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "com": "C-0313",
+ "name": "(견본) 햇살 공인중개사사무소",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「집 보는 눈, 사람 보는 마음」 햇살 공인중개사사무소의 동네 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/realty/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000803",
+   "title": "함께하는 사람",
+   "text": "오성민이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0313/R-000803.jpg"
+   ]
+  },
+  {
+   "id": "R-000802",
+   "title": "상가 · 사무실",
+   "text": "상가 · 사무실 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0313/R-000802.jpg"
+   ]
+  },
+  {
+   "id": "R-000801",
+   "title": "전세 · 월세",
+   "text": "전세 · 월세 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0313/R-000801.jpg"
+   ]
+  },
+  {
+   "id": "R-000800",
+   "title": "아파트 · 빌라 매매",
+   "text": "아파트 · 빌라 매매 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0313/R-000800.jpg"
+   ]
+  },
+  {
+   "id": "R-000799",
+   "title": "햇살 공인중개사사무소에 오신 것을 반겨요",
+   "text": "「집 보는 눈, 사람 보는 마음」\n햇살 공인중개사사무소 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0313/R-000799.jpg"
+   ]
+  }
+ ]
+}

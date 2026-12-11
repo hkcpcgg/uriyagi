@@ -1,0 +1,72 @@
+{
+ "com": "C-0304",
+ "name": "(견본) 꽃담 플라워",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「오늘 마음을 꽃으로 전해 드려요」 꽃담 플라워의 손님 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/florist/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000760",
+   "title": "함께하는 사람",
+   "text": "대표이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0304/R-000760.jpg"
+   ]
+  },
+  {
+   "id": "R-000759",
+   "title": "꽃 수업 · 리스 만들기",
+   "text": "꽃 수업 · 리스 만들기 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0304/R-000759.jpg"
+   ]
+  },
+  {
+   "id": "R-000758",
+   "title": "개업 · 축하 화분",
+   "text": "개업 · 축하 화분 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0304/R-000758.jpg"
+   ]
+  },
+  {
+   "id": "R-000757",
+   "title": "꽃다발 · 꽃바구니",
+   "text": "꽃다발 · 꽃바구니 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0304/R-000757.jpg"
+   ]
+  },
+  {
+   "id": "R-000756",
+   "title": "꽃담 플라워에 오신 것을 반겨요",
+   "text": "「오늘 마음을 꽃으로 전해 드려요」\n꽃담 플라워 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0304/R-000756.jpg"
+   ]
+  }
+ ]
+}
