@@ -551,7 +551,8 @@
      "img": "https://uriyagi.kr/seed/pkg/insurance/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0312"
   },
   {
    "key": "realty",
@@ -597,7 +598,8 @@
      "img": "https://uriyagi.kr/seed/pkg/realty/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0313"
   },
   {
    "key": "farm",
@@ -643,7 +645,8 @@
      "img": "https://uriyagi.kr/seed/pkg/farm/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0314"
   },
   {
    "key": "presale",
@@ -689,7 +692,8 @@
      "img": "https://uriyagi.kr/seed/pkg/presale/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0315"
   },
   {
    "key": "interior",
@@ -735,7 +739,8 @@
      "img": "https://uriyagi.kr/seed/pkg/interior/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0316"
   },
   {
    "key": "rental",
@@ -781,7 +786,8 @@
      "img": "https://uriyagi.kr/seed/pkg/rental/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0317"
   },
   {
    "key": "pharma",
@@ -827,7 +833,8 @@
      "img": "https://uriyagi.kr/seed/pkg/pharma/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0318"
   },
   {
    "key": "wedding",
@@ -873,7 +880,8 @@
      "img": "https://uriyagi.kr/seed/pkg/wedding/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0319"
   },
   {
    "key": "lecture",
@@ -919,7 +927,8 @@
      "img": "https://uriyagi.kr/seed/pkg/lecture/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0320"
   },
   {
    "key": "nail",
@@ -965,7 +974,8 @@
      "img": "https://uriyagi.kr/seed/pkg/nail/p5.jpg"
     }
    ],
-   "frame": "F-01"
+   "frame": "F-01",
+   "com": "C-0321"
   }
  ]
 }
