@@ -82,12 +82,12 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <div class="soon" id="soon" hidden><b>디지털 명함 만들기는 11월 30일에 열립니다</b>지금은 견본을 보실 수 있습니다.</div>
 <div id="pk">
 <div class="tabs pk2" role="tablist">
-<button type="button" data-m="me"><span class="tg">무료</span>무료 명함<small>종이 명함 사진 그대로</small></button>
+<button type="button" data-m="me"><span class="tg">무료</span>디지털 명함<small>종이 명함 사진 그대로</small></button>
 <button type="button" data-m="pay"><span class="tg pay">유료</span>국민명함<small>새로 꾸민 명함</small></button>
 </div>
 <button type="button" class="smpb" id="cmpb">비교하기 ▾</button>
 <div class="cmp" id="cmp"><table>
-<tr><th></th><th>무료 명함</th><th>국민명함</th></tr>
+<tr><th></th><th>디지털 명함(무료)</th><th>국민명함</th></tr>
 <tr><td>명함 모양</td><td>종이 명함 사진 그대로</td><td>새로 꾸민 명함</td></tr>
 <tr><td>연락처 저장 · 내 명함 보내기 · 공유하기</td><td class="y">있음</td><td class="y">있음</td></tr>
 <tr><td>받은 명함 연락처 저장</td><td class="y">있음</td><td class="y">있음</td></tr>
@@ -99,7 +99,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 </table></div>
 <button type="button" class="smpb" id="smpb">견본 보기 ▾</button>
 <div class="smp" id="smp">
-<a href="/card/C-1002/" target="_blank" rel="noopener"><img src="/card/C-1002/og.jpg" alt="" loading="lazy"><span class="k">무료 명함</span><b>종이 명함 그대로</b><small>사랑흐름 대표 황규찬</small></a>
+<a href="/card/C-1002/" target="_blank" rel="noopener"><img src="/card/C-1002/og.jpg" alt="" loading="lazy"><span class="k">디지털 명함(무료)</span><b>종이 명함 그대로</b><small>사랑흐름 대표 황규찬</small></a>
 
 <a href="/card/C-1001/" target="_blank" rel="noopener"><img src="/card/C-1001/og.jpg" alt="" loading="lazy"><span class="k pay">국민명함</span><b>국민명함</b><small>사랑흐름 대표 황규찬 · 3개 언어</small></a>
 <a href="/home/C-1001/" target="_blank" rel="noopener"><img src="/card/C-1001/photo.jpg" alt="" loading="lazy"><span class="k pay">추가</span><b>모바일 홈페이지</b><small>사랑흐름 대표 황규찬</small></a>
@@ -113,7 +113,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 
 <div class="stp" id="stp"><span data-s="1">1<br>카카오</span><span data-s="2">2<br>명함 사진</span><span data-s="3">3<br>글자 확인</span><span data-s="4">4<br>동의</span><span data-s="5">5<br>신청</span></div>
 <div class="sec"><h3><i>1</i>지금 쓰시는 종이 명함<span class="tag me">직접 작성</span></h3>
-<div class="cat" id="cat"><button type="button" data-c="사람" class="on">내 명함<small>사람 · 개인</small></button><button type="button" data-c="사업장">사업장 명함<small>하시는 일 소개</small></button></div><div class="catn" id="catn">무료 명함은 카카오 계정 하나에 사람 명함 한 장 · 사업장 명함 한 장을 만들 수 있어요.</div>
+<div class="cat" id="cat"><button type="button" data-c="사람" class="on">내 명함<small>사람 · 개인</small></button><button type="button" data-c="사업장">사업장 명함<small>하시는 일 소개</small></button></div><div class="catn" id="catn">디지털 명함(무료)은 카카오 계정 하나에 사람 명함 한 장 · 사업장 명함 한 장을 만들 수 있어요.</div>
 <label class="up"><input type="file" accept="image/*" id="paper" hidden><b>📷 앞면 사진 [필수]</b>앨범에서 고르거나 바로 찍기 · 네 모서리가 보이게 · 글자를 읽어 칸을 채웁니다</label>
 <img class="pv" id="pv" alt=""><div class="rd" id="rd"></div><div class="rdc" id="rdc"></div>
 <label class="up" style="margin-top:10px"><input type="file" accept="image/*" id="paper2" hidden><b id="p2b">📷 뒷면 사진 [선택] · 있으면</b>약도 · 소개 글 등 · 사진 그대로 명함 아래에 붙습니다</label>
@@ -199,7 +199,7 @@ function setMode(m){ if(m==='pay'){ location.replace('/card/order/'+(new URLSear
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);});
   [].forEach.call(document.querySelectorAll('.sec.pay'),function(s){s.style.display=m==='me'?'none':'';});
   [].forEach.call(document.querySelectorAll('.p'),function(s){s.style.display=m==='me'?'none':'';});
-  $('go').textContent=m==='me'?'무료 명함 만들기':'국민명함 신청'; var n9=$('n9'); if(n9){ n9.textContent=m==='me'?'4':'9'; }   /* ★261206 무료는 칸 번호 1 · 2 · 3 · 4 */ if(typeof gate==='function'){ setTimeout(gate,0); }
+  $('go').textContent=m==='me'?'디지털 명함(무료) 만들기':'국민명함 신청'; var n9=$('n9'); if(n9){ n9.textContent=m==='me'?'4':'9'; }   /* ★261206 무료는 칸 번호 1 · 2 · 3 · 4 */ if(typeof gate==='function'){ setTimeout(gate,0); }
   var kb=$('kk'); if(kb){ kb.style.display=''; } var kt=$('kkTx'); if(kt){ kt.textContent=m==='me'?'카카오로 시작하시면 명함 만들기 칸이 열려요.':'카카오 로그인 하시면 「국민명함 신청」을 누를 때 주문이 바로 들어갑니다(들어오지 않으시면 카카오 채널 상담으로 이어집니다).'; }   /* ★v29 주문 제작에도 보임 */
   chk(); }
 [].forEach.call(document.querySelectorAll('.tabs button'),function(b){ b.onclick=function(){ var m=b.getAttribute('data-m'); setMode(m); pick(false);  }; });
@@ -225,7 +225,7 @@ function post(o,cb){ if(!GAS){ cb({status:'err',msg:'서버 주소를 읽지 못
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function catPaint(){ var bx=$('cat'); if(!bx){ return; } if(USED[CAT]){ CAT=USED['사람']?'사업장':'사람'; } [].forEach.call(bx.querySelectorAll('button'),function(b){ var c=b.getAttribute('data-c'); b.disabled=!!USED[c]; b.classList.toggle('on',c===CAT&&!USED[c]); b.onclick=function(){ if(USED[c]){ return; } CAT=c; catPaint(); }; }); }
 function kkPaint(name,cards){ var b=$('kk'); if(!CK){ return; } var live=(cards||[]).filter(function(c){return c.state!=='지움'&&c.kind!=='주문 제작';}); USED={}; live.forEach(function(c){ USED[c.cat||(c.co?'사업장':'사람')]=c.no; }); catPaint(); var both=USED['사람']&&USED['사업장'];
-  b.innerHTML='<b>✓ 카카오 로그인 됐습니다'+(name?' · '+esc(name)+'님':'')+'</b>'+(mode==='pay'?'종이 명함 사진을 올리시면 글자를 읽어 칸을 채워 드립니다. 칸이 비어도 사진만 있으면 「국민명함 신청」이 됩니다.':both?'<div class="mine">무료 명함 두 장(사람 '+USED['사람']+' · 사업장 '+USED['사업장']+')이 모두 있습니다 · 카카오 계정 하나에 사람 한 장 · 사업장 한 장입니다 <a href="/card/my/?m=1">내 명함 관리 ›</a></div>':live.length?'<div class="mine">'+(USED['사람']?'내 명함('+USED['사람']+')이 있습니다 · 사업장 명함을 한 장 더 만들 수 있어요':'사업장 명함('+USED['사업장']+')이 있습니다 · 내 명함을 한 장 더 만들 수 있어요')+' <a href="/card/my/?m=1">내 명함 관리 ›</a></div>':'아래에 종이 명함 사진을 올려 주세요.')+'<div style="margin-top:8px;font-size:12.5px"><a href="#" id="kout" style="color:#8a7a2a;text-decoration:underline">다른 카카오 계정으로 로그인</a></div>';
+  b.innerHTML='<b>✓ 카카오 로그인 됐습니다'+(name?' · '+esc(name)+'님':'')+'</b>'+(mode==='pay'?'종이 명함 사진을 올리시면 글자를 읽어 칸을 채워 드립니다. 칸이 비어도 사진만 있으면 「국민명함 신청」이 됩니다.':both?'<div class="mine">디지털 명함(무료) 두 장(사람 '+USED['사람']+' · 사업장 '+USED['사업장']+')이 모두 있습니다 · 카카오 계정 하나에 사람 한 장 · 사업장 한 장입니다 <a href="/card/my/?m=1">내 명함 관리 ›</a></div>':live.length?'<div class="mine">'+(USED['사람']?'내 명함('+USED['사람']+')이 있습니다 · 사업장 명함을 한 장 더 만들 수 있어요':'사업장 명함('+USED['사업장']+')이 있습니다 · 내 명함을 한 장 더 만들 수 있어요')+' <a href="/card/my/?m=1">내 명함 관리 ›</a></div>':'아래에 종이 명함 사진을 올려 주세요.')+'<div style="margin-top:8px;font-size:12.5px"><a href="#" id="kout" style="color:#8a7a2a;text-decoration:underline">다른 카카오 계정으로 로그인</a></div>';
   HAS=!!both; if(HAS&&mode==='me'){ [].forEach.call(document.querySelectorAll('.sec'),function(x){ x.style.display='none'; }); $('go').style.display='none'; }
   $('kout').onclick=function(e){ e.preventDefault(); CK=''; ls('uri_card_ck',null); location.reload(); }; }
 $('kgo').onclick=function(){ draftSave(); ls('uri_card_mode',mode==='pay'?'pay':null); location.replace('https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state='+(ls('uri_card_t')==='1'?'card_t':'card')+'&scope=profile_nickname'); };
@@ -275,7 +275,7 @@ $('go').onclick=function(){ if(mode==='pay'){ ordGo(); return; }
   var o={action:'recCardNew',cat:CAT,ck:CK,front:FRONT,back:BACK,search:$('seo').checked?'1':'',fresh:ls('uri_card_fresh')==='1'?'1':''}; if(FROM){ o.from=FROM; }   /* ★v21 */ Object.keys(MAP).forEach(function(k){ o[k]=$(MAP[k]).value.trim(); });
   [].forEach.call(document.querySelectorAll('.c[data-k]'),function(c){ o[c.getAttribute('data-k')]=c.checked?'1':''; });
   var b=$('go'); b.disabled=true; b.textContent='만드는 중입니다…';
-  post(o,function(r){ b.textContent='무료 명함 만들기'; chk(); if(r.status!=='ok'){ toast('명함을 만들지 못했습니다',r.msg||''); return; } try{ localStorage.removeItem(DKEY); localStorage.removeItem('uri_card_from'); }catch(e){}
+  post(o,function(r){ b.textContent='디지털 명함(무료) 만들기'; chk(); if(r.status!=='ok'){ toast('명함을 만들지 못했습니다',r.msg||''); return; } try{ localStorage.removeItem(DKEY); localStorage.removeItem('uri_card_from'); }catch(e){}
     $('dU').textContent=r.url; $('dGo').href='/card/'+r.no+'/?me=1'; $('dUp').href='/card/kook/';   /* ★v35 구성 고르기로(총괄 189번 · 대표 19시 10분) */ $('dCp').onclick=function(){ if(navigator.share){ navigator.share({title:'내 디지털 명함',url:r.url}).catch(function(){}); return; } try{ navigator.clipboard.writeText(r.url); toast('링크를 복사했습니다','카톡이나 문자에 붙여 넣어 보내 주세요'); }catch(e){ toast('링크',r.url); } }; $('dHall').style.display=''; $('dHn').onclick=function(){ $('dHall').style.display='none'; }; $('dHy').onclick=function(){ var b=this; b.disabled=true; post({action:'recCardSet',act:'hall',v:'1',ck:CK,no:r.no},function(x){ b.disabled=false; if(x&&x.status==='ok'){ $('dHall').innerHTML='<b style="display:block;color:var(--navy);font-size:15px">전시관에 올렸습니다</b><p style="text-align:left;font-size:13px;margin:4px 0 0"><a href="/card/hall/" style="display:inline;margin:0;padding:0;background:none;color:var(--navy);font-size:13px;text-decoration:underline">명함 전시관 보기</a> · 내리기는 내 명함 관리에서</p>'; } else { toast('올리지 못했습니다','내 명함 관리에서 다시 올려 주세요'); } }); }; $('done').className='done on'; }); };
 /* ★v18 주문 넣기 — 서버 recCardOrder(①Code v129) · 같은 주문은 요청 키로 한 번만 · 받기 전(스위치 꺼짐)이면 「곧 열립니다」 */
 function ordRq(){ var k=ls('uri_card_rq'), kt=+ls('uri_card_rq_t')||0; if(k&&Date.now()-kt>1800000){ k=''; } if(!k){ ls('uri_card_rq_t',String(Date.now())); k='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); ls('uri_card_rq',k); } return k; }
@@ -316,5 +316,5 @@ $('soon').hidden=OPEN; gate();
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=3.2" defer></script>
+<script src="/card/bar.js?v=3.3" defer></script>
 </body></html>

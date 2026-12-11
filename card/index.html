@@ -34,10 +34,10 @@ h1{font-family:'Noto Serif KR',serif;font-size:26px;color:var(--navy);margin:12p
 </style><script src="/lf/config.js?v=5"></script><script>(function(){ /* ★v3.2 261203 · 523번 우-13 · 옛 입구는 새 입구(/card/my/)로 · ?shop=1(만들기 고르기) · ?scan(종이 명함 찍기) 길은 그대로 둠 */ var q=location.search; if(/[?&]scan(=|\b)/.test(q)){ return; } if(/[?&]shop=/.test(q)){ location.replace('/card/my/'+location.hash); return; }   /* ★v3.3 261206 대표 OK 「1 ~ 8」 · 옛 입구(?shop=1 · 유료 명함 만들기 · 상품 비교 …)도 새 입구로 · 주소는 살려 둠(나간 링크 · QR) */ try{ if(localStorage.getItem('uri_card_ck')){ location.replace('/card/my/?m=1'); return; } }catch(e){} location.replace('/card/my/'+(q||'')+location.hash); })();</script></head><body><div class="ap">
 <div class="body" style="padding-top:12px">
 <a href="/card/sample/" style="display:block;border-radius:18px;overflow:hidden"><img src="/card/tier/paid.jpg?v=3" alt="유료 명함 견본" style="display:block;width:100%"></a>
-<div class="go2"><a class="btn navy" href="/card/order/">유료 명함 만들기</a><a class="btn line" href="/card/new/">무료 명함 만들기</a></div>
+<div class="go2"><a class="btn navy" href="/card/order/">유료 명함 만들기</a><a class="btn line" href="/card/new/">디지털 명함(무료) 만들기</a></div>
 <div class="sm"><a href="/card/tier/">상품 비교</a><a href="/card/guide/">사용 안내</a><a href="/card/scan/">종이 명함 찍어 저장</a></div>
 </div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </div>
-<script src="/card/bar.js?v=3.2" defer></script>
+<script src="/card/bar.js?v=3.3" defer></script>
 </body></html>

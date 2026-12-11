@@ -1,5 +1,5 @@
 /* [우리이야기] card/howto.js · v2 · 261130 · 「고치기」 를 「수정」 · 무료 단추 전화 · 문자 · 지도(대표 23:47) · (v1) 261128 · 「디지털 명함 사용 안내」(card/guide) 글을 화면마다 펼치기로 나눠 씀(대표 11월 28일 11시 23분 「버리지 말고 펼쳐보기로 쓸 데 찾아라」)
-   쓰는 법: <div data-howto="loop,mine,faq"></div> 를 두고 <script src="/card/howto.js?v=1" defer></script> · 글을 고칠 때는 이 파일과 card/guide 를 함께 고침
+   쓰는 법: <div data-howto="loop,mine,faq"></div> 를 두고 <script src="/card/howto.js?v=2.2" defer></script> · 글을 고칠 때는 이 파일과 card/guide 를 함께 고침
    갈래: loop 돌고 도는 명함 · make 만들기 · open 받은 명함 · keep 간직하기 · give 건네기 · mine 내 명함 · hall 전시관 · home 모바일 홈페이지 · room 우리 이야기 방 · faq 자주 묻는 질문 */
 (function(){
 var B=function(h,t,c){ return '<a class="hw-go'+(c?' '+c:'')+'" href="'+h+'">'+t+' ›</a>'; };
@@ -14,7 +14,7 @@ mine:['내 명함 수정하고 관리하기',UL(['카카오 로그인 하시면 
 hall:['명함 전시관','<p>여러 분이 올린 디지털 명함을 구경하는 곳이에요. 마음에 드는 모양을 보고 내 명함을 만들어 보세요.</p>'+B('/card/hall/','명함 전시관','ln')],
 home:['모바일 홈페이지',UL(['명함과 같은 자료로 휴대폰에 꼭 맞는 홈페이지를 만들어 드려요','국민명함에 더해 신청해요','동창회 · 운동 모임 · 종친회 · 자동차 영업 · 보험 설계사 같은 견본을 먼저 둘러보세요'])+B('/home/','모바일 홈페이지 견본','ln')],
 room:['우리 이야기 방과 함께',UL(['모임 사진을 한 방에 모아 두는 곳이에요','초대 링크를 누르면 바로 그 방으로 들어가요','닫힌 방은 「방 두드리기」를 누르고 방 관리자가 받아 주면 들어가요','방 사진을 보다가 「나도 사진 올리기」로 바로 함께해요'])+B('/guide/','우리 이야기 사용법','ln')],
-faq:['자주 묻는 질문','<p><b>무료 명함과 국민명함은 무엇이 달라요?</b><br>무료는 내 종이 명함 사진을 그대로 쓰고 전화 · 문자 · 지도 단추와 연락처 저장 · 내 명함 보내기가 들어가요. 국민명함은 새로 꾸며 얼굴 · 사업장 사진 · 소개 · 링크 · 지도까지 넣어요.</p><p><b>휴대폰을 바꾸면 명함은요?</b><br>명함은 주소로 열려서 그대로예요. 고칠 때는 새 휴대폰에서 카카오 로그인 하시면 돼요.</p><p><b>누가 제 이름으로 명함을 만들었어요</b><br>그 명함 맨 아래 「신고」를 눌러 적어 주세요. 확인하는 동안 가려 둬요.</p><p><b>여러 사람 명함을 한꺼번에 만들 수 있나요?</b><br>사업장 · 단체 명함은 준비하고 있어요. 지금은 <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오 채널 ›</a>로 안내해 드려요.</p>']
+faq:['자주 묻는 질문','<p><b>디지털 명함(무료)과 국민명함은 무엇이 달라요?</b><br>무료는 내 종이 명함 사진을 그대로 쓰고 전화 · 문자 · 지도 단추와 연락처 저장 · 내 명함 보내기가 들어가요. 국민명함은 새로 꾸며 얼굴 · 사업장 사진 · 소개 · 링크 · 지도까지 넣어요.</p><p><b>휴대폰을 바꾸면 명함은요?</b><br>명함은 주소로 열려서 그대로예요. 고칠 때는 새 휴대폰에서 카카오 로그인 하시면 돼요.</p><p><b>누가 제 이름으로 명함을 만들었어요</b><br>그 명함 맨 아래 「신고」를 눌러 적어 주세요. 확인하는 동안 가려 둬요.</p><p><b>여러 사람 명함을 한꺼번에 만들 수 있나요?</b><br>사업장 · 단체 명함은 준비하고 있어요. 지금은 <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오 채널 ›</a>로 안내해 드려요.</p>']
 };
 var CSS='.hw{max-width:560px;margin:18px auto 8px;padding:0 14px;color:#2E3A46;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;text-align:left}'+
 '.hw h3{margin:0 0 6px;font-size:16px;color:#1E4A76;font-weight:900}'+
