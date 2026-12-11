@@ -1,76 +1,79 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 견본 전시관 시안 · card/lab/hall · v0.1 · 261211 · 대표 12:06 「업종 아이콘을 쫙 풀고 · 누르면 그 업종 견본이 썸네일로 셋씩 · 아홉 · 더 보기 · 쇼룸이 돼야」 · 시험 주소(검색 안 됨) · 대표 OK 뒤 /card/hall/ 로 -->
+<!-- [우리이야기] 견본 전시관 시안 · card/lab/hall · v0.2 · 261211 · 대표 12:30 「휴대폰 기준 · 썸네일은 호기심이 생기고 글이 눈에 들어오는 크기 · 한 번에 둘 · 넷이 보이게 · 말 사전대로 · 말 지어내지 말 것」 · 한 줄 두 장 · 처음 여섯 장 · 더 보기 여섯 장씩 · 업종 이름은 견본에 이미 쓰는 이름만 · v0.1 대표 12:06 · 시험 주소(검색 안 됨) · 대표 OK 뒤 /card/hall/ 로 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>견본 전시관 · 디지털 명함</title><link rel="icon" href="/uri-favicon-48.png">
 <style>
-:root{--navy:#1E4A76;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--bg:#F6F3EE;--gold:#C9A24F}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root{--navy:#1E4A76;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--bg:#F6F3EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 .pg{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding:0 0 40px}
-.hd{padding:22px 18px 6px}.hd h1{margin:0;font-size:22px;color:var(--navy)}.hd p{margin:4px 0 0;color:var(--sub);font-size:14px}
-.kd{display:flex;gap:8px;padding:12px 18px 4px}
-.kd button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 0;font:700 14px inherit;color:var(--sub);cursor:pointer}
+.hd{padding:22px 16px 4px}.hd h1{margin:0;font-size:24px;color:var(--navy)}.hd p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.kd{display:flex;gap:8px;padding:12px 16px 4px}
+.kd button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 0;font:800 15px inherit;color:var(--sub);cursor:pointer}
 .kd button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.ic{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 18px}
-.ic button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 2px 8px;font:600 12.5px/1.3 inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.ic button i{font-style:normal;font-size:24px;line-height:1}
-.ic button small{color:var(--sub);font-size:11px}
+.ic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px}
+.ic button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 4px 9px;font:700 14px/1.3 inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;word-break:keep-all}
+.ic button i{font-style:normal;font-size:28px;line-height:1}
+.ic button small{color:var(--sub);font-size:12.5px;font-weight:600}
 .ic button.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset;color:var(--navy)}
 .ic button[disabled]{opacity:.35}
-.gh{display:flex;justify-content:space-between;align-items:baseline;padding:10px 18px 0}.gh b{font-size:17px}.gh span{color:var(--sub);font-size:13px}
-.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 18px}
-.gr a{display:block;text-decoration:none;color:var(--ink);border-radius:12px;overflow:hidden;background:#F4F6FA;box-shadow:0 2px 8px rgba(0,0,0,.07);position:relative}
-.gr img{display:block;width:100%;aspect-ratio:400/370;object-fit:cover}
-.gr em{position:absolute;left:5px;top:5px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(30,74,118,.92);color:#fff}
-.gr em.k{background:rgba(255,255,255,.94);color:var(--navy)}
-.gr span{display:block;padding:6px 6px 8px;font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.more{display:block;margin:6px 18px 0;width:calc(100% - 36px);border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:12px;font:800 15px inherit;cursor:pointer}
-.big{display:block;margin:22px 18px 0;padding:15px;text-align:center;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;text-decoration:none}
-.note{margin:14px 18px 0;padding:10px 12px;border-radius:10px;background:#FFF7E6;color:#6B4E12;font-size:13px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;padding:8px 16px 0}.gh b{font-size:18px}.gh span{color:var(--sub);font-size:14px}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
+.gr a{display:block;text-decoration:none;color:var(--ink);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.11);position:relative}
+.gr img{display:block;width:100%;aspect-ratio:400/370;object-fit:cover;background:#F4F6FA}
+.gr em{position:absolute;left:8px;top:8px;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(30,74,118,.92);color:#fff}
+.gr em.k{background:rgba(255,255,255,.95);color:var(--navy)}
+.gr b{display:block;padding:9px 10px 0;font-size:16px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr small{display:block;padding:1px 10px 11px;color:var(--sub);font-size:14px}
+.more{display:block;margin:4px 16px 0;width:calc(100% - 32px);border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:14px;font:800 16px inherit;cursor:pointer}
+.big{display:block;margin:22px 16px 0;padding:16px;text-align:center;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.note{margin:14px 16px 0;padding:10px 12px;border-radius:10px;background:#FFF7E6;color:#6B4E12;font-size:13px}
 </style></head><body><div class="pg">
-<div class="hd"><h1>견본 전시관</h1><p>업종을 누르면 그 업종 명함이 모여 보여요 · 눌러서 실제 명함을 열어 보세요</p></div>
+<div class="hd"><h1>견본 전시관</h1><p>눌러서 실제 명함을 열어 보세요</p></div>
 <div class="kd" id="kd"><button class="on" data-k="">전체</button><button data-k="패키지 명함">패키지 명함</button><button data-k="국민명함">국민명함</button></div>
 <div class="ic" id="ic"></div>
 <div class="gh"><b id="gt">전체</b><span id="gn"></span></div>
 <div class="gr" id="gr"></div>
 <button class="more" id="more" hidden>더 보기</button>
 <a class="big" href="/card/my/">내 명함 만들기 ›</a>
-<div class="note">시안 · 대표님 확인용 시험 주소입니다(검색에 안 나옴). OK 주시면 지금 견본 전시관에 그대로 옮깁니다.</div>
+<div class="note">시안 · 대표님 확인용 시험 주소(검색에 안 나옴) · OK 주시면 지금 견본 전시관에 옮깁니다</div>
 </div>
 <script>
+/* [업종 묶음, 상품, 이름, 주소, 그림, 업종] · 업종 이름은 견본에 이미 쓰는 이름 그대로 */
 var S=[
- ['음식점 · 카페','패키지 명함','복요리 맛집 다복','/card/C-1003/','/card/C-1003/m1.jpg'],
- ['음식점 · 카페','패키지 명함','카페 온기','/card/sample-v3/cafe/','/card/sample-v3/cafe/thumb.jpg?v=2'],
- ['음식점 · 카페','국민명함','카페 온기','/card/sample/k/cafe/','/card/sample/k/cafe/thumb.jpg'],
- ['음식점 · 카페','국민명함','한상솥밥','/card/sample/k/restaurant/','/card/sample/k/restaurant/thumb.jpg'],
- ['자동차 영업','패키지 명함','미래모터스 김민준','/card/sample-v3/car/','/card/sample-v3/car/thumb.jpg?v=2'],
- ['자동차 영업','국민명함','미래모터스 김민준','/card/sample/k/car/','/card/sample/k/car/thumb.jpg'],
- ['병원 · 한의원','패키지 명함','한강바른치과','/card/sample-v3/dental/','/card/sample-v3/dental/thumb.jpg'],
- ['병원 · 한의원','패키지 명함','한의원','/card/sample-v3/hanbang/','/card/sample-v3/hanbang/thumb.jpg'],
- ['보험 · 부동산','국민명함','든든라이프 보험설계','/card/sample/k/insurance/','/card/sample/k/insurance/thumb.jpg'],
- ['보험 · 부동산','국민명함','햇살 공인중개사사무소','/card/sample/k/realty/','/card/sample/k/realty/thumb.jpg'],
- ['가게 · 공방','패키지 명함','꽃집','/card/sample-v3/florist/','/card/sample-v3/florist/thumb.jpg'],
- ['가게 · 공방','패키지 명함','도자기 공방','/card/sample-v3/pottery/','/card/sample-v3/pottery/thumb.jpg'],
- ['가게 · 공방','국민명함','봄결 헤어','/card/sample/k/salon/','/card/sample/k/salon/thumb.jpg'],
- ['숙박 · 사진관','패키지 명함','펜션','/card/sample-v3/pension/','/card/sample-v3/pension/thumb.jpg'],
- ['숙박 · 사진관','패키지 명함','사진관','/card/sample-v3/photo/','/card/sample-v3/photo/thumb.jpg'],
- ['운동 · 학원','패키지 명함','헬스장','/card/sample-v3/fitness/','/card/sample-v3/fitness/thumb.jpg'],
- ['운동 · 학원','국민명함','바른수학학원','/card/sample/k/academy/','/card/sample/k/academy/thumb.jpg'],
- ['농장','국민명함','산들과수원','/card/sample/k/farm/','/card/sample/k/farm/thumb.jpg'],
- ['단체 · 의원','패키지 명함','종친회','/card/sample-v3/leader/','/card/sample-v3/leader/thumb.jpg'],
- ['단체 · 의원','패키지 명함','지역 의원','/card/sample-v3/politician/','/card/sample-v3/politician/thumb.jpg'],
- ['사랑흐름','패키지 명함','사랑흐름 황규찬','/card/C-1001/','/card/C-1001/logo-t.png']
+ ['음식점 · 카페','패키지 명함','복요리 맛집 다복','/card/C-1003/','/card/C-1003/m1.jpg','음식점'],
+ ['음식점 · 카페','패키지 명함','카페 온기','/card/sample-v3/cafe/','/card/sample-v3/cafe/thumb.jpg?v=2','카페'],
+ ['음식점 · 카페','국민명함','카페 온기','/card/sample/k/cafe/','/card/sample/k/cafe/thumb.jpg','카페'],
+ ['음식점 · 카페','국민명함','한상솥밥','/card/sample/k/restaurant/','/card/sample/k/restaurant/thumb.jpg','음식점'],
+ ['자동차 영업','패키지 명함','미래모터스 김민준','/card/sample-v3/car/','/card/sample-v3/car/thumb.jpg?v=2','자동차 영업'],
+ ['자동차 영업','국민명함','미래모터스 김민준','/card/sample/k/car/','/card/sample/k/car/thumb.jpg','자동차 영업'],
+ ['치과 · 한의원','패키지 명함','한강바른치과','/card/sample-v3/dental/','/card/sample-v3/dental/thumb.jpg','치과'],
+ ['치과 · 한의원','패키지 명함','한강 솔한의원','/card/sample-v3/hanbang/','/card/sample-v3/hanbang/thumb.jpg','한의원'],
+ ['보험 · 부동산','국민명함','든든라이프 최은정','/card/sample/k/insurance/','/card/sample/k/insurance/thumb.jpg','보험 설계사'],
+ ['보험 · 부동산','국민명함','햇살 공인중개사사무소','/card/sample/k/realty/','/card/sample/k/realty/thumb.jpg','부동산 중개'],
+ ['꽃집 · 공방 · 미용실','패키지 명함','꽃담 플라워','/card/sample-v3/florist/','/card/sample-v3/florist/thumb.jpg','꽃집'],
+ ['꽃집 · 공방 · 미용실','패키지 명함','흙결 공방','/card/sample-v3/pottery/','/card/sample-v3/pottery/thumb.jpg','도자기 공방'],
+ ['꽃집 · 공방 · 미용실','국민명함','봄결 헤어','/card/sample/k/salon/','/card/sample/k/salon/thumb.jpg','미용실'],
+ ['펜션 · 사진관','패키지 명함','산마루 펜션','/card/sample-v3/pension/','/card/sample-v3/pension/thumb.jpg','펜션'],
+ ['펜션 · 사진관','패키지 명함','빛담 사진관','/card/sample-v3/photo/','/card/sample-v3/photo/thumb.jpg','사진관'],
+ ['헬스장 · 학원','패키지 명함','힘찬 피트니스','/card/sample-v3/fitness/','/card/sample-v3/fitness/thumb.jpg','헬스장'],
+ ['헬스장 · 학원','국민명함','바른수학학원 정우진','/card/sample/k/academy/','/card/sample/k/academy/thumb.jpg','학원 강사'],
+ ['농장','국민명함','산들과수원','/card/sample/k/farm/','/card/sample/k/farm/thumb.jpg','농장'],
+ ['종친회 · 의원','패키지 명함','한강 김씨 종친회','/card/sample-v3/leader/','/card/sample-v3/leader/thumb.jpg','종친회'],
+ ['종친회 · 의원','패키지 명함','한강시의회 의원','/card/sample-v3/politician/','/card/sample-v3/politician/thumb.jpg','지역 의원'],
+ ['','패키지 명함','사랑흐름 황규찬','/card/C-1001/','/card/C-1001/logo-t.png','사랑흐름']
 ];
-var I={'음식점 · 카페':'🍽','자동차 영업':'🚗','병원 · 한의원':'🩺','보험 · 부동산':'🏠','가게 · 공방':'💐','숙박 · 사진관':'📷','운동 · 학원':'🏋','농장':'🌾','단체 · 의원':'🏛','사랑흐름':'💗'};
-var cat='',kind='',shown=9,STEP=9;
+var I=[['음식점 · 카페','🍽'],['자동차 영업','🚗'],['치과 · 한의원','🩺'],['보험 · 부동산','🏠'],['꽃집 · 공방 · 미용실','💐'],['펜션 · 사진관','📷'],['헬스장 · 학원','🏋'],['농장','🌾'],['종친회 · 의원','🏛']];
+var cat='',kind='',STEP=6,shown=STEP;
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function list(){return S.filter(function(x){return (!cat||x[0]===cat)&&(!kind||x[1]===kind);});}
-function icons(){var h='<button data-c="" class="'+(cat?'':'on')+'"><i>⊞</i>전체<small>'+S.filter(function(x){return !kind||x[1]===kind;}).length+'</small></button>';
- Object.keys(I).forEach(function(c){var n=S.filter(function(x){return x[0]===c&&(!kind||x[1]===kind);}).length;
-  h+='<button data-c="'+esc(c)+'" class="'+(cat===c?'on':'')+'"'+(n?'':' disabled')+'><i>'+I[c]+'</i>'+esc(c)+'<small>'+n+'</small></button>';});
+function okK(x){return !kind||x[1]===kind;}
+function list(){return S.filter(function(x){return (!cat||x[0]===cat)&&okK(x);});}
+function icons(){var h='<button data-c="" class="'+(cat?'':'on')+'"><i>⊞</i>전체<small>'+S.filter(okK).length+'</small></button>';
+ I.forEach(function(c){var n=S.filter(function(x){return x[0]===c[0]&&okK(x);}).length;
+  h+='<button data-c="'+esc(c[0])+'" class="'+(cat===c[0]?'on':'')+'"'+(n?'':' disabled')+'><i>'+c[1]+'</i>'+esc(c[0])+'<small>'+n+'</small></button>';});
  $('ic').innerHTML=h;}
 function grid(){var L=list();$('gt').textContent=(cat||'전체')+(kind?' · '+kind:'');$('gn').textContent=L.length+'장';
- $('gr').innerHTML=L.slice(0,shown).map(function(x){return '<a href="'+x[3]+'" data-peek data-t="'+esc(x[2])+'"><img src="'+x[4]+'" alt="" loading="lazy"><em class="'+(x[1]==='국민명함'?'k':'')+'">'+esc(x[1])+'</em><span>'+esc(x[2])+'</span></a>';}).join('');
+ $('gr').innerHTML=L.slice(0,shown).map(function(x){return '<a href="'+x[3]+'" data-peek><img src="'+x[4]+'" alt="" loading="lazy"><em class="'+(x[1]==='국민명함'?'k':'')+'">'+esc(x[1])+'</em><b>'+esc(x[2])+'</b><small>'+esc(x[5])+'</small></a>';}).join('');
  $('more').hidden=L.length<=shown;$('more').textContent='더 보기 ('+(L.length-shown)+')';}
 function draw(){icons();grid();}
 $('ic').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;cat=b.getAttribute('data-c');shown=STEP;draw();});
