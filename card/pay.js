@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v3 · 261212 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -94,7 +94,7 @@
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>을 따라요</p>'
         + '<div class="pw"><button type="button" class="go" data-m="CARD">카드 결제</button><button type="button" class="go go2" data-m="TRANSFER">계좌이체</button></div>'
-        + '<p class="s">계좌이체는 결제 창에서 내 은행 계좌로 바로 결제돼요 · 법인 계좌는 안 돼요 · 단체 · 세금계산서는 <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a></p></div>';
+        + '<p class="s">계좌이체는 결제 창에서 내 은행 계좌로 바로 결제돼요 · <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">기타 문의 ›</a></p></div>';
       var ag = el.querySelector('.ag'), bts = el.querySelectorAll('.go');
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
       [].forEach.call(bts, function(bt){ bt.onclick = function(){
