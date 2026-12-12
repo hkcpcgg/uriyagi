@@ -19,6 +19,7 @@ Allow: /?c=C-0256$
 Allow: /?c=C-0246$
 Allow: /?c=C-0297$
 Disallow: /lf/
+Allow: /lf/kakao.js
 Disallow: /print.html
 
 Sitemap: https://uriyagi.kr/sitemap.xml
