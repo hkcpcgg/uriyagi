@@ -13,7 +13,7 @@
 <script src="/card/pkg.js?v=1"></script>
 <script>
 (function(){
-  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', no=(new URLSearchParams(location.search).get('c')||'').toUpperCase(), el=document.getElementById('hm');
+  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', no=(window.HOME_NO||new URLSearchParams(location.search).get('c')||'').toUpperCase(), el=document.getElementById('hm');
   function miss(t,s){ el.innerHTML='<div class="ms"><b>'+t+'</b><br>'+(s||'')+'<br><br><a href="/home/">모바일 홈페이지 알아보기 ›</a></div>'; }
   if(!/^C-\d{4}$/.test(no)||!GAS){ miss('모바일 홈페이지를 찾지 못했어요'); return; }
   var n='hm'+Date.now(), s=document.createElement('script'); window[n]=function(c){ delete window[n];

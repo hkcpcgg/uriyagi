@@ -22,3 +22,4 @@ Disallow: /lf/
 Disallow: /print.html
 
 Sitemap: https://uriyagi.kr/sitemap.xml
+Sitemap: https://uriyagi.kr/sitemap-home.xml

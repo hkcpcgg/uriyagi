@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v4 · 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -65,6 +65,32 @@ def mine(no):
     if not os.path.exists(p): return None   # 없음
     return open(p, encoding='utf-8').read().startswith('<!DOCTYPE html>\n' + MARK)
 
+# ★v5 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ — 등급 「홈」 · 꾸밈에서 「모바일 홈페이지 열기」를 켠 명함만 · 검색이 읽게(상호 · 주소 · 전화 · 여는 시간 · 대표 상품을 글자로 · LocalBusiness 표시 · 검색 허용) · 손으로 지은 홈(C-1001 · C-1003 처럼 표시 줄이 없는 폴더)은 건드리지 않음
+HMARK = '<!-- home-pages 자동 · build_cards.py -->'
+HTPL = open(os.path.join(ROOT, 'home', 'v', 'index.html'), encoding='utf-8').read()
+HOMES = []
+def hmine(no):
+    p = os.path.join(ROOT, 'home', no, 'index.html')
+    if not os.path.exists(p): return None
+    return open(p, encoding='utf-8').read().startswith('<!DOCTYPE html>\n' + HMARK)
+def hpage(c):
+    p = c.get('pg') or {}; co = c.get('co') or c.get('name') or '모바일 홈페이지'; tag = p.get('tag') or c.get('intro') or ''
+    url = 'https://uriyagi.kr/home/' + c['no'] + '/'; img = c.get('cover') or (p.get('pics') or [''])[0] or 'https://uriyagi.kr/uri-og.png'
+    desc = ' · '.join([x for x in [tag, c.get('addr'), c.get('tel')] if x])[:150] or co
+    ld = {'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': co, 'url': url, 'image': img}
+    if c.get('tel'): ld['telephone'] = c['tel']
+    if c.get('addr'): ld['address'] = c['addr']
+    if tag: ld['description'] = tag
+    if p.get('hours'): ld['openingHours'] = p['hours']
+    txt = '<h1>' + esc(co) + '</h1>' + ('<p>' + esc(tag) + '</p>' if tag else '') + ('<p>주소 ' + esc(c.get('addr')) + '</p>' if c.get('addr') else '') + ('<p>전화 ' + esc(c.get('tel')) + '</p>' if c.get('tel') else '') + ('<p>여는 시간 ' + esc(p.get('hours')) + '</p>' if p.get('hours') else '') + ''.join('<p>' + esc(x.get('t')) + (' · ' + esc(x.get('d')) if x.get('d') else '') + '</p>' for x in (p.get('items') or []))
+    h = HTPL.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + HMARK, 1)
+    h = re.sub(r'<title>[^<]*</title>', '<title>' + esc(co + (' · ' + tag if tag else '')) + '</title>', h, 1)
+    h = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + url + '">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, 1)
+    h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(co) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + url + '">', h, 1)
+    h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="' + esc(img) + '">', h, 1)
+    h = h.replace('<div id="hm"><div class="ms">불러오는 중이에요</div></div>', '<div id="hm"><div class="ms">' + txt + '</div></div>', 1)
+    h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', '<script>window.HOME_NO="' + c['no'] + '";</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', 1)
+    return h
 start = int(os.environ.get('CARD_FROM', '1004')); miss = 0; n = start; open_nos = set(); made = 0; gone = 0
 while miss < 30 and n < 1000000:
     no = 'C-%d' % n; n += 1
@@ -83,6 +109,10 @@ while miss < 30 and n < 1000000:
         if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
             if draw(og, c): open(kf, 'w').write(key)
         img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/og-image.png'
+    pgx = c.get('pg') or {}
+    if c.get('grade') == '홈' and pgx.get('home') and hmine(no) is not False:
+        hd = os.path.join(ROOT, 'home', no); os.makedirs(hd, exist_ok=True); hh = hpage(c); hp = os.path.join(hd, 'index.html'); HOMES.append(no)
+        if not os.path.exists(hp) or open(hp, encoding='utf-8').read() != hh: open(hp, 'w', encoding='utf-8').write(hh); made += 1
     h = page(c, img); p = os.path.join(d, 'index.html')
     if not os.path.exists(p) or open(p, encoding='utf-8').read() != h:
         open(p, 'w', encoding='utf-8').write(h); made += 1
@@ -96,6 +126,15 @@ for no in os.listdir(os.path.join(ROOT, 'card')):
         og = os.path.join(d, 'og.png')
         if os.path.exists(og) and os.path.exists(os.path.join(d, 'og.key')):
             shutil.copyfile(os.path.join(ROOT, 'og-image.png'), og); os.remove(os.path.join(d, 'og.key'))
+# 꺼진 모바일 홈은 빈 판으로(검색에서 내려가게 · noindex)
+for no in os.listdir(os.path.join(ROOT, 'home')):
+    if re.match(r'^C-\d+$', no) and no not in HOMES and hmine(no):
+        hp = os.path.join(ROOT, 'home', no, 'index.html'); blank = '<!DOCTYPE html>\n' + HMARK + '<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/home/"></head><body></body></html>\n'
+        if open(hp, encoding='utf-8').read() != blank: open(hp, 'w', encoding='utf-8').write(blank); gone += 1
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>https://uriyagi.kr/home/' + no + '/</loc><priority>0.7</priority></url>\n' for no in sorted(HOMES)) + '</urlset>\n'
+smp = os.path.join(ROOT, 'sitemap-home.xml')
+if not os.path.exists(smp) or open(smp, encoding='utf-8').read() != sm: open(smp, 'w', encoding='utf-8').write(sm)
+print('모바일 홈 페이지', len(HOMES))
 print('열린 명함', len(open_nos), '· 새로 쓴 페이지', made, '· 빈 판으로 덮은 페이지', gone)
 # ★v4 견본 두 장(card/sample/ 유료 · card/sample/free/ 무료) — 404.html 이 바뀌면 같이 새로 · 서버에 묻지 않고 window.CARD_DATA 로 그림(404 v18 · 대표 261130 23:47)
 SAMPLES = {
