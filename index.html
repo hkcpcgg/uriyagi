@@ -509,7 +509,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E4A76">
-<link rel="apple-touch-icon" href="/uri-apple-180.png?v=261118"><link rel="icon" type="image/png" sizes="48x48" href="/uri-favicon-48.png?v=261118">
+<script src="/v3.js?v=1"></script><link rel="apple-touch-icon" href="/uri-apple-180.png?v=261118"><link rel="icon" type="image/png" sizes="48x48" href="/uri-favicon-48.png?v=261118">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="우리 이야기">
 <title>우리 이야기</title>
@@ -2732,17 +2732,20 @@ function invGo(){ if(!INV){ return; } var g=INV.g; try{ sessionStorage.removeIte
 var URIIN='lf_uri_in';
 function uriIn(){ if(sget(URIIN)==='1'){ return ''; } return '<div class="uin" id="uIn"><button type="button" class="x" id="uInX" aria-label="닫기">✕</button><b>우리의 오늘이 모여, 소중한 추억이 됩니다.</b><p>우리만 아는 이야기도, 함께 나눌 이야기도.<br>간직하고 싶은 이야기는 우리끼리, 나누고 싶은 이야기는 모두와 함께.<br>가족과 친구, 모임과 동네, 그리고 나만의 방에서 사진과 이야기를 남겨 보세요.</p><button type="button" class="uigo" id="uInGo"><span>📖 우리 이야기방을 소개합니다</span><b>사용법 보기 ›</b></button></div>'; }   /* ★v216 사용법 문 ① — 카드를 닫으면 같이 사라짐 */
 function uriInWire(){ var gg=$('uInGo'); if(gg){ gg.onclick=guideGo; } var x=$('uInX'); if(x){ x.onclick=function(){ sset(URIIN,'1'); var b=$('uIn'); if(b){ b.remove(); } }; } }
+/* ★v237 261212 밤 · 설계도 v3(총괄-1212-48 ⑤) 설계도 v3 판에서(v3.js · ?v3=0 이면 옛 모양) · 마당(② 전체 보기) 맨 위 「내 이야기방 ›」 · 이 휴대폰에서 들어가 본 방이 있을 때만 · 마당은 로그인했어도 내 방으로 넘기지 않음(그대로) */
+function v3Mine(){ if(!window.URI_V3){ return ''; } var L=myRoomsL(); if(!L.length){ return ''; } return '<button type="button" id="v3My" style="display:block;width:calc(100% - 24px);margin:4px 12px 10px;padding:13px 16px;border-radius:14px;background:#E7F2EA;border:1px solid #CFE5D6;color:#1F6B3A;font-family:inherit;font-weight:800;font-size:16px;line-height:1.3;text-align:left;cursor:pointer">내 이야기방 ›<small style="display:block;font-weight:600;font-size:13px;color:#3E6B4C;margin-top:2px">'+esc(L[0].n)+(L.length>1?' 외 '+(L.length-1)+'곳':'')+'</small></button>'; }
+function v3MineWire(){ var b=$('v3My'); if(!b){ return; } b.onclick=function(){ if(K){ location.href=location.pathname+'?me=1'; return; } var L=myRoomsL(); if(L[0]){ roomGo(L[0]); } }; }
 function plazaDraw(){
   var el=$('main'); if(!el){ return; }
   var mkIn=PZL.mk&&PZL.cells.length>=PZ_MAKE_AFTER*9, h='';
   PZL.sl.forEach(function(s){ if(s.make&&mkIn){ h+=pzMake(s.r); } });
   h+=PZL.cells.map(pzCell).join('');
-  el.innerHTML='<section class="pz" style="padding-top:8px">'+uriIn()+'<div id="invT"></div>'+pzRooms()+(PZL.cells.length?'<div class="mgrid" id="pzg">'+h+'</div>':'')+
+  el.innerHTML='<section class="pz" style="padding-top:8px">'+v3Mine()+uriIn()+'<div id="invT"></div>'+pzRooms()+(PZL.cells.length?'<div class="mgrid" id="pzg">'+h+'</div>':'')+
     '<div id="invB"></div>'+(PLZ.more?'<div class="shmore" id="pzMore">'+(PLZ.busy?'더 불러오는 중입니다':'아래로 내리면 더 보입니다')+'</div>':(PZL.over.length||PLZ.srv)?'<button type="button" class="btn line" id="pzOpen" style="margin-top:14px">'+ic('photo','sm')+' 사진 더 보기</button>':(mkIn?'':pzMake(0).replace('class="mkc"','class="mkc solo"'))+'<div class="pzend">여기까지입니다</div>')+
     (pwaIn()?'':'<button type="button" class="btn line pwab" id="pzPwa" style="margin-top:18px">📲 홈 화면에 추가</button>')+'<a class="lfog" href="https://www.loveflow.ai.kr/" id="pzLf"><img src="/lf-og-261118.jpg" alt="MBTI와 사랑흐름 LFRI로 두 사람 사이를 이어갑니다 — 사랑흐름" loading="lazy" decoding="async" width="1200" height="630"><span class="lfb">사랑흐름 바로 가기 ›</span></a>'+'<div class="lo lo3"><div class="brand">🍇 사랑흐름 · 우리 이야기</div></div></section>';   /* ★v182 마당 끝 한 줄 */
   if($('pzPwa')){ $('pzPwa').onclick=pwaGo; }
   if($('pzOpen')){ $('pzOpen').onclick=pzOpen; }   /* ★v196 */
-  pzRows($('pzg')); uriInWire(); invPaint();
+  pzRows($('pzg')); uriInWire(); v3MineWire(); invPaint();
   pzWire(el); mvWire(el); wayDraw(); posWire(el); if($('pBk')){ $('pBk').onclick=exitAsk; } btabDraw();   /* ★v68 · ★v140 ← = 나가기 물음 · 하단 탭 */
   each(el,'.mkGo',function(b){ b.onclick=opnStart; }); if($('stMk')){ $('stMk').onclick=opnStart; }
   var myL=myRoomsL(); each(el,'[data-mk]',function(b){ b.onclick=function(){ roomGo(myL[+b.getAttribute('data-mk')]); }; });   /* ★v140 위 「나」 → 하단 내 방 */   /* ★v66 */

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- [우리이야기] 내 모바일 홈 · /home/my/ · v0.1 · 261212 밤 · 설계도 v3(총괄-1212-48 ④ · 화면 H 꼴) · ③ 내 것 · 자료는 명함과 한 벌(recCardMine 의 grade 「홈」) · 보기 · 수정 · 보내기 · 맨 위 「‹ 모바일 홈 전체 보기」 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>내 모바일 홈 · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<style>
+:root{--navy:#1E4A76;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--bg:#F6F3EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.pg{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding:0 0 40px}
+.bk{display:inline-block;margin:16px 16px 0;color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
+h1{margin:8px 16px 2px;font-size:23px;color:var(--navy)}.who{margin:0 16px 10px;color:var(--sub);font-size:15px}
+.hm{margin:12px 16px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hm .t{padding:14px 14px 4px}.hm .t b{display:block;font-size:18px}.hm .t small{color:var(--sub);font-size:13.5px}
+.hm .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 14px 14px}
+.hm .g a,.hm .g button{display:block;text-align:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 4px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
+.hm .g .o{background:var(--navy);border-color:var(--navy);color:#fff}
+.big{display:block;margin:18px 16px 0;padding:16px;text-align:center;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;text-decoration:none}
+.ln{display:block;margin:10px 16px 0;padding:14px;text-align:center;border-radius:14px;border:1.5px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none}
+.emp{margin:16px;padding:16px;border-radius:14px;background:#F4F6FA;color:var(--sub);font-size:15px}
+[hidden]{display:none!important}
+#tt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(46,58,70,.94);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;z-index:9}
+</style></head><body><div class="pg">
+<a class="bk" href="/home/hall/">‹ 모바일 홈 전체 보기</a>
+<h1>내 모바일 홈</h1><p class="who" id="who">불러오는 중</p>
+<div id="list"></div>
+<div id="tt" hidden></div>
+</div>
+<script>
+(function(){
+function $(i){ return document.getElementById(i); }
+function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function tt(m){ var t=$('tt'); t.textContent=m; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; },2200); }
+var G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', CK=''; try{ CK=localStorage.getItem('uri_card_ck')||''; }catch(e){}
+var MK='<a class="big" href="/home/new/">모바일 홈페이지 만들기</a>';
+if(!CK||!G){ $('who').textContent='카카오로 들어오시면 내 모바일 홈이 보여요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'+'<a class="ln" href="/home/new/">모바일 홈페이지 만들기</a>'; return; }
+fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
+ if(!r||r.status!=='ok'){ $('who').textContent='다시 들어와 주세요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'; return; }
+ var hs=(r.cards||[]).filter(function(c){ return c.state!=='지움'&&c.grade==='홈'; });
+ $('who').textContent=(r.name?r.name+'님 · ':'')+'모바일 홈 '+hs.length+'곳';
+ if(!hs.length){ $('list').innerHTML='<p class="emp">아직 만든 모바일 홈이 없어요.</p>'+MK; return; }
+ $('list').innerHTML=hs.map(function(c,i){ var u='https://uriyagi.kr/home/'+encodeURIComponent(c.no)+'/';
+  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state))+'</small></div><div class="g"><a class="o" href="/home/'+encodeURIComponent(c.no)+'/">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a><button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button></div></div>'; }).join('')+MK;
+ [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ var u=b.getAttribute('data-u'), d={title:b.getAttribute('data-n')+' · 모바일 홈페이지',url:u}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(u).then(function(){ tt('주소를 복사했어요'); }); }catch(e){ tt(u); } }; });
+}).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; });
+})();
+</script>
+<script src="/card/bar.js?v=4" defer></script>
+</body></html>
