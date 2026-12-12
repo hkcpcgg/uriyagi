@@ -57,7 +57,7 @@ def page(c, img):
     h = re.sub(r'<meta property="og:description"[^>]*>', '<meta property="og:description" content="' + esc(sub) + '">', h, 1)
     h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="' + esc(img) + '">\n<meta property="og:url" content="' + url + '">\n<meta property="og:type" content="profile">', h, 1)
     seed = {'no': c['no'], 'name': nm, 'sub': sub if sub != '디지털 명함' else '', 'img': c.get('front') or c.get('cover') or ''}   # v3 빨리 열기 · 이름 · 사진만(연락처 없음 · og 와 같은 것)
-    h = h.replace('<script src="/lf/config.js', '<script>window.CARD_SEED=' + json.dumps(seed, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="/lf/config.js', 1)
+    h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js', '<script>window.CARD_SEED=' + json.dumps(seed, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js', 1)
     return h
 
 def mine(no):
@@ -109,6 +109,6 @@ for path, cd in SAMPLES.items():
     h = re.sub(r'<title>[^<]*</title>', '<title>' + esc(nm) + ' · ' + sub + '</title>', h, 1)
     h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(nm) + ' · ' + sub + '">', h, 1)
     h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="https://uriyagi.kr' + (cd.get('face') or cd.get('front')) + '">', h, 1)
-    h = h.replace('<script src="/lf/config.js', '<script>window.CARD_DATA=' + json.dumps(cd, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="/lf/config.js', 1)
+    h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js', '<script>window.CARD_DATA=' + json.dumps(cd, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js', 1)
     p = os.path.join(d, 'index.html')
     if not os.path.exists(p) or open(p, encoding='utf-8').read() != h: open(p, 'w', encoding='utf-8').write(h); print('견본', path)

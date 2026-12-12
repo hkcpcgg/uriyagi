@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- [261128 위 띠 card/bar.js]  [우리이야기] 주문 제작 명함 신청 · card/order · v10 · 261203 · 463 · 466번 결제 안 됨 고침: 결제 서버 값이 0인 「함께 만들기」는 감춤 · 이미 골랐으면 풀어 bcard 로만 주문 · v9 · 261201 · 5단계 단추 「결제하기」 · 확정하면 그 자리에서 결제 상자(사랑흐름 디지털 명함 49,000원) · 결제가 끝나야 「명함이 나왔습니다」(서버 ①Code v151 결제 기다림) · 토스에서 돌아오면 그 주문 화면으로(uri_order_last) · 대표 0:31 「진행」 · (v8) 261201 · 명함이 나온 끝 화면에 「내가 하는 일에 맞게 더하기 ›」(사랑흐름 /use/pack/?c=명함번호&from=card · 대표 OK 0:02) · 261130 · 옛 제목 띠 뺌 · 번호 앞 표시를 휴대폰 칸 바로 위로 · 4단계 「지도 보기 단추 넣기」 칸 뺌(지도는 늘 있는 단추) · 선물 1단계 「다른 명함 고르기」 뺌 · 대표 23:47 · 1단계는 카카오 로그인만(입구에서 이미 유료를 골랐으므로 고르기 칸 뺌 · 무료 · 선물 · 단체는 위 띠 ☰) · 로그인하면 저절로 2단계 · 이미 로그인한 휴대폰은 2단계부터(대표 23:40 「눌러도 안 넘어감」) · (v7) 261130 · 3단계 칸에 한자 이름 · 팩스 · 번호 앞 표시(한 벌로 고름) · English · 中文(선택 · 손님이 씀) · 서버 ①Code v150 · 대표 22:40 · 24회차 · (v6) 261130 · 선물 흐름이 휴대폰에 남아 다음에 주문 제작을 열어도 「선물 명함 만들기」로 뜨던 것 고침 · (v5) 261127 · 꾸미기에 배경 사진(매장 · 가게) 칸 · 자르기 틀 가로 넓게 · 서버 v145 로 보냄 · 명함 틀 v2 · (v4-1) 261127 · 확정이 서버에서 막히면 그 까닭을 단추 아래 빨간 글로 남김(잠깐 뜨는 알림만으로는 안 보임 · 대표 17:17) · (v4) 261127 · 선물 명함(?gift=1): 첫 단계에 받으실 분 이름 · 전할 말 · 동의 문구 「받으실 분의 허락」 · 서버 주문 줄 「메모」에 선물 기록(①Code v143) · 입구 card/ 로 돌아감 · (v3) 261127 · 대표 16:33 OK(22회차 · 시안 v1-1): 일곱 단계를 다섯 단계로(시작 · 사진 · 글자 · 꾸미기 · 확정) · 만드는 내내 완성 명함(card/look 틀)이 아래에 따라 나옴 · 사진 단추(바꾸기 · 돌리기 · 자르기 · 빼기)는 사진 아래 늘 보임 · 짙은 판 · 밝은 판 · 확정 창에 종이 사진 대신 완성 명함 · 확정하면 그 자리에서 명함 번호 · 주소 · QR(①Code v142) · 끝 화면에 「내 명함 보는 곳」 셋 · 단추 글자에 화살표 없음 · (v2) 261127 · 대표 14:57: 글자 확인을 막지 않음 — 읽은 글자가 바로 고칠 수 있는 칸에 들어가고 그 화면에서 고침(「이대로 넣기」 · 「수정하기」 걷음) · 사진 두 장을 앞 · 뒤 가리지 않고 함께 읽어 한 번에 가름(①Code v141 · 주소는 어느 면이든) · 앞 · 뒤 표시 걷음 · 위 단계 표시를 눌러 지난 단계로 왔다 갔다 · (v1) 261127 · 시안 v4 대표 OK(14:23 「버전 4번 가 보자」) · 한 화면 한 단계(7단계) · 위 단계 표시(하는 일을 다 적음) · 아래 이전 · 다음 · 카카오 로그인 중 · 글자 읽는 중 표시 · 사진 앞뒤 작은 칸 + 📷 누르면 바꾸기 · 돌리기 · 자르고 위치 맞추기 · 앞뒤 글자를 함께 읽어 한 표(앞 · 뒤 표시) · 이대로 넣기 → 수정하기 · 링크 종류 알아보기(아이콘 · 이름) · 지도 보기 저절로 · 오시는 길 · 동의(명함 글씨 · 개인정보는 명함 만드는 데에만) · 최종 확인 · 확정(발급되면 끝) · 신청 끝(접수 → 검수 → 제작 → 발급) · 서버 ①Code v140 recCardOrder · 결제는 card/pay.js(값이 0이면 상자 없음) · 카카오 돌아오는 길 state=card_o(첫 화면 index.html 이 넘김) -->
-<html lang="ko"><head><meta charset="utf-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
+<html lang="ko"><head><meta charset="utf-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>국민명함 만들기 · 사랑흐름</title>
 <meta name="robots" content="noindex">
@@ -91,7 +91,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(30,30,30,.9);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:88vw;text-align:center}
 #lfFoot .lfft-links a.pv{display:inline;margin:0 5px;width:auto;border:0;border-radius:0;padding:0;background:none}   /* 사랑흐름 공통 바닥 「개인정보처리방침」(a.pv)이 이 화면의 .pv 꼴을 받지 않게 · 261201 */
 </style>
-<script src="/lf/config.js?v=5"></script></head><body>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script></head><body>
 <div class="ap">
  <div class="bar" id="bar"></div>
  <div class="sn" id="sn"></div>
@@ -102,7 +102,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <div class="foot" id="foot"><div><button type="button" class="pr" id="bPr">이전</button><button type="button" class="nx" id="bNx">다음</button></div></div>
 <input type="file" accept="image/*" id="fileIn" hidden>
 <div id="toast"></div>
-<script src="/card/pay.js?v=2"></script>
+<script src="/card/pay.js?v=3"></script>
 <script src="/card/qrcode.js"></script>
 <script src="/card/look/look.js?v=11"></script>
 <script>
@@ -179,7 +179,7 @@ function paint(){
  if(i===0&&S.gift){ h='<h2>1. 선물 명함 · 누구에게 선물할까요</h2><p class="ex">받으실 분 이름과 전할 말을 적고 카카오로 시작하세요. 다음 단계에서 받으실 분의 종이 명함 사진을 올리시면 됩니다.</p><div class="f"><label>받으실 분 이름</label><input id="gto" maxlength="20" placeholder="예: 김민수" value="'+esc(S.gto)+'"></div><div class="f"><label>전할 말 (선택)</label><textarea id="gmsg" rows="2" maxlength="100" placeholder="예: 새 출발을 축하합니다">'+esc(S.gmsg)+'</textarea></div><h3>카카오로 시작하기</h3>'+
    (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 시작하기</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오로 시작하기</button>'); }
  else if(i===0){ h='<h2>1. 카카오로 시작하기</h2><p class="ex">카카오로 시작하면 만든 명함이 내 것으로 남아요.</p>'+
-   (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 시작하기</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오로 시작하기</button><a class="lnk" href="'+CHAN+'" target="_blank" rel="noopener">로그인 없이 카카오 채널로 상담하기</a>'); }
+   (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 시작하기</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오로 시작하기</button><a class="lnk" href="'+CHAN+'" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a>'); }
  if(i===1){ h='<h2>2. 명함 사진 올리기</h2><p class="ex">지금 쓰시는 종이 명함을 찍어 올려 주세요. 양면이면 한 장 더 올리시면 두 장을 함께 읽습니다. 사진 아래 단추로 바꾸기 · 돌리기 · 자르기(크기 · 위치)를 바로 하실 수 있습니다.</p><div class="pics">'+picBox('front','명함 사진','[필수]')+picBox('back','한 장 더','[다른 면이 있으면]')+'</div><p class="ex" style="margin-top:10px;font-size:13px;color:var(--sub)">네 모서리가 다 보이고 글자가 또렷하면 잘 읽힙니다.</p>'; }
  if(i===2){ h='<h2>3. 글자 확인 · 수정</h2>'+(S.reading?'<div class="wait"><span class="spin"></span>명함 글자를 읽는 중입니다… 10초쯤 걸립니다</div>':
    !S.read?'<div class="wait"><span class="spin"></span>글자를 읽을 준비를 하고 있습니다…</div>':
@@ -201,12 +201,12 @@ function paint(){
    h='<h2>5. 동의하고 결제</h2><p class="ex">아래 명함이 이대로 나옵니다. 동의하고 「구매하기」를 누르면 결제 상자가 열리고, 결제를 마치면 명함 주소와 QR이 나옵니다.</p>'+lpv('이대로 나옵니다',0)+'<div style="height:12px"></div><label class="ag" style="background:#F4F1EB"><input type="checkbox" id="aAll"'+(all?' checked':'')+'><span><b style="color:var(--navy)">모두 동의</b> (선택 항목 빼고)</span></label>'+
    A.map(function(x,j){ return '<label class="ag'+(j===0?' big':'')+'"><input type="checkbox" data-a="'+x[0]+'"'+(a[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>'; }).join('')+
    '<label class="ag"><input type="checkbox" id="seo"'+(S.seo?' checked':'')+'><span><b style="color:var(--sub)">[선택]</b> 네이버 · 구글 검색에 제 명함 등록을 요청합니다</span></label>'+
-   '<label class="ag big"><input type="checkbox" id="fin"'+(S.fin?' checked':'')+'><span><b class="r">[필수]</b> 위 명함의 글자를 모두 확인했습니다. 고칠 곳이 있으면 위 단계 칸을 눌러 돌아가 수정해 주세요. 발급 뒤에도 「내 명함 관리」에서 고칠 수 있습니다.</span></label>'; }
+   '<label class="ag big"><input type="checkbox" id="fin"'+(S.fin?' checked':'')+'><span><b class="r">[필수]</b> 위 명함의 글자를 모두 확인했습니다. 수정할 곳이 있으면 위 단계 칸을 눌러 돌아가 수정해 주세요. 발급 뒤에도 「내 명함 관리」에서 수정할 수 있습니다.</span></label>'; }
  if(i===END){ var o=S.ord||{};
    if(o.card&&o.oid&&!o.paid){ h='<h2>결제</h2><div class="done">✓ 명함 번호 '+esc(o.card)+' · 결제를 마치면 명함이 열립니다</div><div id="payBox2" style="margin:10px 0"></div>'+lpv('이대로 나옵니다',0); }   /* ★v9 결제가 끝나야 명함이 열림 */
    else if(o.card){ h='<div class="issued"><b>'+(S.gift?'선물 명함이 나왔습니다':'명함이 나왔습니다')+' · '+esc(o.card)+'</b><p>'+(S.gift?esc(S.gto)+'님께 아래 「보내기」로 명함 주소를 보내 드리세요. ':'')+'완성된 명함은 아래 세 곳에서 늘 보실 수 있습니다.</p></div>'+(S.gift?'':'<a class="where" style="border-color:var(--navy)" href="https://www.loveflow.ai.kr/use/pack/?c='+encodeURIComponent(o.card)+'&from=card"><b>내가 하는 일에 맞게 더하기 ›</b><span>명함과 함께 쓰는 사랑흐름 서비스</span></a>')+
-    '<h3>내 명함 보는 곳</h3><a class="where" href="'+esc(o.url)+'" target="_blank" rel="noopener"><b>1. 내 명함 주소</b><span>'+esc(String(o.url).replace(/^https?:\/\//,''))+' · 이 주소가 완성품입니다 · 누가 열어도 같은 명함이 나옵니다</span></a><a class="where" href="/card/my/?m=1"><b>2. 내 명함 관리</b><span>uriyagi.kr/card/my · 카카오로 들어가면 내가 만든 명함이 다 모여 있습니다 · 수정 · 색 바꾸기</span></a><a class="where" href="'+esc(o.url)+'" target="_blank" rel="noopener"><b>3. 휴대폰 홈 화면</b><span>명함을 연 뒤 브라우저 메뉴에서 「홈 화면에 추가」하면 앱처럼 바로 열립니다</span></a>'+
-    '<p class="ex" style="margin-top:10px;font-size:13px">주문 번호 '+esc(o.no||'')+' · 사랑흐름이 뒤에서 하루 안에 한 번 살펴보고, 고칠 곳이 있으면 카카오로 알려 드립니다.</p>'+lpv('내 디지털 명함',0)+'<button type="button" class="w big" id="again">다른 분 명함 새로 만들기</button>'; }
+    '<h3>내 명함 보는 곳</h3><a class="where" href="'+esc(o.url)+'" target="_blank" rel="noopener"><b>1. 내 명함 주소</b><span>'+esc(String(o.url).replace(/^https?:\/\//,''))+' · 이 주소가 완성품입니다 · 누가 열어도 같은 명함이 나옵니다</span></a><a class="where" href="/card/my/?m=1"><b>2. 내 명함 관리</b><span>uriyagi.kr/card/my · 카카오로 들어가면 내가 만든 명함이 다 모여 있습니다 · 수정 · 색 바꾸기</span></a><a class="where" href="'+esc(o.url)+'" target="_blank" rel="noopener"><b>3. 휴대폰 홈 화면</b><span>명함을 연 뒤 인터넷 앱 메뉴에서 「홈 화면에 추가」하면 앱처럼 바로 열립니다</span></a>'+
+    '<p class="ex" style="margin-top:10px;font-size:13px">주문 번호 '+esc(o.no||'')+' · 사랑흐름이 뒤에서 하루 안에 한 번 살펴보고, 수정할 곳이 있으면 카카오로 알려 드립니다.</p>'+lpv('내 디지털 명함',0)+'<button type="button" class="w big" id="again">다른 분 명함 새로 만들기</button>'; }
    else { var st=['접수','검수','제작','발급'], at=Math.max(0,st.indexOf(o.stage||'접수'));
    h='<h2>신청 끝</h2><div class="done">✓ '+(o.near?'이미 넣으신 주문입니다':'주문을 받았습니다')+' · 주문 번호 '+esc(o.no||'')+'</div><p class="ex" style="margin-top:10px">글자 칸이 비어 있어 사랑흐름이 사진을 보고 명함을 지어 드립니다. 다 되면 명함 주소를 카카오로 보내 드리고, 「내 명함 관리」에도 나옵니다.</p>'+
    '<ul class="flow">'+[['접수','주문을 받았습니다'],['검수','사랑흐름이 사진과 글자를 확인합니다'],['제작','확인한 내용 그대로 명함을 짓습니다'],['발급','명함 주소를 카카오 채널로 보내 드립니다']].map(function(x,j){ return '<li class="'+(j<=at?'dn':j===at+1?'now':'')+'"><em>'+(j<=at?'✓':j+1)+'</em><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></li>'; }).join('')+'</ul>'+
@@ -292,5 +292,5 @@ else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({act
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=3.4" defer></script>
+<script src="/card/bar.js?v=4" defer></script>
 </body></html>

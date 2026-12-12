@@ -41,7 +41,7 @@ function draw(d){
   return c;
 }
 function save(d){
-  if(KAKAO){ say('카카오톡 안에서는 저장이 안 되어 기본 브라우저로 엽니다'); setTimeout(outside,900); return; }
+  if(KAKAO){ say('카카오톡 안에서는 저장이 안 되어 휴대폰 기본 앱으로 엽니다'); setTimeout(outside,900); return; }
   var c=draw(d), fn=(d.name||'명함')+' 디지털 명함.png', o=document.querySelector('.ck-o');
   o.querySelector('img').src=c.toDataURL('image/png');
   o.querySelector('p').textContent=IOS?'아래 창에서 「이미지 저장」을 누르면 사진 앨범에 들어갑니다. 창이 안 뜨면 그림을 길게 눌러 「사진에 저장」을 누르세요.':'갤러리(다운로드 폴더)에 저장했습니다. 안 보이면 그림을 길게 눌러 「이미지 저장」을 누르세요.';
@@ -56,7 +56,7 @@ function copy(u){ function ok(){ say('링크를 복사했습니다 · 메모장�
   try{ navigator.clipboard.writeText(u).then(ok,function(){ fb(); }); }catch(e){ fb(); }
   function fb(){ var t=document.createElement('textarea'); t.value=u; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ say(u); } t.remove(); } }
 var GUIDE='<details><summary>디지털 명함 사용법</summary><div class="ck-d">'+
-'<h4>휴대폰 홈 화면에 두기</h4><p><b>카톡에서 여셨으면 먼저</b> 오른쪽 위 ⋮ 를 누르고 「다른 브라우저로 열기」</p>'+
+'<h4>휴대폰 홈 화면에 두기</h4><p><b>카톡에서 여셨으면 먼저</b> 오른쪽 위 ⋮ 를 누르고 「휴대폰 기본 앱에서 열기」</p>'+
 '<div class="ck-t"><button type="button" data-ck="g" class="on">갤럭시</button><button type="button" data-ck="i">아이폰</button></div>'+
 '<ol data-ckl="g"><li>삼성 인터넷은 오른쪽 아래 ≡, 크롬은 오른쪽 위 ⋮ 누르기</li><li>「현재 페이지 추가」 또는 「홈 화면에 추가」 누르기</li><li>「홈 화면」 고르고 「추가」</li><li>바탕화면에 명함 아이콘이 생깁니다</li></ol>'+
 '<ol data-ckl="i" hidden><li>사파리로 엽니다</li><li>아래 가운데 공유 단추 누르기</li><li>「홈 화면에 추가」 누르기</li><li>오른쪽 위 「추가」</li></ol>'+

@@ -5,7 +5,7 @@
    + 유료 명함 주인(카카오 열쇠 · 열린 유료 명함): 여러 장 한 번에 올리기(5장까지 · 한 장씩 차례로 읽음) · 받은 종이 명함첩(이 휴대폰 안에만) · 명함 그림 저장 · v1.1 대표 16:28 「한 번에 하나씩 끝내 · 한 장 더 찍기 빼 · 유료는 한 번에 5장」
    + 사진 · 읽은 글자는 서버에 남기지 않음 · 명함첩은 이 휴대폰 localStorage 에만(uri_scan_book)
    + 홈 화면 아이콘 「명함 저장」(manifest) · 저장 끝 화면 「나도 디지털 명함 만들기」 · 「이 도구 알려 주기」 · 맨 아래 사랑흐름 서비스 띠(접힘) -->
-<html lang="ko"><head><meta charset="utf-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
+<html lang="ko"><head><meta charset="utf-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>종이 명함 찍어 저장 · 사랑흐름</title>
 <meta name="description" content="받은 종이 명함을 찍으면 글자를 읽어 휴대폰 연락처에 저장해요. 무료.">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/card/scan/icon-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="명함 저장">
 <link rel="icon" href="/card/scan/icon-192.png?v=2">
-<script src="/lf/config.js?v=5"></script>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <style>
 :root{--navy:#1E4A76;--or:#C9A96E;--org:#C9A96E;--ink:#2E3A46;--sub:#4A525C;--line:#ECE4D8;--sand:#F4EEE4}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -76,7 +76,7 @@ body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Goth
 </style>
 </head><body>
 <div class="pg">
-  <div class="kk" id="kk">카카오톡 안에서는 연락처 저장 · 홈 화면 아이콘이 잘 되지 않습니다.<br><button type="button" id="kkGo">기본 브라우저로 열기</button></div>
+  <div class="kk" id="kk">카카오톡 안에서는 연락처 저장 · 홈 화면 아이콘이 잘 되지 않습니다.<br><button type="button" id="kkGo">휴대폰 기본 앱에서 열기</button></div>
   
   <div id="main"></div>
   <div class="book" id="book" hidden></div>
@@ -126,7 +126,7 @@ function paint(){ var m=$('main'), h='';
   } else if(ST.step==='read'){
     h='<div class="sec"><img class="scpv" src="'+ST.img+'" alt="찍은 명함"><div class="wait">'+LFH+'글자를 읽는 중입니다…</div></div>';
   } else if(ST.step==='edit'){
-    h='<div class="sec"><img class="scpv" src="'+ST.img+'" alt="찍은 명함"><p class="ask">이 명함을 휴대폰 연락처에 저장할까요?</p>'+(ST.err?'<div class="msg">'+esc(ST.err)+'</div>':'<p class="note" style="text-align:center;margin:0 0 6px">읽은 글자입니다. 틀린 곳만 고쳐 주세요.</p>')+
+    h='<div class="sec"><img class="scpv" src="'+ST.img+'" alt="찍은 명함"><p class="ask">이 명함을 휴대폰 연락처에 저장할까요?</p>'+(ST.err?'<div class="msg">'+esc(ST.err)+'</div>':'<p class="note" style="text-align:center;margin:0 0 6px">읽은 글자입니다. 틀린 곳만 수정해 주세요.</p>')+
       FL.map(function(k){ return '<div class="f"><label>'+k[1]+'</label><input data-k="'+k[0]+'" value="'+esc(ST.F[k[0]]||'')+'"'+(k[0]==='mail'?' inputmode="email"':/mobile|tel/.test(k[0])?' inputmode="tel"':'')+'></div>'; }).join('')+
       '<div class="f"><label>메모 · 언제 · 어디서 받았는지</label><textarea id="memo">'+esc(ST.memo||'')+'</textarea></div>'+
       '<button type="button" class="btn navy" id="bSave">연락처 저장</button><p class="note" style="text-align:center;margin:6px 0 0">누르면 휴대폰 연락처 화면이 열립니다. 그 화면에서 「저장」을 누르면 끝납니다.</p><button type="button" class="btn ln" id="bAgain">취소</button></div>';
@@ -180,7 +180,7 @@ $('fMany').onchange=function(){ var fs=[].slice.call(this.files||[]); this.value
     post({action:'recCardOcr',ck:CK,agree:'1',dv:DV,imgs:[d]},function(r){ if(r.status==='ok'){ var g=r.fields||{}; FL.forEach(function(k){ x.F[k[0]]=String(g[k[0]]||'').trim(); }); x.st=r.read?'ok':'err'; } else { x.st='err'; x.err=r.msg; if(r.reason==='MANY'||r.reason==='BUSY'||r.reason==='DAY'){ i=fs.length; toast(r.msg); } } paint(); next(); }); }); })(); };
 function saveMany(){ var ok=ST.B.filter(function(x){ var F=x.F||{}; return (F.name||F.co)&&(F.mobile||F.tel||F.mail); });
   if(!ok.length){ toast('이름(또는 회사)과 전화 · 이메일 가운데 하나는 넣어 주세요.'); return; }
-  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 기본 브라우저로 엽니다'); setTimeout(outKakao,800); return; }
+  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 휴대폰 기본 앱으로 엽니다'); setTimeout(outKakao,800); return; }
   down(ok.map(function(x){ return vcard(x.F,ST.memo); }).join('\r\n'),'받은명함_'+ok.length+'장.vcf');
   var a=book(), n=0; ok.forEach(function(x){ thumb(x.img,function(t){ a.unshift({t:Date.now(),F:x.F,memo:ST.memo,img:t}); if(++n===ok.length){ bookSave(a.slice(0,200)); drawBook(); } }); });
   if(ok.length<ST.B.length){ toast((ST.B.length-ok.length)+'장은 이름 · 연락처가 없어 빼고 저장했습니다'); }
@@ -192,7 +192,7 @@ function read(){ post({action:'recCardOcr',ck:CK,agree:'1',dv:DV,imgs:[ST.img]},
   else { ST.err=(r.msg||'글자를 읽지 못했습니다.')+' 칸을 직접 채워 주셔도 됩니다.'; }
   ST.step='edit'; paint(); }); }
 function save(){ var F=ST.F; if(!(F.name||F.co)||!(F.mobile||F.tel||F.mail)){ toast('이름(또는 회사)과 전화 · 이메일 가운데 하나는 넣어 주세요.'); return; }
-  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 기본 브라우저로 엽니다'); setTimeout(outKakao,800); return; }
+  if(KAKAO){ toast('카카오톡 안에서는 저장이 막힐 수 있어 휴대폰 기본 앱으로 엽니다'); setTimeout(outKakao,800); return; }
   down(vcard(F,ST.memo),(F.name||F.co||'명함').replace(/[\\\/:*?"<>|]/g,'')+'.vcf');
   if(ST.paid){ thumb(ST.img,function(t){ var a=book(); a.unshift({t:Date.now(),F:F,memo:ST.memo,img:t}); a=a.slice(0,200); bookSave(a); drawBook(); }); }
   ST.step='done'; paint(); }
@@ -220,7 +220,7 @@ else {
 paint();
 })();
 </script>
-<script src="/card/bar.js?v=3.4" defer></script>
+<script src="/card/bar.js?v=4" defer></script>
 <script src="https://www.loveflow.ai.kr/lf/svc-strip.js" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 </body></html>

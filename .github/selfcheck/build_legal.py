@@ -15,7 +15,7 @@ for slug, fn, title in [('terms', 'terms.md', '우리 이야기 이용약관'), 
     md = open(os.path.join(ROOT, '.github/legal', fn), encoding='utf-8').read()
     h = f"""<!DOCTYPE html>
 <!-- 우리 이야기 · /{slug}/ · build_legal.py 로 만듦 · 손으로 고치지 말고 .github/legal/{fn} 를 고쳐 다시 돌림 -->
-<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
+<html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title><meta name="description" content="{title} — 2026년 11월 20일 시행">
 <link rel="canonical" href="https://uriyagi.kr/{slug}/"><meta name="theme-color" content="#1E4A76">

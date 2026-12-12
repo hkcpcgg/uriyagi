@@ -4,7 +4,7 @@ var st=document.createElement('style');
 st.textContent='.tb-home{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-decoration:none;color:inherit;cursor:pointer}.tb-home .tt{flex:0 1 auto;min-width:0}.tb-home:after{content:"›";flex:none;margin-left:-4px;color:#fff;font-weight:800;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.5)}.tb-toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;background:rgba(30,42,58,.94);color:#fff;font-size:14.5px;padding:11px 16px;border-radius:12px;max-width:86%;text-align:center;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
 document.head.appendChild(st);
 function L(){ return (document.documentElement.lang||'ko').slice(0,2); }
-var T={ko:['{n} 홈으로 갈까요?','새 창으로 열려요. 그 창을 닫으면 이 명함으로 돌아옵니다.','홈으로 가기 ›','이 명함에 머물기'],
+var T={ko:['{n} 홈을 열까요?','새 창으로 열려요. 그 창을 닫으면 이 명함으로 돌아옵니다.','홈 열기 ›','이 명함에 머물기'],
  en:['Open the {n} home page?','It opens in a new window. Close it to come back to this card.','Go to home page ›','Stay on this card'],
  zh:['要打开 {n} 主页吗？','将在新窗口打开，关闭后即可回到这张名片。','前往主页 ›','留在这张名片']};
 function ask(nm,href,pg){ var t=(T[L()]||T.ko).slice(); if(pg){ t=t.map(function(x){ return x.replace(/이 명함/g,'이 화면').replace(/this card/g,'this page').replace(/这张名片/g,'这个页面'); }); } var o=document.createElement('div');
@@ -26,7 +26,7 @@ tb.insertBefore(a,em||tt); if(em){ a.appendChild(em); } if(tt){ a.appendChild(tt
 function say(t){ var o=document.querySelector('.tb-toast'); if(o){ o.remove(); } o=document.createElement('div'); o.className='tb-toast'; o.textContent=t; document.body.appendChild(o); setTimeout(function(){ o.remove(); },2200); }
 a.addEventListener('click',function(e){
   e.preventDefault(); var nm=(tt&&tt.textContent||'').trim(), l=L();
-  if(!href){ say(l==='en'?'Sample card · on a real card this opens the home page':l==='zh'?'这是样本 · 实际名片会打开主页':'견본이라 열리지 않아요 · 실제 명함에서는 홈으로 갑니다'); return; }
+  if(!href){ say(l==='en'?'Sample card · on a real card this opens the home page':l==='zh'?'这是样本 · 实际名片会打开主页':'견본이라 열리지 않아요 · 실제 명함에서는 홈이 열려요'); return; }
   ask(nm,href);
 });
 })();

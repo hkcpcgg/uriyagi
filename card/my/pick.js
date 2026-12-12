@@ -11,7 +11,7 @@
   window.CARD_PICK = 1;
   var ALLOW = ['https://www.loveflow.ai.kr', 'https://loveflow.ai.kr', 'https://uriyagi.kr', 'https://www.uriyagi.kr', 'https://cwp-dev.pages.dev'];
   var KREST = 'fe792945db813c2a38cacfbe273cba8d', KREDIR = 'https://uriyagi.kr/';
-  var css = 'html.lfpick #cbar,html.lfpick #cway,html.lfpick .cway,html.lfpick #lfFoot,html.lfpick #land,html.lfpick #mg,html.lfpick .band,html.lfpick [data-howto]{display:none!important}' +
+  var css = 'html.lfpick #cbar,html.lfpick #lfxTop,html.lfpick #lfxTab,html.lfpick #lfxFab,html.lfpick #lfxWay,html.lfpick #lfhBand,html.lfpick #cway,html.lfpick .cway,html.lfpick #lfFoot,html.lfpick #land,html.lfpick #mg,html.lfpick .band,html.lfpick [data-howto]{display:none!important}' +
     'html.lfpick,html.lfpick body{background:#FFFCF7!important;min-height:100%}#lfPick *{box-sizing:border-box}#lfPick button{margin-left:0;margin-right:0}' +
     '#lfPick{min-height:100vh;max-width:480px;margin:0 auto;padding:22px 16px 30px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2E3A46}' +
     '#lfPick h1{font-size:21px;line-height:1.4;color:#1E4A76;margin:0 0 6px;font-weight:800}' +

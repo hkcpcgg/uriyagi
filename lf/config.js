@@ -5,7 +5,7 @@
    (이전) lf/config.js · v2 · 261008 · [대표 261008 17:13 카카오 JavaScript 키 · 17:00 메인 「우리 기록 · 준비 중」]
    (이전) v1 · 261008 · [대표 261008 13:04 「config.js 반영」 · 작업기준_261008_1310 이슈 178]
    사랑흐름 서버 주소를 적는 단 한 곳. 서버를 옮기면 이 파일의 주소만 고칩니다.
-   [쓰는 법] 화면에서 <script src="/lf/config.js?v=1"></script> 를 먼저 붙이고 LF_CONFIG.gas.이름 으로 읽음.
+   [쓰는 법] 화면에서 <script src="https://www.loveflow.ai.kr/lf/config.js?v=1"></script> 를 먼저 붙이고 LF_CONFIG.gas.이름 으로 읽음.
    [되돌리기] rec 줄을 지우면 /rec/ 는 memoir(옛 서버)로 돌아감.
    [지금 읽는 화면] /rec/ (우리 이야기 v30 — gas.rec, 없으면 gas.memoir) — 나머지 37곳은 그 화면을 고칠 때마다 차례로 옮김.
    [원칙] 백틱 금지 · 문자열 연결(+)만.

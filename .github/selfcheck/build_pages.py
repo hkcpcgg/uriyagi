@@ -28,7 +28,7 @@ GUIDE = [
  ("공개 방과 닫힌 방", "방은 누구나 보는 공개 방과, 멤버만 보는 닫힌 방이 있어요.\n닫힌 방 동그라미에는 🔒 가 붙어요.\n\n① 🔒 방을 누르면\n② 「방 두드리기」가 나와요. 누르면 방 관리자가 확인한 뒤 들어갈 수 있어요."),
  ("내 방 — 내 소식이 모이는 곳", "아래 「내 방」에는 내가 들어간 방과 새 소식이 모여요.\n누가 내 사진에 기억을 남겼는지, ♥ 를 눌렀는지 맨 위 「새 소식」에서 봐요.\n내 얼굴 동그라미를 누르면 내 사진을 바꿀 수 있어요."),
  ("방 관리자가 챙길 일", "방을 만든 분은 방 관리자예요.\n방 첫 화면 맨 위에 「처리할 일」과 「방 관리 ›」가 보여요.\n\n① 「방 관리 ›」를 눌러요.\n② 처음 한 번은 「카카오로 관리 확인」을 해요. 확인하면 6시간 동안 관리 기능을 쓸 수 있어요.\n③ 「처리할 일」에서 가입 신청 · 삭제 요청을 한눈에 챙겨요. 멤버 관리 · 공개 범위 바꾸기도 여기서 해요."),
- ("내가 올린 게시물 고치기 · 지우기", "내가 올린 게시물은 언제든 고칠 수 있어요.\n\n① 사진을 열고 오른쪽 맨 아래 ⋯ 를 눌러요.\n② 내가 올린 것이면 「수정」 · 「삭제」가 나와요.\n\n여러 장 중 몇 장만 내리려면 「사진 고르기」를 써요. 게시물을 통째로 지울 때는 한 번 더 물어봐요."),
+ ("내가 올린 게시물 수정 · 삭제", "내가 올린 게시물은 언제든 수정할 수 있어요.\n\n① 사진을 열고 오른쪽 맨 아래 ⋯ 를 눌러요.\n② 내가 올린 것이면 「수정」 · 「삭제」가 나와요.\n\n여러 장 중 몇 장만 내리려면 「사진 고르기」를 써요. 게시물을 통째로 지울 때는 한 번 더 물어봐요."),
  ("휴대폰 첫 화면에 두기", "우리 이야기를 앱처럼 휴대폰 첫 화면에 둘 수 있어요.\n\n① 오른쪽 위 ☰ 를 눌러요.\n② 「홈 화면에 추가」를 눌러요.\n③ 안내대로 하면 포도 아이콘이 생겨요."),
  ("자주 묻는 것", "카톡에서 링크를 눌렀더니 인터넷 창으로 넘어갔어요.\n— 사진을 여러 장 고르기 좋도록 휴대폰 인터넷으로 열어 드려요. 들어와 계시던 그대로 이어져요.\n\n소리가 나요?\n— 우리 이야기는 소리를 내지 않아요. 영상도 소리를 끈 채 시작해요.\n\n더 궁금한 것이 있어요.\n— 「우리 이야기 안내」 방 사진에 💬 기억으로 남겨 주시면 답해 드릴게요."),
  ("함께 지켜 주세요", "· 사진 속 다른 분이 원하지 않으면 「삭제 요청」으로 바로 내려 드려요.\n· 아이 사진은 그 방에서만 보이게 올려 주세요.\n· 다른 분이 찍은 사진은 허락을 받고 올려 주세요.\n\n우리의 오늘이 모여, 소중한 추억이 됩니다. 반가워요!"),
@@ -214,7 +214,7 @@ def room_page(d):
     css2 = '.tags{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:3px 10px;font-size:13px;text-decoration:none;color:#555}.gos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.gob{background:#1E4A76;color:#fff;border-radius:18px;padding:7px 14px;font-size:14px;text-decoration:none}figure{margin:0;flex:0 0 auto}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · {path} · build_pages.py 로 만듦({TODAY}) · 재료 seed/rooms/{c}.json(fetch_rooms.py) · 손으로 고치지 않음 -->
-<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
+<html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -263,7 +263,7 @@ def room_hub(made):
     css2 = '.rc{display:block;background:#fff;border-radius:16px;margin:0 0 14px;padding:0 0 12px;overflow:hidden;text-decoration:none;color:#1d2433;box-shadow:0 1px 3px rgba(0,0,0,.06)}.rc img{width:100%;height:180px;object-fit:cover;display:block}.rc b{display:block;padding:10px 14px 0;font-size:18px}.rc small{display:block;padding:2px 14px;color:#666}.rc span{display:block;padding:2px 14px;color:#1E4A76;font-size:13px}.tgs{background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14px}.tgs a{margin-right:8px}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · /room/ · build_pages.py 로 만듦({TODAY}) -->
-<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 --><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 --><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="우리 이야기"><meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/uri-og.png">
 <meta name="theme-color" content="#1E4A76"><link rel="icon" type="image/png" sizes="48x48" href="/uri-favicon-48.png?v=261118">
@@ -294,7 +294,7 @@ def page(path, title, desc, h1, lead, posts, folder, cls, other):
         '"' + title.replace('"', '') + '"', '"' + desc.replace('"', '') + '"', url, SITE)
     h = f"""<!DOCTYPE html>
 <!-- 우리 이야기 · {path} · build_pages.py 로 만듦({TODAY}) · 손으로 고치지 말고 build_pages.py 를 고쳐 다시 돌림 -->
-<html lang="ko"><head><meta charset="UTF-8"><script src="/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
+<html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">

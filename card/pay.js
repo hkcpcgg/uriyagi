@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v2 · 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v3 · 261212 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -55,6 +55,7 @@
     + '.lfpo label input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#1E4A76}'
     + '.lfpo .s{font-size:12.5px;color:#667085;line-height:1.6;margin:2px 0 10px}.lfpo .s a{color:#667085}'
     + '.lfpo button.go{width:100%;min-height:50px;border:0;border-radius:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}'
+    + '.lfpo .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lfpo button.go2{background:#fff;color:#1E4A76;border:2px solid #1E4A76}'
     + '.lfpo button.go:disabled{opacity:.5;cursor:default}'
     + '.lfpo .msg{font-size:14px;color:#667085;line-height:1.6;margin:6px 0 0}'
     + '.lfpo-lv{position:fixed;inset:0;z-index:3000;background:rgba(15,20,30,.55);display:none;align-items:flex-end;justify-content:center}'
@@ -92,25 +93,26 @@
         + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
         + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>을 따라요</p>'
-        + '<button type="button" class="go">구매하기</button></div>';
-      var ag = el.querySelector('.ag'), bt = el.querySelector('.go');
+        + '<div class="pw"><button type="button" class="go" data-m="CARD">카드 결제</button><button type="button" class="go go2" data-m="TRANSFER">계좌이체</button></div>'
+        + '<p class="s">계좌이체는 결제 창에서 내 은행 계좌로 바로 결제돼요 · 법인 계좌는 안 돼요 · 단체 · 세금계산서는 <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a></p></div>';
+      var ag = el.querySelector('.ag'), bts = el.querySelectorAll('.go');
       ag.onchange = function(){ var t = el.querySelector('.msg'); if (t) { t.textContent = ''; } };
-      bt.onclick = function(){
+      [].forEach.call(bts, function(bt){ bt.onclick = function(){
+        var M = bt.getAttribute('data-m') === 'TRANSFER' ? 'TRANSFER' : 'CARD';
         if (!ag.checked) { ag.focus(); tip(el, '결제 내용을 확인하고 동의에 체크해 주세요'); return; }
         leave(function(back){
           ls(PEND, JSON.stringify({ no: o.no, oid: o.oid, item: o.item, amount: n, goods: o.goods, at: Date.now() }));
           var to = location.origin + location.pathname + '?';
           toss(function(){
             try{
-              window.TossPayments(CK).payment({ customerKey: 'LFC-' + o.oid.slice(-12) }).requestPayment({
-                method: 'CARD', amount: { currency: 'KRW', value: n }, orderId: o.oid,
-                orderName: '사랑흐름 ' + o.goods, successUrl: to + 'bpay=1', failUrl: to + 'bpay=0',
-                card: { useEscrow: false, flowMode: 'DEFAULT' }
-              })['catch'](function(){ back(); });
+              window.TossPayments(CK).payment({ customerKey: 'LFC-' + o.oid.slice(-12) }).requestPayment(Object.assign({
+                method: M, amount: { currency: 'KRW', value: n }, orderId: o.oid,
+                orderName: '사랑흐름 ' + o.goods, successUrl: to + 'bpay=1', failUrl: to + 'bpay=0'
+              }, M === 'CARD' ? { card: { useEscrow: false, flowMode: 'DEFAULT' } } : { transfer: { cashReceipt: { type: '소득공제' }, useEscrow: false } }))['catch'](function(){ back(); });
             }catch(e){ back(); tip(el, '결제 창을 열지 못했어요'); }
           }, function(){ back(); tip(el, '결제 창을 불러오지 못했어요'); });
         });
-      };
+      }; });
       cb(true);
     });
   }
@@ -126,7 +128,7 @@
   function confirm(pend, o, cb){
     jsonp(PAY, { action: 'tossConfirm', paymentKey: pend.pk, orderId: pend.oid, amount: pend.am, ag: AG, way: way(), org: org() }, function(r){
       if (!r) { return cb({ state: 'wait', no: pend.no, msg: '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.' }); }
-      if (r.status !== 'ok') { ls(PEND, ''); return cb({ state: 'fail', no: pend.no, msg: r.msg || '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
+      if (r.status !== 'ok') { ls(PEND, ''); return cb({ state: 'fail', no: pend.no, msg: r.msg || '결제가 끝나지 않았어요. 돈은 나가지 않았어요.' }); }
       pend.confirmed = true; ls(PEND, JSON.stringify(pend));
       paid(pend, o, cb);
     });
@@ -141,7 +143,7 @@
       return;
     }
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
-    if (c !== '1') { if (pend) { ls(PEND, ''); } return cb({ state: 'fail', msg: '결제가 끝나지 않았어요. 카드에서 돈은 나가지 않았어요.' }); }
+    if (c !== '1') { if (pend) { ls(PEND, ''); } return cb({ state: 'fail', msg: '결제가 끝나지 않았어요. 돈은 나가지 않았어요.' }); }
     if (!pend) { return cb({ state: 'fail', msg: '결제 정보를 찾지 못했어요. 카드에서 돈이 나갔다면 카카오톡으로 알려 주세요.' }); }
     if ((q.get('orderId') || '') !== pend.oid) { return cb({ state: 'fail', msg: '결제 정보가 맞지 않아요. 카카오톡으로 알려 주세요.' }); }
     pend.pk = q.get('paymentKey') || ''; pend.am = Number(q.get('amount') || 0); ls(PEND, JSON.stringify(pend));
