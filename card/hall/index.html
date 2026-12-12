@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [261128 위 띠 card/bar.js]  [우리이야기] 견본 전시관 · card/hall · v13 · 261211 · 대표 20:31 「명함에만 집중」 모바일 홈페이지 견본 단추 › 사용 안내(☰ 이름 그대로) · v12 · 261211 · 대표 19:43 「처음 넷 · 더 보기 둘씩 · 업종마다 빈 칸 없이」 · 국민명함 일곱 · 디지털 명함(무료) 여섯 더 · v11 · 261211 · 대표 17:25 「OK」 시안 card/lab/hall v0.5 를 옮김(옛 v10 넘기기 화면 갈음) · v0.5 · 261211 · 33회차 그림으로 패키지 견본 열 곳 더 · v0.4 대표 15:12 「디지털 명함(무료)도 등한시 말고 견본 열 곳 더」 · v0.3 대표 13:19 「상품 고르기 전체 단추 없앰 · 무료 명함도 마케터 · 이름은 디지털 명함 + 무료 표시(소통 762번 · 실화면 이름은 답 뒤)」 · v0.2 대표 12:30 「휴대폰 기준 · 썸네일은 호기심이 생기고 글이 눈에 들어오는 크기 · 한 번에 둘 · 넷이 보이게 · 말 사전대로 · 말 지어내지 말 것」 · 한 줄 두 장 · 처음 여섯 장 · 더 보기 여섯 장씩 · 업종 이름은 견본에 이미 쓰는 이름만 · v0.1 대표 12:06 · 시험 주소(검색 안 됨) · 대표 OK 뒤 /card/hall/ 로 -->
+<!-- [261128 위 띠 card/bar.js]  [우리이야기] 견본 전시관 · card/hall · v14 · 261212 · 업종 · 상품을 누르면 견본 자리로 부드럽게 내려감(손님 길 표준 v1 단추 규칙 1 · 대표 06:14) · v13 · 261211 · 대표 20:31 「명함에만 집중」 모바일 홈페이지 견본 단추 › 사용 안내(☰ 이름 그대로) · v12 · 261211 · 대표 19:43 「처음 넷 · 더 보기 둘씩 · 업종마다 빈 칸 없이」 · 국민명함 일곱 · 디지털 명함(무료) 여섯 더 · v11 · 261211 · 대표 17:25 「OK」 시안 card/lab/hall v0.5 를 옮김(옛 v10 넘기기 화면 갈음) · v0.5 · 261211 · 33회차 그림으로 패키지 견본 열 곳 더 · v0.4 대표 15:12 「디지털 명함(무료)도 등한시 말고 견본 열 곳 더」 · v0.3 대표 13:19 「상품 고르기 전체 단추 없앰 · 무료 명함도 마케터 · 이름은 디지털 명함 + 무료 표시(소통 762번 · 실화면 이름은 답 뒤)」 · v0.2 대표 12:30 「휴대폰 기준 · 썸네일은 호기심이 생기고 글이 눈에 들어오는 크기 · 한 번에 둘 · 넷이 보이게 · 말 사전대로 · 말 지어내지 말 것」 · 한 줄 두 장 · 처음 여섯 장 · 더 보기 여섯 장씩 · 업종 이름은 견본에 이미 쓰는 이름만 · v0.1 대표 12:06 · 시험 주소(검색 안 됨) · 대표 OK 뒤 /card/hall/ 로 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="사랑흐름 디지털 명함 견본 · 업종별 패키지 명함 · 국민명함 · 디지털 명함(무료)"><meta property="og:title" content="사랑흐름 견본 전시관"><meta property="og:description" content="눌러서 구경해 보세요"><meta property="og:image" content="https://uriyagi.kr/card/C-1003/og.jpg">
 <title>사랑흐름 견본 전시관</title><script src="/lf/fresh.js?v=2" async></script><script src="/lf/config.js?v=5"></script><link rel="icon" href="/uri-favicon-48.png">
 <style>
@@ -16,7 +16,7 @@
 .ic button small{color:var(--sub);font-size:12.5px;font-weight:600}
 .ic button.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset;color:var(--navy)}
 .ic button[disabled]{opacity:.35}
-.gh{display:flex;justify-content:space-between;align-items:baseline;padding:8px 16px 0}.gh b{font-size:18px}.gh span{color:var(--sub);font-size:14px}
+.gh{scroll-margin-top:70px;display:flex;justify-content:space-between;align-items:baseline;padding:8px 16px 0}.gh b{font-size:18px}.gh span{color:var(--sub);font-size:14px}
 .gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
 .gr a{display:block;text-decoration:none;color:var(--ink);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.11);position:relative}
 .gr img{display:block;width:100%;aspect-ratio:400/370;object-fit:cover;background:#F4F6FA}
@@ -110,12 +110,13 @@ function grid(){var L=list();$('gt').textContent=(cat||'전체')+(kind?' · '+ki
  $('gr').innerHTML=L.slice(0,shown).map(function(x){return '<a href="'+x[3]+'" data-peek><img src="'+x[4]+'" alt="" loading="lazy"><em class="'+(x[1]==='패키지 명함'?'':'k')+'">'+esc(x[1])+(x[1]==='디지털 명함'?' · 무료':'')+'</em><b>'+esc(x[2])+'</b><small>'+esc(x[5])+'</small></a>';}).join('');
  $('more').hidden=L.length<=shown;$('more').textContent='더 보기 ('+(L.length-shown)+')';}
 function draw(){icons();grid();}
-$('ic').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;cat=b.getAttribute('data-c');shown=FIRST;draw();});
-$('kd').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('kd').children,function(x){x.classList.toggle('on',x===b);});kind=b.getAttribute('data-k');if(cat&&!list().length)cat='';shown=FIRST;draw();});
+function go(){var g=$('gt').parentNode,r=g.getBoundingClientRect();if(r.top<60||r.top>(window.innerHeight||700)*0.5){try{g.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){g.scrollIntoView();}}}
+$('ic').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;cat=b.getAttribute('data-c');shown=FIRST;draw();go();});
+$('kd').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('kd').children,function(x){x.classList.toggle('on',x===b);});kind=b.getAttribute('data-k');if(cat&&!list().length)cat='';shown=FIRST;draw();go();});
 $('more').addEventListener('click',function(){shown+=STEP;grid();});
 draw();
 </script>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
 <script src="/lf/peek.js?v=0.1"></script><script>if(window.LFPeek){LFPeek.watch('a[data-peek]');}</script>
-<script src="/card/bar.js?v=3.3" defer></script><script src="/card/soon.js?v=2" defer></script>
+<script src="/card/bar.js?v=3.4" defer></script><script src="/card/soon.js?v=2" defer></script>
 </body></html>

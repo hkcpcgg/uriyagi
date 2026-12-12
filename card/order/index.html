@@ -220,7 +220,7 @@ function paint(){
  else if(i===END&&o5.card){ pr.style.visibility='visible'; pr.textContent='보내기'; nx.style.display=''; nx.textContent='내 명함 열어 보기'; nx.disabled=false; }
  else { pr.style.visibility=(i===0||i===END)?'hidden':'visible'; pr.textContent='이전'; nx.style.display=i===END?'none':''; nx.textContent=i===4?'구매하기':'다음'; nx.disabled=!can(); }
  var wy=$('why'); if(!wy){ wy=document.createElement('div'); wy.id='why'; wy.style.cssText='width:100%;text-align:center;font-size:12.5px;color:#9A5A12;margin-top:-2px'; $('foot').firstChild.appendChild(wy); $('foot').firstChild.style.flexWrap='wrap'; }
- wy.textContent=(i<END&&!can())?why():''; wy.style.display=wy.textContent?'':'none';
+ wy.textContent=(i<END&&!can())?why():''; if(i===END&&o5.card&&(o5.paid||!o5.oid)){ wy.innerHTML='<a href="https://www.loveflow.ai.kr/mine/" style="color:#1E4A76;font-weight:800;font-size:13.5px">산 것 모두 보기 · 나의 사랑흐름 ›</a>'; }   /* ★v10 261212 손님 길 표준 v1 결제 규칙 · 끝나면 나의 사랑흐름으로 */ wy.style.display=wy.textContent?'':'none';
  $('foot').style.display=(S.sheet||S.crop)?'none':'';
  [].forEach.call(document.querySelectorAll('[data-go]'),function(e){ e.onclick=function(){ var j=+e.getAttribute('data-go'); if(S.i===END){ return; } if(j<S.i){ S.i=j; save(); paint(); window.scrollTo(0,0); } else if(j>S.i){ for(var q=S.i;q<j;q++){ var keep=S.i; S.i=q; var okq=can(); S.i=keep; if(!okq){ toast('앞 단계를 먼저 마쳐 주세요'); return; } } S.i=j; save(); paint(); window.scrollTo(0,0); if(S.i>=2&&!S.read){ readBoth(); } } }; });
  bind(); drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading&&S.ck){ setTimeout(readBoth,0); } }
@@ -292,5 +292,5 @@ else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({act
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=3.3" defer></script>
+<script src="/card/bar.js?v=3.4" defer></script>
 </body></html>

@@ -1,4 +1,4 @@
-/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
+/* [우리이야기 → 공통 부품 후보] lf/fold.js · v0.3 · 261212 (펼치면 그 칸이 화면 안으로 부드럽게 · 손님 길 표준 v1 단추 규칙 1 · 총괄 지침 3-1 ④) · v0.2 · 261210 (하나씩 펼침 · 펼치면 재생) · v0.1 · 261203
  * 받는 분 화면 「대표 창 하나 + 나머지는 누르면 펼침」 (대표님 12월 3일 13시 46분 · 소통 대장 510 · 512번)
  *   명함 · 모바일 홈 · 받는 카드 · 놀이 · 전단지 어디서나 같은 꼴로 쓰게 지음 · 각 방은 표시만 붙임(부품 안은 고치지 않음)
  *
@@ -23,7 +23,7 @@
       + '.lff>button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
       + '.lff>button b{flex:1;font-size:15.5px}.lff>button small{display:block;font-weight:400;font-size:12.5px;opacity:.75;margin-top:2px}'
       + '.lff>button i{font-style:normal;font-size:12.5px;font-weight:700;opacity:.8;white-space:nowrap}'
-      + '.lff>div{display:none;padding:0 0 12px}.lff.on>div{display:block}'
+      + '.lff{scroll-margin-top:70px}.lff>div{display:none;padding:0 0 12px}.lff.on>div{display:block}'
       + '.lff>div>.sec:first-child,.lff>div>*:first-child{margin-top:0}';
     document.head.appendChild(s);
   }
@@ -45,10 +45,10 @@
     b.onclick = function () { var on = !w.classList.contains('on');
       if (on && document.body.hasAttribute('data-fold-one')) { [].forEach.call(document.querySelectorAll('.lff.on'), function (o) { if (o !== w) shut(o); }); }
       w.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.lastChild.textContent = on ? '접기 ▴' : '펼치기 ▾';
-      if (on) { wake(w); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
+      if (on) { wake(w); setTimeout(function () { var r = w.getBoundingClientRect(), H = window.innerHeight || 700; if (r.top < 60 || r.bottom > H) { try { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { w.scrollIntoView(); } } }, 60); if (el.hasAttribute('data-fold-play')) { var p = w.querySelector('.play'); if (p) { try { p.click(); } catch (x) {} } } } else { stop(w); } };
     if (open) wake(w);
   }
   function run() { css(); [].forEach.call(document.querySelectorAll('[data-fold]'), fold); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  window.LFFold = { run: run, ver: '0.2' };
+  window.LFFold = { run: run, ver: '0.3' };
 })();
