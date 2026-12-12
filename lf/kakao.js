@@ -3,7 +3,7 @@
    총괄께: 이 파일을 loveflow 저장소 lf/kakao.js 로 옮겨 원본으로 쓰십시오(우리 이야기는 그 주소를 부름).
    + 카카오 앱 하나 「사랑흐름」(1483391) · 키는 REST 키(화면에 보여도 되는 공개 값 · 비밀 값은 서버에만)
    + 돌아올 주소는 카카오 개발자 화면과 우리 이야기 서버(REC_KAKAO_REDIRECT) 두 곳에 같은 것이 있어야 함
-     지금: https://uriyagi.kr/ · https://www.uriyagi.kr/ · https://www.loveflow.ai.kr/rec/ · https://loveflow.ai.kr/rec/ · https://www.loveflow.ai.kr/mine/ · https://loveflow.ai.kr/mine/
+     카카오 화면(앱 › 플랫폼 키 › Default Rest API Key › 카카오 로그인 리다이렉트 URI)은 열 칸까지 · /mine/ 은 www 하나만 등록 → loveflow.ai.kr 로 열린 화면도 www 로 돌아오게 바꿔 보냄
    + 카카오가 준 code 는 한 번만 쓰임 → 받은 화면이 우리 이야기 서버 recLfMine 에 넘기면 회원번호로 내 명함 · 내 이야기방과 30일 열쇠(mk)를 돌려줌
    쓰는 법:
      LFKakao.login({ back: 'https://www.loveflow.ai.kr/mine/', state: 'mine' })   ← 카카오 로그인 화면으로
@@ -19,7 +19,7 @@
   function here() { return location.origin + location.pathname; }
   function ls(k, v) { try { if (v === undefined) { return localStorage.getItem(k) || ''; } if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch (e) { return ''; } }
   function login(o) {
-    o = o || {}; var back = o.back || here();
+    o = o || {}; var back = (o.back || here()).replace(/^https:\/\/loveflow\.ai\.kr\//, 'https://www.loveflow.ai.kr/');   /* 카카오 돌아올 주소 칸이 열 개까지라 www 하나만 등록(대표 14:01) */
     try { sessionStorage.setItem('lf_kk_back', back); } catch (e) {}
     location.href = 'https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=' + REST + '&redirect_uri=' + encodeURIComponent(back) + '&state=' + encodeURIComponent(o.state || 'lf') + '&scope=profile_nickname';
   }
