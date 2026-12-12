@@ -85,7 +85,7 @@
   /* 주문 넣기 뒤 — 결제 상자. cb(그렸는지) */
   function render(el, o, cb){
     cb = cb || function(){};
-    if (!el || !o || !/^LF-B(CARD|HOME|SHOW)-[A-Z0-9]{12}$/.test(o.oid || '')) { fail('oid', o); return cb(false); }
+    if (!el || !o || !/^LF-B(CARD|HOME|SHOW|PKG|PKGH)-[A-Z0-9]{12}$/.test(o.oid || '')) { fail('oid', o); return cb(false); }
     css();
     price(o.item, function(n, why){
       if (!(n > 0)) { el.innerHTML = ''; fail(why, o); return cb(false); }   /* 값을 넣기 전 = 판매 꺼짐 */

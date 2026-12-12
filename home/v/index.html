@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- [우리이야기] 모바일 홈페이지 보기 · /home/v/?c=C-번호 · v1 · 261212 · 대표 「손님이 직접 만들고 직접 수정 · 한 곳 수정 › 모두 반영」 · 명함과 같은 자료(recCardGet 명함 칸 + 꾸밈 pg)를 card/pkg.js 가 그림 · 「등급 홈」이면서 꾸밈에서 「모바일 홈페이지 켜기」를 고른 명함만 -->
+<html lang="ko"><head><meta charset="utf-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모바일 홈페이지 · 사랑흐름</title>
+<meta name="description" content="사랑흐름 모바일 홈페이지">
+<meta property="og:title" content="모바일 홈페이지 · 사랑흐름"><meta property="og:image" content="https://uriyagi.kr/uri-og.png">
+<link rel="icon" href="/uri-favicon-48.png">
+<style>body{margin:0;background:#FFFCF7;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2E3A46}.ms{max-width:520px;margin:60px auto;padding:0 20px;text-align:center;line-height:1.7}.ms a{color:#1E4A76;font-weight:800}</style>
+</head><body data-lf-title="모바일 홈페이지">
+<div id="hm"><div class="ms">불러오는 중이에요</div></div>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<script src="/card/pkg.js?v=1"></script>
+<script>
+(function(){
+  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', no=(new URLSearchParams(location.search).get('c')||'').toUpperCase(), el=document.getElementById('hm');
+  function miss(t,s){ el.innerHTML='<div class="ms"><b>'+t+'</b><br>'+(s||'')+'<br><br><a href="/home/">모바일 홈페이지 알아보기 ›</a></div>'; }
+  if(!/^C-\d{4}$/.test(no)||!GAS){ miss('모바일 홈페이지를 찾지 못했어요'); return; }
+  var n='hm'+Date.now(), s=document.createElement('script'); window[n]=function(c){ delete window[n];
+    if(!c||c.status!=='ok'){ miss('지금은 볼 수 없는 모바일 홈페이지예요',(c&&c.msg)||''); return; }
+    if(c.grade!=='홈'||!c.pg||!c.pg.home){ location.replace('/card/'+c.no+'/'); return; }
+    CardPkg.home(el,c);
+  }; s.onerror=function(){ miss('지금은 불러오지 못했어요','잠시 후 다시 열어 주세요.'); };
+  s.src=GAS+'?action=recCardGet&no='+encodeURIComponent(no)+'&callback='+n; document.head.appendChild(s);
+})();
+</script>
+<script src="/card/bar.js?v=4" defer></script>
+</body></html>
