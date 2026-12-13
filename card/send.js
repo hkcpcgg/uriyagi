@@ -1,4 +1,4 @@
-/* [우리이야기] card/send.js · v7 · 261207 · 받은 분 화면 단추 「나도 명함 돌려주기」(내 명함을 보는 주인에게만 「내 명함 보내기」) · 창 제목 같은 말 · 주소 · 기술 글 뺌(사용 점검 ⑥ · 대표 261206) · (v6) 261126 · 「먼저 내 디지털 명함 만들기」에 ?from=명함번호(총괄-024) · (v5) 261125 · 「이 휴대폰의 내 명함으로」 단추 뺌(손님 모두에게 보일 필요 없음 · 말이 어려움) · 내 명함 기억은 ?me=1 로만 · (v4) 261123 · 대표 19:55 — 누가 누구에게 보내는지 분명히 · 정중한 회신 글 · 내 명함 없어도 이름을 적어 인사 + 무료 디지털 명함 주소를 함께 보냄 · 연락처 저장 방법 안내(이 휴대폰 · QR 로 옆 휴대폰) · (v3) 대표 19:34 — 「연락처 저장」 누르면 휴대폰별 저장 안내 · 내 명함이 없을 때 인사 문자만 보내지 않고 먼저 물음(무료로 만들기 / 인사 문자만) · (v2) 日本語 더함 · (v1) · 「명함 보내기」 — 받은 명함 자리에서 내 명함을 그 명함 주인 휴대폰으로 문자로 바로 보냄(대표 OK 14:54)
+/* [우리이야기] card/send.js · v8 · 261213 · 주인 「내 명함 보내기」 = 공통 부품 lf/notice.js(LFNotice.open · what 명함 · 총괄-1213-34 ④ · 한국어일 때 · 없으면 예전 공유 창) · (v7) 261207 · 받은 분 화면 단추 「나도 명함 돌려주기」(내 명함을 보는 주인에게만 「내 명함 보내기」) · 창 제목 같은 말 · 주소 · 기술 글 뺌(사용 점검 ⑥ · 대표 261206) · (v6) 261126 · 「먼저 내 디지털 명함 만들기」에 ?from=명함번호(총괄-024) · (v5) 261125 · 「이 휴대폰의 내 명함으로」 단추 뺌(손님 모두에게 보일 필요 없음 · 말이 어려움) · 내 명함 기억은 ?me=1 로만 · (v4) 261123 · 대표 19:55 — 누가 누구에게 보내는지 분명히 · 정중한 회신 글 · 내 명함 없어도 이름을 적어 인사 + 무료 디지털 명함 주소를 함께 보냄 · 연락처 저장 방법 안내(이 휴대폰 · QR 로 옆 휴대폰) · (v3) 대표 19:34 — 「연락처 저장」 누르면 휴대폰별 저장 안내 · 내 명함이 없을 때 인사 문자만 보내지 않고 먼저 물음(무료로 만들기 / 인사 문자만) · (v2) 日本語 더함 · (v1) · 「명함 보내기」 — 받은 명함 자리에서 내 명함을 그 명함 주인 휴대폰으로 문자로 바로 보냄(대표 OK 14:54)
    + 이 휴대폰이 기억한 내 명함(localStorage uri_my_card)이 있으면 그 주소를 실어 보냄
    + 내 명함 주인이 처음 한 번 `내명함주소?me=1` 로 열면 이 휴대폰이 내 명함으로 기억
    + 내 명함을 내가 보고 있으면 휴대폰 공유 창(아무에게나 보내기)
@@ -29,6 +29,7 @@ btn.addEventListener('click',function(e){
   e.preventDefault();
   var my=getMy();
   if(my&&my.c===here){
+    if(lg()==='ko'){ notice(function(ok){ if(ok){ LFNotice.open({url:url,from:btn.getAttribute('data-name')||'',what:'명함'}); } else if(navigator.share){ navigator.share({url:url}).catch(function(){}); } else { try{ navigator.clipboard.writeText(url).then(function(){ say(t('cp'),t('cp2')); }); }catch(x){ say(url); } } }); return; }   /* ★v8 주인이 「내 명함 보내기」 = 공통 부품 선물 알림 보내기(카카오톡 · 문자 · 복사 · 글 고르기) */
     if(navigator.share){ navigator.share({url:url}).catch(function(){}); return; }
     try{ navigator.clipboard.writeText(url).then(function(){ say(t('cp'),t('cp2')); }); }catch(x){ say(url); }
     return;
@@ -37,6 +38,8 @@ btn.addEventListener('click',function(e){
   if(lg()==='ko'){ sms(koMsg(my.u,'')); return; }
   sms(my&&my.u?t('body1')+my.u:t('body0'));
 });
+/* ★v8 공통 부품 lf/notice.js v1 를 처음 누를 때 부름(총괄-1213-20 ① · 34 ④) */
+function notice(cb){ if(window.LFNotice){ cb(true); return; } var sc=document.createElement('script'); sc.src='https://www.loveflow.ai.kr/lf/notice.js?v=1'; sc.onload=function(){ cb(!!window.LFNotice); }; sc.onerror=function(){ cb(false); }; document.head.appendChild(sc); }
 function sms(body){ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||''); location.href='sms:'+tel+(ios?'&':'?')+'body='+encodeURIComponent(body); }
 /* ★v3 내 명함이 아직 이 휴대폰에 없을 때 */
 function sheet(html){ var d=document.createElement('div'); d.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50'); d.innerHTML='<div style="background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font-family:inherit">'+html+'</div>'; d.addEventListener('click',function(e){ if(e.target===d||e.target.getAttribute('data-x')){ d.remove(); } }); document.body.appendChild(d); return d; }
