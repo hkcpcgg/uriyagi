@@ -2732,6 +2732,7 @@ function invGo(){ if(!INV){ return; } var g=INV.g; try{ sessionStorage.removeIte
 var URIIN='lf_uri_in';
 function uriIn(){ if(sget(URIIN)==='1'){ return ''; } return '<div class="uin" id="uIn"><button type="button" class="x" id="uInX" aria-label="닫기">✕</button><b>우리의 오늘이 모여, 소중한 추억이 됩니다.</b><p>우리만 아는 이야기도, 함께 나눌 이야기도.<br>간직하고 싶은 이야기는 우리끼리, 나누고 싶은 이야기는 모두와 함께.<br>가족과 친구, 모임과 동네, 그리고 나만의 방에서 사진과 이야기를 남겨 보세요.</p><button type="button" class="uigo" id="uInGo"><span>📖 우리 이야기방을 소개합니다</span><b>사용법 보기 ›</b></button></div>'; }   /* ★v216 사용법 문 ① — 카드를 닫으면 같이 사라짐 */
 function uriInWire(){ var gg=$('uInGo'); if(gg){ gg.onclick=guideGo; } var x=$('uInX'); if(x){ x.onclick=function(){ sset(URIIN,'1'); var b=$('uIn'); if(b){ b.remove(); } }; } }
+/* ★v237 261213 이야기방 = 고객 결과물(총괄-1213-10 · 11 · 17): 방 맨 아래 「＋ 우리 이야기방 만들기」 · 「🍇 사랑흐름 · 우리 이야기」 · 방 ☰ 맨 아래 「사랑흐름 바로 가기 · 사랑흐름 서비스」를 방 안에서 걷음(마당 · 내 방 목록은 그대로) · 맨 아래 두 줄은 공통 틀 frame.js 가 ?c=C- 에서 붙임 */
 function plazaDraw(){
   var el=$('main'); if(!el){ return; }
   var mkIn=PZL.mk&&PZL.cells.length>=PZ_MAKE_AFTER*9, h='';
@@ -3658,7 +3659,7 @@ function gridDraw(){
     '<div class="rsort"><select id="rgS" aria-label="차례">'+[['new','최신순'],['time','날짜순']].map(function(o){ return '<option value="'+o[0]+'"'+(!RG.cat&&RG.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+cats.map(function(c){ return '<option value="c:'+esc(c.name)+'"'+(RG.cat===c.name?' selected':'')+'>분류 · '+esc(c.name)+'</option>'; }).join('')+'</select></div>'+
     '<div class="rgg" id="rgG"></div><div id="rgEnd"></div>';
   if(dn.length){ h+='<div class="rdn"><div class="sl">연결된 방</div><div class="tgrid">'+dn.map(function(x){ return pzTile(x,{g:x.g,name:x.room}); }).join('')+'</div></div>'; }
-  h+='<div class="lo lo3"><div id="opBand"><div id="opMine"></div></div>'+(!OPN&&!(ME&&ME.paused)?'<button class="btn line rmk rupb" id="rUp" type="button"><span class="oc">＋</span>나도 사진 올리기</button>':'')+'<button class="btn line rmk" id="opnGo" type="button">＋ 우리 이야기방 만들기</button></div><div class="lo lo4">'+(OPN||pwaIn()?'':'<button class="btn line pwab" id="pwaGo" type="button">📲 홈 화면에 추가</button>')+'<div class="brand">🍇 사랑흐름 · 우리 이야기</div></div>';
+  h+='<div class="lo lo3"><div id="opBand"><div id="opMine"></div></div>'+(!OPN&&!(ME&&ME.paused)?'<button class="btn line rmk rupb" id="rUp" type="button"><span class="oc">＋</span>나도 사진 올리기</button>':'')+'</div><div class="lo lo4">'+(OPN||pwaIn()?'':'<button class="btn line pwab" id="pwaGo" type="button">📲 홈 화면에 추가</button>')+'</div>';   /* ★v237 방 안 「＋ 우리 이야기방 만들기」 · 「🍇 사랑흐름 · 우리 이야기」 걷음(고객 결과물 · 총괄-1213-11) */
   el.innerHTML=h; introWire(); rgAvatar();
   each(el,'[data-rt]',function(b){ b.onclick=function(){ var t=b.getAttribute('data-rt'); if(t===RG.t){ return; } RG.t=t; rgReset(); gridDraw(); }; });
   $('rgS').onchange=function(){ var v=this.value; if(v.indexOf('c:')===0){ RG.cat=v.slice(2); RG.sort='new'; } else { RG.cat=''; RG.sort=v; } rgReset(); gridDraw(); };
@@ -6155,7 +6156,7 @@ function recMenu(){
   if(!pwaIn()){ h+=row('pwa',ic('home'),'c-green','홈 화면에 추가','아이콘으로 바로 들어옵니다'); }
   if(ME&&!isGuest()){ h+=row('menu',ic('star'),'c-gray','이 방 설정 · 메뉴','보일 이름 · 카카오 연결 · 이 방에서 나가기'); }
   if(mode==='room'&&ME&&!isBoss()&&(K||G)){ h+=row('flag','🚩','c-gray','신고','사칭 · 부적절한 내용'); }   /* ★v80 422 */
-  h+='<div class="rlf"><a class="lfog" href="https://www.loveflow.ai.kr/"><img src="/lf-og-261118.jpg" alt="MBTI와 사랑흐름 LFRI로 두 사람 사이를 이어갑니다 — 사랑흐름" loading="lazy" width="1200" height="630"><span class="lfb">사랑흐름 바로 가기 ›</span></a><a class="lfsv" href="https://www.loveflow.ai.kr/use/">사랑흐름 서비스<i>›</i></a></div>';   /* ★v236 맨 아래 한 줄 「사랑흐름 서비스」 › /use/(총괄 47번) · ★v198 ☰ 맨 아래 — 옛 「사랑흐름 홈」 줄은 분리 뒤 우리 이야기(/)로 가던 헛손질 */
+  if(mode!=='room')h+='<div class="rlf"><a class="lfog" href="https://www.loveflow.ai.kr/"><img src="/lf-og-261118.jpg" alt="MBTI와 사랑흐름 LFRI로 두 사람 사이를 이어갑니다 — 사랑흐름" loading="lazy" width="1200" height="630"><span class="lfb">사랑흐름 바로 가기 ›</span></a><a class="lfsv" href="https://www.loveflow.ai.kr/use/">사랑흐름 서비스<i>›</i></a></div>';   /* ★v236 맨 아래 한 줄 「사랑흐름 서비스」 › /use/(총괄 47번) · ★v198 ☰ 맨 아래 — 옛 「사랑흐름 홈」 줄은 분리 뒤 우리 이야기(/)로 가던 헛손질 */
   var d=document.createElement('div'); d.className='dim rmd'; d.id='dimTop'; d.innerHTML='<nav class="rmenu" aria-label="우리 이야기 메뉴">'+h+'</nav>';
   d.onclick=function(e){ if(e.target===d){ closeSheet(); } }; document.body.appendChild(d); holdHistory();
   $('rmX').onclick=closeSheet;
@@ -7871,6 +7872,6 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <script src="/lf/flow.js?v=2"></script>
-<script src="https://www.loveflow.ai.kr/lf/frame.js?v=49"></script>
+<script src="https://www.loveflow.ai.kr/lf/frame.js?v=55"></script>
 </body>
 </html>
