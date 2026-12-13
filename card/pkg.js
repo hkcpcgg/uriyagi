@@ -118,7 +118,7 @@
     Object.keys(SNS).forEach(function (k) { if (sns[k]) { ln.push('<a href="' + esc(sns[k]) + '" target="_blank" rel="noopener">' + SNS[k] + '<em>›</em></a>'); } });
     if (c.web) { ln.push('<a href="' + esc(c.web) + '" target="_blank" rel="noopener">홈페이지<em>›</em></a>'); }
     if (ln.length) { h += '<section class="ln"><h2>더 보기</h2>' + ln.join('') + '</section>'; }
-    h += '<div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '<br>사랑흐름 모바일 홈페이지 · <a href="/home/">나도 모바일 홈페이지 만들기 ›</a></div></div>';
+    h += '<div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '</div></div>';   /* ★261213 고객 결과물(총괄-1213-17): 「사랑흐름 모바일 홈페이지 · 나도 모바일 홈페이지 만들기」 걷음 */
     el.innerHTML = h;
     document.title = co + (p.tag ? ' · ' + p.tag : '') + ' · 모바일 홈페이지';
     try { /* 검색이 상호 · 주소 · 전화 · 여는 시간을 읽게 */

@@ -97,7 +97,7 @@ function render(el,d,th){ css(); d=d||{}; var d0=d, I=d.i18n||{}, has=['en','zh'
      '<p class="lk-hp">'+(T?T.hp:'누르면 이 명함의 이름 · 전화 · 이메일이 내 휴대폰 연락처에 들어갑니다')+'</p>';
   h+='<div class="lk-sc lk-qr">'+(d.qr?'<img src="'+esc(d.qr)+'" alt="명함 QR">':(d.url&&window.qrcode?'<span class="lk-qv">'+qrSvg(d.url)+'</span>':'<i>확정하면<br>QR이<br>나옵니다</i>'))+
      '<p>'+(T?T.qr:'이 QR을 찍으면 이 명함이 열립니다')+'<br><b>'+esc(d.url?String(d.url).replace(/^https?:\/\//,'').replace(/\/$/,''):'확정하면 명함 주소가 나옵니다')+'</b></p></div>'+
-     '<div class="lk-ft"><a class="mk" href="https://uriyagi.kr/card/">'+(T?T.mk:'디지털 명함 만들기')+'</a><br><a href="https://www.loveflow.ai.kr/">사랑흐름</a> · <a href="https://uriyagi.kr/">우리 이야기</a> 디지털 명함</div></div>';
+     '</div>';   /* ★261213 고객 결과물(총괄-1213-17): 「디지털 명함 만들기」 · 사랑흐름 · 우리 이야기 줄 걷음 · 맨 아래 두 줄은 공통 틀 */
   if(has.length){ h=h.replace('<div class="lk '+(th==='lt'?'lt':'dk')+'">','<div class="lk '+(th==='lt'?'lt':'dk')+'"><div class="lk-lg">'+['ko'].concat(has).map(function(l){ return '<button type="button" data-lg="'+l+'" class="'+(l===LG?'on':'')+'">'+({ko:'한국어',en:'English',zh:'中文'})[l]+'</button>'; }).join('')+'</div>'); }   /* v7 */
   el.innerHTML=h; [].forEach.call(el.querySelectorAll('[data-lg]'),function(b){ b.onclick=function(){ el.__lg=b.getAttribute('data-lg'); var c0=el.querySelector('.lk'); render(el,d0,c0&&/\blt\b/.test(c0.className)?'lt':'dk'); if(el.__after){ el.__after(el.__lg||'ko'); } }; });
   [].forEach.call(el.querySelectorAll('[data-pk]'),function(b){ b.onclick=function(){ var t=b.getAttribute('data-pk'); theme(el,t); [].forEach.call(el.querySelectorAll('[data-pk]'),function(x){ x.className=x===b?'on':''; }); try{ localStorage.setItem('lk_th',t); }catch(e1){} }; });
