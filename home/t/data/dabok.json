@@ -11,25 +11,25 @@
     "t": "우복 정식 1인",
     "d": "복 맑은 탕 · 소고기 수육 · 순살 복어 튀김 · 순살 복 찜 · 칼국수 · 복 껍질 무침",
     "p": "34,000원",
-    "img": "/card/C-1003/menu1.jpg"
+    "img": "/card/C-1003/p/set1.jpg"
    },
    {
     "t": "다복 정식 1인",
     "d": "복 맑은 탕 · 순살 복어 튀김 · 순살 복 찜 · 칼국수 · 복 껍질 무침",
     "p": "25,000원",
-    "img": "/card/C-1003/menu2.jpg"
+    "img": "/card/C-1003/p/set2.jpg"
    },
    {
     "t": "소복 정식 1인",
     "d": "복 맑은 탕 · 순살 복 튀김 또는 순살 복 찜 · 칼국수 · 복 껍질 무침",
     "p": "21,000원",
-    "img": "/card/C-1003/menu3.jpg"
+    "img": "/card/C-1003/p/set3.jpg"
    },
    {
     "t": "복어 튀김",
     "d": "겉바속촉의 정석, 순살 복어 튀김",
     "p": "15,000원",
-    "img": "/card/C-1003/menu4.jpg"
+    "img": "/card/C-1003/p/fry.jpg"
    }
   ],
   "sns": {
@@ -37,6 +37,13 @@
    "blog": "https://blog.naver.com/basic7106",
    "insta": "https://www.instagram.com/dabok_paju"
   },
-  "cover": "/card/C-1003/menu1.jpg"
+  "cover": "/card/C-1003/p/cover.jpg",
+  "pics": [
+   "/card/C-1003/p/g1.jpg",
+   "/card/C-1003/p/g2.jpg",
+   "/card/C-1003/p/g3.jpg",
+   "/card/C-1003/p/g4.jpg",
+   "/card/C-1003/p/g5.jpg"
+  ]
  }
 }
