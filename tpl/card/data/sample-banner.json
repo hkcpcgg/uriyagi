@@ -1,7 +1,7 @@
 {
  "id": "sample-banner",
  "sample": 1,
- "brand": "견본 · 현수막 · 전단지 광고",
+ "brand": "견본 · 현수막 · 인쇄 광고",
  "brandEn": "가게 · 단체 이름",
  "title": "대표",
  "name": "홍길동",
@@ -11,7 +11,7 @@
  "addr": "주소를 적습니다",
  "mapUrl": "#s",
  "vcfName": "sample-banner",
- "desc": "현수막 · 전단지 광고주 디지털 명함 견본 · 사랑흐름",
+ "desc": "현수막 · 인쇄 광고주 디지털 명함 견본 · 사랑흐름",
  "acts": [
   {
    "k": "web",
