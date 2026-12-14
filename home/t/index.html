@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>모바일 홈페이지</title>
+<link rel="icon" href="/uri-favicon-48.png">
+<style>body{margin:0;background:#FFFCF7;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2E3A46}.ms{max-width:520px;margin:60px auto;padding:0 20px;text-align:center;line-height:1.7}.ls{max-width:520px;margin:0 auto;padding:22px 16px}.ls h1{font-size:22px;color:#1E4A76;margin:0 0 12px}.ls a{display:block;background:#fff;border:1px solid #E6DCCB;border-radius:14px;padding:14px 16px;margin-bottom:10px;color:#2E3A46;font-weight:800;text-decoration:none}.ls a small{display:block;font-weight:400;color:#5A6472}.smp{background:#2E3A46;color:#fff;text-align:center;font-size:12.5px;padding:5px}</style>
+</head><body data-lf-own>
+<div id="hm"><div class="ms">불러오는 중이에요</div></div>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<script src="/card/pkg.js?v=2.8"></script>
+<script>
+(function(){
+  var L=[['dabok','복요리 맛집 다복','명함 C 1003 · 이야기방 C 0031'],['loveflow','사랑흐름','명함 C 1001 · 이야기방 C 0030'],['heyri','헤이리예술마을','명함 C 1005 · 이야기방 헤이리기록관 C 0246'],['cafe','카페 온기','견본(가상) · 이야기방 C 0310'],['florist','꽃담 플라워','견본(가상) · 이야기방 C 0304']];
+  var el=document.getElementById('hm'), d=(new URLSearchParams(location.search).get('d')||'').replace(/[^a-z]/g,''), GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'';
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function miss(t){ el.innerHTML='<div class="ms">'+esc(t)+'</div>'; }
+  if(!d){ el.innerHTML='<div class="ls"><h1>모바일 홈페이지 시험 다섯</h1>'+L.map(function(x){ return '<a href="?d='+x[0]+'">'+esc(x[1])+'<small>'+esc(x[2])+'</small></a>'; }).join('')+'</div>'; return; }
+  function get(u,cb){ fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(cb).catch(function(){ cb(null); }); }
+  function cardOf(no,cb){ if(!GAS){ cb(null); return; } var n='hm'+Date.now(), s=document.createElement('script'); window[n]=function(c){ delete window[n]; cb(c&&c.status==='ok'?c:null); }; s.onerror=function(){ cb(null); }; s.src=GAS+'?action=recCardGet&no='+encodeURIComponent(no)+'&callback='+n; document.head.appendChild(s); }
+
+  get('data/'+d+'.json',function(D){
+    if(!D){ miss('시험 자료를 찾지 못했어요'); return; }
+    get('/seed/rooms/'+D.room+'.json',function(R){
+      var it=(R&&R.items)||[], news=it.slice(0,6).map(function(x){ return { img:(x.imgs||[])[0]||'', t:x.title||x.text||'', when:x.when||'' }; });
+      var pg=D.pg||{}; pg.room=D.room; pg.home=1;
+      if(!pg.pics){ pg.pics=[]; it.forEach(function(x){ (x.imgs||[]).forEach(function(u){ if(pg.pics.length<9){ pg.pics.push(u); } }); }); }
+      function go(c){ if(!c){ miss('명함 자료를 불러오지 못했어요'); return; } c.pg=pg; if(pg.cover&&!c.cover){ c.cover=pg.cover; }
+        CardPkg.homeV2(el,c,{news:news,i18n:D.i18n,vcfUrl:D.vcf});   /* 관리자 모드 견본은 main 에 올리지 않음(총괄-1214-38 · 40 · 관리자 틀 부품 나온 뒤) */
+        if(D.sample){ [].forEach.call(el.querySelectorAll('a[href="#smp"]'),function(a){ a.onclick=function(e){ e.preventDefault(); alert('견본이라 열리지 않아요 · 실제 홈페이지에서는 바로 열려요'); }; }); var b=document.createElement('div'); b.className='smp'; b.textContent='견본입니다 · 사람과 이름은 가상'; document.body.insertBefore(b,document.body.firstChild); } }
+      if(D.card){ go(D.card); } else { cardOf(D.no,go); }
+    });
+  });
+})();
+</script>
+<script src="https://www.loveflow.ai.kr/lf/frame.js?v=55.7" defer></script><!-- 맨 아래 두 줄 공통 틀(사랑흐름 정보) -->
+</body></html>
