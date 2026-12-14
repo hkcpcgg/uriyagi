@@ -234,7 +234,7 @@ page(dict(id='sample-clan', title='견본 · ○○ 김씨 ○○공파 종친�
 # ★261213 home/hall/index.html 은 손으로 고친 판(사용 안내를 주문 제작 신청 위로 · 총괄-1213-11) · 이 파일로 다시 만들지 말 것
 # ── 견본 모음 home/hall/index.html (261203 487번 마 · home/index.html 은 표준 입구 · 손으로 · lf/intro.js) ──
 LIST = [('단체 · 모임', [('sample-alumni', '학교 동창회', S + 'hike/h7.jpg'), ('sample-org', '동네 운동 모임', S + 'bike/b5.jpg'), ('sample-run', '러닝 크루', S + 'bike/b1.jpg'), ('sample-clan', '종친회', E + 'n06_hanok_room_color.jpg')]),
-        ('개인 · 영업', [('sample-car', '자동차 영업', tile(CAR_SEDAN, '#E8F0F8')), ('sample-insure', '보험 설계사', S + 'hike/h1.jpg'), ('sample-council', '지역 의원', S + 'hike/h6.jpg'), ('C-1001', '사랑흐름 대표 황규찬', '/card/C-1001/photo.jpg')])]
+        ('개인 · 영업', [('sample-car', '자동차 영업', tile(CAR_SEDAN, '#E8F0F8')), ('sample-insure', '보험 설계사', S + 'hike/h1.jpg'), ('sample-council', '지역 의원', S + 'hike/h6.jpg'), ('C-1001', '사랑흐름 대표 황규찬', '/card/C-1001/bg-book.jpg')])]
 b = ['<div class="smpbar">견본 모음 · 누르면 견본이 열립니다</div>', '<header class="cover" style="height:150px"><div class="cv-img" style="%s"></div><div class="cv-t"><h1>모바일 홈페이지 견본</h1><p>이 모양으로 만들어 드립니다</p></div></header>' % bg(S + 'hike/h5.jpg')]
 for t, xs in LIST:
     b.append('<h2>%s</h2><div class="mg">' % e(t) + ''.join('<a class="mm" href="/home/%s/"><span class="noimg" style="%s"></span><b>%s</b><small>견본 보기 ›</small></a>' % (i, bg(u), e(n)) for i, n, u in xs) + '</div>')

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="황규찬 · 유료 명함 견본">
 <meta property="og:description" content="종이 명함 그대로 · 받은 명함 연락처에 저장 · 공유하기">
-<meta property="og:image" content="https://uriyagi.kr/card/C-1001/face.jpg">
+<meta property="og:image" content="https://uriyagi.kr/card/C-1001/face4.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/uri-favicon-48.png">
 <style>
@@ -99,8 +99,8 @@ a{color:inherit;text-decoration:none}
 .rpt textarea{width:100%;min-height:80px;margin-top:10px;font:inherit;font-size:15px;border:1px solid #ddd;border-radius:10px;padding:8px}
 </style>
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://kr.object.ncloudstorage.com">
-<link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=12" as="script"><link rel="preload" href="/card/keep.js?v=3" as="script">
-<script>window.CARD_DATA={"status": "ok", "no": "C-1001", "kind": "주문 제작", "state": "열림", "co": "사랑흐름", "name": "황규찬", "hanja": "黃圭燦", "title": "대표", "tel": "070-4158-7786", "st": "010-2355-3565", "fax": "0303-0940-7140", "mail": "hkcpcgg@gmail.com", "web": "https://www.loveflow.ai.kr/", "addr": "경기도 파주시 매봉길 17-13", "intro": "좋은 사람들과, 좋은 이야기로 행복한 세상을 만들어가요", "face": "/card/C-1001/face.jpg", "cover": "/card/C-1001/photo.jpg", "links": [], "th": "dk", "pre": "mt", "i18n": {"en": {"name": "Hwang KyuChan", "title": "CEO", "co": "LOVE FLOW", "addr": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea"}, "zh": {"name": "Hwang KyuChan", "title": "代表", "co": "LOVE FLOW", "addr": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea"}}};</script>
+<link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=13" as="script"><link rel="preload" href="/card/keep.js?v=3" as="script">
+<script>window.CARD_DATA={"status": "ok", "no": "C-1001", "kind": "주문 제작", "state": "열림", "co": "사랑흐름", "name": "황규찬", "hanja": "黃圭燦", "title": "대표", "tel": "070-4158-7786", "st": "010-2355-3565", "fax": "0303-0940-7140", "mail": "hkcpcgg@gmail.com", "web": "https://www.loveflow.ai.kr/", "addr": "경기도 파주시 매봉길 17-13", "intro": "좋은 사람들과, 좋은 이야기로 행복한 세상을 만들어가요", "face": "/card/C-1001/face4.jpg", "cover": "/card/C-1001/bg-book.jpg", "links": [], "th": "dk", "pre": "mt", "i18n": {"en": {"name": "Hwang KyuChan", "title": "CEO", "co": "LOVE FLOW", "addr": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea"}, "zh": {"name": "Hwang KyuChan", "title": "代表", "co": "LOVE FLOW", "addr": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea"}}};</script>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script src="/card/env.js?v=3.4"></script>
 </head>
@@ -155,7 +155,7 @@ function vcf(c){ var L=['BEGIN:VCARD','VERSION:3.0','FN:'+(c.name||c.co),'N:'+(c
     var LKK={'인스타그램':'insta','유튜브':'youtube','블로그':'blog','카카오 채널':'kakao','예약':'book','네이버 플레이스':'map'};
     function lkOf(u){ return /instagram\.com/i.test(u)?'insta':/youtube\.com|youtu\.be/i.test(u)?'youtube':/blog\.naver|tistory|brunch|velog/i.test(u)?'blog':/pf\.kakao|open\.kakao/i.test(u)?'kakao':/place\.naver|naver\.me|map\.naver/i.test(u)?'map':/booking|reserv|catchtable|tablenow/i.test(u)?'book':'web'; }
     function ld(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=cb; document.head.appendChild(s); }
-    ld('/card/qrcode.js',function(){ ld('/card/look/look.js?v=12',function(){
+    ld('/card/qrcode.js',function(){ ld('/card/look/look.js?v=13',function(){
       pg.innerHTML='<div id="lkc"></div>'+FT; pg.style.background='transparent';
       LookCard.render(document.getElementById('lkc'),{pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:CU,links:(c.links||[]).map(function(l){ return {k:lkOf(l.u),u:l.u,label:l.label||''}; })},c.th==='lt'?'lt':'dk');
       var ins=function(lg){ var lk=document.querySelector('#lkc .lk'), lf=lk&&lk.querySelector('.lk-ft'), kb=document.createElement('div'), kg=document.createElement('div');
