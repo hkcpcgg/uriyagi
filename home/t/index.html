@@ -4,18 +4,18 @@
 <meta name="robots" content="noindex">
 <title>모바일 홈페이지</title>
 <link rel="icon" href="/uri-favicon-48.png">
-<style>body{margin:0;background:#FFFCF7;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2E3A46}.ms{max-width:520px;margin:60px auto;padding:0 20px;text-align:center;line-height:1.7}.ls{max-width:520px;margin:0 auto;padding:22px 16px}.ls h1{font-size:22px;color:#1E4A76;margin:0 0 12px}.ls a{display:block;background:#fff;border:1px solid #E6DCCB;border-radius:14px;padding:14px 16px;margin-bottom:10px;color:#2E3A46;font-weight:800;text-decoration:none}.ls a small{display:block;font-weight:400;color:#5A6472}.smp{background:#2E3A46;color:#fff;text-align:center;font-size:12.5px;padding:5px}</style>
+<style>body{margin:0;background:#FFFCF7;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2E3A46}.ms{max-width:520px;margin:60px auto;padding:0 20px;text-align:center;line-height:1.7}.ls{max-width:520px;margin:0 auto;padding:22px 16px}.ls h1{font-size:22px;color:#1E4A76;margin:0 0 12px}.ls a{display:block;background:#fff;border:1px solid #E6DCCB;border-radius:14px;overflow:hidden;margin-bottom:12px;color:#2E3A46;font-weight:800;text-decoration:none}.ls a img{display:block;width:100%;height:170px;object-fit:cover}.ls a b{display:block;padding:12px 16px 0;font-size:17px}.ls a small{display:block;font-weight:400;color:#5A6472;padding:2px 16px 12px}.smp{background:#2E3A46;color:#fff;text-align:center;font-size:12.5px;padding:5px}</style>
 </head><body data-lf-own>
 <div id="hm"><div class="ms">불러오는 중이에요</div></div>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script src="/card/pkg.js?v=2.8"></script>
 <script>
 (function(){
-  var L=[['dabok','복요리 맛집 다복','명함 C 1003 · 이야기방 C 0031'],['loveflow','사랑흐름','명함 C 1001 · 이야기방 C 0030'],['heyri','헤이리예술마을','명함 C 1005 · 이야기방 헤이리기록관 C 0246'],['cafe','카페 온기','견본(가상) · 이야기방 C 0310'],['florist','꽃담 플라워','견본(가상) · 이야기방 C 0304']];
+  var L=[['dabok','복요리 맛집 다복','사업장','/card/C-1003/p/cover.jpg'],['loveflow','사랑흐름','회사','/card/C-1001/bg-book.jpg'],['heyri','헤이리예술마을','단체 · 모임','https://kr.object.ncloudstorage.com/uriyagi-photo/n/C-1005/cover_0e2432ae.jpg'],['cafe','카페 온기','사업장 · 견본','/card/sample-v3/cafe/cover.jpg'],['florist','꽃담 플라워','사업장 · 견본','/card/sample-v3/florist/cover.jpg']];   /* 견본 더 보기 = 그림 먼저(대표 23:43) */
   var el=document.getElementById('hm'), d=(new URLSearchParams(location.search).get('d')||'').replace(/[^a-z]/g,''), GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'';
   function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function miss(t){ el.innerHTML='<div class="ms">'+esc(t)+'</div>'; }
-  if(!d){ el.innerHTML='<div class="ls"><h1>모바일 홈페이지 시험 다섯</h1>'+L.map(function(x){ return '<a href="?d='+x[0]+'">'+esc(x[1])+'<small>'+esc(x[2])+'</small></a>'; }).join('')+'</div>'; return; }
+  if(!d){ el.innerHTML='<div class="ls"><h1>모바일 홈페이지 견본</h1>'+L.map(function(x){ return '<a href="?d='+x[0]+'"><img src="'+esc(x[3])+'" alt="" loading="lazy"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></a>'; }).join('')+'</div>'; return; }
   function get(u,cb){ fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(cb).catch(function(){ cb(null); }); }
   function cardOf(no,cb){ if(!GAS){ cb(null); return; } var n='hm'+Date.now(), s=document.createElement('script'); window[n]=function(c){ delete window[n]; cb(c&&c.status==='ok'?c:null); }; s.onerror=function(){ cb(null); }; s.src=GAS+'?action=recCardGet&no='+encodeURIComponent(no)+'&callback='+n; document.head.appendChild(s); }
 

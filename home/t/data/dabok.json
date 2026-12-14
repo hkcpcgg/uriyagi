@@ -113,5 +113,42 @@
    "소고기 수육": "牛肉片"
   }
  },
- "vcf": "/card/C-1003/dabok.vcf"
+ "vcf": "/card/C-1003/dabok.vcf",
+ "card": {
+  "no": "C-1003",
+  "kind": "주문 제작",
+  "url": "https://uriyagi.kr/card/C-1003/",
+  "front": "",
+  "back": "",
+  "self": 1,
+  "search": 1,
+  "hall": 0,
+  "cat": "사업장",
+  "co": "복요리 맛집 다복",
+  "name": "유형숙",
+  "title": "대표",
+  "tel": "031-948-2714",
+  "mail": "",
+  "addr": "경기도 파주시 탄현면 매봉길 17-13",
+  "web": "",
+  "intro": "",
+  "hanja": "",
+  "fax": "",
+  "st": "010-4910-3565",
+  "face": "https://uriyagi.kr/card/C-1003/face.jpg",
+  "th": "dk",
+  "cover": "",
+  "links": [
+   {
+    "u": "https://map.naver.com/p/entry/place/1748542679?placePath=/booking",
+    "label": "예약"
+   }
+  ],
+  "pre": "",
+  "i18n": {},
+  "pk": {},
+  "grade": "국민",
+  "status": "ok",
+  "sms": 1258
+ }
 }
