@@ -1,0 +1,42 @@
+{
+ "no": "C-1003",
+ "room": "C-0031",
+ "pg": {
+  "tag": "파주 프로방스마을 정통 복요리",
+  "book": "https://map.naver.com/p/entry/place/1748542679?placePath=/booking",
+  "hours": "오전 11시 ~ 오후 3시 · 수요일 휴무 · 공휴일 정상 영업",
+  "about": "기다리시는 불편함을 줄이고자, 미리 전화 주시면 정성스럽게 준비하겠습니다.",
+  "items": [
+   {
+    "t": "우복 정식 1인",
+    "d": "복 맑은 탕 · 소고기 수육 · 순살 복어 튀김 · 순살 복 찜 · 칼국수 · 복 껍질 무침",
+    "p": "34,000원",
+    "img": "/card/C-1003/menu1.jpg"
+   },
+   {
+    "t": "다복 정식 1인",
+    "d": "복 맑은 탕 · 순살 복어 튀김 · 순살 복 찜 · 칼국수 · 복 껍질 무침",
+    "p": "25,000원",
+    "img": "/card/C-1003/menu2.jpg"
+   },
+   {
+    "t": "소복 정식 1인",
+    "d": "복 맑은 탕 · 순살 복 튀김 또는 순살 복 찜 · 칼국수 · 복 껍질 무침",
+    "p": "21,000원",
+    "img": "/card/C-1003/menu3.jpg"
+   },
+   {
+    "t": "복어 튀김",
+    "d": "겉바속촉의 정석, 순살 복어 튀김",
+    "p": "15,000원",
+    "img": "/card/C-1003/menu4.jpg"
+   }
+  ],
+  "sns": {
+   "place": "https://map.naver.com/p/entry/place/1748542679",
+   "blog": "https://blog.naver.com/basic7106",
+   "insta": "https://www.instagram.com/dabok_paju"
+  },
+  "cover": "/card/C-1003/menu1.jpg"
+ }
+}

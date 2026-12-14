@@ -1,4 +1,5 @@
-/* [우리이야기] card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
+/* [우리이야기] card/pkg.js · v1.2 · 261214 · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
+   (이전) card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
    대표 261212 09:39 「손님이 직접 만들고 직접 수정 · 기존 것을 업그레이드」 · 11:16 「한 곳에서 수정하면 모두 반영」
    + 명함(/card/C-번호/)과 모바일 홈(/home/v/?c=C-번호)이 같은 자료(서버 recCardGet 의 명함 칸 + pg)를 읽음 = 한 번 수정하면 둘 다 바뀜
    + 꼴은 패키지 견본(card/sample-v3 · v3s.css)과 같음 · 값 없음
@@ -97,21 +98,43 @@
     + '.hmx .fq{background:#fff;border:1px solid #EFE7DA;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;line-height:1.6}.hmx .fq b{display:block;color:#1E4A76;margin-bottom:2px}'
     + '.hmx .ln a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EFE7DA;border-radius:14px;padding:13px 14px;margin-bottom:8px;color:#2E3A46;text-decoration:none;font-weight:700;min-height:24px}.hmx .ln a em{font-style:normal;color:#1E4A76}'
     + '.hmx .vd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.hmx .vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'
-    + '.hmx .ft{margin:26px 14px 0;text-align:center;font-size:12px;color:#4A525C}.hmx .ft a{color:#1E4A76}';
-  function home(el, c) {
+    + '.hmx .ft{margin:26px 14px 0;text-align:center;font-size:12px;color:#4A525C}.hmx .ft a{color:#1E4A76}'
+    + '.hmx .off.v2{margin:0;border-radius:0;text-align:center;background:#FFF1DC;color:#7A3520}'
+    + '.hmx .nwin{position:relative;margin:12px 14px 0;height:210px;border-radius:16px;overflow:hidden;background:#E8E0D2}.hmx .nwin .ly{position:absolute;inset:0;transition:opacity .8s}.hmx .nwin .ly img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '.hmx .nwin .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;padding:26px 12px 22px;font-size:14px}.hmx .nwin .dots{position:absolute;left:0;right:0;bottom:7px;z-index:3;text-align:center}.hmx .nwin .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 2px}.hmx .nwin .dots i.on{background:#fff}'
+    + '.hmx .opn{margin:10px 14px 0;font-size:14.5px;font-weight:700;color:#2F5A2A}'
+    + '.hmx .nws{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EFE7DA;border-radius:14px;padding:8px;margin-bottom:8px}.hmx .nws img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}.hmx .nws b{display:block;font-size:14.5px;line-height:1.4}.hmx .nws small{color:#8A8F96;font-size:12.5px}.hmx .more{display:block;text-align:right;color:#1E4A76;font-weight:800;font-size:14px;text-decoration:none;padding:2px 4px}'
+    + '.hmx.v2{padding-bottom:96px}.hmx .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;display:grid;background:#fff;border-top:1px solid #E6DCCB;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}.hmx .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#1E4A76;text-decoration:none;min-height:44px;justify-content:center}.hmx .dock svg{width:22px;height:22px;fill:none;stroke:#1E4A76;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hmx .dock a.bk{color:#7A3520}.hmx .dock a.bk svg{stroke:#7A3520}';
+  function home(el, c, o) {
+    o = o || {}; var V2 = !!o.v2, NEWS = o.news || [];   /* ★v1.2 · 261214 · 2단계 골격(우리-1214-05 시안 · 대표 13:22 「다섯 개 만들어 시험」) · o.v2 일 때만 · 없으면 v1 그대로 */
     var s = document.getElementById('hmxCss'); if (!s) { s = document.createElement('style'); s.id = 'hmxCss'; s.textContent = HCSS; document.head.appendChild(s); }
     var p = c.pg || {}, nm = nmOf(c), co = c.co || nm, T = tel(c), pics = p.pics || [], items = p.items || [], sns = p.sns || {}, cover = c.cover || pics[0] || '', CU = 'https://uriyagi.kr/card/' + c.no + '/';
-    var h = '<div class="hmx"><div class="hero"' + (cover ? ' style="background-image:url(\'' + esc(cover) + '\')"' : '') + '><div class="in"><h1>' + esc(co) + '</h1>' + (p.tag || c.intro ? '<p>' + esc(p.tag || c.intro) + '</p>' : '') + '</div></div>';
+    var h = '<div class="hmx' + (V2 ? ' v2' : '') + '"><div class="hero"' + (cover ? ' style="background-image:url(\'' + esc(cover) + '\')"' : '') + '><div class="in"><h1>' + esc(co) + '</h1>' + (p.tag || c.intro ? '<p>' + esc(p.tag || c.intro) + '</p>' : '') + '</div></div>';
     var q = [];
     if (T) { q.push('<a href="tel:' + T + '">' + IC.call + '전화</a>', '<a href="sms:' + T + '">' + IC.sms + '문자</a>'); }
     if (c.addr) { q.push('<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '길 찾기</a>'); }
     q.push('<a href="' + CU + '">' + IC.web + '명함 보기</a>');
-    h += '<div class="qk">' + q.join('') + '</div>' + (p.off ? '<div class="off">알림 · ' + esc(p.off) + '</div>' : '');
+    if (V2) {
+      var M = String(c.st || '').replace(/[^0-9+]/g, ''), d = [];
+      if (T) { d.push('<a href="tel:' + T + '">' + IC.call + '전화</a>'); }
+      if (M || T) { d.push('<a href="sms:' + (M || T) + '">' + IC.sms + '문자</a>'); }
+      if (p.kakao) { d.push('<a href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + IC.sms + '카톡 문의</a>'); }
+      if (c.addr) { d.push('<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '길 찾기</a>'); }
+      if (p.book) { d.push('<a class="bk" href="' + esc(p.book) + '" target="_blank" rel="noopener">' + IC.home + '예약</a>'); }
+      h += (p.off ? '<div class="off v2">' + esc(p.off) + '</div>' : '');
+      var nw = NEWS.filter(function (x) { return x.img; });
+      if (nw.length) { h += '<div class="nwin" id="hmNw"><div class="cap"></div><div class="dots"></div></div>'; }
+      if (p.hours) { h += '<div class="opn">' + esc(p.hours) + '</div>'; }
+      if (NEWS.length) { h += '<section><h2>소식</h2>' + NEWS.slice(0, 3).map(function (x) { return '<div class="nws">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<span><b>' + esc(x.t || '새 사진') + '</b>' + (x.when ? '<small>' + esc(x.when) + '</small>' : '') + '</span></div>'; }).join('') + (p.room ? '<a class="more" href="https://uriyagi.kr/?c=' + esc(p.room) + '">소식 더 ›</a>' : '') + '</section>'; }
+      h += '<nav class="dock" style="grid-template-columns:repeat(' + d.length + ',1fr)">' + d.join('') + '</nav>';
+    } else {
+      h += '<div class="qk">' + q.join('') + '</div>' + (p.off ? '<div class="off">알림 · ' + esc(p.off) + '</div>' : '');
+    }
     if (p.about || c.intro) { h += '<section><h2>소개</h2><div class="ab">' + esc(p.about || c.intro) + '</div></section>'; }
     if (items.length) { h += '<section><h2>대표 상품</h2><div class="its">' + items.map(function (x) { return '<div>' + (x.img ? '<img src="' + esc(x.img) + '" alt="' + esc(x.t) + '" loading="lazy">' : '') + '<b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + (x.p ? '<em>' + esc(x.p) + '</em>' : '<em></em>') + '</div>'; }).join('') + '</div></section>'; }
     if (pics.length) { h += '<section><h2>사진</h2><div class="gal">' + pics.map(function (u) { return '<img src="' + esc(u) + '" alt="' + esc(co) + ' 사진" loading="lazy">'; }).join('') + '</div></section>'; }
     var yt = ytId(p.vid); if (yt) { h += '<section><h2>영상</h2><div class="vd"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(yt) + '" title="영상" allowfullscreen loading="lazy"></iframe></div></section>'; }
-    if (p.hours) { h += '<section><h2>여는 시간</h2><div class="box">' + esc(p.hours) + '</div></section>'; }
+    if (p.hours && !V2) { h += '<section><h2>여는 시간</h2><div class="box">' + esc(p.hours) + '</div></section>'; }
     if (c.addr) { h += '<section><h2>오시는 길</h2><div class="box">' + esc(c.addr) + '<br><a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">네이버 지도에서 보기 ›</a></div></section>'; }
     if ((p.faq || []).length) { h += '<section><h2>자주 묻는 질문</h2>' + p.faq.map(function (x) { return '<div class="fq"><b>' + esc(x.q) + '</b>' + esc(x.a) + '</div>'; }).join('') + '</section>'; }
     var ln = []; if (p.room) { ln.push('<a href="https://uriyagi.kr/?c=' + esc(p.room) + '">우리 이야기방 · 사진과 소식<em>›</em></a>'); }
@@ -120,6 +143,7 @@
     if (ln.length) { h += '<section class="ln"><h2>더 보기</h2>' + ln.join('') + '</section>'; }
     h += '<div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '</div></div>';   /* ★261213 고객 결과물(총괄-1213-17): 「사랑흐름 모바일 홈페이지 · 나도 모바일 홈페이지 만들기」 걷음 */
     el.innerHTML = h;
+    if (V2) { var nb = document.getElementById('hmNw'); if (nb) { var nn = NEWS.filter(function (x) { return x.img; }).slice(0, 6); rot(nb, nn.map(function (x) { return x.img; }), nn.map(function (x) { return '새 소식 · ' + (x.t || '새 사진'); }), 3600); } }
     document.title = co + (p.tag ? ' · ' + p.tag : '') + ' · 모바일 홈페이지';
     try { /* 검색이 상호 · 주소 · 전화 · 여는 시간을 읽게 */
       var ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: co, url: location.origin + '/home/v/?c=' + c.no };

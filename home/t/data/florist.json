@@ -1,0 +1,29 @@
+{
+ "sample": 1,
+ "room": "C-0304",
+ "card": {
+  "no": "견본",
+  "co": "꽃담 플라워",
+  "name": "한나래",
+  "title": "대표",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시"
+ },
+ "pg": {
+  "tag": "오늘 마음을 꽃으로 전해 드려요",
+  "cover": "/card/sample-v3/florist/cover.jpg",
+  "items": [
+   {
+    "t": "꽃다발 · 꽃바구니",
+    "img": "/card/sample-v3/florist/s1.jpg"
+   },
+   {
+    "t": "개업 · 축하 화분",
+    "img": "/card/sample-v3/florist/s2.jpg"
+   },
+   {
+    "t": "꽃 수업 · 리스 만들기"
+   }
+  ]
+ }
+}
