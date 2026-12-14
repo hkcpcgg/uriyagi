@@ -346,6 +346,7 @@ if _made: urls += [(room_hub(_made), '0.8')]
 urls += [(SITE + '/room/%s/' % d['com'], '0.7') for d, _ in _made]
 urls += [(SITE + '/heyri/', '0.8')]  # 261121 헤이리 공간 운영자 안내 한 장
 urls += [(SITE + '/terms/', '0.3'), (SITE + '/privacy/', '0.3')]
+urls += [(SITE + '/card/my/', '0.6'), (SITE + '/home/', '0.8'), (SITE + '/room/about/', '0.7')]  # 261214 대표 수집 요청 · 명함 입구(내 명함 관리) · 모바일 홈 입구 · 이야기방 소개
 # ★261123 디지털 명함 — card/C-*/index.html 가운데 noindex 가 없는 것만 검색에 냄(공개 OK 받은 명함만 noindex 를 뗌)
 for _cf in sorted(glob.glob(os.path.join(ROOT, 'card', 'C-*', 'index.html'))):
     if 'noindex' not in open(_cf, encoding='utf-8').read(): urls += [(SITE + '/card/%s/' % os.path.basename(os.path.dirname(_cf)), '0.7')]
