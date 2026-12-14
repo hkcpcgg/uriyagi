@@ -1,4 +1,4 @@
-/* [우리이야기] card/pkg.js · v1.2 · 261214 · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
+/* [우리이야기] card/pkg.js · v1.4 · 261214 · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
    (이전) card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
    대표 261212 09:39 「손님이 직접 만들고 직접 수정 · 기존 것을 업그레이드」 · 11:16 「한 곳에서 수정하면 모두 반영」
    + 명함(/card/C-번호/)과 모바일 홈(/home/v/?c=C-번호)이 같은 자료(서버 recCardGet 의 명함 칸 + pg)를 읽음 = 한 번 수정하면 둘 다 바뀜
@@ -10,6 +10,8 @@
   function tel(c) { return String(c.st || c.tel || '').replace(/[^0-9+]/g, ''); }
   function nmOf(c) { return c.name || c.co || ''; }
   function mapU(a) { return 'https://map.naver.com/p/search/' + encodeURIComponent(a); }
+  function naviU(a) { return 'https://map.kakao.com/link/search/' + encodeURIComponent(a); }   /* card/parts.js naviUrl 과 같음 */
+  function linksOf(c) { var L = c.links; if (typeof L === 'string') { try { L = JSON.parse(L); } catch (e) { L = []; } } return Array.isArray(L) ? L.filter(function (x) { return x && /^https?:\/\//.test(x.u || ''); }) : []; }
   function ytId(u) { var m = /(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/.exec(u || ''); return m ? m[1] : ''; }
   function css(href) { if (document.querySelector('link[href="' + href + '"]')) { return; } var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
   function js(src) { if (document.querySelector('script[src="' + src + '"]')) { return; } var s = document.createElement('script'); s.src = src; s.defer = true; document.body.appendChild(s); }
@@ -18,7 +20,9 @@
     sms: '<svg viewBox="0 0 24 24"><path d="M4.5 5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17H4.5A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/></svg>',
     home: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></svg>',
     map: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'
+    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+    navi: '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 17-7.5-4-7.5 4z"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14l2 2 4-4"/></svg>'
   };
   var SNS = { place: '네이버 플레이스', blog: '블로그', insta: '인스타그램', yt: '유튜브', shop: '온라인 상점' };
   var CSS = '.pkx .btns a{color:#E9EEF4}.pkx .btns a i{background:#1B3550;color:#F2D59B}.pkx .btns a i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
@@ -104,6 +108,7 @@
     + '.hmx .nwin .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;padding:26px 12px 22px;font-size:14px}.hmx .nwin .dots{position:absolute;left:0;right:0;bottom:7px;z-index:3;text-align:center}.hmx .nwin .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 2px}.hmx .nwin .dots i.on{background:#fff}'
     + '.hmx .opn{margin:10px 14px 0;font-size:14.5px;font-weight:700;color:#2F5A2A}'
     + '.hmx .nws{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EFE7DA;border-radius:14px;padding:8px;margin-bottom:8px}.hmx .nws img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}.hmx .nws b{display:block;font-size:14.5px;line-height:1.4}.hmx .nws small{color:#8A8F96;font-size:12.5px}.hmx .more{display:block;text-align:right;color:#1E4A76;font-weight:800;font-size:14px;text-decoration:none;padding:2px 4px}'
+    + '.hmx .go2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hmx .go2 a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800;text-decoration:none}.hmx .go2 a+a{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.hmx .go2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.hmx .adr{margin-top:8px;font-size:13.5px;color:#4A525C}'
     + '.hmx.v2{padding-bottom:96px}.hmx .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;display:grid;background:#fff;border-top:1px solid #E6DCCB;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}.hmx .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#1E4A76;text-decoration:none;min-height:44px;justify-content:center}.hmx .dock svg{width:22px;height:22px;fill:none;stroke:#1E4A76;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hmx .dock a.bk{color:#7A3520}.hmx .dock a.bk svg{stroke:#7A3520}';
   function home(el, c, o) {
     o = o || {}; var V2 = !!o.v2, NEWS = o.news || [];   /* ★v1.2 · 261214 · 2단계 골격(우리-1214-05 시안 · 대표 13:22 「다섯 개 만들어 시험」) · o.v2 일 때만 · 없으면 v1 그대로 */
@@ -115,12 +120,12 @@
     if (c.addr) { q.push('<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '길 찾기</a>'); }
     q.push('<a href="' + CU + '">' + IC.web + '명함 보기</a>');
     if (V2) {
-      var M = String(c.st || '').replace(/[^0-9+]/g, ''), d = [];
-      if (T) { d.push('<a href="tel:' + T + '">' + IC.call + '전화</a>'); }
+      var M = String(c.st || '').replace(/[^0-9+]/g, ''), d = [], LK = linksOf(c), BK = p.book || ((LK.filter(function (x) { return /booking|예약/.test((x.u || '') + (x.label || '')); })[0] || {}).u) || '';
+      if (T || M) { d.push('<a href="tel:' + (T || M) + '">' + IC.call + '전화</a>'); }
       if (M || T) { d.push('<a href="sms:' + (M || T) + '">' + IC.sms + '문자</a>'); }
-      if (p.kakao) { d.push('<a href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + IC.sms + '카톡 문의</a>'); }
-      if (c.addr) { d.push('<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '길 찾기</a>'); }
-      if (p.book) { d.push('<a class="bk" href="' + esc(p.book) + '" target="_blank" rel="noopener">' + IC.home + '예약</a>'); }
+      if (c.addr) { d.push('<a href="' + naviU(c.addr) + '" target="_blank" rel="noopener">' + IC.navi + '내비</a>', '<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '지도</a>'); }
+      if (BK) { d.push('<a class="bk" href="' + esc(BK) + '" target="_blank" rel="noopener">' + IC.book + '예약</a>'); }
+      else if (p.kakao) { d.push('<a href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + IC.sms + '카톡 문의</a>'); }
       h += (p.off ? '<div class="off v2">' + esc(p.off) + '</div>' : '');
       var nw = NEWS.filter(function (x) { return x.img; });
       if (nw.length) { h += '<div class="nwin" id="hmNw"><div class="cap"></div><div class="dots"></div></div>'; }
@@ -135,16 +140,23 @@
     if (pics.length) { h += '<section><h2>사진</h2><div class="gal">' + pics.map(function (u) { return '<img src="' + esc(u) + '" alt="' + esc(co) + ' 사진" loading="lazy">'; }).join('') + '</div></section>'; }
     var yt = ytId(p.vid); if (yt) { h += '<section><h2>영상</h2><div class="vd"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(yt) + '" title="영상" allowfullscreen loading="lazy"></iframe></div></section>'; }
     if (p.hours && !V2) { h += '<section><h2>여는 시간</h2><div class="box">' + esc(p.hours) + '</div></section>'; }
-    if (c.addr) { h += '<section><h2>오시는 길</h2><div class="box">' + esc(c.addr) + '<br><a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">네이버 지도에서 보기 ›</a></div></section>'; }
+    if (c.addr && !V2) { h += '<section><h2>오시는 길</h2><div class="box">' + esc(c.addr) + '<br><a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">네이버 지도에서 보기 ›</a></div></section>'; }
+    if (c.addr && V2) { h += '<section><h2>오시는 길</h2><div class="go2"><a href="' + naviU(c.addr) + '" target="_blank" rel="noopener">' + IC.navi + '내비로 바로 오기</a><a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '지도</a></div><div class="adr">' + esc(c.addr) + '</div></section>'; }
     if ((p.faq || []).length) { h += '<section><h2>자주 묻는 질문</h2>' + p.faq.map(function (x) { return '<div class="fq"><b>' + esc(x.q) + '</b>' + esc(x.a) + '</div>'; }).join('') + '</section>'; }
-    var ln = []; if (p.room) { ln.push('<a href="https://uriyagi.kr/?c=' + esc(p.room) + '">우리 이야기방 · 사진과 소식<em>›</em></a>'); }
+    var ln = []; if (V2) { ln.push('<a href="' + CU + '">디지털 명함<em>›</em></a>'); linksOf(c).forEach(function (x) { if (x.u !== c.web) { ln.push('<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.label || '바로 가기') + '<em>›</em></a>'); } }); if (c.mail) { ln.push('<a href="mailto:' + esc(c.mail) + '">이메일<em>›</em></a>'); } }
+    if (p.room) { ln.push('<a href="https://uriyagi.kr/?c=' + esc(p.room) + '">우리 이야기방 · 사진과 소식<em>›</em></a>'); }
     Object.keys(SNS).forEach(function (k) { if (sns[k]) { ln.push('<a href="' + esc(sns[k]) + '" target="_blank" rel="noopener">' + SNS[k] + '<em>›</em></a>'); } });
     if (c.web) { ln.push('<a href="' + esc(c.web) + '" target="_blank" rel="noopener">홈페이지<em>›</em></a>'); }
     if (ln.length) { h += '<section class="ln"><h2>더 보기</h2>' + ln.join('') + '</section>'; }
     h += '<div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '</div></div>';   /* ★261213 고객 결과물(총괄-1213-17): 「사랑흐름 모바일 홈페이지 · 나도 모바일 홈페이지 만들기」 걷음 */
+    if (V2) {   /* ★v1.3 대표 13:34 「한꺼번에 늘어놓으면 어지러움」 · 패키지 명함 지침 그대로: 대표 창(상호 · 새 소식 창)만 보이고 나머지는 이름 한 줄 · 누르면 하나씩 펼침(lf/fold.js) */
+      var sub = { '소식': (NEWS[0] && (NEWS[0].t || '새 사진')) || '', '대표 상품': items.slice(0, 3).map(function (x) { return x.t; }).join(' · '), '오시는 길': c.addr || '' };
+      h = h.replace(/<section( class="ln")?><h2>([^<]+)<\/h2>/g, function (m, k, t) { return '<section' + (k || '') + ' data-fold="' + t + '"' + (sub[t] ? ' data-fold-sub="' + esc(sub[t]) + '"' : '') + '>'; });
+    }
     el.innerHTML = h;
     if (V2) { var nb = document.getElementById('hmNw'); if (nb) { var nn = NEWS.filter(function (x) { return x.img; }).slice(0, 6); rot(nb, nn.map(function (x) { return x.img; }), nn.map(function (x) { return '새 소식 · ' + (x.t || '새 사진'); }), 3600); } }
     document.title = co + (p.tag ? ' · ' + p.tag : '') + ' · 모바일 홈페이지';
+    if (V2) { js('https://www.loveflow.ai.kr/lf/fold.js?v=0.3'); }
     try { /* 검색이 상호 · 주소 · 전화 · 여는 시간을 읽게 */
       var ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: co, url: location.origin + '/home/v/?c=' + c.no };
       if (c.tel || T) { ld.telephone = c.tel || T; } if (c.addr) { ld.address = c.addr; } if (cover) { ld.image = cover; } if (p.tag || c.intro) { ld.description = p.tag || c.intro; } if (p.hours) { ld.openingHours = p.hours; }
