@@ -51,7 +51,7 @@ textarea{min-height:90px;resize:vertical}
   function upPic(cb){ var f=document.createElement('input'); f.type='file'; f.accept='image/*'; f.onchange=function(){ var fl=f.files&&f.files[0]; if(!fl){ return; } say('사진을 올리는 중이에요'); shrink(fl,1280,function(d){ if(!d){ say('사진을 읽지 못했어요'); return; } post({action:'recCardSet',ck:CK,no:NO,act:'pgpic',pic:d},function(r){ if(r.status!=='ok'){ say(r.msg||'사진을 올리지 못했어요'); return; } say('사진을 올렸어요 · 저장을 눌러 주세요'); cb(r.key,r.url); }); }); }; f.click(); }
   function say(t){ $('msg').textContent=t||''; }
   if(!/^C-\d{4}$/.test(NO)){ stop('꾸밀 명함을 찾지 못했어요','<a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
-  if(!CK){ stop('카카오로 먼저 들어와 주세요','내 명함 관리에서 카카오로 시작한 뒤 다시 열어 주세요.<br><br><a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
+  if(!CK){ stop('카카오로 먼저 들어와 주세요','내 명함 관리에서 카카오 로그인한 뒤 다시 열어 주세요.<br><br><a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
   post({action:'recCardMine',ck:CK},function(r){
     if(r.status!=='ok'){ stop('다시 들어와 주세요',esc(r.msg||'')+'<br><br><a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
     (r.cards||[]).forEach(function(c){ if(c.no===NO){ C=c; } });

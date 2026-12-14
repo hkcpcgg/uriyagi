@@ -44,9 +44,9 @@
   function close2() { try { window.close(); } catch (e) {} }
 
   function start(msg) {
-    box().innerHTML = '<h1>불러올 명함을 골라 주세요</h1><p class="sub">카카오로 시작하면 내가 만든 디지털 명함이 보여요.</p>' +
+    box().innerHTML = '<h1>불러올 명함을 골라 주세요</h1><p class="sub">카카오 로그인하면 내가 만든 디지털 명함이 보여요.</p>' +
       (msg ? '<p class="msg">' + esc(msg) + '</p>' : '') +
-      '<button type="button" class="kk" id="pkK"><span aria-hidden="true">💬</span>카카오로 시작하기</button>';
+      '<button type="button" class="kk" id="pkK"><span aria-hidden="true">💬</span>카카오 로그인</button>';
     $('pkK').onclick = kgo;
   }
   function none(t, p) {

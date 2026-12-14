@@ -2063,6 +2063,7 @@ function boot(){ try{ if(!/[?&]hq=1/.test(location.search)){ bookTop(); } }catch
   if(g){ guestIn(g); return; }   /* ★v202 받은 방 링크(카톡 공유 · 초대 · 링크 복사 · QR)는 모두 바로 그 방(대표 261118 20:05 「친구를 초대했으면 그 방으로」) · 15회차 ⑦ 「초대받은 분은 마당 먼저」(v181) 거둠 */
   var lg=''; try{ lg=(localStorage.getItem('lf_rec_lastg')||'').replace(/[^a-f0-9]/gi,'').slice(0,32); }catch(e){}   /* ★v42 309 바탕 아이콘 · 손님은 마지막 본 방 */
   if(lg.length===32&&(sp.get('app')==='1'||pwaIn())){ guestIn(lg); return; }
+  if(sp.get('me')==='1'){ try{ history.replaceState(null,'',location.pathname); }catch(e){} plazaBoot(); setTimeout(function(){ try{ meOpen(); }catch(e){} },700); return; }   /* ★261214 총괄-1214-04 ④ 상품 입구 「내 이야기방 보기」(/?me=1) · 로그인 전이면 마당 위에 「내 방」 창 */
   plazaBoot();   /* ★v180 15회차 — 로그인한 적 없는 분 첫 화면 = 마당 · 로그인은 아래 「내 방」 */
 }
 /* ★v26 열린 모임이면 가입 없이 전체를 봄 · 닫힌 방이면 지금처럼 들어오기 화면 */
