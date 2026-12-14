@@ -1,4 +1,4 @@
-/* [우리이야기] card/pkg.js · v1.5 · 261214 · 이야기방 창도 접힘(대표 13:52 · 메인 사진이 있으니) · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
+/* [우리이야기] card/pkg.js · v2.0 · 261214 · CardPkg.homeV2 = 34회차 모바일 홈 새 꼴(간판 첫 화면 · 사진 붙은 접힌 칸 · 아래 단추) · CardPkg.home 은 v1 그대로 · 이야기방 창도 접힘(대표 13:52 · 메인 사진이 있으니) · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
    (이전) card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
    대표 261212 09:39 「손님이 직접 만들고 직접 수정 · 기존 것을 업그레이드」 · 11:16 「한 곳에서 수정하면 모두 반영」
    + 명함(/card/C-번호/)과 모바일 홈(/home/v/?c=C-번호)이 같은 자료(서버 recCardGet 의 명함 칸 + pg)를 읽음 = 한 번 수정하면 둘 다 바뀜
@@ -164,5 +164,67 @@
       var md = document.querySelector('meta[name="description"]'); if (md) { md.setAttribute('content', [co, p.tag || c.intro, c.addr, c.tel].filter(String).join(' · ')); }
     } catch (e) {}
   }
-  window.CardPkg = { card: card, home: home, esc: esc };
+  /* ── 모바일 홈페이지 v2 · 34회차 GPT 이사 권고 + 대표 261214 · 첫 화면 = 간판(큰 사진 · 상호 · 한 줄 · 영업 상태 · 대표 상품 · 행동 단추) · 아래 = 사진 붙은 접힌 칸(하나씩 펼침) · 아래 단추 늘 보임 ── */
+  var V2CSS = 'body{margin:0;background:#F6F1E9;color:#2E3A46;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}'
+    + '.h2x{max-width:560px;margin:0 auto;padding-bottom:104px;background:#F6F1E9}'
+    + '.h2x .sg{position:relative;height:330px;background:#1E4A76 center/cover;color:#fff;overflow:hidden}.h2x .sg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,.05) 35%,rgba(10,20,35,.78))}'
+    + '.h2x .sg .in{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}.h2x .sg h1{margin:0;font-size:29px;line-height:1.2;letter-spacing:-.3px;text-shadow:0 2px 10px rgba(0,0,0,.35)}.h2x .sg p{margin:6px 0 0;font-size:15.5px;opacity:.95}'
+    + '.h2x .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.h2x .chips span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}.h2x .chips .off{background:#F2D59B;color:#3A2A08;border-color:#F2D59B}'
+    + '.h2x .best{padding:16px 0 4px}.h2x .best h2{margin:0 16px 10px;font-size:17px;color:#1E4A76}.h2x .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px}.h2x .rail a,.h2x .rail div{flex:0 0 46%;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(30,40,60,.08);color:#2E3A46;text-decoration:none}'
+    + '.h2x .rail img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#EEE6D8}.h2x .rail b{display:block;padding:8px 10px 0;font-size:14px;line-height:1.35}.h2x .rail em{display:block;padding:2px 10px 10px;font-style:normal;font-weight:800;color:#7A3520;font-size:13.5px}.h2x .rail .nop{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#1E4A76,#2D5A9A);color:#F2D59B;font-size:30px;font-weight:800}'
+    + '.h2x .lff{margin:10px 14px 0;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(30,40,60,.06)}.h2x .lff>button{padding:10px 14px}.h2x .lff>button img.tn,.h2x .lff>button .tn{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;display:grid;place-items:center;background:#EEF3F9;color:#1E4A76;font-size:22px}.h2x .lff>button b{font-size:16px;color:#1E4A76}.h2x .lff>button small{color:#4A525C}.h2x .lff>div{padding:0 14px 14px}'
+    + '.h2x .nwin{position:relative;height:230px;border-radius:14px;overflow:hidden;background:#E8E0D2}.h2x .nwin .ly{position:absolute;inset:0;transition:opacity .8s}.h2x .nwin .ly img{width:100%;height:100%;object-fit:cover;display:block}.h2x .nwin .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;padding:26px 12px 22px;font-size:14px}.h2x .nwin .dots{position:absolute;left:0;right:0;bottom:7px;z-index:3;text-align:center}.h2x .nwin .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 2px}.h2x .nwin .dots i.on{background:#fff}'
+    + '.h2x .nws{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EFE7DA}.h2x .nws img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}.h2x .nws b{display:block;font-size:14.5px;line-height:1.4}.h2x .nws small{color:#8A8F96;font-size:12.5px}'
+    + '.h2x .its div{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EFE7DA}.h2x .its img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}.h2x .its b{display:block;font-size:15px}.h2x .its small{display:block;font-size:13px;color:#4A525C;line-height:1.45}.h2x .its em{display:block;font-style:normal;font-weight:800;color:#7A3520;font-size:13.5px}'
+    + '.h2x .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.h2x .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:8px}'
+    + '.h2x .vd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.h2x .vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'
+    + '.h2x .tx{white-space:pre-line;line-height:1.7;font-size:15px}.h2x .fq{padding:10px 0;border-bottom:1px solid #EFE7DA;font-size:14.5px;line-height:1.6}.h2x .fq b{display:block;color:#1E4A76}'
+    + '.h2x .go2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.h2x .go2 a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800;text-decoration:none}.h2x .go2 a+a{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.h2x .go2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.h2x .adr{margin-top:8px;font-size:13.5px;color:#4A525C}'
+    + '.h2x .lk a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #EFE7DA;color:#2E3A46;text-decoration:none;font-weight:700}.h2x .lk a em{font-style:normal;color:#1E4A76}.h2x .more{display:block;text-align:right;color:#1E4A76;font-weight:800;font-size:14px;text-decoration:none;padding:8px 2px 0}'
+    + '.h2x .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;display:grid;background:rgba(255,255,255,.97);border-top:1px solid #E6DCCB;padding:6px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(30,40,60,.08)}.h2x .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#1E4A76;text-decoration:none;min-height:44px;justify-content:center}.h2x .dock svg{width:23px;height:23px;fill:none;stroke:#1E4A76;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.h2x .dock a.bk{color:#7A3520}.h2x .dock a.bk svg{stroke:#7A3520}'
+    + '.h2x .ft{margin:22px 14px 0;text-align:center;font-size:12px;color:#8A8F96}';
+  function homeV2(el, c, o) {
+    var s = document.getElementById('h2xCss'); if (!s) { s = document.createElement('style'); s.id = 'h2xCss'; s.textContent = V2CSS; document.head.appendChild(s); }
+    document.body.setAttribute('data-fold-one', '');
+    var p = c.pg || {}, nm = nmOf(c), co = c.co || nm, T = tel(c), M = String(c.st || '').replace(/[^0-9+]/g, ''), pics = p.pics || [], items = p.items || [], sns = p.sns || {}, NEWS = o.news || [], LK = linksOf(c), CU = 'https://uriyagi.kr/card/' + c.no + '/';
+    var cover = c.cover || pics[0] || '', BK = p.book || ((LK.filter(function (x) { return /booking|예약/.test((x.u || '') + (x.label || '')); })[0] || {}).u) || '';
+    var N = o.names || {}; function nmx(k, d) { return N[k] || d; }
+    function tn(img, ch) { return img ? '<img class="tn" src="' + esc(img) + '" alt="">' : '<span class="tn">' + ch + '</span>'; }
+    var f = [];   /* 접힌 칸: [이름, 한 줄, 작은 그림, 속] */
+    var h = '<div class="h2x"><div class="sg"' + (cover ? ' style="background-image:url(\'' + esc(cover) + '\')"' : '') + '><div class="in"><h1>' + esc(co) + '</h1>' + (p.tag || c.intro ? '<p>' + esc(p.tag || c.intro) + '</p>' : '')
+      + '<div class="chips">' + (p.off ? '<span class="off">' + esc(p.off) + '</span>' : '') + (p.hours ? '<span>' + esc(p.hours) + '</span>' : '') + '</div></div></div>';
+    if (items.length) { h += '<div class="best"><h2>' + esc(nmx('best', '대표 상품')) + '</h2><div class="rail">' + items.slice(0, 6).map(function (x) { return '<div>' + (x.img ? '<img src="' + esc(x.img) + '" alt="' + esc(x.t) + '" loading="lazy">' : '<span class="nop">' + esc((x.t || ' ').charAt(0)) + '</span>') + '<b>' + esc(x.t) + '</b><em>' + esc(x.p || '') + '</em></div>'; }).join('') + '</div></div>'; }
+    if (NEWS.length) { f.push([nmx('news', '오늘의 소식'), NEWS[0].t || '새 사진', (NEWS.filter(function (x) { return x.img; })[0] || {}).img, '📣', NEWS.slice(0, 3).map(function (x) { return '<div class="nws">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<span><b>' + esc(x.t || '새 사진') + '</b>' + (x.when ? '<small>' + esc(x.when) + '</small>' : '') + '</span></div>'; }).join('') + (p.room ? '<a class="more" href="https://uriyagi.kr/?c=' + esc(p.room) + '">소식 더 ›</a>' : '')]); }
+    if (items.length) { f.push([nmx('items', '메뉴 · 서비스'), items.slice(0, 3).map(function (x) { return x.t; }).join(' · '), (items.filter(function (x) { return x.img; })[0] || {}).img, '🍽', '<div class="its">' + items.map(function (x) { return '<div>' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<span><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + (x.p ? '<em>' + esc(x.p) + '</em>' : '') + '</span></div>'; }).join('') + '</div>']); }
+    if (p.about || c.intro) { f.push([nmx('about', '우리 가게 이야기'), (p.about || c.intro).slice(0, 30), '', '✍', '<div class="tx">' + esc(p.about || c.intro) + '</div>']); }
+    if (pics.length) { f.push([nmx('pics', '사진'), pics.length + '장', pics[0], '📷', '<div class="gal">' + pics.map(function (u) { return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join('') + '</div>']); }
+    var nw = NEWS.filter(function (x) { return x.img; }).slice(0, 6);
+    if (p.room && nw.length) { f.push([nmx('room', '우리 이야기방'), '손님과 함께 쌓는 사진과 이야기', nw[1] ? nw[1].img : nw[0].img, '❀', '<div class="nwin" id="hmNw"><div class="cap"></div><div class="dots"></div></div><a class="more" href="https://uriyagi.kr/?c=' + esc(p.room) + '">이야기방 들어가기 ›</a>', 1]); }
+    var yt = ytId(p.vid); if (yt) { f.push([nmx('vid', '영상'), '', 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg', '▶', '<div class="vd"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(yt) + '" title="영상" allowfullscreen loading="lazy"></iframe></div>']); }
+    if ((p.faq || []).length) { f.push([nmx('faq', '자주 묻는 질문'), p.faq[0].q, '', '?', p.faq.map(function (x) { return '<div class="fq"><b>' + esc(x.q) + '</b>' + esc(x.a) + '</div>'; }).join('')]); }
+    if (c.addr) { f.push([nmx('way', '찾아오시는 길'), c.addr, '', '📍', '<div class="go2"><a href="' + naviU(c.addr) + '" target="_blank" rel="noopener">' + IC.navi + '내비로 바로 오기</a><a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '지도</a></div><div class="adr">' + esc(c.addr) + '</div>']); }
+    var ln = ['<a href="' + CU + '">디지털 명함<em>›</em></a>'];
+    if (c.web) { ln.push('<a href="' + esc(c.web) + '" target="_blank" rel="noopener">홈페이지<em>›</em></a>'); }
+    if (BK) { ln.push('<a href="' + esc(BK) + '" target="_blank" rel="noopener">예약<em>›</em></a>'); }
+    LK.forEach(function (x) { if (x.u !== c.web && x.u !== BK) { ln.push('<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.label || '바로 가기') + '<em>›</em></a>'); } });
+    Object.keys(SNS).forEach(function (k) { if (sns[k]) { ln.push('<a href="' + esc(sns[k]) + '" target="_blank" rel="noopener">' + SNS[k] + '<em>›</em></a>'); } });
+    if (p.room) { ln.push('<a href="https://uriyagi.kr/?c=' + esc(p.room) + '">우리 이야기방<em>›</em></a>'); }
+    if (c.mail) { ln.push('<a href="mailto:' + esc(c.mail) + '">이메일<em>›</em></a>'); }
+    f.push([nmx('links', '더 보기'), ln.length + '곳 바로 가기', '', '↗', '<div class="lk">' + ln.join('') + '</div>']);
+    h += f.map(function (x, i) { return '<div data-fold="' + esc(x[0]) + '"' + (x[1] ? ' data-fold-sub="' + esc(x[1]) + '"' : '') + ' data-tn="' + esc(x[2] || '') + '" data-ch="' + esc(x[3]) + '">' + x[4] + '</div>'; }).join('');
+    var d = [];
+    if (T || M) { d.push('<a href="tel:' + (T || M) + '">' + IC.call + '전화</a>'); }
+    if (M || T) { d.push('<a href="sms:' + (M || T) + '">' + IC.sms + '문자</a>'); }
+    if (c.addr) { d.push('<a href="' + naviU(c.addr) + '" target="_blank" rel="noopener">' + IC.navi + '내비</a>', '<a href="' + mapU(c.addr) + '" target="_blank" rel="noopener">' + IC.map + '지도</a>'); }
+    if (BK) { d.push('<a class="bk" href="' + esc(BK) + '" target="_blank" rel="noopener">' + IC.book + '예약</a>'); } else if (p.kakao) { d.push('<a href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + IC.sms + '카톡 문의</a>'); }
+    h += '<nav class="dock" style="grid-template-columns:repeat(' + d.length + ',1fr)">' + d.join('') + '</nav><div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '</div></div>';
+    el.innerHTML = h;
+    document.title = co + (p.tag ? ' · ' + p.tag : '') + ' · 모바일 홈페이지';
+    var nb = document.getElementById('hmNw'); if (nb && nw.length) { rot(nb, nw.map(function (x) { return x.img; }), nw.map(function (x) { return x.t || '새 사진'; }), 3600); }
+    js('https://www.loveflow.ai.kr/lf/fold.js?v=0.3');
+    var tries = 0; (function tnUp() { var bs = el.querySelectorAll('.lff>button'); if (!bs.length) { if (tries++ < 40) { setTimeout(tnUp, 150); } return; }
+      [].forEach.call(bs, function (b) { var src = b.parentNode.querySelector('[data-fold]'); if (!src || b.querySelector('.tn')) { return; } var t = src.getAttribute('data-tn'), ch = src.getAttribute('data-ch'); b.insertAdjacentHTML('afterbegin', tn(t, esc(ch))); }); })();   /* 접힌 칸 이름 옆 작은 그림 · lf/fold.js 는 고치지 않음 */
+  }
+
+  window.CardPkg = { card: card, home: home, homeV2: homeV2, esc: esc };
 })();
