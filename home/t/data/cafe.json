@@ -7,11 +7,19 @@
   "name": "한지민",
   "title": "사장",
   "tel": "010-0000-0000",
-  "addr": "헤이리 예술마을"
+  "addr": "헤이리 예술마을",
+  "web": "#smp",
+  "mail": "sample@example.com"
  },
  "pg": {
   "tag": "오늘도 따뜻하게 모실게요",
   "cover": "/card/sample-v3/cafe/cover.jpg",
-  "off": "12월 25일은 쉽니다"
+  "off": "12월 25일은 쉽니다",
+  "book": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp",
+   "place": "#smp"
+  }
  }
 }

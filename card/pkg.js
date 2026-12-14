@@ -1,4 +1,4 @@
-/* [우리이야기] card/pkg.js · v1.4 · 261214 · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
+/* [우리이야기] card/pkg.js · v1.5 · 261214 · 이야기방 창도 접힘(대표 13:52 · 메인 사진이 있으니) · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
    (이전) card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
    대표 261212 09:39 「손님이 직접 만들고 직접 수정 · 기존 것을 업그레이드」 · 11:16 「한 곳에서 수정하면 모두 반영」
    + 명함(/card/C-번호/)과 모바일 홈(/home/v/?c=C-번호)이 같은 자료(서버 recCardGet 의 명함 칸 + pg)를 읽음 = 한 번 수정하면 둘 다 바뀜
@@ -128,7 +128,7 @@
       else if (p.kakao) { d.push('<a href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + IC.sms + '카톡 문의</a>'); }
       h += (p.off ? '<div class="off v2">' + esc(p.off) + '</div>' : '');
       var nw = NEWS.filter(function (x) { return x.img; });
-      if (nw.length) { h += '<div class="nwin" id="hmNw"><div class="cap"></div><div class="dots"></div></div>'; }
+      if (nw.length) { h += '<div class="nwf" data-fold="우리 이야기방" data-fold-sub="' + esc((nw[0].t || '새 사진')) + '" data-fold-play><div class="nwin" id="hmNw"><div class="cap"></div><div class="dots"></div></div>' + (p.room ? '<a class="more" href="https://uriyagi.kr/?c=' + esc(p.room) + '">이야기방 들어가기 ›</a>' : '') + '</div>'; }
       if (p.hours) { h += '<div class="opn">' + esc(p.hours) + '</div>'; }
       if (NEWS.length) { h += '<section><h2>소식</h2>' + NEWS.slice(0, 3).map(function (x) { return '<div class="nws">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<span><b>' + esc(x.t || '새 사진') + '</b>' + (x.when ? '<small>' + esc(x.when) + '</small>' : '') + '</span></div>'; }).join('') + (p.room ? '<a class="more" href="https://uriyagi.kr/?c=' + esc(p.room) + '">소식 더 ›</a>' : '') + '</section>'; }
       h += '<nav class="dock" style="grid-template-columns:repeat(' + d.length + ',1fr)">' + d.join('') + '</nav>';

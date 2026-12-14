@@ -7,7 +7,9 @@
   "name": "한나래",
   "title": "대표",
   "tel": "010-0000-0000",
-  "addr": "경기도 파주시"
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
  },
  "pg": {
   "tag": "오늘 마음을 꽃으로 전해 드려요",
@@ -24,6 +26,12 @@
    {
     "t": "꽃 수업 · 리스 만들기"
    }
-  ]
+  ],
+  "book": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp",
+   "shop": "#smp"
+  }
  }
 }
