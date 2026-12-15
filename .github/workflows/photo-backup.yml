@@ -1,0 +1,56 @@
+# v1.0 · 2026-12-15 · 우리 이야기 — 네이버 사진 · 영상을 운영 계정 드라이브로 (소통 739 · 741 · 794번)
+# 언제: 매일 새벽 3시 41분(한국) 새것 · 일요일은 전부 한 벌도 · 손으로 돌릴 때는 고름
+# 열쇠: NCP_READ_KEY · NCP_READ_SECRET(보기 전용) · GDRIVE_* 넷 · 하나라도 없으면 빨강
+# 공개 저장소: 사진 · 파일 이름은 기록에도 결과물에도 남기지 않음
+name: 사진 백업
+on:
+  schedule:
+    - cron: "41 18 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'new = 새것만 · all = 전부', default: new, type: choice, options: [new, all] }
+  push: { branches: [photo-backup-1215] }   # 시험 가지 · 묶기까지만
+permissions: { contents: read }
+concurrency: { group: photo-backup, cancel-in-progress: false }
+jobs:
+  photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NCP_READ_KEY: ${{ secrets.NCP_READ_KEY }}
+      NCP_READ_SECRET: ${{ secrets.NCP_READ_SECRET }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+      GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+      GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+      BACKUP_FOLDER: "우리 이야기 사진 백업"
+      TRY: ${{ github.event_name == 'push' }}
+    steps:
+      - name: 열쇠가 등록되었나
+        if: env.TRY != 'true'
+        run: |
+          for k in NCP_READ_KEY NCP_READ_SECRET GDRIVE_CLIENT_ID GDRIVE_CLIENT_SECRET GDRIVE_REFRESH_TOKEN GDRIVE_FOLDER_ID; do
+            [ -n "${!k}" ] || { echo "::error title=사진 백업::열쇠 $k 가 없어 백업 못 함"; exit 1; }
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 새것 묶기
+        id: new
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'new'
+        run: node scripts/ncp-photos.mjs new out-new
+      - name: 새것 올리기
+        if: env.TRY != 'true' && steps.new.outputs.count > 0
+        env: { BACKUP_PREFIX: "우리이야기_사진_새것", BACKUP_KEEP: "7" }
+        run: node scripts/drive-backup.mjs out-new/photos.tar "${{ steps.new.outputs.sig }}"
+      - name: 오늘이 일요일인가
+        id: day
+        run: echo "sun=$([ "$(TZ=Asia/Seoul date +%u)" = 7 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+      - name: 전부 묶기
+        id: all
+        if: env.TRY == 'true' || inputs.mode == 'all' || (github.event_name == 'schedule' && steps.day.outputs.sun == '1')
+        run: node scripts/ncp-photos.mjs all out-all
+      - name: 전부 올리기
+        if: env.TRY != 'true' && steps.all.outputs.count > 0
+        env: { BACKUP_PREFIX: "우리이야기_사진_전부", BACKUP_KEEP: "4" }
+        run: node scripts/drive-backup.mjs out-all/photos.tar "${{ steps.all.outputs.sig }}"
