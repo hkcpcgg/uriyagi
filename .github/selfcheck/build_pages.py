@@ -2,7 +2,7 @@
 # 261120 검색에 여는 안내 페이지 — /guide/ (사용법 · 안내 방 C-0295) · /story/ (활용 · 강점 · C-0030)
 # 쓰는 법: python3 .github/selfcheck/build_pages.py  (저장소 맨 위에서) → guide/index.html · story/index.html · sitemap.xml
 # 글은 시트 「기록」 의 안내 방 · 활용 방 게시물과 같게 맞춰 둠(방 글을 고치면 여기도 고쳐 다시 돌림)
-import os, glob, html, datetime, json
+import os, glob, html, datetime, json, re
 
 ROOT = os.getcwd()
 SITE = 'https://uriyagi.kr'
@@ -276,7 +276,22 @@ def room_hub(made):
 '''
     dd = os.path.join(ROOT, 'room'); os.makedirs(dd, exist_ok=True)
     open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)
+    room_samples(h)
     return url
+
+
+def room_samples(hub):
+    """261215 크로스 5-6 · /room/sample/ — 입구 「견본 더 보기」는 견본 방만(실제 방 · 실제 사람 사진 빼고)"""
+    cards = re.findall(r'<a class="rc" href="/room/C-\d+/">.*?</a>', hub, re.S)
+    smp = [c for c in cards if '<b>(견본)' in c]
+    smp = [c.replace('<b>(견본) ', '<b>').replace('alt="(견본) ', 'alt="') for c in smp]
+    h = re.sub(r'<title>.*?</title>', '<title>우리 이야기방 견본 · 우리 이야기</title>', hub, 1, re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="우리 이야기방이 어떻게 쓰이는지 보여 드리는 견본 방들">', h, 1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="우리 이야기방 견본">', h, 1)
+    h = h.replace('<link rel="canonical" href="%s/room/">' % SITE, '<link rel="canonical" href="%s/room/sample/"><meta name="robots" content="noindex">' % SITE)
+    h = re.sub(r'<main>.*?</main>', '<main><h1>우리 이야기방 견본</h1>' + ''.join(smp) + '<a class="go" href="/room/about/">우리 이야기방 만들기 ›</a></main>', h, 1, re.S)
+    dd = os.path.join(ROOT, 'room', 'sample'); os.makedirs(dd, exist_ok=True)
+    open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)
 
 
 def page(path, title, desc, h1, lead, posts, folder, cls, other):
@@ -345,6 +360,7 @@ for _dd in glob.glob(os.path.join(ROOT, 'room', 'C-*')):
 if _made: urls += [(room_hub(_made), '0.8')]
 urls += [(SITE + '/room/%s/' % d['com'], '0.7') for d, _ in _made]
 urls += [(SITE + '/heyri/', '0.8')]  # 261121 헤이리 공간 운영자 안내 한 장
+urls += [(SITE + '/card/my/', '0.8')]  # 261215 크로스 7-1 디지털 명함 입구 검색에 냄(noindex 걷음)
 urls += [(SITE + '/terms/', '0.3'), (SITE + '/privacy/', '0.3')]
 # ★261123 디지털 명함 — card/C-*/index.html 가운데 noindex 가 없는 것만 검색에 냄(공개 OK 받은 명함만 noindex 를 뗌)
 for _cf in sorted(glob.glob(os.path.join(ROOT, 'card', 'C-*', 'index.html'))):
