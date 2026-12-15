@@ -1,4 +1,4 @@
-/* [우리이야기] card/pkg.js · v2.8 · 261214 · 아래 단추 얇은 선 꼴(바탕 없음 · 회색 · 예약만 금색 · 대표 19:02) · 카톡 채널 있으면 문자 대신 카톡(대표 18:48) · 아래 단추 가운데 홈(대표 17:52) · 펼친 칸은 뒤로 단추로 닫힘 · 아래 단추는 아이콘만(글자 뺌 · 대표 17:37) · 카톡은 말풍선 아이콘 · 아래 단추 전화 · 문자 · 카톡 문의 · 내비 · 예약(지도 걷음 · 대표 17:09) · 맨 위 띠(로고 · 상호 · 세 나라 말 · ☰ 일곱 상품) · 연락처 저장 · 공유하기 · 아래 단추는 브랜드 색(대표 16:42) · 한 화면에 같은 사진 한 번만(대표 15:31) · 아래 단추 둥근 색 단추(대표 15:08) · 칸 이름은 말 사전 그대로(소식 · 대표 상품 · 소개 · 사진 · 우리 이야기방 · 영상 · 자주 묻는 질문 · 오시는 길 · 더 보기) · 대표 상품은 첫 화면 한 번만 · CardPkg.homeV2 = 34회차 모바일 홈 새 꼴(간판 첫 화면 · 사진 붙은 접힌 칸 · 아래 단추) · CardPkg.home 은 v1 그대로 · 이야기방 창도 접힘(대표 13:52 · 메인 사진이 있으니) · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
+/* [우리이야기] card/pkg.js · v2.9 · 261215 · 명함 링크에 카톡 채널 · 오픈채팅이 있으면 아래 단추 카톡으로(서버 꾸밈 칸에 kakao 가 없어 손님 홈에 안 나오던 것) · (v2.8) 261214 · 아래 단추 얇은 선 꼴(바탕 없음 · 회색 · 예약만 금색 · 대표 19:02) · 카톡 채널 있으면 문자 대신 카톡(대표 18:48) · 아래 단추 가운데 홈(대표 17:52) · 펼친 칸은 뒤로 단추로 닫힘 · 아래 단추는 아이콘만(글자 뺌 · 대표 17:37) · 카톡은 말풍선 아이콘 · 아래 단추 전화 · 문자 · 카톡 문의 · 내비 · 예약(지도 걷음 · 대표 17:09) · 맨 위 띠(로고 · 상호 · 세 나라 말 · ☰ 일곱 상품) · 연락처 저장 · 공유하기 · 아래 단추는 브랜드 색(대표 16:42) · 한 화면에 같은 사진 한 번만(대표 15:31) · 아래 단추 둥근 색 단추(대표 15:08) · 칸 이름은 말 사전 그대로(소식 · 대표 상품 · 소개 · 사진 · 우리 이야기방 · 영상 · 자주 묻는 질문 · 오시는 길 · 더 보기) · 대표 상품은 첫 화면 한 번만 · CardPkg.homeV2 = 34회차 모바일 홈 새 꼴(간판 첫 화면 · 사진 붙은 접힌 칸 · 아래 단추) · CardPkg.home 은 v1 그대로 · 이야기방 창도 접힘(대표 13:52 · 메인 사진이 있으니) · v2 아래 붙박이 전화 · 문자 · 내비 · 지도 · 예약 · 오시는 길은 내비 단추 · 걸 수 있는 링크 모두(대표 13:36) · v2 는 칸마다 접힘(lf/fold.js · 대표 13:34) · CardPkg.home(놓을자리, 명함자료, {v2:true, news:[{img,t,when}]}) = 2단계 골격(시험) · 옵션이 없으면 v1 그대로
    (이전) card/pkg.js · v1 · 261212 · 패키지 명함 · 모바일 홈페이지를 손님이 넣은 자료(꾸밈 pg)로 저절로 그림
    대표 261212 09:39 「손님이 직접 만들고 직접 수정 · 기존 것을 업그레이드」 · 11:16 「한 곳에서 수정하면 모두 반영」
    + 명함(/card/C-번호/)과 모바일 홈(/home/v/?c=C-번호)이 같은 자료(서버 recCardGet 의 명함 칸 + pg)를 읽음 = 한 번 수정하면 둘 다 바뀜
@@ -200,6 +200,7 @@
     document.body.setAttribute('data-fold-one', '');
     var p = c.pg || {}, nm = nmOf(c), co = c.co || nm, T = tel(c), M = String(c.st || '').replace(/[^0-9+]/g, ''), pics = p.pics || [], items = p.items || [], sns = p.sns || {}, NEWS = o.news || [], LK = linksOf(c), CU = 'https://uriyagi.kr/card/' + c.no + '/';
     var cover = c.cover || pics[0] || '', BK = p.book || ((LK.filter(function (x) { return /booking|예약/.test((x.u || '') + (x.label || '')); })[0] || {}).u) || '';
+    if (!p.kakao) { p.kakao = ((LK.filter(function (x) { return /(pf|open)\.kakao\.com/.test(x.u || ''); })[0]) || {}).u || ''; }   /* ★v2.9 */
     var N = o.names || {}; function nmx(k, d) { return N[k] || d; }
     var USED = {}; function use(u) { if (u) { USED[u] = 1; } return u; } function fresh(a) { return a.filter(function (u) { return u && !USED[u]; }); }   /* ★v2.3 대표 15:31 「같은 사진 두 번 · 세 번 쓰기 없기」 · 한 화면에 한 번만 */
     use(cover); items.forEach(function (x) { use(x.img); });
@@ -236,7 +237,7 @@
     else if (M || T) { d.push('<a href="sms:' + (M || T) + '" aria-label="문자">' + IC2.sms + '</a>'); }
     if (c.addr) { d.push('<a href="' + naviU(c.addr) + '" target="_blank" rel="noopener" aria-label="내비">' + IC2.navi + '</a>'); }   /* 내비가 있으면 지도 단추는 두지 않음(대표 17:09 · 단추 원칙 261211) · 차례는 총괄 표준 회신 뒤 맞춤 */
     if (BK) { d.push('<a class="bk" href="' + esc(BK) + '" target="_blank" rel="noopener" aria-label="예약">' + IC2.book + '</a>'); }
-    d.splice(Math.floor(d.length / 2), 0, '<a class="hm" href="#" id="hmHome" aria-label="홈">' + IC2.home + '</a>');   /* 홈 단추 가운데(대표 17:52 · 261130 유료 명함 「전화 · 문자 · 홈 · 내비 · 지도」 홈 가운데) */
+    d.splice(Math.ceil(d.length / 2), 0, '<a class="hm" href="#" id="hmHome" aria-label="홈">' + IC2.home + '</a>');   /* 홈 단추 가운데(대표 17:52 · 261130 유료 명함 「전화 · 문자 · 홈 · 내비 · 지도」 홈 가운데) */
     h += '<div class="tw"><a class="a" id="hmSave">받은 명함 연락처에 저장<small>휴대폰 연락처에 한 번에</small></a><a class="b" id="hmShare">공유하기<small>문자 · 카톡으로</small></a></div>';   /* 명함 부품 말 그대로 */
     h += '<nav class="dock" style="grid-template-columns:repeat(' + d.length + ',1fr)">' + d.join('') + '</nav><div class="ft">' + esc(co) + (c.tel ? ' · ' + esc(c.tel) : '') + '</div></div>';
     el.innerHTML = h;

@@ -2031,6 +2031,7 @@ function boot(){ try{ if(!/[?&]hq=1/.test(location.search)){ bookTop(); } }catch
   var code=(sp.get('code')||'').trim(), kerr=(sp.get('error')||'').trim();
   if((code||kerr)&&sp.get('state')==='card_pick'){ location.replace('/card/my/?pick=1&'+(code?'code='+encodeURIComponent(code):'kerr=1')); return; }   /* ★261206 불러오기 창(card/my/pick.js)에서 카카오로 들어온 분은 그 창으로 */
   if((code||kerr)&&sp.get('state')==='card_my'){ location.replace('/card/my/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')); return; }   /* ★261129 내 명함에서 카카오로 들어온 분은 내 명함으로 돌아옴 */
+  if((code||kerr)&&sp.get('state')==='home_o'){ location.replace('/home/make/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')); return; }   /* ★261215 모바일 홈페이지 만들기(home/make) 카카오 돌아오는 길 */
   if((code||kerr)&&sp.get('state')==='card_o'){ location.replace('/card/order/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')); return; }   /* ★261127 주문 제작 신청(card/order · 시안 v4) 카카오 돌아오는 길 */
   if((code||kerr)&&/^card/.test(sp.get('state')||'')){ location.replace('/card/new/'+(code?'?code='+encodeURIComponent(code):'?kerr=1')+(sp.get('state')==='card_t'?'&t=1':'')); return; }   /* ★v235 state=card_t = 시험 휴대폰 표(?t=1)를 카카오 왕복 뒤에도 이어 줌 */   /* ★v232 디지털 명함 만들기 — 카카오가 돌려보낸 것을 만들기 화면으로 */
   if(code||kerr){ kakaoBack(code,kerr,sp.get('state')||''); return; }

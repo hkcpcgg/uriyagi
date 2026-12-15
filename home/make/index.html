@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- [우리이야기] 모바일 홈페이지 만들기 · /home/make/ · v1 · 261215 · 대표 14:13 「제안대로 진행 · 명함으로 입력하기 · 내 명함에서 불러오기 · 직접 적기를 왜 하는지 설명」(우리-1215-09 · 10)
+  차례: 기본 정보(견본 그림 › 왜 넣는지 › 채우기 셋) › 사업장 정보 › 사진 › 대표 상품 › 여는 시간 · 쉬는 날 › 미리 보기 › 동의 · 카카오 로그인(한 번) › 결제 › 끝
+  부품: lf/biz.js(채우기 셋) · card/pkg.js homeV2(미리 보기 = 실제 화면) · card/pay.js(결제) · lf/frame.js(위 · 아래 띠)
+  값(결제 서버 bpkgh)이 0이면 마지막 단추는 「모바일 홈페이지 신청 상담 ›」(사전 1-1) · 값이 들어가면 저절로 「모바일 홈페이지 만들기 ›」 · ?test=1 은 값 전에도 끝까지(서버가 시험 계정만 바로 엶)
+  적은 것은 이 휴대폰에만 두고 동의 · 로그인 뒤에만 서버로 보냄 -->
+<html lang="ko"><head><meta charset="utf-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모바일 홈페이지 만들기 · 사랑흐름</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/uri-favicon-48.png">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFCF7;color:#2E3A46;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5;word-break:keep-all}
+.hmk{max-width:520px;margin:0 auto;padding:12px 16px 160px}
+.hmk h2{font-size:21px;line-height:1.35;color:#1E4A76;margin:0 0 4px}.hmk .s{margin:0 0 12px;color:#4A525C;font-size:14.5px}
+.hmk .hero{position:relative;height:158px;border-radius:16px;overflow:hidden;background:#2E3A46 center/cover no-repeat;margin:6px 0 10px}
+.hmk .hero div{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 10px;background:linear-gradient(transparent,rgba(10,20,30,.78));color:#fff}.hmk .hero b{display:block;font-size:21px}.hmk .hero span{font-size:13.5px}
+.hmk .why{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:#2E3A46}.hmk .why b{color:#1E4A76}
+#lfBiz .lfb-lk{padding:10px;margin:0}#lfBiz .lfb-lk .c3{padding:10px 12px;margin:0 0 8px}#lfBiz .lfb-lk .c3:last-of-type{margin-bottom:0}
+.hmk .mem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#E3EFE7;border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:14px}.hmk .mem button{flex:none;border:0;border-radius:10px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:14px;padding:10px 12px;min-height:44px}
+.hmk label.f{display:block;margin:0 0 9px}.hmk label.f span{display:block;font-weight:700;font-size:14px;margin:0 0 3px}
+input[type=text],input[type=tel],input[type=url]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #D9D2C5;border-radius:12px;background:#fff;color:#2E3A46}input:focus{outline:0;border-color:#1E4A76}
+.hmk .ln{display:block;width:100%;text-align:left;border:1px solid #D9D2C5;background:#fff;border-radius:12px;padding:12px;font:inherit;font-weight:700;color:#1E4A76;font-size:14.5px;cursor:pointer;min-height:46px;text-decoration:none}
+.hmk .add{width:100%;height:150px;border:2px dashed #CDBFA8;border-radius:14px;background:#fff;color:#1E4A76;font:inherit;font-weight:700;cursor:pointer;margin:0 0 12px}.hmk .add small{display:block;font-weight:400;color:#4A525C}.hmk .add.sm{height:92px}
+.hmk .ph{border-radius:14px;overflow:hidden;border:1px solid #E6DCCB;margin:0 0 12px;background:#fff}.hmk .ph img{display:block;width:100%;height:170px;object-fit:cover}.hmk .ph p{display:flex;justify-content:space-between;align-items:center;margin:0;padding:2px 4px 2px 12px;font-weight:700;font-size:14.5px}
+.hmk .tx{border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;color:#1E4A76;padding:10px 8px;min-height:44px;cursor:pointer}
+.hmk .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.hmk .gal div{position:relative}.hmk .gal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.hmk .gal button{position:absolute;right:0;top:0;width:32px;height:32px;border:0;border-radius:0 10px 0 10px;background:rgba(20,30,40,.7);color:#fff;font-size:14px;cursor:pointer}
+.hmk .it{border-bottom:1px solid #E6DCCB;margin:0 0 12px;padding:0 0 4px}
+.hmk .pv{display:block;width:calc(100% + 32px);margin:0 -16px;height:calc(100vh - 270px);min-height:400px;border:0;border-top:1px solid #D9D2C5;border-bottom:1px solid #D9D2C5;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.hmk .ag{display:flex;gap:10px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid #EFE7DA;font-size:14.5px;cursor:pointer}.hmk .ag input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#1E4A76}.hmk .ag a{color:#1E4A76}
+.hmk .ok{background:#E3EFE7;color:#14593A;border-radius:12px;padding:12px;font-weight:700;margin:10px 0}.hmk .er{background:#F8E4E1;color:#8E1B14;border-radius:12px;padding:12px;margin:10px 0;font-size:14.5px}
+.nx{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:50;background:#FFFCF7;border-top:1px solid #E6DCCB}.nx::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:#FFFCF7;z-index:-1}.nx>div{max-width:520px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.nx button,.nx a{flex:1;border:0;border-radius:14px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 6px;min-height:50px;cursor:pointer;text-align:center;text-decoration:none;white-space:nowrap}.nx .p{flex:0 0 26%;background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.nx .k{background:#FEE500;color:#191919}.nx button:disabled{opacity:.55}
+.nx em{flex:0 0 100%;font-style:normal;text-align:center;font-size:13.5px;color:#8E1B14}
+.hmk .spin{width:22px;height:22px;border-radius:50%;border:3px solid #D8E2EE;border-top-color:#1E4A76;animation:sp 1s linear infinite;display:inline-block;vertical-align:-6px;margin-right:8px}@keyframes sp{to{transform:rotate(360deg)}}
+</style></head><body data-lf-crumb="모바일 홈페이지" data-lf-title="만들기">
+<div class="hmk" id="w"></div><div class="nx" id="nx"><div id="nb"></div></div>
+<input type="file" accept="image/*" id="fi" multiple hidden>
+<div id="lfFoot"></div>
+<script>
+/* 미리 보기 틀(?pv=1) — 이 화면 안 작은 창 · 실제 모바일 홈과 같은 부품으로 그림 */
+window.PV=/[?&]pv=1/.test(location.search)&&window.parent!==window;
+if(PV){ document.body.setAttribute('data-lf-own',''); document.body.removeAttribute('data-lf-crumb'); document.getElementById('nx').remove(); document.getElementById('lfFoot').remove(); window.LF_FRAME_ASKED=1; }
+</script>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<script src="/card/pkg.js?v=2.9"></script>
+<script src="/card/pay.js?v=3.1"></script>
+<script src="https://www.loveflow.ai.kr/lf/biz.js?v=6"></script>
+<script>
+(function(){
+var W=document.getElementById('w');
+if(window.PV){ try{ W.removeAttribute('class'); CardPkg.homeV2(W,window.parent.HMK_CARD(),{}); document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(a&&a.id!=='hmHome'){ e.preventDefault(); e.stopPropagation(); } },true); }catch(e){} return; }
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat', DK='uri_home_draft', LO='uri_home_order', MAXP=8, NB=document.getElementById('nb');
+var Q=new URLSearchParams(location.search), PRICE=0, BUSY='', MSG='', WAIT=0;
+var S={i:0,F:{},cover:'',pics:[],items:[['','']],hours:'',off:'',more:0,ag:{},ord:null,test:0}, AG=['use','allow','terms','privacy','fin'];
+function $(i){ return document.getElementById(i); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function ls(k,v){ try{ if(v===undefined){ return localStorage.getItem(k)||''; } if(v===null){ localStorage.removeItem(k); } else { localStorage.setItem(k,v); } return 1; }catch(e){ return ''; } }
+function save(){ return ls(DK,JSON.stringify(S)); }
+function load(){ try{ var d=JSON.parse(ls(DK)||'null'); if(d&&d.F){ Object.keys(S).forEach(function(k){ if(d[k]!==undefined){ S[k]=d[k]; } }); } }catch(e){} }
+function post(o,cb){ if(!GAS){ cb({status:'err'}); return; } var done=0,t=setTimeout(function(){ if(!done){ done=1; cb({status:'err'}); } },90000); fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(function(j){ if(!done){ done=1; clearTimeout(t); cb(j||{}); } }).catch(function(){ if(!done){ done=1; clearTimeout(t); cb({status:'err'}); } }); }
+var OFFM='지금은 연결되지 않아요. 잠시 후 다시 해 주세요.';
+function https(u){ u=String(u||'').trim(); return !u?'':/^https?:\/\//i.test(u)?u:'https://'+u; }
+function okU(u){ return !u||/^https?:\/\/[^\s.\/]+\.[^\s]+$/i.test(https(u)); }
+function links(){ var F=S.F,L=[]; if(F.kakao){ L.push({u:https(F.kakao),label:'카톡 문의'}); } if(F.book){ L.push({u:https(F.book),label:'예약'}); } if(F.web){ L.push({u:https(F.web),label:'내 링크'}); } return L; }
+function mob(t){ return /^01\d/.test(String(t||'').replace(/\D/g,'')); }
+/* 미리 보기에 넘기는 명함 자료 — 서버 recCardGet 과 같은 칸 */
+window.HMK_CARD=function(){ var F=S.F; return {no:'',co:F.name||'',name:F.owner||'',tel:mob(F.tel)?'':F.tel,st:mob(F.tel)?F.tel:'',addr:F.addr||'',cover:S.cover,links:links(),pg:{hours:S.hours,off:S.off,pics:S.pics,items:its(),home:1}}; };
+function its(){ return S.items.filter(function(x){ return x[0].trim(); }).map(function(x){ return {t:x[0].trim(),d:x[1].trim()}; }); }
+function fld(k,n,ph,ty,max){ return '<label class="f"><span>'+n+'</span><input type="'+(ty||'text')+'" data-k="'+k+'" maxlength="'+(max||60)+'" placeholder="'+esc(ph||'')+'" value="'+esc(S.F[k]||'')+'"></label>'; }
+function nav(next,cls){ NB.innerHTML=(MSG?'<em>'+esc(MSG)+'</em>':'')+(S.i>0&&S.i<7?'<button type="button" class="p" id="bP">이전</button>':'')+(next?'<button type="button" class="'+(cls||'')+'" id="bN"'+(BUSY?' disabled':'')+'>'+next+'</button>':''); $('nx').style.display=NB.innerHTML?'':'none'; if($('bP')){ $('bP').onclick=function(){ if(!BUSY){ go(S.i-1); } }; } if($('bN')){ $('bN').onclick=onNext; } }
+function go(i,pop){ MSG=''; S.i=i; save(); if(!pop){ try{ history.pushState({hmk:i},''); }catch(e){} } paint(); window.scrollTo(0,0); }
+function shrink(f,max,q,cb){ var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){ var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',q)); }; im.onerror=function(){ cb(''); }; im.src=r.result; }; r.onerror=function(){ cb(''); }; r.readAsDataURL(f); }
+var PICK='';
+function pick(k){ PICK=k; $('fi').multiple=k==='pics'; $('fi').click(); }
+$('fi').onchange=function(){ var fs=[].slice.call(this.files||[]); this.value=''; if(!fs.length){ return; } MSG=''; BUSY='pic'; paint();
+  if(PICK==='pics'&&fs.length>MAXP-S.pics.length){ MSG='사진은 여덟 장까지예요'; } fs=PICK==='pics'?fs.slice(0,MAXP-S.pics.length):fs.slice(0,1);
+  (function nx(){ var f=fs.shift(); if(!f){ BUSY=''; if(!save()){ if(PICK==='pics'){ S.pics.pop(); } else { S.cover=''; } save(); MSG='휴대폰에 담을 자리가 모자라요. 사진 수를 줄여 주세요.'; } paint(); return; }
+    shrink(f,PICK==='cover'?1280:1000,.8,function(d){ if(!d){ MSG='사진을 읽지 못했어요. 다른 사진을 골라 주세요.'; } else if(PICK==='cover'){ S.cover=d; } else { S.pics.push(d); } nx(); }); })(); };
+/* 채우기 셋에 왜 쓰는지 한 줄 — 부품(lf/biz.js)에 설명이 들어오면 걷음(총괄에 부탁 · 우리-1215-10) */
+var WHY={scan:'종이 명함을 찍으면 글자를 읽어 채워 드려요',open:'만들어 둔 디지털 명함 정보를 불러 드려요',skip:'명함이 없어도 돼요'};
+function whyUp(){ [].forEach.call(document.querySelectorAll('#lfBiz .c3'),function(b){ var t=WHY[b.getAttribute('data-a')], bb=b.querySelector('b'), s=b.querySelector('small'); if(!t||!bb){ return; } if(!s){ s=document.createElement('small'); bb.appendChild(s); } if(s.textContent!==t){ s.textContent=t; } }); }
+function take(i){ ['name','owner','tel','addr','kakao','book'].forEach(function(k){ if(i[k]){ S.F[k]=i[k]; } }); if(!S.F.kakao&&!S.F.book){ S.more=0; } else { S.more=1; } go(1); }
+function remem(){ var m={}; try{ m=JSON.parse(ls('lfBiz')||'{}')||{}; }catch(e){} ['name','owner','tel','addr','kakao','book'].forEach(function(k){ m[k]=S.F[k]||''; }); ls('lfBiz',JSON.stringify(m)); }
+function paint(){ var i=S.i,h='';
+  if(i===0){ var m=window.LFBiz?LFBiz.remembered():null;
+    W.innerHTML='<h2>기본 정보</h2><div class="hero" style="background-image:url(/card/sample-v3/cafe/cover.jpg)"><div><b>카페 온기</b><span>모바일 홈페이지 견본</span></div></div>'
+      +'<p class="why"><b>상호 · 전화 · 주소를 넣으면 내 모바일 홈페이지에 그대로 나와요.</b> 전화 · 내비 단추도 저절로 생겨요. 편한 것 하나만 누르세요.</p>'
+      +(m&&(m.name||m.tel)?'<div class="mem"><span>이 휴대폰에 기억된 정보 · <b>'+esc(m.name||m.tel)+'</b></span><button type="button" id="mm">그대로 쓰기</button></div>':'')+'<div id="lfBiz"></div>';
+    if($('mm')){ $('mm').onclick=function(){ take(m); }; }
+    nav('');
+    if(window.LFBiz){ new MutationObserver(whyUp).observe($('lfBiz'),{childList:true,subtree:true}); LFBiz.mount('lfBiz',{what:'모바일 홈페이지',ask:false,fields:false,value:{},onSelf:function(){ go(1); },onChange:function(on,x){ if(S.i===0&&x&&(x.name||x.tel)){ setTimeout(function(){ if(S.i===0){ take(x); } },600); } }}); whyUp(); } else { go(1); }
+    return; }
+  if(i===1){ h='<h2>사업장 정보</h2><p class="s">전화 · 내비 단추가 저절로 생겨요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</p>'+fld('name','상호 · 단체 이름','예) 복요리 맛집 다복')+fld('owner','대표자','예) 홍길동','text',20)+fld('tel','전화','예) 031-000-0000','tel',20)+fld('addr','주소','예) 경기 파주시 탄현면 …','text',100)
+      +(S.more?fld('kakao','카톡 문의 링크','있으면 붙여 넣기 · open.kakao.com/o/…','url',300)+fld('book','예약 · 신청 주소','있으면 붙여 넣기','url',300)+fld('web','내 링크','홈페이지 · 블로그 주소','url',300):'<button type="button" class="ln" id="mo">예약 · 카톡 · 내 링크 더 넣기 ›</button>'); }
+  if(i===2){ h='<h2>사업장 사진을 넣어요</h2><p class="s">넣지 않아도 돼요.</p>'+(S.cover?'<div class="ph"><img src="'+S.cover+'" alt=""><p>배경 사진<span><button type="button" class="tx" data-p="cover">바꾸기</button><button type="button" class="tx" id="cx">빼기</button></span></p></div>':'<button type="button" class="add" data-p="cover">📷 배경 사진<small>맨 위에 넓게 들어가요</small><small>지금 찍기 · 저장된 사진</small></button>')
+      +(S.pics.length?'<div class="gal">'+S.pics.map(function(u,j){ return '<div><img src="'+u+'" alt=""><button type="button" data-x="'+j+'" aria-label="사진 빼기">✕</button></div>'; }).join('')+'</div>':'')+(S.pics.length<MAXP?'<button type="button" class="add sm" data-p="pics">📷 하시는 일 사진<small>지금 찍기 · 저장된 사진 · 여덟 장까지</small></button>':'')+(BUSY==='pic'?'<p class="s"><span class="spin"></span>사진을 올리는 중이에요</p>':''); }
+  if(i===3){ h='<h2>대표 상품</h2><p class="s">넣지 않아도 돼요.</p>'+S.items.map(function(x,j){ return '<div class="it"><label class="f"><span>이름</span><input type="text" data-t="'+j+'" maxlength="40" value="'+esc(x[0])+'" placeholder="예) 핸드드립 커피"></label><label class="f"><span>한 줄 설명</span><input type="text" data-d="'+j+'" maxlength="80" value="'+esc(x[1])+'" placeholder="예) 그날 볶은 원두로 내려요"></label>'+(S.items.length>1?'<button type="button" class="tx" data-r="'+j+'">빼기</button>':'')+'</div>'; }).join('')+(S.items.length<10?'<button type="button" class="ln" id="ia">＋ 대표 상품 더하기</button>':''); }
+  if(i===4){ h='<h2>여는 시간 · 쉬는 날</h2><p class="s">넣지 않아도 돼요.</p><label class="f"><span>여는 시간</span><input type="text" id="hr" maxlength="60" value="'+esc(S.hours)+'" placeholder="예) 오전 10시 ~ 오후 8시"></label><label class="f"><span>쉬는 날</span><input type="text" id="of" maxlength="60" value="'+esc(S.off)+'" placeholder="예) 월요일은 쉽니다"></label>'; }
+  if(i===5){ h='<h2>미리 보기</h2><p class="s">바꿀 것은 「이전」에서 수정하시면 돼요.</p><iframe class="pv" id="pv" title="모바일 홈페이지 미리 보기" src="/home/make/?pv=1"></iframe>'; }
+  if(i===6){ var T={use:'넣은 사진과 정보(상호 · 이름 · 전화 · 주소)를 제 모바일 홈페이지와 디지털 명함을 만드는 데에만 쓰는 것에 동의합니다.',allow:'제 사업장이거나, 주인의 허락을 받았습니다.',terms:'이용약관에 동의합니다. <a href="/terms/" target="_blank" rel="noopener">보기</a>',privacy:'개인정보 수집 · 이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noopener">보기</a>',fin:'넣은 내용을 모두 확인했습니다. 만든 뒤에도 수정할 수 있습니다.'}, all=AG.every(function(k){ return S.ag[k]; });
+    h='<h2>동의</h2><label class="ag"><input type="checkbox" id="al"'+(all?' checked':'')+'><b>모두 동의</b></label>'+AG.map(function(k){ return '<label class="ag"><input type="checkbox" data-a="'+k+'"'+(S.ag[k]?' checked':'')+'><span>[필수] '+T[k]+'</span></label>'; }).join('')+(WAIT?'<p class="ok"><span class="spin"></span>'+esc(WAIT)+'</p>':ls('uri_card_ck')?'<p class="ok">✓ 카카오 로그인 됨</p>':''); }
+  if(i===7){ var o=S.ord||{}; h=o.open?'<h2>모바일 홈페이지가 나왔습니다</h2>'+(MSG?'<p class="er">'+esc(MSG)+'</p>':'')+'<p class="s">'+esc((S.F.name||'')+' · '+o.card)+'</p><a class="ln" href="/home/v/?c='+encodeURIComponent(o.card)+'">내 모바일 홈페이지 보기 ›</a><div style="height:8px"></div><a class="ln" href="/home/my/">수정 · 관리 ›</a>':'<h2>결제</h2>'+(MSG?'<p class="er">'+esc(MSG)+'</p>':'')+'<p class="s">결제를 마치면 모바일 홈페이지가 열려요.</p><div id="pb"><span class="spin"></span>불러오는 중이에요</div>'; }
+  W.innerHTML=h; bind(); var ck=ls('uri_card_ck');
+  nav(i===7?(S.ord&&S.ord.open?'공유하기':''):i===5?(PRICE>0||S.test?'모바일 홈페이지 만들기 ›':'모바일 홈페이지 신청 상담 ›'):i===6?(ck?'모바일 홈페이지 만들기 ›':'카카오 로그인'):'다음',i===6&&!ck?'k':'');
+  if(i===7&&S.ord&&!S.ord.open){ payBox(); } }
+function bind(){ var all=function(q,f){ [].forEach.call(W.querySelectorAll(q),f); };
+  all('[data-k]',function(e){ e.oninput=function(){ S.F[e.getAttribute('data-k')]=e.value.trim(); save(); var m=NB.querySelector('em'); if(m){ MSG=''; m.remove(); } }; });
+  if($('mo')){ $('mo').onclick=function(){ S.more=1; save(); paint(); }; }
+  all('[data-p]',function(e){ e.onclick=function(){ pick(e.getAttribute('data-p')); }; }); all('[data-x]',function(e){ e.onclick=function(){ S.pics.splice(+e.getAttribute('data-x'),1); MSG=''; save(); paint(); }; }); if($('cx')){ $('cx').onclick=function(){ S.cover=''; save(); paint(); }; }
+  all('[data-t]',function(e){ e.oninput=function(){ S.items[+e.getAttribute('data-t')][0]=e.value; save(); }; }); all('[data-d]',function(e){ e.oninput=function(){ S.items[+e.getAttribute('data-d')][1]=e.value; save(); }; }); all('[data-r]',function(e){ e.onclick=function(){ S.items.splice(+e.getAttribute('data-r'),1); save(); paint(); }; });
+  if($('ia')){ $('ia').onclick=function(){ S.items.push(['','']); save(); paint(); var l=W.querySelectorAll('[data-t]'); l[l.length-1].focus(); }; }
+  if($('hr')){ $('hr').oninput=function(){ S.hours=this.value; save(); }; $('of').oninput=function(){ S.off=this.value; save(); }; }
+  if($('al')){ $('al').onchange=function(){ var v=this.checked?1:0; AG.forEach(function(k){ S.ag[k]=v; }); MSG=''; save(); paint(); }; } all('[data-a]',function(e){ if(e.type==='checkbox'){ e.onchange=function(){ S.ag[e.getAttribute('data-a')]=e.checked?1:0; MSG=''; save(); paint(); }; } }); }
+function bad(m){ MSG=m; paint(); }
+function onNext(){ var i=S.i,F=S.F; if(BUSY){ return; }
+  if(i===1){ if(!F.name){ return bad('상호 · 단체 이름을 적어 주세요'); } if(String(F.tel||'').replace(/\D/g,'').length<8){ return bad('전화번호를 적어 주세요'); } if(!okU(F.kakao)||!okU(F.book)||!okU(F.web)){ return bad('링크 주소를 확인해 주세요'); } remem(); }
+  if(i===5&&!(PRICE>0||S.test)){ location.href=CHAN; return; }
+  if(i===6){ if(!AG.every(function(k){ return S.ag[k]; })){ return bad('필수 동의에 모두 체크해 주세요'); } if(!ls('uri_card_ck')){ save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=home_o&scope=profile_nickname'; return; } send(); return; }
+  if(i===7){ var u='https://uriyagi.kr/home/v/?c='+S.ord.card; if(navigator.share){ navigator.share({title:(F.name||'')+' · 모바일 홈페이지',url:u}).catch(function(){}); } else { try{ navigator.clipboard.writeText(u).then(function(){ $('bN').textContent='주소를 복사했어요'; }); }catch(e){} } return; }
+  go(i+1); }
+function rq(){ var k=ls('uri_home_rq'); if(!k){ k='h'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); ls('uri_home_rq',k); } return k; }
+function stop(m){ BUSY=''; WAIT=0; bad(m); }
+/* 만들기 — 주문(명함 번호) › 사진 › 꾸밈 자료 · 중간에 끊겨도 같은 요청 키라 두 번 안 만들어짐 */
+function send(){ var F=S.F,ck=ls('uri_card_ck'),m=mob(F.tel); BUSY='send'; WAIT='모바일 홈페이지를 만드는 중이에요'; MSG=''; paint();
+  var o={action:'recCardOrder',ck:ck,rq:rq(),fresh:'1',pkg:'1',hm:'1',co:F.name,name:F.owner||'',tel:m?'':F.tel,mobile:m?F.tel:'',addr:F.addr||'',web:F.web?https(F.web):'',cover:S.cover,hrs:S.hours,ml:S.items.filter(function(x){ return x[0].trim(); }).map(function(x){ return [x[0],x[1],'','']; }),ll:links().map(function(l){ return [l.u,l.label]; }),self:'1',allow:'1',terms:'1',privacy:'1',use:'1',fix:'1',fin:'1',th:'dk'};
+  post(o,function(r){ if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ ls('uri_card_ck',null); return stop('카카오 로그인을 다시 해 주세요'); } return stop(r.msg||OFFM); } if(!r.card){ return stop('만들지 못했어요. 카카오톡으로 문의해 주세요.'); }
+    var ord={no:r.no,oid:r.oid,item:r.item,card:r.card,open:0}, keys=[], lost=0, ps=S.pics.slice();
+    (function up(){ var d=ps.shift(); if(d){ WAIT='사진을 올리는 중이에요'; paint(); post({action:'recCardSet',ck:ck,no:r.card,act:'pgpic',pic:d},function(x){ if(x.status==='ok'&&x.key){ keys.push(x.key); } else { lost++; } up(); }); return; }
+      post({action:'recCardSet',ck:ck,no:r.card,act:'pg',pg:JSON.stringify({hours:S.hours,off:S.off,pics:keys,items:its(),home:1})},function(x){ if(x.status!=='ok'){ return stop(x.msg||OFFM); }
+        BUSY=''; WAIT=0; S.ord=ord; S.i=7; MSG=lost?'사진 '+lost+'장을 올리지 못했어요. 「수정 · 관리」에서 다시 넣어 주세요.':''; ls('uri_home_rq',null); S.cover=''; S.pics=[]; ls(LO,JSON.stringify(S)); ls(DK,null); paint(); window.scrollTo(0,0); }); })(); }); }
+function opened(){ S.ord.open=1; ls(LO,null); paint(); }
+function payBox(){ var o=S.ord, el=$('pb'); function seen(){ /* 시험 계정은 결제 없이 바로 열림 — 실제로 열렸는지 서버에 물어 정함 */ post({action:'recCardGet',no:o.card},function(c){ if(S.ord===o&&c&&c.status==='ok'){ opened(); } else if($('pb')){ $('pb').innerHTML='<p class="er">지금은 결제를 받지 못해요. 카카오톡으로 문의해 주세요.</p><a class="ln" href="'+CHAN+'">카카오톡으로 문의하기 ›</a>'; } }); }
+  if(!(window.UriPay)){ seen(); return; } UriPay.render(el,{item:o.item,no:o.no,oid:o.oid,goods:'모바일 홈페이지',ck:ls('uri_card_ck'),rec:GAS},function(on){ if(!on){ seen(); } }); }
+/* 시작 */
+load(); if(Q.get('test')==='1'){ S.test=1; } if(S.i>6||S.i<0){ S.i=0; }
+try{ var lo=JSON.parse(ls(LO)||'null'); if(lo&&lo.ord&&(Q.get('bpay')||!ls(DK))){ Object.keys(S).forEach(function(k){ if(lo[k]!==undefined){ S[k]=lo[k]; } }); S.i=7; } }catch(e){}
+if(window.UriPay){ UriPay.prices(function(r){ PRICE=Number(r&&r.bpkgh)||0; if(S.i===5&&$('bN')&&!BUSY){ nav(PRICE>0||S.test?'모바일 홈페이지 만들기 ›':'모바일 홈페이지 신청 상담 ›'); } });
+  UriPay.resume({ck:ls('uri_card_ck'),rec:GAS},function(r){ if(!S.ord){ return; } if(r.state==='paid'){ MSG=''; opened(); } else { bad(r.msg||'결제가 끝나지 않았어요'); } }); }
+var code=Q.get('code'); if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); S.i=6; if(!code){ MSG='카카오 로그인이 되지 않았어요. 다시 해 주세요.'; } else { BUSY='in'; WAIT='카카오 로그인 중이에요'; post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ BUSY=''; WAIT=0; if(r.status!=='ok'||!r.ck){ bad('카카오 로그인을 다시 해 주세요'); return; } ls('uri_card_ck',r.ck); paint(); }); } }
+try{ history.scrollRestoration='manual'; history.replaceState({hmk:S.i},''); }catch(e){}
+window.addEventListener('popstate',function(e){ if(BUSY||S.i===7){ return; } var s=e.state; if(s&&typeof s.hmk==='number'&&s.hmk!==S.i){ go(s.hmk,1); } });
+paint();
+})();
+</script>
+<script>if(!window.PV){ window.LF_SITE='uriyagi'; var s=document.createElement('script'); s.src='https://www.loveflow.ai.kr/lf/frame.js?v=56.2'; s.defer=true; document.head.appendChild(s); var f=document.createElement('script'); f.src='https://www.loveflow.ai.kr/lf-foot.js'; f.defer=true; document.head.appendChild(f); }</script>
+</body></html>

@@ -31,8 +31,8 @@ function $(i){ return document.getElementById(i); }
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function tt(m){ var t=$('tt'); t.textContent=m; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; },2200); }
 var G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', CK=''; try{ CK=localStorage.getItem('uri_card_ck')||''; }catch(e){}
-var MK='<a class="big" href="/card/order/?pkg=1&hm=1">모바일 홈페이지 만들기</a>';
-if(!CK||!G){ $('who').textContent='카카오 로그인하시면 내 모바일 홈페이지가 보여요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'+'<a class="ln" href="/card/order/?pkg=1&hm=1">모바일 홈페이지 만들기</a>'; return; }
+var MK='<a class="big" href="/home/make/">모바일 홈페이지 만들기</a>';
+if(!CK||!G){ $('who').textContent='카카오 로그인하시면 내 모바일 홈페이지가 보여요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'+'<a class="ln" href="/home/make/">모바일 홈페이지 만들기</a>'; return; }
 fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
  if(!r||r.status!=='ok'){ $('who').textContent='다시 들어와 주세요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'; return; }
  var hs=(r.cards||[]).filter(function(c){ return c.state!=='지움'&&c.grade==='홈'; });
