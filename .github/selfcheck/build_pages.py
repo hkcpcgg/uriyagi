@@ -360,6 +360,7 @@ for _dd in glob.glob(os.path.join(ROOT, 'room', 'C-*')):
 if _made: urls += [(room_hub(_made), '0.8')]
 urls += [(SITE + '/room/%s/' % d['com'], '0.7') for d, _ in _made]
 urls += [(SITE + '/heyri/', '0.8')]  # 261121 헤이리 공간 운영자 안내 한 장
+urls += [(SITE + '/room/about/', '0.8')]  # 261215 마케-1215-04 이야기방 입구
 urls += [(SITE + '/card/my/', '0.8')]  # 261215 크로스 7-1 디지털 명함 입구 검색에 냄(noindex 걷음)
 urls += [(SITE + '/terms/', '0.3'), (SITE + '/privacy/', '0.3')]
 # ★261123 디지털 명함 — card/C-*/index.html 가운데 noindex 가 없는 것만 검색에 냄(공개 OK 받은 명함만 noindex 를 뗌)

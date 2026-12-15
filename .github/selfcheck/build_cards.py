@@ -131,7 +131,7 @@ for no in os.listdir(os.path.join(ROOT, 'home')):
     if re.match(r'^C-\d+$', no) and no not in HOMES and hmine(no):
         hp = os.path.join(ROOT, 'home', no, 'index.html'); blank = '<!DOCTYPE html>\n' + HMARK + '<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/home/"></head><body></body></html>\n'
         if open(hp, encoding='utf-8').read() != blank: open(hp, 'w', encoding='utf-8').write(blank); gone += 1
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>https://uriyagi.kr/home/' + no + '/</loc><priority>0.7</priority></url>\n' for no in sorted(HOMES)) + '</urlset>\n'
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://uriyagi.kr/home/</loc><priority>0.8</priority></url>\n' + ''.join('  <url><loc>https://uriyagi.kr/home/' + no + '/</loc><priority>0.7</priority></url>\n' for no in sorted(HOMES)) + '</urlset>\n'
 smp = os.path.join(ROOT, 'sitemap-home.xml')
 if not os.path.exists(smp) or open(smp, encoding='utf-8').read() != sm: open(smp, 'w', encoding='utf-8').write(sm)
 print('모바일 홈 페이지', len(HOMES))
