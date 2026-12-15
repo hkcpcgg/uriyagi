@@ -1,0 +1,17 @@
+name: 네이버 읽기 열쇠 확인
+on:
+  push: { branches: [ncp-check-1215], paths: ['.github/backup/ncp-check.mjs', '.github/workflows/ncp-check.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node .github/backup/ncp-check.mjs
+        env:
+          NCP_READ_KEY: ${{ secrets.NCP_READ_KEY }}
+          NCP_READ_SECRET: ${{ secrets.NCP_READ_SECRET }}
