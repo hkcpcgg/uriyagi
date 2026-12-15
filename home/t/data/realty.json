@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0313",
+ "card": {
+  "no": "견본",
+  "co": "햇살 공인중개사사무소",
+  "name": "오성민",
+  "title": "대표 공인중개사",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "집 보는 눈, 사람 보는 마음",
+  "cover": "/card/sample-v3/realty/cover.jpg",
+  "items": [
+   {
+    "t": "아파트 · 빌라 매매",
+    "img": "/card/sample-v3/realty/s2.jpg"
+   },
+   {
+    "t": "전세 · 월세"
+   },
+   {
+    "t": "상가 · 사무실"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/realty/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

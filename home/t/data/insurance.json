@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0312",
+ "card": {
+  "no": "견본",
+  "co": "든든라이프 보험설계",
+  "name": "최은정",
+  "title": "팀장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "필요할 때 곁에 있는 보험",
+  "cover": "/card/sample-v3/insurance/cover.jpg",
+  "items": [
+   {
+    "t": "보장 분석 · 맞춤 설계",
+    "img": "/card/sample-v3/insurance/s2.jpg"
+   },
+   {
+    "t": "실손 · 암 · 건강 보험"
+   },
+   {
+    "t": "보험금 청구 도와드림"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/insurance/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "sample": 1,
+ "one": 1,
+ "card": {
+  "no": "견본",
+  "co": "한강시의회 이정훈",
+  "name": "이정훈",
+  "title": "의원 · 행정자치위원회",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "동네 일을 내 집 일처럼",
+  "cover": "/card/sample-v3/politician/cover.jpg",
+  "items": [
+   {
+    "t": "어르신 쉼터 · 무료 점심",
+    "img": "/card/sample-v3/politician/s2.jpg"
+   },
+   {
+    "t": "아이 키우기 좋은 동네 · 놀이터 셋"
+   },
+   {
+    "t": "골목 가로등 · 안전한 밤길"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/politician/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ },
+ "names": {
+  "best": "하는 일"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0318",
+ "card": {
+  "no": "견본",
+  "co": "한빛메디칼",
+  "name": "정태윤",
+  "title": "영업부 과장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "현장에서 답을 드립니다",
+  "cover": "/card/sample-v3/pharma/cover.jpg",
+  "items": [
+   {
+    "t": "의료기기 소개 · 시연",
+    "img": "/card/sample-v3/pharma/s2.jpg"
+   },
+   {
+    "t": "설치 · 교육"
+   },
+   {
+    "t": "사후 관리"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/pharma/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

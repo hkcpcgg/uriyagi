@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0319",
+ "card": {
+  "no": "견본",
+  "co": "봄날 웨딩",
+  "name": "한지수",
+  "title": "플래너",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "가장 빛나는 하루를 함께",
+  "cover": "/card/sample-v3/wedding/cover.jpg",
+  "items": [
+   {
+    "t": "예식장 · 스드메 상담",
+    "img": "/card/sample-v3/wedding/s2.jpg"
+   },
+   {
+    "t": "예산 맞춤 일정"
+   },
+   {
+    "t": "당일 진행 동행"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/wedding/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0306",
+ "card": {
+  "no": "견본",
+  "co": "산마루 펜션",
+  "name": "최영길",
+  "title": "주인",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "산 공기 한가득, 쉬어 가세요",
+  "cover": "/card/sample-v3/pension/cover.jpg",
+  "items": [
+   {
+    "t": "바비큐 마당",
+    "img": "/card/sample-v3/pension/s2.jpg"
+   },
+   {
+    "t": "가족 방 · 커플 방"
+   },
+   {
+    "t": "계곡 산책길"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/pension/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

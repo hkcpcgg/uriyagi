@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0314",
+ "card": {
+  "no": "견본",
+  "co": "산들과수원",
+  "name": "강덕수",
+  "title": "농장주",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "땅이 키운 맛 그대로",
+  "cover": "/card/sample-v3/farm/cover.jpg",
+  "items": [
+   {
+    "t": "사과 · 배 산지 직송",
+    "img": "/card/sample-v3/farm/s2.jpg"
+   },
+   {
+    "t": "선물 상자 주문"
+   },
+   {
+    "t": "과수원 체험"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/farm/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

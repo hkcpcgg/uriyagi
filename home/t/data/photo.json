@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0307",
+ "card": {
+  "no": "견본",
+  "co": "빛담 사진관",
+  "name": "윤태섭",
+  "title": "사진작가",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "오늘의 얼굴을 오래 남겨 드려요",
+  "cover": "/card/sample-v3/photo/cover.jpg",
+  "items": [
+   {
+    "t": "가족사진 · 돌사진",
+    "img": "/card/sample-v3/photo/s2.jpg"
+   },
+   {
+    "t": "증명 · 여권 사진"
+   },
+   {
+    "t": "출장 촬영"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/photo/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0305",
+ "card": {
+  "no": "견본",
+  "co": "흙결 공방",
+  "name": "이수아",
+  "title": "도예가",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "손으로 빚은 그릇에 하루를 담아요",
+  "cover": "/card/sample-v3/pottery/cover.jpg",
+  "items": [
+   {
+    "t": "원데이 물레 체험",
+    "img": "/card/sample-v3/pottery/s2.jpg"
+   },
+   {
+    "t": "주말 도예반"
+   },
+   {
+    "t": "맞춤 그릇 · 선물 주문"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/pottery/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

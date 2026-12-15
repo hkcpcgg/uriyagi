@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0302",
+ "card": {
+  "no": "견본",
+  "co": "한강 솔한의원",
+  "name": "정혜원",
+  "title": "원장 · 한의사",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "몸이 보내는 말을 먼저 들어요",
+  "cover": "/card/sample-v3/hanbang/cover.jpg",
+  "items": [
+   {
+    "t": "자세 · 통증 상담",
+    "img": "/card/sample-v3/hanbang/s2.jpg"
+   },
+   {
+    "t": "한약 · 보약"
+   },
+   {
+    "t": "침 · 뜸 · 부항"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/hanbang/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0311",
+ "card": {
+  "no": "견본",
+  "co": "미래모터스 강남지점",
+  "name": "김민준",
+  "title": "카마스터 차장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "차 고르는 것부터 출고까지",
+  "cover": "/card/sample-v3/car/cover.jpg",
+  "items": [
+   {
+    "t": "새 차 상담"
+   },
+   {
+    "t": "시승"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/car/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

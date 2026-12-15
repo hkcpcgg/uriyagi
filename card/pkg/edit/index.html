@@ -6,7 +6,7 @@
 <html lang="ko"><head><meta charset="utf-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>패키지 명함 꾸미기 · 사랑흐름 디지털 명함</title>
+<title>모바일 홈페이지 꾸미기 · 사랑흐름 디지털 명함</title>
 <link rel="icon" href="/uri-favicon-48.png">
 <style>
 :root{--navy:#1E4A76;--gold:#C9A96E;--bg:#FFFCF7;--ink:#2E3A46;--sub:#4A525C;--line:#E6DCCB}
@@ -34,9 +34,9 @@ textarea{min-height:90px;resize:vertical}
 .wait{text-align:center;padding:40px 10px;line-height:1.7}.wait a{color:var(--navy);font-weight:800}
 .ex{font-size:12.5px;color:var(--sub);margin:4px 0 0}
 </style>
-</head><body data-lf-title="패키지 명함 꾸미기">
+</head><body data-lf-title="모바일 홈페이지 꾸미기">
 <div class="w" id="w"><div class="wait">불러오는 중이에요</div></div>
-<div class="bar" id="bar" style="display:none"><div class="in"><div class="msg" id="msg"></div><button type="button" id="save">저장 · 명함과 모바일 홈에 바로 반영</button><div class="lk"><a id="vCard" href="#">패키지 명함 보기 ›</a><a id="vHome" href="#" style="display:none">모바일 홈페이지 보기 ›</a></div></div></div>
+<div class="bar" id="bar" style="display:none"><div class="in"><div class="msg" id="msg"></div><button type="button" id="save">저장 · 명함과 모바일 홈에 바로 반영</button><div class="lk"><a id="vCard" href="#">디지털 명함 ›</a><a id="vHome" href="#" style="display:none">모바일 홈페이지 ›</a></div></div></div>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script>
 (function(){
@@ -57,7 +57,7 @@ textarea{min-height:90px;resize:vertical}
     (r.cards||[]).forEach(function(c){ if(c.no===NO){ C=c; } });
     if(!C){ stop('내 명함이 아니에요','<a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
     if(C.grade!=='패키지'&&C.grade!=='홈'){
-      stop('패키지 명함에서 꾸밀 수 있어요','지금 명함은 '+esc(C.grade==='국민'?'국민명함':'디지털 명함(무료)')+'이에요.<br><br><a href="/card/package/">패키지 명함 알아보기 ›</a>'+(Q.get('test')==='1'?'<br><br><button type="button" id="tg" style="min-height:44px">시험: 패키지 + 모바일 홈으로 바꾸기(시험 계정만)</button>':''));
+      stop('모바일 홈페이지를 만들면 꾸밀 수 있어요','지금 명함은 '+esc(C.grade==='국민'?'국민명함':'디지털 명함(무료)')+'이에요.<br><br><a href="/home/">모바일 홈페이지 알아보기 ›</a>'+(Q.get('test')==='1'?'<br><br><button type="button" id="tg" style="min-height:44px">시험: 모바일 홈으로 바꾸기(시험 계정만)</button>':''));
       var tg=$('tg'); if(tg){ tg.onclick=function(){ post({action:'recCardSet',ck:CK,no:NO,act:'grade',v:'홈'},function(x){ if(x.status==='ok'){ location.reload(); } else { alert(x.msg||'안 돼요'); } }); }; }
       return;
     }
@@ -66,8 +66,8 @@ textarea{min-height:90px;resize:vertical}
   });
   function draw(){
     var home=C.grade==='홈', nm=C.co||C.name||'';
-    var h='<h1>'+(home?'패키지 명함 · 모바일 홈페이지 꾸미기':'패키지 명함 꾸미기')+'</h1><p class="lead">'+esc(nm)+' · '+esc(C.no)+'</p>'
-      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 패키지 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요. 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.</div>'
+    var h='<h1>'+(home?'모바일 홈페이지 꾸미기':'명함 꾸미기')+'</h1><p class="lead">'+esc(nm)+' · '+esc(C.no)+'</p>'
+      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 디지털 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요. 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.</div>'
       +'<div class="sec"><h2>한 줄 소개</h2><p class="h">이름 밑에 크게 나와요. 하시는 일을 한 줄로 적어 주세요.</p><input type="text" id="tag" maxlength="80" value="'+esc(P.tag||'')+'" placeholder="예: 아프지 않게, 오래 쓰게"></div>'
       +'<div class="sec"><h2>사진</h2><p class="h">이름 밑 창에서 한 장씩 돌아가요. 사업장 · 상품 · 일하는 모습 사진이 좋아요. 여덟 장까지.</p><div class="pics" id="pics"></div><button type="button" class="add" id="addPic">＋ 사진 넣기</button></div>'
       +'<div class="sec"><h2>영상</h2><p class="h">유튜브 영상 주소를 붙여 넣으면 「영상 보기」 단추가 생겨요.</p><input type="url" id="vid" value="'+esc(P.vid||'')+'" placeholder="https://youtu.be/…"></div>'

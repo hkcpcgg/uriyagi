@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0317",
+ "card": {
+  "no": "견본",
+  "co": "맑은물 렌털 방문상담",
+  "name": "김미숙",
+  "title": "방문 상담 · 관리 매니저",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "두 달마다 찾아가는 약속",
+  "cover": "/card/sample-v3/rental/cover.jpg",
+  "items": [
+   {
+    "t": "정수기 · 공기청정기",
+    "img": "/card/sample-v3/rental/s2.jpg"
+   },
+   {
+    "t": "안마의자 · 비데"
+   },
+   {
+    "t": "두 달마다 방문 관리"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/rental/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

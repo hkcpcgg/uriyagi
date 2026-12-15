@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0321",
+ "card": {
+  "no": "견본",
+  "co": "결 네일 · 스킨",
+  "name": "송하은",
+  "title": "원장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "손끝까지 고운 하루",
+  "cover": "/card/sample-v3/nail/cover.jpg",
+  "items": [
+   {
+    "t": "네일 아트 · 케어",
+    "img": "/card/sample-v3/nail/s2.jpg"
+   },
+   {
+    "t": "피부 관리"
+   },
+   {
+    "t": "속눈썹"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/nail/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0303",
+ "card": {
+  "no": "견본",
+  "co": "힘찬 피트니스",
+  "name": "김다온",
+  "title": "운동 코치",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "오늘 한 걸음, 내일은 두 걸음",
+  "cover": "/card/sample-v3/fitness/cover.jpg",
+  "items": [
+   {
+    "t": "1:1 운동 지도",
+    "img": "/card/sample-v3/fitness/s2.jpg"
+   },
+   {
+    "t": "아침 · 저녁 그룹반"
+   },
+   {
+    "t": "몸 상태 재기 · 상담"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/fitness/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

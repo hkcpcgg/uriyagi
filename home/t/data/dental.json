@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0301",
+ "card": {
+  "no": "견본",
+  "co": "한강바른치과",
+  "name": "문성호",
+  "title": "대표원장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "아프지 않게, 오래 쓰게",
+  "cover": "/card/sample-v3/dental/cover.jpg",
+  "items": [
+   {
+    "t": "임플란트 · 보철",
+    "img": "/card/sample-v3/dental/s2.jpg"
+   },
+   {
+    "t": "일반 진료 · 스케일링"
+   },
+   {
+    "t": "어린이 치과"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/dental/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}

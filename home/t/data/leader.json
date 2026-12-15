@@ -1,0 +1,43 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0308",
+ "card": {
+  "no": "견본",
+  "co": "한강 김씨 종친회",
+  "name": "김상덕",
+  "title": "회장",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "뿌리를 잇고, 정을 나눕니다",
+  "cover": "/card/sample-v3/leader/cover.jpg",
+  "items": [
+   {
+    "t": "정기 총회 · 살림 알림",
+    "img": "/card/sample-v3/leader/s2.jpg"
+   },
+   {
+    "t": "시제 · 제사 모시기"
+   },
+   {
+    "t": "장학 사업"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/leader/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ },
+ "names": {
+  "best": "하는 일"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "sample": 1,
+ "one": 1,
+ "room": "C-0320",
+ "card": {
+  "no": "견본",
+  "co": "나눔 교육연구소",
+  "name": "윤상현",
+  "title": "대표 강사 · 컨설턴트",
+  "tel": "010-0000-0000",
+  "addr": "경기도 파주시",
+  "web": "#smp",
+  "mail": "sample@example.com"
+ },
+ "pg": {
+  "tag": "배운 것이 바로 쓰이도록",
+  "cover": "/card/sample-v3/lecture/cover.jpg",
+  "items": [
+   {
+    "t": "기업 · 기관 강의",
+    "img": "/card/sample-v3/lecture/s2.jpg"
+   },
+   {
+    "t": "소상공인 마케팅 교육"
+   },
+   {
+    "t": "1:1 상담"
+   }
+  ],
+  "pics": [
+   "/card/sample-v3/lecture/face.jpg"
+  ],
+  "book": "#smp",
+  "kakao": "#smp",
+  "sns": {
+   "insta": "#smp",
+   "blog": "#smp"
+  }
+ }
+}
