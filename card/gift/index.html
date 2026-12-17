@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 선물 명함 받기 · card/gift · v1 · 261217 · 대표 15:48 「선물하면 모든 권한은 받는 분 · 나는 점검자」 — 선물 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
+<!-- [우리이야기] 만들어 드린 명함 받기 · card/gift · v1 · 261217 · 대표 15:48 · 16:11 「만든 사람은 권한 없음 · 받는 분이 첫 주인 · 대가만 다름」 — 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>선물 명함이 도착했습니다 · 사랑흐름</title>
-<meta property="og:title" content="선물 명함이 도착했습니다"><meta property="og:description" content="봉투를 열고 내 명함으로 받으세요"><meta property="og:image" content="https://uriyagi.kr/og-image.png">
+<title>명함이 도착했습니다 · 사랑흐름</title>
+<meta property="og:title" content="명함이 도착했습니다"><meta property="og:description" content="봉투를 열고 내 명함으로 받으세요"><meta property="og:image" content="https://uriyagi.kr/og-image.png">
 <link rel="icon" href="/uri-favicon-48.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F5EEE3;color:#1D2433;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
@@ -23,27 +23,36 @@ var $=function(i){ return document.getElementById(i); }, Q=new URLSearchParams(l
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/';
 function ls(k,v){ try{ if(v===undefined){ return localStorage.getItem(k)||''; } if(v===null){ localStorage.removeItem(k); } else { localStorage.setItem(k,v); } }catch(e){} return ''; }
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function post(o,cb){ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(cb).catch(function(){ cb({status:'err',msg:'지금은 연결되지 않습니다. 잠시 후 다시 열어 주세요.'}); }); }
+function post0(o,cb){ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(cb).catch(function(){ cb({status:'err',msg:'지금은 연결되지 않습니다. 잠시 후 다시 열어 주세요.'}); }); }
 function one(h,p,b){ $('tk').hidden=true; W.innerHTML='<div class="one"><h1>'+h+'</h1><p>'+p+'</p>'+(b||'')+'</div>'; window.scrollTo(0,0); }
 if(Q.get('c')&&Q.get('g')){ G={no:Q.get('c').toUpperCase(),g:Q.get('g')}; ls('uri_gift',JSON.stringify(G)); } else { try{ G=JSON.parse(ls('uri_gift')||'null'); }catch(e){} }
-if(!G){ one('선물 링크를 다시 열어 주세요','받으신 링크를 누르시면 명함이 열립니다.'); return; }
+if(!G){ one('받으신 링크를 다시 열어 주세요','받으신 링크를 누르시면 명함이 열립니다.'); return; }
 var code=Q.get('code'); if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); }
-if(code){ one('내 명함으로 받는 중입니다','잠시만 기다려 주세요.');
-  post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ show(); return; } ls('uri_card_ck',r.ck);
-    post({action:'recCardTake',ck:r.ck,no:G.no,g:G.g,terms:'1',privacy:'1'},function(x){ if(x.status!=='ok'){ if(x.reason==='TAKEN'||x.reason==='NONE'){ ls('uri_gift',null); } one(x.reason==='TAKEN'?'이미 받으신 선물입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 명함 관리</a>':''); return; }
-      ls('uri_gift',null); one('내 명함이 되었습니다','이제 이 명함은 본인 것입니다. 수정하고 보내는 것을 모두 직접 하실 수 있습니다.','<a class="b" href="/card/my/?m=1&c='+encodeURIComponent(G.no)+'">내 명함 관리</a><a class="b l" href="/card/'+encodeURIComponent(G.no)+'/?me=1">내 명함</a>'); }); }); return; }
+function post(o,cb){ if(window.HAND_POST){ HAND_POST(o,cb); return; } post0(o,cb); }
+function ing(){ one('내 명함으로 받는 중입니다','잠시만 기다려 주세요.'); }
+function login(cd){ ing(); post({action:'recCardIn',code:cd,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ show(); return; } ls('uri_card_ck',r.ck); take(r.ck); }); }
+function take(ck){ post({action:'recCardTake',ck:ck,no:G.no,g:G.g,terms:'1',privacy:'1'},function(x){
+  if(x.status==='ok'){ ls('uri_gift',null); one('내 명함이 되었습니다','이제 이 명함은 본인 것입니다. 수정하고 보내는 것을 모두 직접 하실 수 있습니다.','<a class="b" href="/card/my/?m=1&c='+encodeURIComponent(G.no)+'">내 명함 관리</a><a class="b l" href="/card/'+encodeURIComponent(G.no)+'/?me=1">내 명함</a>'); return; }
+  if(x.reason==='PAY'&&x.pay){ pay(ck,x.pay); return; }
+  if(x.reason==='TAKEN'||x.reason==='NONE'){ ls('uri_gift',null); }
+  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 명함 관리</a>':''); }); }
+/* 대가가 남은 명함 — 받는 분이 결제하면 바로 주인이 됨 */
+function pay(ck,o,msg){ one('결제',esc(msg||'결제하시면 바로 본인 명함이 됩니다.'),'<div id="py"></div>'); if(window.HAND_PAY){ HAND_PAY($('py'),function(){ ing(); take(ck); }); return; }
+  js('/card/pay.js?v=3.1',function(){ UriPay.render($('py'),{item:o.item,no:o.no,oid:o.oid,goods:'사랑흐름 국민명함',ck:ck,rec:GAS},function(ok){ if(!ok){ $('py').innerHTML='<p>지금은 결제를 열 수 없습니다. 잠시 뒤 다시 열어 주세요.</p>'; } }); }); }
+if(Q.get('bpay')){ ing(); var ck0=ls('uri_card_ck'); js('/card/pay.js?v=3.1',function(){ UriPay.resume({ck:ck0,rec:GAS},function(r){ history.replaceState(null,'',location.pathname); if(r.state==='paid'){ take(ck0); } else { one('결제가 끝나지 않았습니다',esc(r.msg||''),'<button type="button" class="b" id="rt">다시 하기</button>'); $('rt').onclick=function(){ ing(); take(ck0); }; } }); }); return; }
+if(code){ login(code); return; }
 show(1);
 function show(env){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
-  if(c.status!=='ok'){ one('선물 링크를 확인해 주세요',esc(c.msg||''),'<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
-  if(!c.gift){ one('이미 받으신 선물입니다','「내 명함 관리」에서 여실 수 있습니다.','<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
-  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+' 님께 드리는 명함입니다</b><span>받으시면 본인 명함이 되고, 그때부터 공개됩니다</span></div><div id="cd"></div>'; $('tk').hidden=false;
+  if(c.status!=='ok'){ one('링크를 확인해 주세요',esc(c.msg||''),'<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
+  if(!c.hand){ one('이미 받으신 명함입니다','「내 명함 관리」에서 여실 수 있습니다.','<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
+  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+(c.way==='gift'?' 님께 드리는 명함입니다':' 님의 명함입니다')+'</b><span>받으시면 본인 명함이 되고, 그때부터 공개됩니다</span></div><div id="cd"></div>'; $('tk').hidden=false;
   if(c.kind==='주문 제작'){ js('/card/look/look.js?v=13',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'',links:c.links||[]},c.th==='lt'?'lt':'dk'); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd [data-lk=send]'),function(x){ x.style.display='none'; }); }); }
   else { $('cd').innerHTML=[c.front,c.back].filter(Boolean).map(function(u){ return '<div class="paper"><img src="'+esc(u)+'" alt=""></div>'; }).join(''); }
-  if(env&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to)); }
+  if(env&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to,c.way)); }
 }); }
 function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=cb; document.head.appendChild(s); }
-$('go').onclick=function(){ var d=document.createElement('div'); d.className='sh'; d.innerHTML='<div><h2>내 명함으로 받기</h2><p>카카오 로그인하시면 이 명함의 주인이 됩니다. 수정과 내리기는 본인만 할 수 있습니다.</p><label class="ck"><input type="checkbox" class="a">[필수] 이용약관 동의<a href="/terms/" target="_blank" rel="noopener">자세히 보기 ›</a></label><label class="ck"><input type="checkbox" class="a">[필수] 개인정보 이용 동의<a href="/privacy/" target="_blank" rel="noopener">자세히 보기 ›</a></label><button type="button" class="b k" id="kk" disabled>카카오 로그인</button><button type="button" class="b l" id="kx">닫기</button></div>'; document.body.appendChild(d);
+$('go').onclick=function(){ var d=document.createElement('div'); d.className='sh'; d.innerHTML='<div><h2>내 명함으로 받기</h2><p>카카오 로그인하시면 이 명함의 주인이 됩니다. 수정과 내리기는 본인만 할 수 있습니다.'+(C&&C.way==='link'&&!C.paid?' 로그인한 다음 결제합니다.':'')+'</p><label class="ck"><input type="checkbox" class="a">[필수] 이용약관 동의<a href="/terms/" target="_blank" rel="noopener">자세히 보기 ›</a></label><label class="ck"><input type="checkbox" class="a">[필수] 개인정보 이용 동의<a href="/privacy/" target="_blank" rel="noopener">자세히 보기 ›</a></label><button type="button" class="b k" id="kk" disabled>카카오 로그인</button><button type="button" class="b l" id="kx">닫기</button></div>'; document.body.appendChild(d);
   var a=d.querySelectorAll('.a'); [].forEach.call(a,function(i){ i.onchange=function(){ $('kk').disabled=!(a[0].checked&&a[1].checked); }; }); $('kx').onclick=function(){ d.remove(); };
-  $('kk').onclick=function(){ this.disabled=true; this.textContent='카카오 로그인 중…'; location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_gift&scope=profile_nickname'; }; };
+  $('kk').onclick=function(){ this.disabled=true; this.textContent='카카오 로그인 중…'; if(window.HAND_KAKAO){ d.remove(); HAND_KAKAO(login); return; } location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_gift&scope=profile_nickname'; }; };
 })();
 </script></body></html>
