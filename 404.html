@@ -142,14 +142,14 @@ function vcf(c){ var L=['BEGIN:VCARD','VERSION:3.0','FN:'+(c.name||c.co),'N:'+(c
 (CD?function(a,cb){ cb(CD); }:jsonp)({action:'recCardGet',no:NO},function(c){
   if(!c){ miss('지금은 명함을 불러오지 못했습니다','잠시 후 다시 열어 주세요.'); return; }
   if(c.status!=='ok'){ miss(c.reason==='HIDDEN'?'잠시 가려 둔 명함입니다':c.reason==='OFF'?'지금은 볼 수 없는 명함입니다':'명함을 찾지 못했습니다',c.msg||''); return; }
-  var nm=c.name||c.co, CU='https://uriyagi.kr/card/'+c.no+'/';
+  var VD=c.kind==='주문 제작'&&c.front&&(/[?&]v=d\b/.test(location.search)||window.CARD_VD), nm=c.name||c.co, CU='https://uriyagi.kr/card/'+c.no+'/'+(VD?'?v=d':'');   /* ★v27 국민명함 한 장에 두 모습 · ?v=d = 종이 명함 그대로(대표 261217 16:48) */
   document.title=nm+' · 디지털 명함';
   if(window.CardEnv){ CardEnv.cover(c); }   /* ★v21 열 때마다 봉투 */
   (function(){ var n=0, t=setInterval(function(){ if(document.querySelector('[data-lf-svc]')){ clearInterval(t); var sv=document.createElement('script'); sv.src='https://www.loveflow.ai.kr/lf/svc-strip.js'; document.body.appendChild(sv); } else if(++n>40){ clearInterval(t); } },250); })();   /* ★v22 서비스 띠는 명함을 그린 뒤 부름(띠 부품은 처음 한 번만 칸을 찾음) */
-  if((c.grade==='패키지'||c.grade==='홈')&&c.pg&&Object.keys(c.pg).length){ /* ★v24 패키지 명함 · 손님이 넣은 꾸밈으로 그림(card/pkg.js · 대표 261212) */
+  if(!VD&&(c.grade==='패키지'||c.grade==='홈')&&c.pg&&Object.keys(c.pg).length){ /* ★v24 패키지 명함 · 손님이 넣은 꾸밈으로 그림(card/pkg.js · 대표 261212) */
     var s1=document.createElement('script'); s1.src='/card/pkg.js?v=1.1'; s1.onload=function(){ pg.style.background='transparent'; CardPkg.card(pg,c,{vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',url:CU,ft:FT}); var r0=document.getElementById('rp'); if(r0){ r0.onclick=rpOpen; } window.cardVcf=vcf(c); var s2=document.createElement('script'); s2.src='/card/send.js?v=8'; document.body.appendChild(s2); }; document.head.appendChild(s1); return;
   }
-  if(c.kind==='주문 제작'){ /* ★v6 주문 제작 명함은 완성 명함 틀(card/look)로 그림 · 판 dk/lt · 22회차 */
+  if(c.kind==='주문 제작'&&!VD){ /* ★v6 주문 제작 명함은 완성 명함 틀(card/look)로 그림 · 판 dk/lt · 22회차 */
     var LKK={'인스타그램':'insta','유튜브':'youtube','블로그':'blog','카카오 채널':'kakao','예약':'book','네이버 플레이스':'map'};
     function lkOf(u){ return /instagram\.com/i.test(u)?'insta':/youtube\.com|youtu\.be/i.test(u)?'youtube':/blog\.naver|tistory|brunch|velog/i.test(u)?'blog':/pf\.kakao|open\.kakao/i.test(u)?'kakao':/place\.naver|naver\.me|map\.naver/i.test(u)?'map':/booking|reserv|catchtable|tablenow/i.test(u)?'book':'web'; }
     function ld(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=cb; document.head.appendChild(s); }

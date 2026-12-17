@@ -18,7 +18,7 @@ function getMy(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }ca
 function setMy(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
 function say(a,b){ if(window.cardToast){ window.cardToast(a,b); } else { alert(a+(b?'\n'+b:'')); } }
 var btn=document.getElementById('send'); if(!btn){ return; }
-var here=btn.getAttribute('data-card'), url='https://uriyagi.kr/card/'+here+'/';
+var here=btn.getAttribute('data-card'), url='https://uriyagi.kr/card/'+here+'/'+(/[?&]v=d\b/.test(location.search)?'?v=d':'');
 var tel=(btn.getAttribute('data-tel')||'').replace(/[^0-9+]/g,'');
 /* ★v7 받은 분에게는 「나도 명함 돌려주기」 · 내 명함을 보는 주인에게는 「내 명함 보내기」 그대로 */
 var LB={ko:'나도 명함 돌려주기',en:'Send mine back',ja:'名刺をお返しする',zh:'回赠我的名片'};

@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F5EEE3;color:#1D2433;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
 .wrap{max-width:480px;margin:0 auto;padding-bottom:150px}.tt{text-align:center;padding:18px 16px 12px}.tt b{display:block;font-size:20px;color:#1E4A76}.tt span{font-size:14px;color:#5C636B}
-.paper{margin:0 12px 12px}.paper img{width:100%;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.vs{display:flex;gap:8px;padding:0 16px 12px}.vs button{flex:1;min-height:44px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.vs button.on{background:#1E4A76;color:#fff}.paper{margin:0 12px 12px}.paper img{width:100%;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .take{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E6DDCF;padding:12px 16px calc(14px + env(safe-area-inset-bottom));z-index:20}.take>div{max-width:448px;margin:0 auto}
 .b{display:block;width:100%;border:0;border-radius:13px;padding:15px;font:inherit;font-size:17px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;background:#1E4A76;color:#fff}.b.k{background:#FEE500;color:#191919}.b.l{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.b:disabled{opacity:.45}.b+.b{margin-top:9px}
 .sh{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:60}.sh>div{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -32,7 +32,7 @@ function post(o,cb){ if(window.HAND_POST){ HAND_POST(o,cb); return; } post0(o,cb
 function ing(){ one('내 명함으로 받는 중입니다','잠시만 기다려 주세요.'); }
 function login(cd){ ing(); post({action:'recCardIn',code:cd,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ show(); return; } ls('uri_card_ck',r.ck); take(r.ck); }); }
 function take(ck){ if(!C){ post({action:'recCardGet',no:G.no,g:G.g},function(c){ C=c&&c.status==='ok'?c:{web:'-'}; take(ck); }); return; }  post({action:'recCardTake',ck:ck,no:G.no,g:G.g,terms:'1',privacy:'1'},function(x){
-  if(x.status==='ok'){ ls('uri_gift',null); one('내 명함이 되었습니다','이제 이 명함은 본인 것입니다. 수정하고 보내는 것을 모두 직접 하실 수 있습니다.','<a class="b" href="/card/my/?m=1&c='+encodeURIComponent(G.no)+'">내 명함 관리</a><a class="b l" href="/card/'+encodeURIComponent(G.no)+'/?me=1">내 명함</a>'+(C&&!C.web?'<p style="margin:22px 0 8px">홈페이지가 없으시면 모바일 홈페이지를 만들어 명함에 거실 수 있습니다.</p><a class="b l" href="/home/">모바일 홈페이지 ›</a>':'')); return; }
+  if(x.status==='ok'){ ls('uri_gift',null); one('내 명함이 되었습니다','이제 이 명함은 본인 것입니다. 수정하고 보내는 것을 모두 직접 하실 수 있습니다.'+(C&&C.kind==='주문 제작'&&C.front?' 보내실 때 국민명함과 디지털 명함 가운데 고르시면 됩니다.':''),'<a class="b" href="/card/my/?m=1&c='+encodeURIComponent(G.no)+'">내 명함 관리</a><a class="b l" href="/card/'+encodeURIComponent(G.no)+'/?me=1">내 명함</a>'+(C&&C.kind&&C.kind!=='주문 제작'?'<p style="margin:22px 0 8px">얼굴과 하시는 일까지 담은 국민명함도 있습니다.</p><a class="b l" href="/card/kook/">국민명함 ›</a>':C&&!C.web?'<p style="margin:22px 0 8px">홈페이지가 없으시면 모바일 홈페이지를 만들어 명함에 거실 수 있습니다.</p><a class="b l" href="/home/">모바일 홈페이지 ›</a>':'')); return; }
   if(x.reason==='PAY'&&x.pay){ pay(ck,x.pay); return; }
   if(x.reason==='TAKEN'||x.reason==='NONE'){ ls('uri_gift',null); }
   one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 명함 관리</a>':''); }); }
@@ -45,9 +45,10 @@ show(1);
 function show(env){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
   if(c.status!=='ok'){ one('링크를 확인해 주세요',esc(c.msg||''),'<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
   if(!c.hand){ one('이미 받으신 명함입니다','「내 명함 관리」에서 여실 수 있습니다.','<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
-  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+(c.way==='gift'?' 님께 드리는 명함입니다':' 님의 명함입니다')+'</b><span>받으시면 본인 명함이 되고, 그때부터 공개됩니다</span></div><div id="cd"></div>'; $('tk').hidden=false;
-  if(c.kind==='주문 제작'){ js('/card/look/look.js?v=14',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'',links:c.links||[]},c.th==='lt'?'lt':'dk'); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd [data-lk=send]'),function(x){ x.style.display='none'; }); }); }
-  else { $('cd').innerHTML=[c.front,c.back].filter(Boolean).map(function(u){ return '<div class="paper"><img src="'+esc(u)+'" alt=""></div>'; }).join(''); }
+  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+(c.way==='gift'?' 님께 드리는 명함입니다':' 님의 명함입니다')+'</b><span>받으시면 본인 명함이 되고, 그때부터 공개됩니다</span></div>'+(c.kind==='주문 제작'&&c.front?'<div class="vs"><button type="button" data-v="0" class="on">국민명함</button><button type="button" data-v="1">디지털 명함</button></div>':'')+'<div id="cd"></div>'; $('tk').hidden=false; [].forEach.call(document.querySelectorAll('.vs button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('.vs button'),function(x){ x.className=x===b?'on':''; }); draw(b.getAttribute('data-v')==='1'); }; });
+  function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=14',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'',links:c.links||[]},c.th==='lt'?'lt':'dk'); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd [data-lk=send]'),function(x){ x.style.display='none'; }); }); }
+  else { $('cd').innerHTML=[c.front,c.back].filter(Boolean).map(function(u){ return '<div class="paper"><img src="'+esc(u)+'" alt=""></div>'; }).join(''); } }
+  draw(0);
   if(env&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to,c.way)); }
 }); }
 function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=cb; document.head.appendChild(s); }
