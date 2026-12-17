@@ -1,4 +1,4 @@
-/* [우리이야기] card/out.js · v1 · 261217 · 보내기 공통 부품 — 모든 상품이 이것 하나로 보냄(35회차 · 대표 261217 19:06 ~ 19:41)
+/* [우리이야기] card/out.js · v1.1 · 261217 · 봉투에 받는 분 이름(왼쪽 가운데 · env.js v3.8) · 보내기 공통 부품 — 모든 상품이 이것 하나로 보냄(35회차 · 대표 261217 19:06 ~ 19:41)
    ★ 상품마다 다른 것은 PR(이름 · 갈래) 한 표뿐 · 말과 단추는 이 파일에서만 고침
    세 자리: stage 'gift' 사랑흐름이 선물 · 'order' 주문받아 전달 · 'mine' 주인이 보냄
    쓰는 법:
@@ -27,13 +27,13 @@ function keep(r){ if(!num(r.p)){ return; } var a=[]; try{ a=JSON.parse(ls(BK)||'
 function envDef(){ var k=PR[O.p].k; return k===3?0:O.stage==='gift'?1:k===1?0:1; }
 function label(o){ var p=PR[o.p]; return o.stage==='gift'?p.n+' 선물하기':o.stage==='order'?'완성된 '+p.o+' 보내기':p.k===3?p.o+' 초대하기':'내 '+p.o+' 보내기'; }
 function cap(){ var p=PR[O.p]; return O.stage==='gift'?'사랑흐름에서 보낸 '+p.n+' 선물입니다':O.stage==='order'?'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다':(O.env&&O.env.name||'')+' 님이 보낸 '+p.n; }
-function envC(){ var e=O.env||{}, n=A.r&&A.r.n; if(O.stage==='mine'){ return {name:e.name,co:e.co,title:e.title,kind:e.kind,pk:e.pk,hanja:e.hanja,what:PR[O.p].n,ct:cap()}; } return {kind:'주문 제작',pk:e.pk,name:n||'선물',line:n?n+' 님께':O.stage==='gift'?PR[O.p].n+' 선물':'완성된 '+PR[O.p].o,ct:cap(),kt:(n?n+' 님, ':'')+cap()}; }
+function envC(){ var e=O.env||{}, n=A.r&&A.r.n; if(O.stage==='mine'){ return {name:e.name,co:e.co,title:e.title,kind:e.kind,pk:e.pk,hanja:e.hanja,sig:e.sig,rcv:n?n+' 님께':'',what:PR[O.p].n,ct:cap()}; } return {kind:'주문 제작',pk:e.pk,name:n||'선물',line:n?n+' 님께':O.stage==='gift'?PR[O.p].n+' 선물':'완성된 '+PR[O.p].o,ct:cap(),kt:(n?n+' 님, ':'')+cap()}; }
 function hello(){ var p=PR[O.p], n=A.r&&A.r.n;
   if(O.stage==='gift'){ return '사랑흐름에서 '+(n?n+' 님께 ':'')+jo(p.n,'을','를')+' 선물로 드립니다.\n'+(p.k===2?'편하게 열어 보세요.':'잘 사용하시고 사업 번창하시기 바랍니다.'); }
   if(O.stage==='order'){ return (n?n+' 님, ':'')+'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다.\n열어 보시고 바로 쓰시면 됩니다.'; }
   return (O.who?O.who+'입니다.\n':'')+(p.k===3?p.o+'에 초대합니다.':jo(p.o,'을','를')+' 보내 드립니다.'); }
 function url(){ return O.url(A.env,A.form,(A.r&&A.r.n)||""); }
-function pic(){ return (O.img&&O.img(A.form))||'https://uriyagi.kr/card/gift/og.jpg'; }
+function pic(){ return (O.img&&O.img(A.form))||'https://uriyagi.kr/card/gift/og.jpg?v=2'; }
 var CSS='.uo{position:fixed;inset:0;z-index:2147483000;background:#FFFCF7;color:#2E3A46;overflow:auto;font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-overflow-scrolling:touch}.uo *{box-sizing:border-box}.uo button,.uo input,.uo textarea{font:inherit;color:inherit}.uo button{cursor:pointer}.uo button:focus-visible,.uo input:focus-visible{outline:3px solid #C9A96E;outline-offset:2px}'+
 '.uo .in{max-width:480px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}.uo .tp{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #E6DDCF;background:#fff}.uo .tp button{border:0;background:none;font-size:26px;line-height:1;color:#1E4A76;min-width:44px;min-height:44px}.uo .tp b{font-size:18px;color:#1E4A76;flex:1}.uo .pd{padding:14px 16px}.uo h3{margin:4px 0 8px;font-size:16px}'+
 '.uo .go{display:block;width:100%;margin:0;border:0;border-radius:13px;background:#1E4A76;color:#fff;font-weight:800;font-size:17.5px;min-height:54px;padding:11px;text-align:center}.uo .go.l{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.uo .go.k{background:#FEE500;color:#191919}.uo .go+.go{margin-top:9px}.uo button:disabled{opacity:.4}'+
@@ -106,7 +106,7 @@ function click(e){ var b=e.target.closest('button'); if(!b){ return; } if(A.v===
 function env0(){ var sv=ls('uri_out_env_'+O.p+'_'+O.stage); return PR[O.p].k===3?0:sv===''?envDef():+sv; }
 function start(){ A={v:'send',h:[],to:'one',env:env0(),form:O.form||0,r:{n:'',c:'',p:''},m:'',pic:'',err:'',sel:{},okp:0,ek:0}; if(O.to){ A.r={n:O.to.n||'',c:'',p:O.to.p||''}; A.v='check'; } }
 function open(o){ if(box){ return; } O=o; if(!PR[o.p]){ return; } if(!document.getElementById('uoC')){ var s=document.createElement('style'); s.id='uoC'; s.textContent=CSS; document.head.appendChild(s); } start(); box=document.createElement('div'); box.className='uo'; box.setAttribute('role','dialog'); box.setAttribute('aria-label',label(o)); document.body.appendChild(box); O.ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
-  box.onclick=click; box.oninput=function(e){ if(e.target.id==='uoN'&&O.stage!=='mine'){ clearTimeout(A.nt); A.nt=setTimeout(function(){ if(box&&A.v==='check'){ A.r.n=box.querySelector('#uoN')?box.querySelector('#uoN').value.trim():A.r.n; envPic(); } },500); } }; box.onchange=function(e){ var t=e.target; if(t.dataset.pick!=null){ A.sel[t.dataset.pick]=t.checked; draw(1); } else if(t.dataset.okp){ A.okp=t.checked; draw(1); } };
+  box.onclick=click; box.oninput=function(e){ if(e.target.id==='uoN'){ clearTimeout(A.nt); A.nt=setTimeout(function(){ if(box&&A.v==='check'){ A.r.n=box.querySelector('#uoN')?box.querySelector('#uoN').value.trim():A.r.n; envPic(); } },500); } }; box.onchange=function(e){ var t=e.target; if(t.dataset.pick!=null){ A.sel[t.dataset.pick]=t.checked; draw(1); } else if(t.dataset.okp){ A.okp=t.checked; draw(1); } };
   try{ history.pushState({uo:1},''); }catch(e){} window.addEventListener('popstate',pop); draw(); }
 window.UriOut={open:open,label:label,PR:PR};
 })();
