@@ -1,4 +1,4 @@
-/* [우리이야기] card/env.js · v3.3 · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
+/* [우리이야기] card/env.js · v3.5 · 261217 · 선물 봉투: c.line(겉면 글) · c.ct(봉투 위 글) · c.kt(카톡 제목)를 주면 그 글로 · 안 주면 그대로 · (v3.3) · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
    + 받는 분이 명함 주소를 열 때마다 봉투가 먼저 뜸 → 봉인을 누르면 소리와 함께 열리고 명함이 보임(열 때마다 · 각인)
    + 카카오톡으로 보낼 때 그림은 봉투 겉면 한 장 · 제목 「○○ 님이 명함을 보냈습니다」 · 단추 「봉투 열기」
    + 무료 명함 = 기본 봉투 하나 · 유료 명함 = 내 명함 화면에서 봉투 · 우표 · 직인 · 봉인 · 소리를 고름(서버 ①Code v152 「봉투」 칸) · 이름 직인
@@ -60,12 +60,13 @@ function snd(k){ if(k==='ding2'){ ding2(); return; } if(window.LFPack){ LFPack.s
 function chopOf(c,k){ if(k==='chuk'){ return chu(); } var who=c.name||c.co||'홍길동'; return LFPack.chop(k==='nameh'?'name':k,k==='nameh'?(c.hanja||who):who); }
 function dress(e,c,p,anim){ LFPack.dress(e,lib(p),{ink:e.querySelector('.whom')}); var sl=e.querySelector('.seal'); if(sl&&(p.seal==='lfh'||p.seal==='lfw')){ sl.innerHTML='<span class="lfpk-sl">'+sealOf(p.seal,anim)+'</span>'; } }
 function nm(c){ return c.name||c.co||'사랑흐름'; }
-function sub(c){ return [c.co&&c.co!==nm(c)?c.co:'',c.title||''].filter(Boolean).join(' · '); }
+function ln(c){ return c.line||nm(c)+' 드림'; }   /* ★v3.5 선물은 「○○ 님께」 */
+function sub(c){ if(c.line){ return ''; } return [c.co&&c.co!==nm(c)?c.co:'',c.title||''].filter(Boolean).join(' · '); }
 function from(c){ return nm(c); }
 function body(c,p){ return '<div class="back"></div><div class="flap"><svg viewBox="0 0 100 58" preserveAspectRatio="none"><path d="M0 0 H100 L50 56 Z" fill="#a8222c"/><path d="M0 0 L50 56 L100 0" fill="none" stroke="#e7c873" stroke-width=".6"/></svg></div><div class="seal"></div>'+
-  '<div class="front"><div class="whom">'+(sub(c)?esc(sub(c))+'<br>':'')+'<b>'+esc(nm(c))+' 드림</b>'+(p&&window.LFPack?'<span class="lfpk-chop'+(p.chop==='post'?' wide':'')+'" aria-hidden="true">'+chopOf(c,p.chop)+'</span>':'')+'</div></div>'; }
+  '<div class="front"><div class="whom">'+(sub(c)?esc(sub(c))+'<br>':'')+'<b>'+esc(ln(c))+'</b>'+(p&&window.LFPack?'<span class="lfpk-chop'+(p.chop==='post'?' wide':'')+'" aria-hidden="true">'+chopOf(c,p.chop)+'</span>':'')+'</div></div>'; }
 function cover(c){ if(!c){ return; } try{ if(new URLSearchParams(location.search).get('env')==='0'){ return; } }catch(e){}
-  css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+esc(nm(c))+' 님이 보낸 '+esc(what(c))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
+  css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
   document.body.appendChild(o); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   var e=o.querySelector('.env'), p=null, gone=0;
   function bye(){ if(gone){ return; } gone=1; o.classList.add('go'); document.documentElement.style.overflow=ov; setTimeout(function(){ o.remove(); },550); }
@@ -83,16 +84,16 @@ function png(c,cb){ load(function(ok){ if(!ok){ cb(null); return; } try{
   img(sz(LFPack.envSvg(lib(p).env),800,600,' preserveAspectRatio="xMidYMid slice"'),function(bg){
     x.fillStyle=E.c[0]; x.fillRect(0,0,W,H); if(bg){ x.drawImage(bg,0,0,W,H); }
     x.fillStyle=shade(E.c[0],-0.08); x.beginPath(); x.moveTo(0,0); x.lineTo(W,0); x.lineTo(W/2,H*0.483); x.closePath(); x.fill(); x.strokeStyle=E.c[1]; x.lineWidth=3; x.beginPath(); x.moveTo(0,0); x.lineTo(W/2,H*0.483); x.lineTo(W,0); x.stroke();
-    var ink=E.c[2]||'#fff'; x.fillStyle=ink; x.textAlign='center'; x.font='600 30px sans-serif'; if(sub(c)){ x.fillText(sub(c),W/2,H-112); } x.font='800 52px sans-serif'; x.fillText(nm(c)+' 드림',W/2,H-50);
+    var ink=E.c[2]||'#fff'; x.fillStyle=ink; x.textAlign='center'; x.font='600 30px sans-serif'; if(sub(c)){ x.fillText(sub(c),W/2,H-112); } x.font='800 52px sans-serif'; x.fillText(ln(c),W/2,H-50);
     img(sz(sealOf(p.seal,0),400,400),function(sl){ if(sl){ x.drawImage(sl,W/2-60,H*0.483-60,120,120); }
       img(sz(LFPack.stampSvg(p.stamp),144,168),function(st){ if(st){ x.save(); x.translate(W-110,92); x.rotate(0.05); x.drawImage(st,-62,-72,124,144); x.restore(); }
         img(sz(LFPack.postSvg(p.post,!light(E.c[0])),280,140),function(pm){ if(pm){ x.save(); x.translate(W-250,110); x.rotate(-0.14); x.drawImage(pm,-140,-70,280,140); x.restore(); }
-          img(sz(chopOf(c,p.chop),p.chop==='post'?180:84,84),function(ch){ if(ch){ x.font='800 52px sans-serif'; var tw=x.measureText(nm(c)+' 드림').width; x.drawImage(ch,W/2+tw/2+12,H-112,ch.width,ch.height); }
+          img(sz(chopOf(c,p.chop),p.chop==='post'?180:84,84),function(ch){ if(ch){ x.font='800 52px sans-serif'; var tw=x.measureText(ln(c)).width; x.drawImage(ch,W/2+tw/2+12,H-112,ch.width,ch.height); }
           try{ cv.toBlob(function(b){ cb(b); },'image/png'); }catch(e){ cb(null); } }); }); }); });
   }); }catch(e){ cb(null); } }); }
 function kjs(cb){ var key=(window.LF_CONFIG&&LF_CONFIG.kakaoJs)||''; if(!key){ cb(false); return; } function ok(){ try{ if(!Kakao.isInitialized()){ Kakao.init(key); } cb(!!Kakao.Share); }catch(e){ cb(false); } } if(window.Kakao){ ok(); return; } var t=setTimeout(function(){ cb(false); cb=function(){}; },6000), s=document.createElement('script'); s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; s.onload=function(){ clearTimeout(t); ok(); }; s.onerror=function(){ clearTimeout(t); cb(false); }; document.head.appendChild(s); }
 function kakao(c,CU,fb,img0){ kjs(function(ok){ if(!ok){ fb(); return; }
-  function go(u){ try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:nm(c)+' 님이 '+what(c)+jo(what(c))+' 보냈습니다',description:(sub(c)?sub(c)+' · ':'')+'눌러서 봉투를 열어 보세요',imageUrl:u,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:'봉투 열기',link:{mobileWebUrl:CU,webUrl:CU}}]}); }catch(e){ fb(); } }
+  function go(u){ try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:c.kt||nm(c)+' 님이 '+what(c)+jo(what(c))+' 보냈습니다',description:(sub(c)?sub(c)+' · ':'')+'눌러서 봉투를 열어 보세요',imageUrl:u,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:'봉투 열기',link:{mobileWebUrl:CU,webUrl:CU}}]}); }catch(e){ fb(); } }
   png(c,function(b){ if(!b||!Kakao.Share.uploadImage){ go(img0); return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ go((r&&r.infos&&r.infos.original&&r.infos.original.url)||img0); }).catch(function(){ go(img0); }); }); }); }
 /* 유료 명함 봉투 고르기(내 명함 화면) · v2 명함 쪽이 그림: 봉투 · 우표 · 직인(내 이름 한글 · 한자 맨 앞) · 봉인(사랑흐름 하트 맨 앞) · 소리 한 칸 · 날짜 저절로 */
 function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style="font-size:13.5px;color:#5C636B;margin:0 0 6px">받는 분이 '+esc(what(c))+jo(what(c))+' 열 때마다 이 봉투가 먼저 뜹니다</p>';

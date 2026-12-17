@@ -113,7 +113,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 </style>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script src="/card/my/pick.js?v=1.2"></script>
-<script src="/card/env.js?v=3.4"></script>
+<script src="/card/env.js?v=3.5"></script><script src="/card/gift/send.js?v=3"></script>
 </head><body><div class="pg">
 <div class="band"></div>
 <div id="land" hidden><style>/* 대표 14:37 · 함께 쓰면 좋은 상품 넷을 한 줄에 · 화면 밖으로 밀리지 않게 */#lfIntro .lfi .pr .pi{gap:6px}#lfIntro .lfi .pr .pi a{min-width:0;padding:9px 2px;font-size:12px;line-height:1.3;word-break:keep-all}#lfIntro .lfi .pr .pi a b{font-size:20px}</style><div id="lfIntro"></div></div>
@@ -140,7 +140,7 @@ var KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', SPq=
 function kgo(){ location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_my&scope=profile_nickname'; }
 if(SPq.get('code')){ var kc=SPq.get('code'); history.replaceState(null,'',location.pathname); $('who').textContent='카카오 로그인 중…'; post({action:'recCardIn',code:kc,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ $('who').innerHTML='카카오로 다시 시작해 주세요. <button type="button" id="kgo" class="kgoB">카카오 로그인</button>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} load(); }); }
 else if(!CK){ if(SPq.get('kerr')){ history.replaceState(null,'',location.pathname); } $('who').innerHTML=(SPq.get('kerr')?'카카오로 들어오지 못했어요. ':'')+'카카오 로그인하시면 내 명함이 보여요. <button type="button" id="kgo" class="kgoB">카카오 로그인</button>'; $('kgo').onclick=function(e){ e.preventDefault(); kgo(); }; }
-var F=[['co','상호 · 단체 이름'],['name','이름'],['title','직함'],['tel','전화(명함에 보임)'],['mobile','휴대폰(「나도 명함 돌려주기」 문자 받는 번호 · 명함에 안 보임)'],['mail','이메일'],['addr','주소']];
+var F=[['co','상호 · 단체 이름'],['name','이름'],['title','직함'],['tel','전화(명함에 보임)'],['mobile','휴대폰(전화 · 문자 단추에 쓰임)'],['mail','이메일'],['fax','팩스'],['web','홈페이지'],['addr','주소']];
 function ordLoad(){ post({action:'recCardOrders',ck:CK},function(r){ var L=(r&&r.status==='ok'&&r.orders)||[]; L=L.filter(function(o){ return o.state!=='취소'; }); if(!L.length){ $('ords').innerHTML=''; return; } L.reverse();
   $('ords').innerHTML='<h2>내 주문 · 국민명함</h2>'+L.map(function(o){ return '<div class="od"><div><b>'+esc(o.no)+'</b> · '+esc(o.goods||'')+'<small>'+(o.pay==='끝'||o.pay==='완료'?'결제 완료':'결제 기다림')+'</small></div><i>'+esc(o.state==='취소'?'취소':(o.stage||'접수'))+'</i></div>'+(o.pay==='기다림'&&o.oid&&o.state!=='취소'&&!o.card?'<div class="opay" data-o="'+esc(o.no)+'"></div>':''); }).join('');
   window.ORDS=L; hpay();
@@ -154,7 +154,8 @@ function edO(c){ return '<div class="ed edo"><h3 class="eh">사진</h3><div clas
   '<h3 class="eh">글자</h3>'+FO.map(function(f){ var v=f[0]==='mobile'?(c.mobile||c.st||''):(c[f[0]]||''); return (f[0]==='mobile'?edP(c):'')+'<div class="f"><label>'+f[1]+'</label>'+(f[0]==='intro'?'<textarea data-f="intro" rows="2">'+esc(v)+'</textarea>':'<input data-f="'+f[0]+'" value="'+esc(v)+'">')+'</div>'; }).join('')+edL(c)+
   '<div class="epv"><div class="ecap">고친 대로 이렇게 바뀝니다</div><div class="epvw"></div></div><label class="chk"><input type="checkbox" class="sf"><span><b>[필수]</b> 위 내용을 모두 확인했습니다</span></label><button type="button" class="go" data-a="save" style="width:100%;margin:10px 0 0">저장 · 명함에 바로 반영</button><p style="font-size:12.5px;color:var(--sub);margin:8px 0 0">저장해도 명함 주소와 QR은 그대로입니다.</p></div>'; }
 function load(){ ordLoad(); post({action:'recCardMine',ck:CK},function(r){ if(r.status!=='ok'){ $('who').innerHTML=esc(r.msg||'다시 들어와 주세요')+' <a href="/card/new/" style="color:var(--or);font-weight:700">카카오 로그인 ›</a>'; try{ localStorage.removeItem('uri_card_ck'); }catch(e){} return; }
-  var cs=(r.cards||[]).filter(function(c){ return c.state!=='지움'; }); $('who').textContent=(r.name?r.name+'님 · ':'')+'명함 '+cs.length+'장'; if(!cs.length){ location.replace('/card/my/'); return; } if(new URLSearchParams(location.search).get('one')==='1'&&cs.length===1){ location.replace('/card/'+encodeURIComponent(cs[0].no)+'/?me=1'); return; } pickHS(cs); hero(cs);
+  var cs=(r.cards||[]).filter(function(c){ return c.state!=='지움'; }); $('who').textContent=(r.name?r.name+'님 · ':'')+'명함 '+cs.length+'장'; window.SENT=r.sent||[]; if(!cs.length&&!SENT.length){ location.replace('/card/my/'); return; } if(!cs.length){ $('who').textContent='내 명함 관리'; $('hero').innerHTML=''; $('list').innerHTML=''; sentDraw(); return; } if(new URLSearchParams(location.search).get('one')==='1'&&cs.length===1){ location.replace('/card/'+encodeURIComponent(cs[0].no)+'/?me=1'); return; } pickHS(cs); hero(cs); if(new URLSearchParams(location.search).get('edit')==='1'&&!window.ED1&&curNo()){ window.ED1=1; setTimeout(function(){ var h=$('hEdit'); if(h){ h.click(); } },400); }   /* 받은 명함에서 「수정하기」로 로그인하면 수정 칸을 바로 엶 */
+ 
   $('list').innerHTML=cs.map(function(c,i){ var st=c.state==='열림'?'<span class="st on">열림</span>':c.state==='가림'?'<span class="st hid">살피는 중</span>':'<span class="st off">내림</span>';
     return '<div class="cd" data-i="'+i+'">'+(c.kind==='주문 제작'&&c.face?'<img src="'+esc(c.face)+'" alt="" style="width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:4px auto 8px">':c.front?'<img src="'+esc(c.front)+'" alt="">':'')+'<div class="in"><b>'+esc(c.no)+' · '+esc(c.co||c.name)+'</b>'+st+'<small>'+esc(c.url)+'</small>'+(c.state==='가림'?'<small style="color:#C0392B">신고가 들어와 살피는 중입니다. 살핀 뒤 다시 열어 드립니다.</small>':'')+'</div>'+
       '<div class="hl"><b>명함 전시관 <a href="/card/hall/" style="font-weight:400;font-size:12px;color:var(--sub)">보기 ›</a></b>'+(c.hall?'<i class="y">올림</i><button type="button" data-a="hoff">내리기</button>':'<i class="n">안 올림</i><button type="button" data-a="hon" class="o"'+(c.state!=='열림'?' disabled':'')+'>올리기</button>')+'</div>'+
@@ -182,7 +183,7 @@ function load(){ ordLoad(); post({action:'recCardMine',ck:CK},function(r){ if(r.
       else if(a==='save'){ if(!el.querySelector('.sf').checked){ toast('「위 칸을 모두 확인했습니다」에 체크해 주세요'); return; } var o={self:'1'}; [].forEach.call(el.querySelectorAll('[data-f]'),function(i){ o[i.getAttribute('data-f')]=i.value.trim(); }); if(nf){ o.front=nf; } if(nb){ o.back=nb; } if(el.querySelector('.edo')){ if(nfa){ o.face=nfa; } if(ncv){ o.cover=ncv; } var cd2=el.querySelector('.cvd'); if(cd2&&cd2.checked&&!ncv){ o.coverDel='1'; } o.th=th; o.pre=D.pre||''; o.i18n=JSON.stringify(D.i18n||{}); } b.disabled=true; b.textContent='저장하는 중…'; set(c.no,'edit',o); }
     }; }); }); }); }
 /* ★v20 261202 · 대표 21:37 「펼쳐 보여주지 말고 이름 · 만든 날 · 종류만 · 누르면 들어가게 · 아이콘 빼」 · 목록 = 표 한 장 · 줄 누르면 ?c=번호 그 명함 한 장 */
-var PKG={'C-1001':1,'C-1003':1,'C-1005':1};   /* 패키지(버전 3 · 손으로 지은 명함) · 서버 종류 칸이 생기면 그것으로 */
+var PKG={};   /* 261217 「패키지」 말 걷음(통폐합 · 대표 261215) */   /* 패키지(버전 3 · 손으로 지은 명함) · 서버 종류 칸이 생기면 그것으로 */
 function kindOf(c){ return PKG[c.no]?'패키지':c.kind==='주문 제작'?'국민명함':'무료'; }
 function dayOf(c){ var v=c.made||c.at||c.date||c.ts||c.created||''; if(!v){ return '—'; } var d=new Date(isNaN(v)?v:+v); return isNaN(d)?esc(String(v).slice(0,10)):(d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'); }
 function curNo(){ return new URLSearchParams(location.search).get('c')||''; }
@@ -207,8 +208,10 @@ function view(cs){ var n=curNo(), one=null; cs.forEach(function(c){ if(c.no===n)
   [].forEach.call(t.querySelectorAll('tr[data-no]'),function(r){ r.onclick=function(){ history.pushState(null,'','/card/my/?m=1&c='+encodeURIComponent(r.getAttribute('data-no'))); pickHS(cs); hero(cs); view(cs); window.scrollTo(0,0); }; });
   [].forEach.call(t.querySelectorAll('[data-t]'),function(b){ b.onclick=function(){ TT=b.getAttribute('data-t'); view(cs); }; });
   var q=$('tQ'); if(q){ q.oninput=function(){ TQ=q.value; var p=q.selectionStart; view(cs); var q2=$('tQ'); q2.focus(); try{ q2.setSelectionRange(p,p); }catch(e){} }; }
-  window.onpopstate=function(){ pickHS(cs); hero(cs); view(cs); };
+  sentDraw(); window.onpopstate=function(){ pickHS(cs); hero(cs); view(cs); };
 }
+/* ★v28 선물한 명함 — 보낸 것과 받았는지만 봄(수정 · 내리기 없음 · 주인은 받는 분 · 대표 261217) */
+function sentDraw(){ var L=window.SENT||[], t=$('tbl'); if(!L.length){ return; } if(!t){ t=document.createElement('div'); t.id='tbl'; $('hero').parentNode.insertBefore(t,$('hero')); } var d=document.createElement('div'); d.innerHTML='<h3 style="margin:22px 0 4px;font-size:17px;color:var(--navy)">만들어 드린 명함</h3><p style="margin:0 0 8px;font-size:13.5px;color:var(--sub)">수정과 관리는 받으신 분이 직접 합니다</p><table class="tb"><thead><tr><th>받는 분</th><th>대가</th><th>상태</th></tr></thead><tbody>'+L.map(function(x,i){ return '<tr><td><b>'+esc(x.to)+'</b><small>'+esc(x.kind)+(x.by?' · '+esc(x.by):'')+'</small></td><td class="k">'+(x.way==='gift'?'선물':x.way==='cash'?'현장 '+(+x.amt||0).toLocaleString('ko-KR')+'원':x.paid||x.ok?'결제함':'링크 결제')+'</td><td class="d">'+(x.ok?'받으심':!x.link?(x.by?'보냄':'결제 기다림'):'<button type="button" data-gs="'+i+'" style="font:inherit;font-size:13px;font-weight:700;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);padding:5px 9px">링크 복사</button>')+'</td></tr>'; }).join('')+'</tbody></table>'; t.appendChild(d); [].forEach.call(d.querySelectorAll('[data-gs]'),function(b){ b.onclick=function(){ giftCopy(L[+b.getAttribute('data-gs')].link,toast); }; }); }
 var HS=0;
 function hpay(){ var el=$('hpay'); if(!el||!window.UriPay||!window.ORDS){ return; } var cn=el.getAttribute('data-c'), o=null; window.ORDS.forEach(function(x){ if(x.card===cn&&x.pay==='기다림'&&x.oid){ o=x; } }); if(o&&!el.innerHTML){ UriPay.render(el,{item:o.item,no:o.no,oid:o.oid,goods:'사랑흐름 디지털 명함',ck:CK,rec:GAS},function(){}); } }   /* ★v17 결제 기다림 명함은 맨 위에서 바로 결제 */
 function kjs(cb){ var key=(window.LF_CONFIG&&LF_CONFIG.kakaoJs)||''; if(!key){ cb(false); return; } function ok(){ try{ if(!Kakao.isInitialized()){ Kakao.init(key); } cb(!!Kakao.Share); }catch(e){ cb(false); } } if(window.Kakao){ ok(); return; } var t=setTimeout(function(){ cb(false); cb=function(){}; },6000), sc=document.createElement('script'); sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; sc.onload=function(){ clearTimeout(t); ok(); }; sc.onerror=function(){ clearTimeout(t); cb(false); }; document.head.appendChild(sc); }
@@ -225,9 +228,10 @@ function hero(cs){ var w=$('hero'); if(!w){ return; } var i=Math.min(HS,cs.lengt
   if(paid&&window.LookCard){ LookCard.render($('hcd'),{pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.mobile||c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:c.url,links:c.links||[]},c.th==='lt'?'lt':'dk'); }
   [].forEach.call(w.querySelectorAll('[data-h]'),function(b){ b.onclick=function(){ HS=+b.getAttribute('data-h'); hero(cs); }; });
   var pkl=$('pack'); if(pkl){ pkl.href='https://www.loveflow.ai.kr/use/pack/?c='+encodeURIComponent(c.no)+'&from=card'; }
+  if(!c.web&&c.state==='열림'&&c.grade!=='홈'){ var hw=document.createElement('a'); hw.href='/home/'; hw.style.cssText='display:block;margin:12px 0 0;padding:13px 14px;border-radius:14px;background:#F6F1E8;color:#1D2433;text-decoration:none;font-size:15px'; hw.innerHTML='<b style="display:block;color:#1E4A76;font-size:16px">홈페이지 단추가 비어 있습니다</b>모바일 홈페이지를 만들면 명함에 홈페이지 단추가 생깁니다 <span style="color:#1E4A76;font-weight:700;white-space:nowrap">모바일 홈페이지 ›</span>'; w.appendChild(hw); }   /* ★v28 주인에게만 · 받는 분 화면에는 없음(대표 261217 16:27) */
   hpay();
   var hd=$('henvD'); if(hd){ hd.ontoggle=function(){ if(hd.open&&!hd.__d&&window.CardEnv){ hd.__d=1; CardEnv.picker($('henv'),c,function(o){ set(c.no,'pk',{pk:JSON.stringify(o)}); }); } }; }
-  $('hSend').onclick=function(){ if(c.state!=='열림'){ toast('내려 둔 명함입니다','아래에서 「다시 열기」를 누른 뒤 보내 주세요'); return; } ksend(c); };
+  $('hSend').onclick=function(){ if(c.state!=='열림'){ toast('내려 둔 명함입니다','아래에서 「다시 열기」를 누른 뒤 보내 주세요'); return; } if(paid&&c.front){ CardTwo(c,function(d){ if(!d){ ksend(c); return; } var c2={}; Object.keys(c).forEach(function(k){ c2[k]=c[k]; }); c2.url=c.url+(c.url.indexOf('?')<0?'?v=d':'&v=d'); ksend(c2); }); return; } ksend(c); };
   $('hEdit').onclick=function(){ var el=document.querySelector('.cd[data-i="'+i+'"]'); if(!el){ return; } var eb=el.querySelector('[data-a="edit"]'); if(eb){ eb.click(); } el.scrollIntoView({behavior:'smooth',block:'start'}); };
 }
 function set(no,act,o){ o.action='recCardSet'; o.ck=CK; o.no=no; o.act=act; post(o,function(r){ if(r.status!=='ok'){ toast('하지 못했습니다',r.msg||''); load(); return; } toast(act==='hall'?(o.v==='1'?'명함 전시관에 올렸습니다':'명함 전시관에서 내렸습니다'):act==='off'?'명함을 내렸습니다':act==='on'?'명함을 다시 열었습니다':act==='pk'?'봉투를 정했습니다':'수정한 내용을 저장했습니다',act==='pk'?'받는 분이 명함을 열 때마다 이 봉투가 먼저 뜹니다':act==='edit'?'이미 보내신 것도 다시 열면 바뀐 내용으로 보여요. 저장해 둔 이미지와 카톡 미리보기 그림은 그대로예요.':''); load(); }); }
@@ -240,7 +244,7 @@ if(CK){ load(); }
 </script>
 <script src="/card/pay.js?v=3.1"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=11"></script>
+<script src="/card/look/look.js?v=14"></script>
 <script src="/card/bar.js?v=4" defer></script>
 <script src="/card/howto.js?v=2.3" defer></script>
 <script>/* ★v19 261202 · 대표 21:47 OK 「견본 → 새로 만들기 → 내 명함 관리」 · 처음 오면 입구(견본 돌려 보기 · 강점) · ?m=1 · 카카오 돌아옴이면 관리 */
