@@ -1,12 +1,15 @@
-/* [우리이야기] card/gift/send.js · v3 · 261217 · 선물 명함 보내기 — 봉투 겉면 「○○ 님께」 · 카톡이 안 되면 휴대폰 공유 › 링크 복사 (card/env.js 필요) */
-function GiftEnv(c,to,way){ var gf=!way||way==='gift'; return {kind:c&&c.kind,pk:c&&c.pk,name:to,line:to+' 님께',ct:gf?'명함 선물이 도착했습니다':'명함이 도착했습니다',kt:to+' 님께 명함'+(gf?' 선물':'')+'이 도착했습니다'}; }
-function giftSend(url,to,kind,say,way){ function plain(){ if(navigator.share){ navigator.share({title:to+' 님께 명함'+(!way||way==='gift'?' 선물':'')+'이 도착했습니다',url:url}).catch(function(){}); return; } giftCopy(url,say); }
-  if(window.CardEnv){ CardEnv.kakao(GiftEnv({kind:kind},to,way),url,plain,'https://uriyagi.kr/og-image.png'); } else { plain(); } }
+/* [우리이야기] card/gift/send.js · v5 · 보내는 창은 공통 부품 card/out.js 로(35회차) · 261217 · 대표 18:39 · 18:47 — 보내는 일은 둘로 가름
+   ① 사랑흐름 › 받는 분(선물) : 봉투 「○○ 님께」 · 사랑흐름에서 보낸 명함 선물   CardGive · GiftEnv
+   ② 명함 주인 › 다른 분(내 명함) : 봉투 「○○ 드림」 · ○○ 님이 보낸 명함          CardOut
+      봉투에 넣어서 / 명함만 › 받은 명함 찍어서 · 연락처에서 골라 · 카카오톡 · QR  (card/env.js 필요) */
+function GiftEnv(c,to,way){ var gf=!way||way==='gift', t=gf?'사랑흐름에서 보낸 디지털 명함 선물입니다':'주문하신 디지털 명함이 완성되었습니다'; return {kind:c&&c.kind,pk:c&&c.pk,name:to,line:to+' 님께',ct:t,kt:to+' 님, '+t}; }
 function giftCopy(url,say){ try{ navigator.clipboard.writeText(url).then(function(){ say('링크를 복사했습니다','받으실 분 대화창에 붙여 넣어 주세요'); },function(){ say('이 링크를 보내 주세요',url); }); }catch(e){ say('이 링크를 보내 주세요',url); } }
 
-/* ★v28 국민명함은 보낼 때 모습을 고름 — 국민명함 · 디지털 명함(종이 명함 그대로) · 대표 261217 16:48 */
-function CardTwo(c,cb){ function esc(v){ return String(v||'').replace(/[&<>"']/g,function(x){ return '&#'+x.charCodeAt(0)+';'; }); } var d=document.createElement('div'); d.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;display:flex;align-items:flex-end;justify-content:center'); var s='flex:1;min-width:0;border:1.5px solid #1E4A76;border-radius:14px;background:#fff;color:#1E4A76;font:inherit;font-size:16.5px;font-weight:800;padding:10px;cursor:pointer';
-  d.innerHTML='<div style="background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))"><b style="display:block;font-size:19px;color:#1E4A76;margin-bottom:12px">어느 명함을 보낼까요</b><div style="display:flex;gap:10px"><button type="button" data-w="0" style="'+s+'"><span style="display:grid;place-items:center;height:104px;border-radius:9px;margin-bottom:9px;background:#18222C'+(c.cover?' url(\''+esc(c.cover)+'\') center/cover':'')+'">'+(c.face?'<img src="'+esc(c.face)+'" alt="" style="width:66px;height:66px;border-radius:50%;object-fit:cover">':'')+'</span>국민명함</button><button type="button" data-w="1" style="'+s+'"><span style="display:grid;place-items:center;height:104px;border-radius:9px;margin-bottom:9px;background:#F1ECE3"><img src="'+esc(c.front)+'" alt="" style="max-width:92%;max-height:92%;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.18)"></span>디지털 명함</button></div><button type="button" data-w="x" style="display:block;width:100%;margin-top:12px;border:0;border-radius:12px;background:#f3f3f3;color:#555;font:inherit;font-size:16px;padding:13px">닫기</button></div>';
-  d.onclick=function(e){ var b=e.target.closest('[data-w]'); if(e.target===d||b){ d.remove(); } if(b&&b.getAttribute('data-w')!=='x'){ cb(b.getAttribute('data-w')==='1'); } }; document.body.appendChild(d); }
-/* 내 명함을 카톡으로(봉투째) — 국민명함이면 모습을 먼저 고름 */
-function cardSend(c,say,pv){ function go(d){ var u='https://uriyagi.kr/card/'+c.no+'/'+(d?'?v=d':''), plain=function(){ if(navigator.share){ navigator.share({title:(c.name||c.co)+' · 디지털 명함',url:u}).catch(function(){}); return; } giftCopy(u,say); }; if(window.CardEnv){ CardEnv.kakao(c,u,plain,c.face||c.front||'https://uriyagi.kr/og-image.png'); } else { plain(); } } if(pv===undefined&&c.kind==='주문 제작'&&c.front){ CardTwo(c,go); } else { go(pv||0); } }
+
+/* ② 공통 부품 card/out.js 로 잇는 다리 — 명함 쪽 값만 넘김 */
+function outJs(cb){ if(window.UriOut){ cb(); return; } var s=document.createElement('script'); s.src='/card/out.js?v=1'; s.onload=cb; document.head.appendChild(s); }
+function cardUrl(no,d,env){ var q=[d?'v=d':'',env?'':'env=0'].filter(Boolean).join('&'); return 'https://uriyagi.kr/card/'+no+'/'+(q?'?'+q:''); }
+/* 주인이 보냄 — pv 이미 고른 모습(0 국민명함 · 1 디지털 명함) */
+function CardOut(c,pv){ outJs(function(){ var two=c.kind==='주문 제작'&&c.front, n=c.name||c.co||''; UriOut.open({p:'card',stage:'mine',url:function(env,f){ return cardUrl(c.no,two&&f,env); },img:function(f){ return two&&!f?c.face||c.front:c.front; },env:c,who:[c.co&&c.co!==n?c.co:'',c.title||'',n].filter(Boolean).join(' '),forms:two?['국민명함','디지털 명함']:null,form:pv||0,fixed:pv!==undefined}); }); }
+/* 사랑흐름이 보냄 — 선물 · 주문 전달 · 받는 분을 이미 아니 바로 확인 화면 */
+function CardGive(url,to,tel,way){ outJs(function(){ UriOut.open({p:'card',stage:!way||way==='gift'?'gift':'order',url:function(env){ return url+(env?'':'&env=0'); },env:{},to:{n:to,p:tel||''}}); }); }
