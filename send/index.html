@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- [우리이야기] send · v1 · 261217 · 대표 19:41 「여기서 보내는 건 상품별 선택해서」 — 만드는 쪽 전용: 선물 · 주문 전달을 상품 골라 보냄 · 보내는 창은 공통 부품 card/out.js -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>상품 보내기 · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFFCF7;color:#2E3A46;font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}button,input{font:inherit;color:inherit}button{cursor:pointer}
+.w{max-width:480px;margin:0 auto;padding:18px 16px 40px}h1{font-size:22px;color:#1E4A76;margin:0 0 14px}h2{font-size:17px;margin:20px 0 8px}[hidden]{display:none!important}
+.sg{display:flex;gap:8px}.sg button{flex:1;min-height:52px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font-weight:800}.sg button[aria-pressed=true],.gr button[aria-pressed=true]{background:#1E4A76;color:#fff;border-color:#1E4A76}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gr button{min-height:54px;border:1.5px solid #D9D2C5;border-radius:12px;background:#fff;color:#1E4A76;font-weight:800;padding:6px}
+.ls button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1.5px solid #E6DDCF;border-radius:13px;background:#fff;padding:12px 14px;margin:0 0 8px;min-height:62px}.ls b{display:block;font-size:17px}.ls span{font-size:14px;color:#5C636B}.ls i{font-style:normal;font-weight:800;color:#1E4A76;white-space:nowrap}
+input{width:100%;border:1.5px solid #D9D2C5;border-radius:11px;background:#fff;padding:12px;font-size:16px}.go{display:block;width:100%;border:0;border-radius:13px;background:#1E4A76;color:#fff;font-weight:800;font-size:17.5px;min-height:54px;margin-top:10px;text-align:center;text-decoration:none;padding:13px}.go.l{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.go:disabled{opacity:.4}.nt{font-size:14px;color:#5C636B;margin:6px 0 0}.er{color:#8E1B14}
+</style></head><body>
+<div class="w"><h1>상품 보내기</h1><div id="m"><p class="nt">불러오는 중입니다</p></div></div>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.7"></script><script src="/card/gift/send.js?v=5"></script><script src="/card/out.js?v=1"></script><script src="/card/bar.js?v=4" defer></script>
+<script>
+(function(){
+var $=function(i){ return document.getElementById(i); }, m=$('m'), GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', ck='', S={s:'gift',p:'card'}, L=[], HOST=/^https:\/\/(uriyagi\.kr|(www\.|work\.)?loveflow\.ai\.kr)\//i;
+try{ ck=localStorage.getItem('uri_card_ck')||''; }catch(e){}
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
+function wall(t){ m.innerHTML='<p>'+t+'</p><a class="go" href="/card/my/?m=1">내 명함 관리</a>'; }
+if(!ck){ wall('만드는 쪽만 쓰는 화면입니다. 「내 명함 관리」에서 카카오 로그인한 뒤 다시 열어 주세요.'); return; }
+fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:ck})}).then(function(r){ return r.json(); }).then(function(r){ if(r.status!=='ok'||!r.maker){ wall('만드는 쪽만 쓰는 화면입니다.'); return; } L=(r.sent||[]).filter(function(x){ return x.link&&!x.ok; }); draw(); }).catch(function(){ wall('지금은 연결되지 않습니다. 잠시 뒤 다시 열어 주세요.'); });
+function pack(u,n){ return 'https://uriyagi.kr/send/open/#'+btoa(unescape(encodeURIComponent(JSON.stringify({p:S.p,s:S.s,t:n,u:u})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function draw(){ var P=UriOut.PR, N=L.map(function(x,i){ x.i=i; return x; }).filter(function(x){ return (x.way==='gift')===(S.s==='gift'); });
+ m.innerHTML='<div class="sg"><button type="button" data-s="gift" aria-pressed="'+(S.s==='gift')+'">선물</button><button type="button" data-s="order" aria-pressed="'+(S.s==='order')+'">주문 전달</button></div><h2>상품</h2><div class="gr">'+Object.keys(P).map(function(k){ return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===S.p)+'">'+P[k].n+'</button>'; }).join('')+'</div>'+
+ (S.p==='card'?'<h2>보낼 명함</h2>'+(N.length?'<div class="ls">'+N.map(function(x){ return '<button type="button" data-i="'+x.i+'"><span><b>'+esc(x.to)+'</b>'+esc(x.kind)+'</span><i>보내기</i></button>'; }).join('')+'</div>':'<p class="nt">보낼 명함이 없습니다.</p>')+'<a class="go" href="/card/order/?gift=1">국민명함 만들기</a><a class="go l" href="/card/new/?gift=1">디지털 명함 만들기</a>':
+ '<h2>완성된 '+P[S.p].n+' 링크</h2><input id="u" inputmode="url" placeholder="https://" value="'+esc(S.u||'')+'" aria-label="완성된 링크"><p class="nt" id="e">사랑흐름에서 만든 주소만 보낼 수 있습니다.</p><button type="button" class="go" id="g">'+UriOut.label({p:S.p,stage:S.s})+'</button>');
+ var g=$('g'); if(g){ g.onclick=function(){ var u=$('u').value.trim(); S.u=u; if(!HOST.test(u)){ $('e').className='nt er'; $('u').focus(); return; } UriOut.open({p:S.p,stage:S.s,env:{},url:function(env,f,n){ return env?pack(u,n):u; }}); }; } }
+m.onclick=function(e){ var b=e.target.closest('button'); if(!b){ return; } if(b.dataset.s){ S.s=b.dataset.s; draw(); } else if(b.dataset.p){ S.p=b.dataset.p; S.u=''; draw(); } else if(b.dataset.i){ var x=L[+b.dataset.i]; CardGive(x.link,x.to,'',x.way); } };
+})();
+</script></body></html>

@@ -16,7 +16,7 @@
 </style></head><body data-lf-own="1">
 <div class="wrap" id="w"><div class="one"><p>선물 명함을 여는 중입니다</p></div></div>
 <div class="take" id="tk" hidden><div><p class="ag" id="ag">누르시면 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy/" target="_blank" rel="noopener">개인정보 이용</a>에 동의합니다</p><button type="button" class="b" id="go">내 명함 보내기</button></div></div>
-<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.6"></script><script src="/card/gift/send.js?v=4"></script>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.7"></script><script src="/card/gift/send.js?v=5"></script>
 <script>
 (function(){
 var $=function(i){ return document.getElementById(i); }, Q=new URLSearchParams(location.search), W=$('w'), G=null, C=null;
@@ -25,7 +25,7 @@ function ls(k,v){ try{ if(v===undefined){ return localStorage.getItem(k)||''; } 
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function post0(o,cb){ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(cb).catch(function(){ cb({status:'err',msg:'지금은 연결되지 않습니다. 잠시 후 다시 열어 주세요.'}); }); }
 function one(h,p,b){ $('tk').hidden=true; W.innerHTML='<div class="one"><h1>'+h+'</h1><p>'+p+'</p>'+(b||'')+'</div>'; window.scrollTo(0,0); }
-if(Q.get('c')&&Q.get('g')){ G={no:Q.get('c').toUpperCase(),g:Q.get('g')}; ls('uri_gift',JSON.stringify(G)); try{ history.replaceState(null,'',location.pathname+'?c='+encodeURIComponent(G.no)); }catch(e){} } else { try{ G=JSON.parse(ls('uri_gift')||'null'); }catch(e){} }
+if(Q.get('c')&&Q.get('g')){ G={no:Q.get('c').toUpperCase(),g:Q.get('g')}; ls('uri_gift',JSON.stringify(G)); try{ history.replaceState(null,'',location.pathname+'?c='+encodeURIComponent(G.no)+(Q.get('env')==='0'?'&env=0':'')); }catch(e){} } else { try{ G=JSON.parse(ls('uri_gift')||'null'); }catch(e){} }
 if(!G){ one('받으신 링크를 다시 열어 주세요','받으신 링크를 누르시면 명함이 열립니다.'); return; }
 var code=Q.get('code'); if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); }
 function post(o,cb){ if(window.HAND_POST){ HAND_POST(o,cb); return; } post0(o,cb); }
@@ -64,10 +64,10 @@ function show(env,out){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
      js('/card/look/look.js?v=14',function(){ var z=$('nvz'); if(!z){ return; } LookCard.css(); z.innerHTML=LookCard.nav({mobile:c.st||'',tel:c.tel,fax:c.fax,mail:c.mail,web:c.web,addr:c.addr}); LookCard.wire(z); }); } }
   draw(PV); window.scrollTo(0,0);
   if(env&&!c.used&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to,c.way)); }
-  if(out){ CardOut(c,PV,say); }
+  if(out){ CardOut(c,PV); }
 }); }
 function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=cb; document.head.appendChild(s); }
 /* 처음 보낼 때 바로 본인 명함이 됨(동의 한 줄은 단추 바로 위) · 다시 묻지 않음 */
-$('go').onclick=function(){ if(C&&C.used){ CardOut(C,PV,say); return; } ing(); use(); };
+$('go').onclick=function(){ if(C&&C.used){ CardOut(C,PV); return; } ing(); use(); };
 })();
 </script></body></html>
