@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 모바일 홈페이지 만들기 · /home/make/ · v1 · 261215 · 대표 14:13 「제안대로 진행 · 명함으로 입력하기 · 내 명함에서 불러오기 · 직접 적기를 왜 하는지 설명」(우리-1215-09 · 10)
+<!-- [우리이야기] 모바일 홈페이지 만들기 · /home/make/ · v1.1 · 261217 · 끝 화면 단추는 「내 홈페이지 보내기」(card/out.js) · (v1) 261215 · 대표 14:13 「제안대로 진행 · 명함으로 입력하기 · 내 명함에서 불러오기 · 직접 적기를 왜 하는지 설명」(우리-1215-09 · 10)
   차례: 기본 정보(견본 그림 › 왜 넣는지 › 채우기 셋) › 사업장 정보 › 사진 › 대표 상품 › 여는 시간 · 쉬는 날 › 미리 보기 › 동의 · 카카오 로그인(한 번) › 결제 › 끝
   부품: lf/biz.js(채우기 셋) · card/pkg.js homeV2(미리 보기 = 실제 화면) · card/pay.js(결제) · lf/frame.js(위 · 아래 띠)
   값(결제 서버 bpkgh)이 0이면 마지막 단추는 「모바일 홈페이지 신청 상담 ›」(사전 1-1) · 값이 들어가면 저절로 「모바일 홈페이지 만들기 ›」 · ?test=1 은 값 전에도 끝까지(서버가 시험 계정만 바로 엶)
@@ -44,7 +44,7 @@ window.PV=/[?&]pv=1/.test(location.search)&&window.parent!==window;
 if(PV){ document.body.setAttribute('data-lf-own',''); document.body.removeAttribute('data-lf-crumb'); document.getElementById('nx').remove(); document.getElementById('lfFoot').remove(); window.LF_FRAME_ASKED=1; }
 </script>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
-<script src="/card/pkg.js?v=2.9"></script>
+<script src="/card/pkg.js?v=3.0"></script><script src="/card/env.js?v=3.7"></script><script src="/card/out.js?v=2"></script>
 <script src="/card/pay.js?v=3.1"></script>
 <script src="https://www.loveflow.ai.kr/lf/biz.js?v=6"></script>
 <script>
@@ -103,7 +103,7 @@ function paint(){ var i=S.i,h='';
     h='<h2>동의</h2><label class="ag"><input type="checkbox" id="al"'+(all?' checked':'')+'><b>모두 동의</b></label>'+AG.map(function(k){ return '<label class="ag"><input type="checkbox" data-a="'+k+'"'+(S.ag[k]?' checked':'')+'><span>[필수] '+T[k]+'</span></label>'; }).join('')+(WAIT?'<p class="ok"><span class="spin"></span>'+esc(WAIT)+'</p>':ls('uri_card_ck')?'<p class="ok">✓ 카카오 로그인 됨</p>':''); }
   if(i===7){ var o=S.ord||{}; h=o.open?'<h2>모바일 홈페이지가 나왔습니다</h2>'+(MSG?'<p class="er">'+esc(MSG)+'</p>':'')+'<p class="s">'+esc((S.F.name||'')+' · '+o.card)+'</p><a class="ln" href="/home/v/?c='+encodeURIComponent(o.card)+'">내 모바일 홈페이지 보기 ›</a><div style="height:8px"></div><a class="ln" href="/home/my/">수정 · 관리 ›</a>':'<h2>결제</h2>'+(MSG?'<p class="er">'+esc(MSG)+'</p>':'')+'<p class="s">결제를 마치면 모바일 홈페이지가 열려요.</p><div id="pb"><span class="spin"></span>불러오는 중이에요</div>'; }
   W.innerHTML=h; bind(); var ck=ls('uri_card_ck');
-  nav(i===7?(S.ord&&S.ord.open?'공유하기':''):i===5?(PRICE>0||S.test?'모바일 홈페이지 만들기 ›':'모바일 홈페이지 신청 상담 ›'):i===6?(ck?'모바일 홈페이지 만들기 ›':'카카오 로그인'):'다음',i===6&&!ck?'k':'');
+  nav(i===7?(S.ord&&S.ord.open?'내 홈페이지 보내기':''):i===5?(PRICE>0||S.test?'모바일 홈페이지 만들기 ›':'모바일 홈페이지 신청 상담 ›'):i===6?(ck?'모바일 홈페이지 만들기 ›':'카카오 로그인'):'다음',i===6&&!ck?'k':'');
   if(i===7&&S.ord&&!S.ord.open){ payBox(); } }
 function bind(){ var all=function(q,f){ [].forEach.call(W.querySelectorAll(q),f); };
   all('[data-k]',function(e){ e.oninput=function(){ S.F[e.getAttribute('data-k')]=e.value.trim(); save(); var m=NB.querySelector('em'); if(m){ MSG=''; m.remove(); } }; });
@@ -118,7 +118,7 @@ function onNext(){ var i=S.i,F=S.F; if(BUSY){ return; }
   if(i===1){ if(!F.name){ return bad('상호 · 단체 이름을 적어 주세요'); } if(String(F.tel||'').replace(/\D/g,'').length<8){ return bad('전화번호를 적어 주세요'); } if(!okU(F.kakao)||!okU(F.book)||!okU(F.web)){ return bad('링크 주소를 확인해 주세요'); } remem(); }
   if(i===5&&!(PRICE>0||S.test)){ location.href=CHAN; return; }
   if(i===6){ if(!AG.every(function(k){ return S.ag[k]; })){ return bad('필수 동의에 모두 체크해 주세요'); } if(!ls('uri_card_ck')){ save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=home_o&scope=profile_nickname'; return; } send(); return; }
-  if(i===7){ var u='https://uriyagi.kr/home/v/?c='+S.ord.card; if(navigator.share){ navigator.share({title:(F.name||'')+' · 모바일 홈페이지',url:u}).catch(function(){}); } else { try{ navigator.clipboard.writeText(u).then(function(){ $('bN').textContent='주소를 복사했어요'; }); }catch(e){} } return; }
+  if(i===7){ UriOut.home(HC||{no:S.ord.card,co:S.F.name,name:S.F.owner||'',kind:'주문 제작'},'https://uriyagi.kr/home/v/?c='+S.ord.card); return; }
   go(i+1); }
 function rq(){ var k=ls('uri_home_rq'); if(!k){ k='h'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); ls('uri_home_rq',k); } return k; }
 function stop(m){ BUSY=''; WAIT=0; bad(m); }
@@ -130,7 +130,8 @@ function send(){ var F=S.F,ck=ls('uri_card_ck'),m=mob(F.tel); BUSY='send'; WAIT=
     (function up(){ var d=ps.shift(); if(d){ WAIT='사진을 올리는 중이에요'; paint(); post({action:'recCardSet',ck:ck,no:r.card,act:'pgpic',pic:d},function(x){ if(x.status==='ok'&&x.key){ keys.push(x.key); } else { lost++; } up(); }); return; }
       post({action:'recCardSet',ck:ck,no:r.card,act:'pg',pg:JSON.stringify({hours:S.hours,off:S.off,pics:keys,items:its(),home:1})},function(x){ if(x.status!=='ok'){ return stop(x.msg||OFFM); }
         BUSY=''; WAIT=0; S.ord=ord; S.i=7; MSG=lost?'사진 '+lost+'장을 올리지 못했어요. 「수정 · 관리」에서 다시 넣어 주세요.':''; ls('uri_home_rq',null); S.cover=''; S.pics=[]; ls(LO,JSON.stringify(S)); ls(DK,null); paint(); window.scrollTo(0,0); }); })(); }); }
-function opened(){ S.ord.open=1; ls(LO,null); paint(); }
+/* 다 만든 뒤 보내기 그림에 쓸 자료를 한 번 받아 둠 · 이 휴대폰에 「내 홈페이지」로 적음 */
+var HC=null; function opened(){ S.ord.open=1; ls(LO,null); paint(); post({action:'recCardGet',no:S.ord.card},function(c){ if(c&&c.status==='ok'){ HC=c; } var m={no:S.ord.card,co:S.F.name,name:S.F.owner||'',kind:'주문 제작',cover:(HC||{}).cover||''}; UriOut.mine([m].concat(UriOut.mine().filter(function(x){ return x.no!==m.no; }))); }); }
 function payBox(){ var o=S.ord, el=$('pb'); function seen(){ /* 시험 계정은 결제 없이 바로 열림 — 실제로 열렸는지 서버에 물어 정함 */ post({action:'recCardGet',no:o.card},function(c){ if(S.ord===o&&c&&c.status==='ok'){ opened(); } else if($('pb')){ $('pb').innerHTML='<p class="er">지금은 결제를 받지 못해요. 카카오톡으로 문의해 주세요.</p><a class="ln" href="'+CHAN+'">카카오톡으로 문의하기 ›</a>'; } }); }
   if(!(window.UriPay)){ seen(); return; } UriPay.render(el,{item:o.item,no:o.no,oid:o.oid,goods:'모바일 홈페이지',ck:ls('uri_card_ck'),rec:GAS},function(on){ if(!on){ seen(); } }); }
 /* 시작 */

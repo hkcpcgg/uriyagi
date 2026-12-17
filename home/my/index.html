@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 내 모바일 홈페이지 · /home/my/ · v0.2 · 261214 · 총괄-1214-04 ④ 모바일 홈 입구 「이미 만드신 분 · 내 모바일 홈페이지 보기」가 명함 관리로 가던 것을 이리로 · 주인 관리 화면 · v0.1 · 261212 밤(거둔 설계도 v3 가지에서 가져옴) · ③ 내 것 · 자료는 명함과 한 벌(recCardMine 의 grade 「홈」) · 보기 · 수정 · 보내기 · 맨 위 「‹ 모바일 홈페이지 견본 보기」 -->
+<!-- [우리이야기] 내 모바일 홈페이지 · /home/my/ · v0.3 · 261217 · 보내기는 공통 부품 card/out.js · (v0.2) 261214 · 총괄-1214-04 ④ 모바일 홈 입구 「이미 만드신 분 · 내 모바일 홈페이지 보기」가 명함 관리로 가던 것을 이리로 · 주인 관리 화면 · v0.1 · 261212 밤(거둔 설계도 v3 가지에서 가져옴) · ③ 내 것 · 자료는 명함과 한 벌(recCardMine 의 grade 「홈」) · 보기 · 수정 · 보내기 · 맨 위 「‹ 모바일 홈페이지 견본 보기」 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>내 모바일 홈페이지 · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
@@ -11,7 +11,7 @@
 h1{margin:8px 16px 2px;font-size:23px;color:var(--navy)}.who{margin:0 16px 10px;color:var(--sub);font-size:15px}
 .hm{margin:12px 16px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .hm .t{padding:14px 14px 4px}.hm .t b{display:block;font-size:18px}.hm .t small{color:var(--sub);font-size:13.5px}
-.hm .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 14px 14px}
+.hm .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 14px}.hm .g .w{grid-column:1/-1}
 .hm .g a,.hm .g button{display:block;text-align:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 4px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
 .hm .g .o{background:var(--navy);border-color:var(--navy);color:#fff}
 .big{display:block;margin:18px 16px 0;padding:16px;text-align:center;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;text-decoration:none}
@@ -25,6 +25,7 @@ h1{margin:8px 16px 2px;font-size:23px;color:var(--navy)}.who{margin:0 16px 10px;
 <div id="list"></div>
 <div id="tt" hidden></div>
 </div>
+<script src="/card/env.js?v=3.7"></script><script src="/card/out.js?v=2"></script>
 <script>
 (function(){
 function $(i){ return document.getElementById(i); }
@@ -37,10 +38,10 @@ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:
  if(!r||r.status!=='ok'){ $('who').textContent='다시 들어와 주세요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'; return; }
  var hs=(r.cards||[]).filter(function(c){ return c.state!=='지움'&&c.grade==='홈'; });
  $('who').textContent=(r.name?r.name+'님 · ':'')+'모바일 홈페이지 '+hs.length+'곳';
+ UriOut.mine(hs.filter(function(c){ return c.state==='열림'; }).map(function(c){ return {no:c.no,name:c.name,co:c.co,title:c.title,kind:c.kind,pk:c.pk,hanja:c.hanja,cover:c.cover,face:c.face}; }));
  if(!hs.length){ $('list').innerHTML='<p class="emp">아직 만든 모바일 홈페이지가 없어요.</p>'+MK; return; }
- $('list').innerHTML=hs.map(function(c,i){ var u='https://uriyagi.kr/home/'+encodeURIComponent(c.no)+'/';
-  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state))+'</small></div><div class="g"><a class="o" href="/home/'+encodeURIComponent(c.no)+'/">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a><button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button></div></div>'; }).join('')+MK;
- [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ var u=b.getAttribute('data-u'), d={title:b.getAttribute('data-n')+' · 모바일 홈페이지',url:u}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(u).then(function(){ tt('주소를 복사했어요'); }); }catch(e){ tt(u); } }; });
+ $('list').innerHTML=hs.map(function(c,i){ return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state))+'</small></div><div class="g"><a href="/home/'+encodeURIComponent(c.no)+'/">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a>'+(c.state==='열림'?'<button type="button" class="o w" data-u="'+i+'">내 홈페이지 보내기</button>':'')+'</div></div>'; }).join('')+MK;
+ [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ UriOut.home(hs[+b.getAttribute('data-u')]); }; });
 }).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; });
 })();
 </script>

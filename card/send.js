@@ -29,7 +29,7 @@ btn.addEventListener('click',function(e){
   e.preventDefault();
   var my=getMy();
   if(my&&my.c===here){
-    if(lg()==='ko'&&window.CARD_C){ var go=function(){ CardOut(window.CARD_C,window.CARD_C.kind==='주문 제작'?(/[?&]v=d\b/.test(location.search)?1:0):undefined,say); }; if(window.CardOut){ go(); } else { var sc0=document.createElement('script'); sc0.src='/card/gift/send.js?v=5'; sc0.onload=go; document.head.appendChild(sc0); } return; }   /* ★v9 봉투에 넣어서 · 명함만 › 찍어서 · 연락처 · 카톡 · QR(대표 261217 18:47) */
+    if(lg()==='ko'&&window.CARD_C){ var go=function(){ CardOut(window.CARD_C,window.CARD_C.kind==='주문 제작'?(/[?&]v=d\b/.test(location.search)?1:0):undefined,say); }; if(window.CardOut){ go(); } else { var sc0=document.createElement('script'); sc0.src='/card/gift/send.js?v=6'; sc0.onload=go; document.head.appendChild(sc0); } return; }   /* ★v9 봉투에 넣어서 · 명함만 › 찍어서 · 연락처 · 카톡 · QR(대표 261217 18:47) */
     if(lg()==='ko'){ notice(function(ok){ if(ok){ LFNotice.open({url:url,from:btn.getAttribute('data-name')||'',what:'명함'}); } else if(navigator.share){ navigator.share({url:url}).catch(function(){}); } else { try{ navigator.clipboard.writeText(url).then(function(){ say(t('cp'),t('cp2')); }); }catch(x){ say(url); } } }); return; }   /* ★v8 주인이 「내 명함 보내기」 = 공통 부품 선물 알림 보내기(카카오톡 · 문자 · 복사 · 글 고르기) */
     if(navigator.share){ navigator.share({url:url}).catch(function(){}); return; }
     try{ navigator.clipboard.writeText(url).then(function(){ say(t('cp'),t('cp2')); }); }catch(x){ say(url); }

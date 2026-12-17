@@ -1,4 +1,4 @@
-/* [우리이야기] card/out.js · v1 · 261217 · 보내기 공통 부품 — 모든 상품이 이것 하나로 보냄(35회차 · 대표 261217 19:06 ~ 19:41)
+/* [우리이야기] card/out.js · v2 · 261217 · 모바일 홈페이지에 붙임 UriOut.home(대장 총괄-1217-19 ④ 둘째) · (v1) 보내기 공통 부품 — 모든 상품이 이것 하나로 보냄(35회차 · 대표 261217 19:06 ~ 19:41)
    ★ 상품마다 다른 것은 PR(이름 · 갈래) 한 표뿐 · 말과 단추는 이 파일에서만 고침
    세 자리: stage 'gift' 사랑흐름이 선물 · 'order' 주문받아 전달 · 'mine' 주인이 보냄
    쓰는 법:
@@ -26,7 +26,7 @@ function keep(r){ if(!num(r.p)){ return; } var a=[]; try{ a=JSON.parse(ls(BK)||'
 /* 봉투 기본값 한 벌(35회차 6-3) */
 function envDef(){ var k=PR[O.p].k; return k===3?0:O.stage==='gift'?1:k===1?0:1; }
 function label(o){ var p=PR[o.p]; return o.stage==='gift'?p.n+' 선물하기':o.stage==='order'?'완성된 '+p.o+' 보내기':p.k===3?p.o+' 초대하기':'내 '+p.o+' 보내기'; }
-function cap(){ var p=PR[O.p]; return O.stage==='gift'?'사랑흐름에서 보낸 '+p.n+' 선물입니다':O.stage==='order'?'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다':(O.env&&O.env.name||'')+' 님이 보낸 '+p.n; }
+function cap(){ var p=PR[O.p]; return O.stage==='gift'?'사랑흐름에서 보낸 '+p.n+' 선물입니다':O.stage==='order'?'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다':(O.env&&(O.env.name||O.env.co)||'')+' 님이 보낸 '+p.n; }
 function envC(){ var e=O.env||{}, n=A.r&&A.r.n; if(O.stage==='mine'){ return {name:e.name,co:e.co,title:e.title,kind:e.kind,pk:e.pk,hanja:e.hanja,what:PR[O.p].n,ct:cap()}; } return {kind:'주문 제작',pk:e.pk,name:n||'선물',line:n?n+' 님께':O.stage==='gift'?PR[O.p].n+' 선물':'완성된 '+PR[O.p].o,ct:cap(),kt:(n?n+' 님, ':'')+cap()}; }
 function hello(){ var p=PR[O.p], n=A.r&&A.r.n;
   if(O.stage==='gift'){ return '사랑흐름에서 '+(n?n+' 님께 ':'')+jo(p.n,'을','를')+' 선물로 드립니다.\n'+(p.k===2?'편하게 열어 보세요.':'잘 사용하시고 사업 번창하시기 바랍니다.'); }
@@ -108,5 +108,10 @@ function start(){ A={v:'send',h:[],to:'one',env:env0(),form:O.form||0,r:{n:'',c:
 function open(o){ if(box){ return; } O=o; if(!PR[o.p]){ return; } if(!document.getElementById('uoC')){ var s=document.createElement('style'); s.id='uoC'; s.textContent=CSS; document.head.appendChild(s); } start(); box=document.createElement('div'); box.className='uo'; box.setAttribute('role','dialog'); box.setAttribute('aria-label',label(o)); document.body.appendChild(box); O.ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   box.onclick=click; box.oninput=function(e){ if(e.target.id==='uoN'&&O.stage!=='mine'){ clearTimeout(A.nt); A.nt=setTimeout(function(){ if(box&&A.v==='check'){ A.r.n=box.querySelector('#uoN')?box.querySelector('#uoN').value.trim():A.r.n; envPic(); } },500); } }; box.onchange=function(e){ var t=e.target; if(t.dataset.pick!=null){ A.sel[t.dataset.pick]=t.checked; draw(1); } else if(t.dataset.okp){ A.okp=t.checked; draw(1); } };
   try{ history.pushState({uo:1},''); }catch(e){} window.addEventListener('popstate',pop); draw(); }
-window.UriOut={open:open,label:label,PR:PR};
+/* 모바일 홈페이지 — c 명함 자료(no · name · co · title · kind · pk · cover · face) · u 홈페이지 주소(안 주면 /home/번호/) · 봉투는 /send/open/?h=번호 */
+function home(c,u){ var run=function(){ var n=c.name||c.co||''; open({p:'home',stage:'mine',url:function(env){ return env?'https://uriyagi.kr/send/open/?h='+c.no:u||'https://uriyagi.kr/home/'+c.no+'/'; },img:function(){ return c.cover||(c.pg&&(c.pg.pics||[])[0])||c.face||'https://uriyagi.kr/uri-og.png'; },env:c,who:[c.co&&c.co!==n?c.co:'',c.title||'',n].filter(Boolean).join(' ')}); };
+  if(window.CardEnv){ run(); return; } var s=document.createElement('script'); s.src='https://uriyagi.kr/card/env.js?v=3.7'; s.onload=s.onerror=run; document.head.appendChild(s); }
+/* 이 휴대폰의 주인이 만든 홈페이지 번호(내 홈페이지 화면과 만들기 끝에서 적음) — 주인에게는 「보내기」, 받은 분에게는 「저장 · 공유」 */
+function mine(L){ if(L){ ls('uri_home_mine',JSON.stringify(L)); } try{ return JSON.parse(ls('uri_home_mine')||'[]'); }catch(e){ return []; } }
+window.UriOut={open:open,label:label,PR:PR,home:home,mine:mine};
 })();

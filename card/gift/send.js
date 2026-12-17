@@ -7,7 +7,7 @@ function giftCopy(url,say){ try{ navigator.clipboard.writeText(url).then(functio
 
 
 /* ② 공통 부품 card/out.js 로 잇는 다리 — 명함 쪽 값만 넘김 */
-function outJs(cb){ if(window.UriOut){ cb(); return; } var s=document.createElement('script'); s.src='/card/out.js?v=1'; s.onload=cb; document.head.appendChild(s); }
+function outJs(cb){ if(window.UriOut){ cb(); return; } var s=document.createElement('script'); s.src='/card/out.js?v=2'; s.onload=cb; document.head.appendChild(s); }
 function cardUrl(no,d,env){ var q=[d?'v=d':'',env?'':'env=0'].filter(Boolean).join('&'); return 'https://uriyagi.kr/card/'+no+'/'+(q?'?'+q:''); }
 /* 주인이 보냄 — pv 이미 고른 모습(0 국민명함 · 1 디지털 명함) */
 function CardOut(c,pv){ outJs(function(){ var two=c.kind==='주문 제작'&&c.front, n=c.name||c.co||''; UriOut.open({p:'card',stage:'mine',url:function(env,f){ return cardUrl(c.no,two&&f,env); },img:function(f){ return two&&!f?c.face||c.front:c.front; },env:c,who:[c.co&&c.co!==n?c.co:'',c.title||'',n].filter(Boolean).join(' '),forms:two?['국민명함','디지털 명함']:null,form:pv||0,fixed:pv!==undefined}); }); }
