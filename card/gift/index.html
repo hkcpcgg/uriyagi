@@ -2,7 +2,7 @@
 <!-- [우리이야기] 만들어 드린 명함 받기 · card/gift · v2 · 261217 · 대표 15:48 · 16:11 「만든 사람은 권한 없음 · 받는 분이 첫 주인 · 대가만 다름」 — 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>명함이 도착했습니다 · 사랑흐름</title>
-<meta property="og:title" content="사랑흐름에서 보낸 명함 선물입니다"><meta property="og:description" content="봉투를 눌러 열어 보세요"><meta property="og:image" content="https://uriyagi.kr/card/gift/og.jpg?v=2">
+<meta property="og:title" content="사랑흐름에서 보낸 명함 선물입니다"><meta property="og:description" content="봉투를 눌러 열어 보세요"><meta property="og:image" content="https://uriyagi.kr/card/gift/og.jpg">
 <link rel="icon" href="/uri-favicon-48.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F5EEE3;color:#1D2433;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
@@ -15,8 +15,8 @@
 .one{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:24px 20px;text-align:center}.one h1{font-size:23px;color:#1E4A76;margin:0 0 8px}.one p{font-size:15.5px;color:#444;margin:0 0 20px}.svn{margin:0 16px;font-size:13px;color:#5C636B;text-align:center}.shb{display:block;width:calc(100% - 32px);margin:10px 16px 0;border:1.5px solid #C9A96E;border-radius:14px;padding:14px;background:transparent;color:inherit;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer}.qv svg{width:220px;height:220px;margin:6px auto;display:block}#mo{padding:4px 16px 0}#mo .tl{margin:10px 0 4px}#mo p{margin:14px 0 8px;font-size:14.5px;color:#444;text-align:center}[hidden]{display:none!important}
 </style></head><body data-lf-own="1">
 <div class="wrap" id="w"><div class="one"><p>선물 명함을 여는 중입니다</p></div></div>
-<div class="take" id="tk" hidden><div><p class="ag" id="ag">누르시면 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy/" target="_blank" rel="noopener">개인정보 이용</a>에 동의합니다</p><button type="button" class="b" id="go">내 명함 보내기</button></div></div>
-<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.8"></script><script src="/card/gift/send.js?v=5"></script>
+<div class="take" id="tk" hidden><div><p class="ag" id="ag">누르시면 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy/" target="_blank" rel="noopener">개인정보 이용</a>에 동의합니다</p><button type="button" class="b" id="go">내 명함 보내기</button><div id="mb" hidden></div></div></div>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.8"></script><script src="/card/gift/send.js?v=7"></script>
 <script>
 (function(){
 var $=function(i){ return document.getElementById(i); }, Q=new URLSearchParams(location.search), W=$('w'), G=null, C=null;
@@ -35,7 +35,7 @@ function say(a,b){ var t=document.createElement('div'); t.className='sh'; t.inne
 function use(){ post({action:'recCardUse',no:G.no,g:G.g,agree:'1'},function(x){
   if(x.status==='ok'){ done(); return; }
   if(x.reason==='PAY'&&x.pay){ pay(G.g,x.pay); return; }
-  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'열지 못했습니다',esc(x.msg||''),'<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); }); }
+  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'열지 못했습니다',esc(x.msg||''),'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>'); }); }
 function done(){ try{ localStorage.setItem('uri_my_card',JSON.stringify({c:G.no,u:'https://uriyagi.kr/card/'+G.no+'/',n:C?(C.name||C.co):''})); }catch(e){} show(0,1); }
 function edit(){ if(window.HAND_KAKAO){ HAND_KAKAO(login); return; } location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_gift&scope=profile_nickname'; }
 function login(cd){ ing(); post({action:'recCardIn',code:cd,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ show(); return; } ls('uri_card_ck',r.ck); take(r.ck); }); }
@@ -43,7 +43,7 @@ function take(ck){ if(!C){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
   if(x.status==='ok'){ ls('uri_gift',null); location.href='/card/my/?m=1&edit=1&c='+encodeURIComponent(G.no); return; }
   if(x.reason==='PAY'&&x.pay){ pay(ck,x.pay); return; }
   if(x.reason==='TAKEN'||x.reason==='NONE'){ ls('uri_gift',null); }
-  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 명함 관리</a>':''); }); }
+  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>':''); }); }
 /* 대가가 남은 명함 — 받는 분이 결제하면 바로 주인이 됨 */
 function pay(ck,o,msg){ one('결제',esc(msg||'결제하시면 바로 쓰실 수 있습니다.'),'<div id="py"></div>'); if(window.HAND_PAY){ HAND_PAY($('py'),function(){ ing(); use(); }); return; }
   js('/card/pay.js?v=3.1',function(){ UriPay.render($('py'),{item:o.item,no:o.no,oid:o.oid,goods:'사랑흐름 국민명함',ck:ck,rec:GAS},function(ok){ if(!ok){ $('py').innerHTML='<p>지금은 결제를 열 수 없습니다. 잠시 뒤 다시 열어 주세요.</p>'; } }); }); }
@@ -52,10 +52,10 @@ if(code){ login(code); return; }
 show(1);
 var PV=0;   /* 위에서 고른 명함 — 보낼 때 다시 묻지 않음(대표 261217 17:17) */
 function show(env,out){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
-  if(c.status!=='ok'){ one('링크를 확인해 주세요',esc(c.msg||''),'<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
-  if(!c.hand){ one('이미 받으신 명함입니다','「내 명함 관리」에서 여실 수 있습니다.','<a class="b" href="/card/my/?m=1">내 명함 관리</a>'); return; }
-  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+' 님의 명함입니다</b></div>'+(c.kind==='주문 제작'&&c.front?'<div class="vs"><button type="button" data-v="0">국민명함</button><button type="button" data-v="1">디지털 명함</button></div>':'')+'<div id="cd"></div><div id="mo" hidden><button type="button" class="tl" id="ed">수정하기 (카카오 로그인)</button><div id="mo2"></div></div>'; $('tk').hidden=false; var vb=document.querySelectorAll('.vs button'); if(vb.length){ vb[PV].className='on'; } else { PV=0; }
-  if(c.used){ $('ag').hidden=true; $('mo').hidden=false; $('ed').onclick=edit; $('mo2').innerHTML=c.kind!=='주문 제작'?'<p>얼굴과 하시는 일까지 담은 국민명함도 있습니다.</p><a class="b l" href="/card/kook/">국민명함 ›</a>':!c.web?'<p>홈페이지가 없으시면 모바일 홈페이지를 만들어 명함에 거실 수 있습니다.</p><a class="b l" href="/home/">모바일 홈페이지 ›</a>':''; }
+  if(c.status!=='ok'){ one('링크를 확인해 주세요',esc(c.msg||''),'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>'); return; }
+  if(!c.hand){ one('이미 받으신 명함입니다','「내 디지털 명함 관리」에서 여실 수 있습니다.','<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>'); return; }
+  C=c; var to=c.to||c.name||''; W.innerHTML='<div class="tt"><b>'+esc(to)+' 님의 명함입니다</b></div>'+(c.kind==='주문 제작'&&c.front?'<div class="vs"><button type="button" data-v="0">사랑흐름 국민명함</button><button type="button" data-v="1">무료 디지털 명함</button></div>':'')+'<div id="cd"></div><div id="mo" hidden><button type="button" class="tl" id="ed">수정하기 (카카오 로그인)</button><div id="mo2"></div></div>'; $('tk').hidden=false; var vb=document.querySelectorAll('.vs button'); if(vb.length){ vb[PV].className='on'; } else { PV=0; }
+  if(c.used){ $('ag').hidden=true; $('go').hidden=true; $('mb').hidden=false; miniJs(function(){ LFMini.bar($('mb'),{free:c.kind!=='주문 제작',send:function(){ CardOut(c,PV); },admin:function(){ CardAdmin(c,{g:G.g},{edit:edit}); },got:function(){ CardGot(c); }}); }); $('mo').hidden=false; $('ed').onclick=edit; $('mo2').innerHTML=c.kind!=='주문 제작'?'<p>사진과 디자인이 들어간 사랑흐름 국민명함도 있습니다.</p><a class="b l" href="/card/kook/">사랑흐름 국민명함 ›</a>':!c.web?'<p>홈페이지가 없으시면 모바일 홈페이지를 만들어 명함에 거실 수 있습니다.</p><a class="b l" href="/home/">모바일 홈페이지 ›</a>':''; }
   [].forEach.call(document.querySelectorAll('.vs button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('.vs button'),function(x){ x.className=x===b?'on':''; }); PV=+b.getAttribute('data-v'); draw(PV); }; });
   function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=14',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'https://uriyagi.kr/card/'+c.no+'/',links:c.links||[]},c.th==='lt'?'lt':'dk'); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd .lk-qr'),function(x){ x.style.display='none'; });  }); }
   else { /* 디지털 명함 — 404.html 의 무료 명함 틀과 같은 차례(대표 261217 17:10 「기본 정보가 다 어디 갔나」) */
