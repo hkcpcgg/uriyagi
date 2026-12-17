@@ -112,6 +112,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <div class="kk me" id="kk"><b>카카오로 먼저 시작해 주세요</b><span id="kkTx">카카오 로그인하시면 명함 만들기 칸이 열려요.</span> 종이 명함 사진을 올리면 글자를 읽어 칸을 채워 드려요.<button type="button" class="kbtn" id="kgo"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg>카카오 로그인</button></div>
 
 <div class="stp" id="stp"><span data-s="1">1<br>카카오</span><span data-s="2">2<br>명함 사진</span><span data-s="3">3<br>글자 확인</span><span data-s="4">4<br>동의</span><span data-s="5">5<br>신청</span></div>
+<div class="sec" id="gfS" hidden><h3>디지털 명함 선물</h3><p style="margin:0 0 8px;font-size:14px;color:var(--sub)">만드신 명함은 받는 분이 카카오 로그인하고 받으시면 그분 명함이 됩니다. 받기 전까지는 공개되지 않습니다.</p><div class="f"><label>받으실 분 이름 <b>*</b></label><input id="gfTo" maxlength="20" placeholder="예: 김민수"></div></div>
 <div class="sec"><h3><i>1</i>지금 쓰시는 종이 명함<span class="tag me">직접 작성</span></h3>
 <div class="cat" id="cat"><button type="button" data-c="사람" class="on">내 명함<small>사람 · 개인</small></button><button type="button" data-c="사업장">사업장 명함<small>하시는 일 소개</small></button></div><div class="catn" id="catn">디지털 명함(무료)은 카카오 계정 하나에 사람 명함 한 장 · 사업장 명함 한 장을 만들 수 있어요.</div>
 <label class="up"><input type="file" accept="image/*" id="paper" hidden><b>📷 앞면 사진 [필수]</b>앨범에서 고르거나 바로 찍기 · 네 모서리가 보이게 · 글자를 읽어 칸을 채웁니다</label>
@@ -177,7 +178,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <button type="button" class="go" id="go" disabled>무료 명함 만들기</button>
 <div id="payBox"></div><div class="odn" id="odn"></div>
 </div>
-<div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script><script src="/card/pay.js?v=3.1"></script>
+<div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script><script src="/card/pay.js?v=3.1"></script><script src="/card/env.js?v=3.5"></script><script src="/card/gift/send.js?v=1"></script>
 </div>
 <div class="done" id="done"><div><h2>명함이 만들어졌습니다</h2><p id="dU"></p><a class="a1" id="dGo" href="#">내 명함 보기</a><button type="button" class="a2" id="dCp">내 명함 보내기</button><a class="a2" id="dUp" href="#" style="display:block;margin-top:10px;text-decoration:none">국민명함으로 바꾸기 ›</a><div id="dHall" style="margin-top:14px;padding:14px 12px;border-radius:14px;background:#F6F1E8;text-align:left"><b style="display:block;color:var(--navy);font-size:15.5px">사랑흐름 명함 전시관에 올리시겠습니까?</b><p style="text-align:left;font-size:13px;margin:4px 0 0">올리면 누구나 전시관에서 이 명함을 보고 찾을 수 있습니다. 전화 · 이메일 · 주소는 전시관 목록에 나오지 않고, 명함을 열었을 때만 보입니다. 내 명함 관리에서 언제든 내릴 수 있습니다.</p><div style="display:flex;gap:8px"><button type="button" class="a1" id="dHy" style="flex:1">전시관에 올리기</button><button type="button" class="a2" id="dHn" style="flex:1">나중에</button></div></div><p style="margin-top:10px;font-size:12.5px">내 명함을 열면 이 휴대폰이 「내 명함」으로 기억해, 받은 명함에서 「나도 명함 돌려주기」를 누르면 이 명함이 갑니다.</p></div></div>
 <div id="toast"><div><b id="tB"></b><p id="tP"></p><button type="button" id="tX">닫기</button></div></div>
@@ -207,10 +208,14 @@ function row(box,max,html){ var el=$(box); if(el.children.length>=max){ toast('�
 $('madd').onclick=function(){ row('ml',10,'<div class="f"><label>이름</label><input></div><div class="f"><label>구성 · 설명</label><input></div><div class="f"><label>값</label><input inputmode="numeric"></div><div class="f"><label>사진</label><input type="file" accept="image/*"></div>'); };
 $('ladd').onclick=function(){ row('ll',8,'<div class="f"><label>링크 주소</label><input inputmode="url" placeholder="https://"></div>'); };
 function boxes(){ return [].filter.call(document.querySelectorAll('.c'),function(c){ return !(mode==='me'&&c.classList.contains('cp')); }); }
-function chk(){ var ok=(([].every.call(document.querySelectorAll('.req'),function(i){return i.value.trim();})) || (mode==='pay'&&!!FRONT)) && boxes().every(function(c){return c.checked;}) && (mode==='pay'||!!FRONT);   /* ★v28 주문 제작은 종이 명함 사진이 있으면 칸이 비어도 됨 */   /* ★v25 주문 제작은 종이 명함 없이도 */
+function chk(){ if(window.__GF&&!$('gfTo').value.trim()){ $('go').disabled=true; return; } var ok=(([].every.call(document.querySelectorAll('.req'),function(i){return i.value.trim();})) || (mode==='pay'&&!!FRONT)) && boxes().every(function(c){return c.checked;}) && (mode==='pay'||!!FRONT);   /* ★v28 주문 제작은 종이 명함 사진이 있으면 칸이 비어도 됨 */   /* ★v25 주문 제작은 종이 명함 없이도 */
   if(mode==='pay'&&FRONT&&CK&&!RDOK){ ok=false; } if(ORD){ ok=false; } $('go').disabled=!ok; stepPaint(); $('all').checked=boxes().every(function(c){return c.checked;}); }
 $('all').onchange=function(){ var v=$('all').checked; boxes().forEach(function(c){c.checked=v;}); chk(); };
 /* ★v11 전체 동의를 누르면 input 이 먼저 와 chk 가 전체 칸을 도로 끄던 것 고침 — 전체 동의 칸은 onchange 만 */
+/* ★v38 선물(?gift=1) — 주인은 받는 분 · 동의는 받는 분이 받을 때 본인이(대표 261217 15:48) */
+var gq=new URLSearchParams(location.search); window.__GF=gq.get('gift')==='1'||((gq.get('code')||gq.get('ck'))&&ls('uri_card_gf')==='1')?1:0; ls('uri_card_gf',window.__GF?'1':null);
+if(window.__GF){ $('gfS').hidden=false; $('gfTo').value=ls('uri_card_gto'); $('gfTo').oninput=function(){ ls('uri_card_gto',this.value); chk(); }; ['allow','terms','privacy'].forEach(function(k){ var c=document.querySelector('.c[data-k="'+k+'"]'); c.checked=true; c.classList.remove('c'); c.closest('label').style.display='none'; var d=c.closest('label').nextElementSibling; if(d&&d.tagName==='DETAILS'){ d.style.display='none'; } }); }
+function giftDone(r){ var to=$('gfTo').value.trim(), say=function(a,b){ toast(a,b||''); }; $('done').querySelector('div').innerHTML='<h2>'+esc(to)+' 님께 드릴 선물이 준비됐습니다</h2><p>링크를 보내시면 끝입니다. 받는 분이 받으시면 그분 명함이 됩니다.</p><button type="button" class="a1" id="gS" style="width:100%">카톡으로 보내기</button><button type="button" class="a2" id="gC" style="width:100%;margin-top:10px">링크 복사</button>'; $('gS').onclick=function(){ giftSend(r.giftUrl,to,'직접 제작',say); }; $('gC').onclick=function(){ giftCopy(r.giftUrl,say); }; ls('uri_card_gf',null); ls('uri_card_gto',null); $('done').className='done on'; }
 function chkEv(e){ if(e&&e.target&&e.target.id==='all'){ return; } chk(); draftSave(); }
 document.addEventListener('input',chkEv); document.addEventListener('change',chkEv);
 /* ★v5 서버와 이음 */
@@ -272,10 +277,11 @@ $('go').onclick=function(){ if(mode==='pay'){ ordGo(); return; }
   if(!OPEN){ toast('디지털 명함 만들기는 곧 열립니다','2026년 11월 30일에 열립니다. 적어 주신 내용은 아직 보내지지 않습니다.'); return; }
   if(!CK){ toast('카카오로 먼저 시작해 주세요','맨 위 노란 단추를 눌러 주세요.'); $('kk').scrollIntoView({behavior:'smooth'}); return; }
   if(!FRONT){ toast('종이 명함 사진을 올려 주세요'); return; }
-  var o={action:'recCardNew',cat:CAT,ck:CK,front:FRONT,back:BACK,search:$('seo').checked?'1':'',fresh:ls('uri_card_fresh')==='1'?'1':''}; if(FROM){ o.from=FROM; }   /* ★v21 */ Object.keys(MAP).forEach(function(k){ o[k]=$(MAP[k]).value.trim(); });
+  var o={action:'recCardNew',cat:CAT,ck:CK,front:FRONT,back:BACK,search:$('seo').checked?'1':'',fresh:ls('uri_card_fresh')==='1'?'1':''}; if(window.__GF){ o.gift='1'; o.gto=$('gfTo').value.trim(); } if(FROM){ o.from=FROM; }   /* ★v21 */ Object.keys(MAP).forEach(function(k){ o[k]=$(MAP[k]).value.trim(); });
   [].forEach.call(document.querySelectorAll('.c[data-k]'),function(c){ o[c.getAttribute('data-k')]=c.checked?'1':''; });
   var b=$('go'); b.disabled=true; b.textContent='만드는 중입니다…';
   post(o,function(r){ b.textContent='디지털 명함(무료) 만들기'; chk(); if(r.status!=='ok'){ toast('명함을 만들지 못했습니다',r.msg||''); return; } try{ localStorage.removeItem(DKEY); localStorage.removeItem('uri_card_from'); }catch(e){}
+    if(window.__GF&&r.giftUrl){ giftDone(r); return; }
     $('dU').textContent=r.url; $('dGo').href='/card/'+r.no+'/?me=1'; $('dUp').href='/card/kook/';   /* ★v35 구성 고르기로(총괄 189번 · 대표 19시 10분) */ $('dCp').onclick=function(){ if(navigator.share){ navigator.share({title:'내 디지털 명함',url:r.url}).catch(function(){}); return; } try{ navigator.clipboard.writeText(r.url); toast('링크를 복사했습니다','카톡이나 문자에 붙여 넣어 보내 주세요'); }catch(e){ toast('링크',r.url); } }; $('dHall').style.display=''; $('dHn').onclick=function(){ $('dHall').style.display='none'; }; $('dHy').onclick=function(){ var b=this; b.disabled=true; post({action:'recCardSet',act:'hall',v:'1',ck:CK,no:r.no},function(x){ b.disabled=false; if(x&&x.status==='ok'){ $('dHall').innerHTML='<b style="display:block;color:var(--navy);font-size:15px">전시관에 올렸습니다</b><p style="text-align:left;font-size:13px;margin:4px 0 0"><a href="/card/hall/" style="display:inline;margin:0;padding:0;background:none;color:var(--navy);font-size:13px;text-decoration:underline">명함 전시관 보기</a> · 내리기는 내 명함 관리에서</p>'; } else { toast('올리지 못했습니다','내 명함 관리에서 다시 올려 주세요'); } }); }; $('done').className='done on'; }); };
 /* ★v18 주문 넣기 — 서버 recCardOrder(①Code v129) · 같은 주문은 요청 키로 한 번만 · 받기 전(스위치 꺼짐)이면 「곧 열립니다」 */
 function ordRq(){ var k=ls('uri_card_rq'), kt=+ls('uri_card_rq_t')||0; if(k&&Date.now()-kt>1800000){ k=''; } if(!k){ ls('uri_card_rq_t',String(Date.now())); k='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); ls('uri_card_rq',k); } return k; }
