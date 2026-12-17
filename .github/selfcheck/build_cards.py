@@ -108,7 +108,7 @@ while miss < 30 and n < 1000000:
         og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
         if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
             if draw(og, c): open(kf, 'w').write(key)
-        img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/og-image.png'
+        img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg'
     pgx = c.get('pg') or {}
     if c.get('grade') == '홈' and pgx.get('home') and hmine(no) is not False:
         hd = os.path.join(ROOT, 'home', no); os.makedirs(hd, exist_ok=True); hh = hpage(c); hp = os.path.join(hd, 'index.html'); HOMES.append(no)
