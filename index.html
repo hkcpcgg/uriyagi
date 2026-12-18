@@ -2634,12 +2634,12 @@ function pzAdd(items){
     var it=g[best].shift(); PZL.cells.push({x:it,s:s}); cs.forEach(function(k){ PZL.occ[k]=it.c; });
   });
 }
-function pzCell(o,i){
+function pzCell(o,i,noTag){
   var x=o.x, s=o.s, r=PLZ.rooms[x.c]; if(!r){ return ''; }
   var big=!!s.big, yt=x.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(x.yt)+'/'+(big?'hqdefault':'mqdefault')+'.jpg':(x.vt||''), bg=yt||PVC[x.id]||'', mv=!x.yt&&MV[x.id];
   var pos='grid-row:'+s.r+(big?' / span 2':'')+';grid-column:'+s.c+(big?' / span 2':'');
   return '<button type="button" class="tl'+(big?' big':'')+(bg?'':' wait')+'" data-vz="'+i+'"'+(!bg&&(x.u||duHas(x.id))?' data-pu="'+esc(x.id)+'"':'')+(big&&(x.u||duHas(x.id))?' data-pb="'+esc(x.id)+'"':'')+' style="'+pos+(bg?';background-image:url('+esc(bg)+')':'')+'" aria-label="'+esc((x.t||'사진')+' · '+r.name)+'">'+
-    (mv?'<video class="tv" muted loop playsinline preload="none" data-mv="'+esc(mv)+'"></video><span class="mvi">▶</span>':'')+(x.yt?'<span class="pl"></span>':'')+'<i class="rt go"><span>🏠 '+esc(r.name)+'</span><b>›</b></i></button>';   /* ★v106 563 누르면 그 방 */
+    (mv?'<video class="tv" muted loop playsinline preload="none" data-mv="'+esc(mv)+'"></video><span class="mvi">▶</span>':'')+(x.yt?'<span class="pl"></span>':'')+(noTag?'':'<i class="rt go"><span>🏠 '+esc(r.name)+'</span><b>›</b></i>')+'</button>';   /* ★v106 563 누르면 그 방 */
 }
 function pzMake(r){ return '<div class="mkc"'+(r?' style="grid-row:'+r+' / span 2"':'')+'><h3>나의 일상부터 우리 모두의 이야기까지</h3>'+
     '<button type="button" class="go mkGo">＋ 우리 이야기방 만들기</button></div>'; }
@@ -2668,6 +2668,11 @@ function shrTop(){ if(VIEW!=='plaza'){ return; } var t=$('lfxTop'); if(!t){ setT
 function meTop(){ if(VIEW!=='plaza'||$('meTop')){ return; } var t=$('lfxTop'); if(!t){ setTimeout(meTop,300); return; }
   var sl=t.querySelector('.lfx-slot'); if(!sl){ sl=document.createElement('div'); sl.className='lfx-slot'; t.appendChild(sl); t.classList.add('has-slot'); }
   var b=document.createElement('button'); b.type='button'; b.id='meTop'; b.className='lfx-me'; b.setAttribute('aria-label','나'); b.innerHTML='<span>나</span>'; b.onclick=meOpen; sl.appendChild(b); }
+function pzTags(){   /* ★v250 261218 사진이 맞바뀐 뒤에도 같은 방 이름표는 화면에서 맨 먼저 보이는 칸에만 */
+  var seen={}, tl=Array.prototype.slice.call(document.querySelectorAll('#pzg .tl[data-vz]'));
+  tl.map(function(t){ var c=PZL.cells[+t.getAttribute('data-vz')], r=c&&PLZ.rooms[c.x.c]; return {t:t,n:r?r.name:'',y:t.offsetTop,x:t.offsetLeft}; }).sort(function(p,q){ return (p.y-q.y)||(p.x-q.x); }).forEach(function(z){
+    var tg=z.t.querySelector('.rt'); if(!z.n||seen[z.n]){ if(tg){ tg.remove(); } return; } seen[z.n]=1;
+    if(!tg){ tg=document.createElement('i'); tg.className='rt go'; tg.innerHTML='<span></span><b>›</b>'; z.t.appendChild(tg); } tg.querySelector('span').textContent='🏠 '+z.n; }); }
 function pzRows(g){ if(!g){ return; } var w=g.clientWidth; if(w>0){ g.style.gridAutoRows=Math.floor((w-4)/3)+'px'; } }
 window.addEventListener('resize',function(){ pzRows($('pzg')); });
 function plazaMode(){ document.body.classList.add('hqm'); dkMark(); $('fab').hidden=false; $('fab').classList.remove('hid');   /* ★v133 566 마당에도 ＋ */ lkLoad(); if(PLUS_OPEN){ PLUS_OPEN=0; setTimeout(function(){ plusPick(null); },500); } else if(shareFlag()){ shareKick(); }   /* ★v152 674 */ $('navbar').hidden=true; function tt(){ try{ document.title='우리 이야기 마당'; var t=document.querySelector('.lfx-title'); if(t){ t.textContent='우리 이야기 마당'; } }catch(e){} } tt(); setTimeout(tt,300); setTimeout(tt,1200); }
@@ -2741,13 +2746,14 @@ function plazaDraw(){
   var el=$('main'); if(!el){ return; }
   var mkIn=PZL.mk&&PZL.cells.length>=PZ_MAKE_AFTER*9, h='';
   PZL.sl.forEach(function(s){ if(s.make&&mkIn){ h+=pzMake(s.r); } });
-  h+=PZL.cells.map(pzCell).join('');
+  var tg={}, tf={}; PZL.cells.map(function(o,i){ return {o:o,i:i}; }).sort(function(p,q){ return (p.o.s.r-q.o.s.r)||(p.o.s.c-q.o.s.c); }).forEach(function(z){ var rr=PLZ.rooms[z.o.x.c], n=rr?rr.name:z.o.x.c; if(!tg[n]){ tg[n]=1; tf[z.i]=1; } });   /* ★v250 261218 대표 OK(총괄-1218-07 ⑤ · 우리-1218-04) 같은 방 이름표는 화면에서 맨 먼저 보이는 칸에만 */
+  h+=PZL.cells.map(function(o,i){ return pzCell(o,i,!tf[i]); }).join('');
   el.innerHTML='<section class="pz" style="padding-top:8px">'+uriIn()+'<div id="invT"></div>'+pzRooms()+(PZL.cells.length?'<div class="mgrid" id="pzg">'+h+'</div>':'')+
     '<div id="invB"></div>'+(PLZ.more?'<div class="shmore" id="pzMore">'+(PLZ.busy?'더 불러오는 중입니다':'아래로 내리면 더 보입니다')+'</div>':(PZL.over.length||PLZ.srv)?'<button type="button" class="btn line" id="pzOpen" style="margin-top:14px">'+ic('photo','sm')+' 사진 더 보기</button>':(mkIn?'':pzMake(0).replace('class="mkc"','class="mkc solo"'))+'<div class="pzend">여기까지입니다</div>')+
     (pwaIn()?'':'<button type="button" class="btn line pwab" id="pzPwa" style="margin-top:18px">📲 홈 화면에 추가</button>')+'<a class="lfog" href="https://www.loveflow.ai.kr/" id="pzLf"><img src="/lf-og-261118.jpg" alt="MBTI와 사랑흐름 LFRI로 두 사람 사이를 이어갑니다 — 사랑흐름" loading="lazy" decoding="async" width="1200" height="630"><span class="lfb">사랑흐름 바로 가기 ›</span></a>'+'<div class="lo lo3"><div class="brand">🍇 사랑흐름 · 우리 이야기</div></div></section>';   /* ★v182 마당 끝 한 줄 */
   if($('pzPwa')){ $('pzPwa').onclick=pwaGo; }
   if($('pzOpen')){ $('pzOpen').onclick=pzOpen; }   /* ★v196 */
-  pzRows($('pzg')); uriInWire(); invPaint();
+  pzRows($('pzg')); pzTags(); uriInWire(); invPaint();
   pzWire(el); mvWire(el); wayDraw(); posWire(el); if($('pBk')){ $('pBk').onclick=exitAsk; } btabDraw();   /* ★v68 · ★v140 ← = 나가기 물음 · 하단 탭 */
   each(el,'.mkGo',function(b){ b.onclick=opnStart; }); if($('stMk')){ $('stMk').onclick=opnStart; }
   var myL=myRoomsL(); each(el,'[data-mk]',function(b){ b.onclick=function(){ roomGo(myL[+b.getAttribute('data-mk')]); }; });   /* ★v140 위 「나」 → 하단 내 방 */   /* ★v66 */
@@ -3563,7 +3569,7 @@ function pzSpin(){ if(PZSPIN){ return; } PZSPIN=setInterval(function(){ try{
   var a=vis[Math.floor(Math.random()*vis.length)], b=out[Math.floor(Math.random()*out.length)];
   var ia=+a.getAttribute('data-vz'), ib=+b.getAttribute('data-vz'), xa=PZL.cells[ia].x, xb=PZL.cells[ib].x;
   function put(t,x){ var r=PLZ.rooms[x.c]||{}, bg=PVC[x.id]||duUrl(x.id,480); t.style.backgroundImage=bg?'url('+bg+')':''; var lb=t.querySelector('.rt span'); if(lb){ lb.textContent='🏠 '+(r.name||''); } t.setAttribute('aria-label',(x.t||'사진')+' · '+(r.name||'')); }
-  a.classList.add('spin'); setTimeout(function(){ PZL.cells[ia].x=xb; PZL.cells[ib].x=xa; put(a,xb); put(b,xa); a.classList.remove('spin'); },450);
+  a.classList.add('spin'); setTimeout(function(){ PZL.cells[ia].x=xb; PZL.cells[ib].x=xa; put(a,xb); put(b,xa); pzTags(); a.classList.remove('spin'); },450);
 }catch(e){} },5000); }
 function vwPlaza(i){ vwOpen(PZL.cells.map(function(o){ return vwFromPz(o.x); }),i,'plaza'); }
 /* 위 바 — 마당 · 방 첫 화면에서 내리면 숨고 올리면 나옴 */
