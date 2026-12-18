@@ -1,4 +1,4 @@
-/* [우리이야기] card/env.js · v3.10 · 261218 · 총괄 합침 · ★v3.9 둘을 합침 — (총괄) CardEnv.inline 화면 안 봉투 하나 · (1우리) 소리는 공통 한 자리 LFFx.sfx · 따로 지은 「경쾌한 띵동」 걷음
+/* [우리이야기] card/env.js · v3.11 · 261218 17:55 · 총괄 · [대표 17:43 「봉투 색이 두 가지로」] 카톡 그림(png) 덮개를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게(화면 봉투 pack.js v1.8 과 같게) · (이전) v3.10 · 261218 · 총괄 합침 · ★v3.9 둘을 합침 — (총괄) CardEnv.inline 화면 안 봉투 하나 · (1우리) 소리는 공통 한 자리 LFFx.sfx · 따로 지은 「경쾌한 띵동」 걷음
    (1우리 v3.9) · ★소리는 공통 한 자리 LFFx.sfx(실수 목록 43 · 대표 16:33) · 따로 지은 「경쾌한 띵동」 걷음 · 기본 띵동 · v3.8 · 261217 · ★봉투 겉면 원칙(대표 261215 18:28 · 18:41 · 261217 22:37 「틀로 만들어서 부품으로」 · 총괄) — 받는 분은 봉인 왼쪽 가운데 · 보내는 분 이름과 서명은 오른쪽 아래(편지처럼) · 여는 봉투와 카톡 그림이 같은 자리 · c.rcv 받는 분 글 · c.sig 손 서명 그림(없으면 직인) · c.nn 이름 없음(서명만) · CardEnv.front(봉투, {rcv,name,sig}) 만드는 화면에서 글만 바꿈 · c.line 은 받는 분 글로 보고 보내는 분은 사랑흐름 · (v3.7) · 사랑흐름이 보내는 봉투(c.line)의 도장은 사랑흐름 · c.bare 봉투 없이 · c.bt/ds/t0 카톡 글 · 선물 봉투: c.line(겉면 글) · c.ct(봉투 위 글) · c.kt(카톡 제목)를 주면 그 글로 · 안 주면 그대로 · (v3.3) · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
    + 받는 분이 명함 주소를 열 때마다 봉투가 먼저 뜸 → 봉인을 누르면 소리와 함께 열리고 명함이 보임(열 때마다 · 각인)
    + 카카오톡으로 보낼 때 그림은 봉투 겉면 한 장 · 제목 「○○ 님이 명함을 보냈습니다」 · 단추 「봉투 열기」
@@ -36,7 +36,7 @@ function load(cb){ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ r
   function fin(ok){ if(done){ return; } done=1; var q=LQ; LQ=[]; q.forEach(function(f){ f(ok&&!!window.LFPack); }); }
   var t=setTimeout(function(){ fin(false); },3000);
   function js(u,next){ var s=document.createElement('script'); s.src=u; s.onload=next; s.onerror=next; document.head.appendChild(s); }
-  js(SRC+'/lf/fx.js?v=5',function(){ js(SRC+'/card/pack.js?v=1.9',function(){ clearTimeout(t); fin(true); }); }); }
+  js(SRC+'/lf/fx.js?v=5',function(){ js(SRC+'/card/pack.js?v=2.0',function(){ clearTimeout(t); fin(true); }); }); }
 function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='주문 제작'; }
 function what(c){ return (c&&c.what)||'명함'; }
 function jo(w){ var k=w.charCodeAt(w.length-1)-0xAC00; return (k>=0&&k<11172&&k%28)?'을':'를'; }
@@ -97,7 +97,7 @@ function png(c,cb){ load(function(ok){ if(!ok){ cb(null); return; } try{
   var p=pk(c), E=LFPack.ENV.filter(function(x){ return x.k===p.env; })[0]||LFPack.ENV[0], W=800, H=600, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var x=cv.getContext('2d');
   img(sz(LFPack.envSvg(lib(p).env),800,600,' preserveAspectRatio="xMidYMid slice"'),function(bg){
     x.fillStyle=E.c[0]; x.fillRect(0,0,W,H); if(bg){ x.drawImage(bg,0,0,W,H); }
-    x.fillStyle=shade(E.c[0],-0.08); x.beginPath(); x.moveTo(0,0); x.lineTo(W,0); x.lineTo(W/2,H*0.483); x.closePath(); x.fill(); x.strokeStyle=E.c[1]; x.lineWidth=3; x.beginPath(); x.moveTo(0,0); x.lineTo(W/2,H*0.483); x.lineTo(W,0); x.stroke();
+    x.fillStyle=E.c[0]; x.beginPath(); x.moveTo(0,0); x.lineTo(W,0); x.lineTo(W/2,H*0.483); x.closePath(); x.fill(); x.strokeStyle=shade(E.c[0],-0.22); x.lineWidth=3; x.beginPath(); x.moveTo(0,0); x.lineTo(W/2,H*0.483); x.lineTo(W,0); x.stroke();
     var ink=E.c[2]||'#fff', RX=W-64, BY=H-58; x.fillStyle=ink;
     var T=rcv(c); if(T){ x.textAlign='left'; x.textBaseline='middle'; var LN, cur, fs=44, MW=248; for(;;fs-=3){ x.font='800 '+fs+'px sans-serif'; LN=[]; cur=''; T.split(' ').forEach(function(w){ var t=cur?cur+' '+w:w; if(cur&&x.measureText(t).width>MW){ LN.push(cur); cur=w; } else { cur=t; } }); LN.push(cur); if(fs<=23||(LN.length<(fs>=35?3:4)&&LN.every(function(t){ return x.measureText(t).width<=MW; }))){ break; } } LN.forEach(function(t,k){ x.fillText(t,64,H*.57+(k-(LN.length-1)/2)*fs*1.28,MW); }); x.textBaseline='alphabetic'; }
     img(sz(sealOf(p.seal,0),400,400),function(sl){ if(sl){ x.drawImage(sl,W/2-60,H*0.483-60,120,120); }
