@@ -1,4 +1,4 @@
-/* [우리이야기] card/mini.js · v1 · 261217 · 작은 관리자 — 상품을 받은 분이 스스로 관리하는 화면(대표 22:01 ~ 22:35 OK · 36회차 7장)
+/* [우리이야기] card/mini.js · v1.1 · 261218 이용 기간은 만료 30일 전부터만 보임(선물이 「사라는 말」로 읽히지 않게 · 대표 10:19) · v1 · 261217 · 작은 관리자 — 상품을 받은 분이 스스로 관리하는 화면(대표 22:01 ~ 22:35 OK · 36회차 7장)
    ★ 모든 상품 공통 틀 · 상품마다 다른 것은 값만 넘김 · 말 · 색 · 차례는 이 파일에서만 고침 · 필요: card/out.js(보내기 · 그림 · 기록)
    ① 단추 셋   LFMini.bar(놓을 자리,{free,send,admin,got,l:{send,admin,got}})
    ② 관리      LFMini.open({
@@ -6,7 +6,7 @@
         tabs:[{n:'사랑흐름 국민명함',f:0,c:'k'},{n:'무료 디지털 명함',f:1,c:'d'}],   c: k 남색(유료) · d 초록(무료) · 하나뿐이면 단추가 안 보임
         l:{rec:'명함 보낸 기록',look:'보내기 방식 설정',edit:'명함 수정'},  looks:'봉투에 넣어서 · 명함만', edits:'이름 · 직함 · 연락처 · 사진',
         nums:function(cb){ cb({a:{m:[보낸,열람,저장,연락],y:[..]},b:{..},since:'2026-12-18',seen:['s…'],until:'2027-12-16'}) },   못 받으면 cb(null) → 횟수 칸을 아예 안 보임
-        numn:['명함 보낸 횟수', …],  until:'2027-12-16'(없으면 이용 기간 줄 없음),
+        numn:['명함 보낸 횟수', …],  until:'2027-12-16'(없으면 이용 기간 줄 없음 · 만료 30일 전부터만 보임 · 대표 261218 10:19),
         keep:'명함 보기 · 전화 · …', back:'명함 수정 · 봉투 · …',  look:fn(f), edit:fn(), again:fn(기록) })
    ③ 받은 명함 LFMini.got({scan:fn(cb), send:fn(받은 명함)})
    지키는 것: 없는 숫자는 보이지 않음 · 받는 사람 이름과 번호는 이 휴대폰에만 · 한 화면에 상품 이름은 한 번 · 주인에게만 */
@@ -35,8 +35,8 @@ function seen(x){ return A.n&&A.n.seen&&A.n.seen.indexOf(x.s)>=0; }
 var V={
  home:function(){ var b='', n=A.n&&(tab().f?A.n.b:A.n.a);
   if(O.tabs.length>1){ b+='<div class="m-kt">'+O.tabs.map(function(x,i){ return '<button type="button" class="m-'+x.c+'" data-t="'+i+'" aria-pressed="'+(i===A.t)+'">'+esc(x.n)+'</button>'; }).join('')+'</div>'; }
-  if(until()&&left(until())<=30){ b+='<button type="button" class="m-bx m-al" data-a="term" style="display:block;width:100%;text-align:left"><b>이용 기간 '+leftT()+'</b>만료일: '+day(until())+'</button>'; }
-  b+=ro(O.l.rec,'받는 사람 · 날짜'+(A.n?' · 열람 여부':''),'rec')+(O.look?ro(O.l.look,O.looks,'look'):'')+(O.edit?ro(O.l.edit,O.edits,'edit'):'')+(until()?ro('이용 기간','만료일: '+day(until()),'term',leftT()):'');
+  if(until()&&left(until())<=30){ b+='<button type="button" class="m-bx m-al" data-a="term" style="display:block;width:100%;text-align:left"><b>명함 꾸밈은 '+md(until())+'까지예요</b>'+(left(until())<0?'다시 쓰시려면 1년 연장하기':'그 뒤에도 명함 주소 · QR 코드 · 전화 · 문자는 그대로 쓰실 수 있어요')+'</button>'; }
+  b+=ro(O.l.rec,'받는 사람 · 날짜'+(A.n?' · 열람 여부':''),'rec')+(O.look?ro(O.l.look,O.looks,'look'):'')+(O.edit?ro(O.l.edit,O.edits,'edit'):'')+(until()&&left(until())<=30?ro('이용 기간','만료일: '+day(until()),'term',leftT()):'');
   if(n){ var v=A.p==='m'?n.m:n.y; b+='<h2>이용 횟수</h2><div class="m-sg"><button type="button" data-p="m" aria-pressed="'+(A.p==='m')+'">이번 달</button><button type="button" data-p="y" aria-pressed="'+(A.p==='y')+'">지난 1년</button></div><div class="m-nu">'+O.numn.map(function(x,i){ return '<div><b>'+(+v[i]||0).toLocaleString('ko-KR')+'회</b><span>'+esc(x)+'</span></div>'; }).join('')+'</div><p class="m-nt">집계 시작일: '+day(A.n.since)+'</p>'; }
   return b; },
  rec:function(){ var L=recs(), M=L.filter(function(x){ return A.f==='a'||(A.f==='1')===!!seen(x); });
