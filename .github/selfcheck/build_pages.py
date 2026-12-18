@@ -368,6 +368,11 @@ for _cf in sorted(glob.glob(os.path.join(ROOT, 'card', 'C-*', 'index.html'))):
     if 'noindex' not in open(_cf, encoding='utf-8').read(): urls += [(SITE + '/card/%s/' % os.path.basename(os.path.dirname(_cf)), '0.7')]
 for _hf in sorted(glob.glob(os.path.join(ROOT, 'home', 'C-*', 'index.html'))):  # 261123 모바일 홈페이지
     if 'noindex' not in open(_hf, encoding='utf-8').read(): urls += [(SITE + '/home/%s/' % os.path.basename(os.path.dirname(_hf)), '0.8')]  # 약관 · 처리방침(261120 시행) — 다시 돌려도 빠지지 않게
+# ★261219 총괄 — 견본 · 안내 화면(실수 목록 46 · 우리-1218-21 ②)도 다시 돌릴 때 빠지지 않게: noindex 없는 것만
+for _pat in ['card/sample/index.html', 'card/sample/*/index.html', 'card/sample/*/*/index.html', 'card/tier/index.html', 'home/sample-*/index.html', 'room/sample/index.html']:
+    for _sf in sorted(glob.glob(os.path.join(ROOT, _pat))):
+        _u = SITE + '/' + os.path.relpath(os.path.dirname(_sf), ROOT).replace(os.sep, '/') + '/'
+        if not re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', open(_sf, encoding='utf-8').read(), re.I) and _u not in [x for x, _ in urls]: urls += [(_u, '0.6')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
     '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>\n' % (html.escape(u), TODAY, p, ''.join('<image:image><image:loc>%s</image:loc></image:image>' % html.escape(i) for i in ROOM_IMGS.get(u, [])[:300])) for u, p in urls) + '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
