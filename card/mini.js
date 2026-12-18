@@ -35,7 +35,7 @@ function seen(x){ return A.n&&A.n.seen&&A.n.seen.indexOf(x.s)>=0; }
 var V={
  home:function(){ var b='', n=A.n&&(tab().f?A.n.b:A.n.a);
   if(O.tabs.length>1){ b+='<div class="m-kt">'+O.tabs.map(function(x,i){ return '<button type="button" class="m-'+x.c+'" data-t="'+i+'" aria-pressed="'+(i===A.t)+'">'+esc(x.n)+'</button>'; }).join('')+'</div>'; }
-  if(until()&&left(until())<=30){ b+='<button type="button" class="m-bx m-al" data-a="term" style="display:block;width:100%;text-align:left"><b>명함 꾸밈은 '+md(until())+'까지예요</b>'+(left(until())<0?'다시 쓰시려면 1년 연장하기':'그 뒤에도 명함 주소 · QR 코드 · 전화 · 문자는 그대로 쓰실 수 있어요')+'</button>'; }
+  if(until()&&left(until())<=30){ b+='<button type="button" class="m-bx m-al" data-a="term" style="display:block;width:100%;text-align:left">'+(left(until())<0?'<b>명함 꾸밈 기간이 '+md(until())+'에 끝났어요</b>':'<b>명함 꾸밈은 '+md(until())+'까지예요</b>그 뒤에도 ')+'명함 주소 · QR 코드 · 전화 · 문자는 그대로 쓰실 수 있어요</button>'; }
   b+=ro(O.l.rec,'받는 사람 · 날짜'+(A.n?' · 열람 여부':''),'rec')+(O.look?ro(O.l.look,O.looks,'look'):'')+(O.edit?ro(O.l.edit,O.edits,'edit'):'')+(until()&&left(until())<=30?ro('이용 기간','만료일: '+day(until()),'term',leftT()):'');
   if(n){ var v=A.p==='m'?n.m:n.y; b+='<h2>이용 횟수</h2><div class="m-sg"><button type="button" data-p="m" aria-pressed="'+(A.p==='m')+'">이번 달</button><button type="button" data-p="y" aria-pressed="'+(A.p==='y')+'">지난 1년</button></div><div class="m-nu">'+O.numn.map(function(x,i){ return '<div><b>'+(+v[i]||0).toLocaleString('ko-KR')+'회</b><span>'+esc(x)+'</span></div>'; }).join('')+'</div><p class="m-nt">집계 시작일: '+day(A.n.since)+'</p>'; }
   return b; },
