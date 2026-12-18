@@ -89,7 +89,7 @@
   function load() {
     box().innerHTML = '<p class="sub" style="text-align:center;margin-top:40px">내 명함을 불러오는 중…</p>';
     post({ action: 'recCardMine', ck: ck() }, function (r) {
-      if (r.status !== 'ok') { try { localStorage.removeItem('uri_card_ck'); } catch (e) {} start(r.msg ? '카카오로 다시 시작해 주세요.' : ''); return; }
+      if (r.status !== 'ok') { if (r.reason === 'NO_KEY') try { localStorage.removeItem('uri_card_ck'); } catch (e) {} start(r.msg ? '카카오로 다시 시작해 주세요.' : ''); return; }
       list((r.cards || []).filter(function (c) { return c.state !== '지움'; }), r.name || '');
     });
   }
