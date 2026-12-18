@@ -35,7 +35,7 @@ function load(cb){ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ r
   function fin(ok){ if(done){ return; } done=1; var q=LQ; LQ=[]; q.forEach(function(f){ f(ok&&!!window.LFPack); }); }
   var t=setTimeout(function(){ fin(false); },3000);
   function js(u,next){ var s=document.createElement('script'); s.src=u; s.onload=next; s.onerror=next; document.head.appendChild(s); }
-  js(SRC+'/lf/fx.js?v=5',function(){ js(SRC+'/card/pack.js?v=1.7',function(){ clearTimeout(t); fin(true); }); }); }
+  js(SRC+'/lf/fx.js?v=5',function(){ js(SRC+'/card/pack.js?v=1.9',function(){ clearTimeout(t); fin(true); }); }); }
 function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='주문 제작'; }
 function what(c){ return (c&&c.what)||'명함'; }
 function jo(w){ var k=w.charCodeAt(w.length-1)-0xAC00; return (k>=0&&k<11172&&k%28)?'을':'를'; }
