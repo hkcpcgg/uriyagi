@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F5EEE3;color:#1D2433;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
 .wrap{max-width:480px;margin:0 auto;padding-bottom:140px}.tt{text-align:center;padding:18px 16px 12px}.tt b{display:block;font-size:20px;color:#1E4A76}.tt span{font-size:14px;color:#5C636B}
-.ag{margin:0 0 8px;text-align:center;font-size:13px;color:#5C636B}.ck{margin:0 0 6px;text-align:center;font-size:14px;font-weight:700;color:#1E4A76}.take.st .ck{display:none}.ag a{color:inherit}.tl{display:block;margin-top:18px;border:0;background:none;width:100%;font:inherit;font-size:15px;color:#1E4A76;text-decoration:underline;cursor:pointer}.vs{display:flex;gap:8px;padding:0 16px 12px}.vs button{flex:1;min-height:44px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.vs button.on{background:#1E4A76;color:#fff}.paper{margin:0 12px 12px}.paper img{width:100%;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.ag{margin:0 0 8px;text-align:center;font-size:13px;color:#5C636B}.ck{margin:0 0 6px;text-align:center;font-size:14px;font-weight:700;color:#1E4A76}.take .ck{display:block}.ckb{display:block;white-space:nowrap;margin:8px auto 0 !important;font:inherit;font-size:14px;font-weight:800;color:#fff;background:#1E4A76;border:0;border-radius:999px;padding:6px 14px;margin:6px 0 0;min-height:36px;cursor:pointer}.take.st .ck{display:none}.ag a{color:inherit}.tl{display:block;margin-top:18px;border:0;background:none;width:100%;font:inherit;font-size:15px;color:#1E4A76;text-decoration:underline;cursor:pointer}.vs{display:flex;gap:8px;padding:0 16px 12px}.vs button{flex:1;min-height:44px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.vs button.on{background:#1E4A76;color:#fff}.paper{margin:0 12px 12px}.paper img{width:100%;display:block;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .take{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E6DDCF;padding:12px 16px calc(14px + env(safe-area-inset-bottom));z-index:20}.take.st{position:static;border-top:0;padding:0 16px 4px;max-width:520px;margin:0 auto}   /* 쓰기 시작한 뒤에는 명함 바로 아래에 놓임(관리 줄이 펼쳐져도 명함을 가리지 않게) */.take>div{max-width:448px;margin:0 auto}
 .b{display:block;width:100%;border:0;border-radius:13px;padding:15px;font:inherit;font-size:17px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;background:#1E4A76;color:#fff}.b.k{background:#FEE500;color:#191919}.b.l{background:#fff;color:#1E4A76;border:1.5px solid #1E4A76}.b:disabled{opacity:.45}.b+.b{margin-top:9px}
 .sh{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:60}.sh>div{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -16,7 +16,7 @@
 .sft{text-align:center;padding:14px 12px 22px;margin-top:10px;border-top:1px solid #EADFCF;font-size:11px;color:#9A8F80;line-height:1.8}.sft a{color:#8a7a68;font-weight:700;text-decoration:none}
 </style></head><body data-lf-own="1">
 <div class="wrap" id="w"><div class="one"><p>선물 명함을 여는 중입니다</p></div></div>
-<div class="take" id="tk" hidden><div><p class="ck">정보를 확인하시고 수정사항이 있으면 수정해서 사용하세요.</p><p class="ag" id="ag">누르시면 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy/" target="_blank" rel="noopener">개인정보 이용</a>에 동의합니다</p><button type="button" class="b" id="go">내 명함 보내기</button><div id="mb" hidden></div></div></div>
+<div class="take" id="tk" hidden><div><p class="ck">정보를 확인하시고 수정사항이 있으면 수정해서 사용하세요. <button type="button" class="ckb" id="ckEd">명함 수정 ›</button></p><p class="ag" id="ag">누르시면 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy/" target="_blank" rel="noopener">개인정보 이용</a>에 동의합니다</p><button type="button" class="b" id="go">내 명함 보내기</button><div id="mb" hidden></div></div></div>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.9"></script><script src="/card/gift/send.js?v=9"></script>
 <script>
 (function(){
@@ -43,6 +43,7 @@ function login(cd){ ing(); post({action:'recCardIn',code:cd,redirect:KREDIR},fun
 function take(ck){ if(!C){ post({action:'recCardGet',no:G.no,g:G.g},function(c){ C=c&&c.status==='ok'?c:{web:'-'}; take(ck); }); return; }  post({action:'recCardTake',ck:ck,no:G.no,g:G.g,terms:'1',privacy:'1'},function(x){
   if(x.status==='ok'){ ls('uri_gift',null); location.href='/card/my/?m=1&edit=1&c='+encodeURIComponent(G.no); return; }
   if(x.reason==='PAY'&&x.pay){ pay(ck,x.pay); return; }
+  if(x.reason==='NO_KEY'){ ls('uri_card_ck',null); edit(); return; }
   if(x.reason==='TAKEN'||x.reason==='NONE'){ ls('uri_gift',null); }
   one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'받지 못했습니다',esc(x.msg||''),x.reason==='TAKEN'?'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>':''); }); }
 /* 대가가 남은 명함 — 받는 분이 결제하면 바로 주인이 됨 */
@@ -85,5 +86,7 @@ function foot(){ if($('lfOwnCr')){ return; } var d=document.createElement('div')
 function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=cb; document.head.appendChild(s); }
 /* 처음 보낼 때 바로 본인 명함이 됨(동의 한 줄은 단추 바로 위) · 다시 묻지 않음 */
 $('go').onclick=function(){ if(C&&C.used){ CardOut(C,PV); return; } ing(); use(); };
+/* 받기 전에도 바로 고치기 — 동의 · 내 명함으로 받기 · 수정 칸 열기를 한 번에(로그인돼 있으면 카카오를 건너뜀 · 대표 261218 21:41) */
+$('ckEd').onclick=function(){ var ck=ls('uri_card_ck'); if(ck){ ing(); take(ck); } else { edit(); } };
 })();
 </script></body></html>
