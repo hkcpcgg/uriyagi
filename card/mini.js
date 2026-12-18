@@ -1,4 +1,4 @@
-/* [우리이야기] card/mini.js · v1.2 · 261218 받은 명함 아래를 간결하게(대표 12:44 ~ 13:23 OK · 시안 「황규현_받은명함_시안3_1218」): 큰 단추 하나 + 작은 글자 둘(▾) · 누르면 줄이 펼쳐지고 줄 하나가 곧 단추 · 일을 하나 하면 칸이 스르륵 닫힘 · 「이용 기간 · 이용 횟수」 바로 열기(nums) · 「홈 화면에 추가」 순서 창
+/* [우리이야기] card/mini.js · v1.3 · 261218 보낸 기록의 손으로 그린 작은 봉투 그림 걷음(실수 목록 41) · v1.2 · 받은 명함 아래를 간결하게(대표 12:44 ~ 13:23 OK · 시안 「황규현_받은명함_시안3_1218」): 큰 단추 하나 + 작은 글자 둘(▾) · 누르면 줄이 펼쳐지고 줄 하나가 곧 단추 · 일을 하나 하면 칸이 스르륵 닫힘 · 「이용 기간 · 이용 횟수」 바로 열기(nums) · 「홈 화면에 추가」 순서 창
    LFMini.bar(놓을 자리,{free,send, home,self,img,copy,rec,look,edit,nums, scan,list}) · 없는 일은 줄이 안 보임 · open(o) 에 o.start:'rec'|'nums' 를 주면 그 화면부터(뒤로 = 닫기)
    (이전) card/mini.js · v1.1 · 261218 이용 기간은 만료 30일 전부터만 보임(선물이 「사라는 말」로 읽히지 않게 · 대표 10:19) · v1 · 261217 · 작은 관리자 — 상품을 받은 분이 스스로 관리하는 화면(대표 22:01 ~ 22:35 OK · 36회차 7장)
    ★ 모든 상품 공통 틀 · 상품마다 다른 것은 값만 넘김 · 말 · 색 · 차례는 이 파일에서만 고침 · 필요: card/out.js(보내기 · 그림 · 기록)
@@ -47,7 +47,7 @@ var V={
   return b; },
  rec:function(){ var L=recs(), M=L.filter(function(x){ return A.f==='a'||(A.f==='1')===!!seen(x); });
   return (A.n&&L.length?'<div class="m-sg">'+[['a','전체'],['1','열람'],['0','미열람']].map(function(x){ return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(A.f===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>':'')+
-   (M.length?M.map(function(x){ return '<button type="button" class="m-ro" data-a="one" data-s="'+esc(x.s)+'"><i class="m-tn">'+UriOut.thumb(tab().c==='d'?1:0,x.e)+'</i><span><b>'+esc(x.n||x.p||(x.w==='카카오톡'?'카카오톡으로 보냄':x.w==='문자'?'문자로 보냄':x.w))+'</b>'+md(x.d)+(x.n||x.p?' · '+esc(x.w):'')+'<br>'+(x.e?'봉투에 넣어서':esc(O.only||'명함만'))+'</span>'+(A.n?'<em class="'+(seen(x)?'m-y':'')+'">'+(seen(x)?'열람':'미열람')+'</em>':'')+'</button>'; }).join(''):'<div class="m-bx"><b>'+(L.length?'해당하는 기록 없음':'보낸 기록 없음')+'</b></div>')+'<p class="m-nt">받는 사람의 이름과 번호는 이 휴대폰에만 저장됩니다.</p>'; },
+   (M.length?M.map(function(x){ return '<button type="button" class="m-ro" data-a="one" data-s="'+esc(x.s)+'"><span><b>'+esc(x.n||x.p||(x.w==='카카오톡'?'카카오톡으로 보냄':x.w==='문자'?'문자로 보냄':x.w))+'</b>'+md(x.d)+(x.n||x.p?' · '+esc(x.w):'')+'<br>'+(x.e?'봉투에 넣어서':esc(O.only||'명함만'))+'</span>'+(A.n?'<em class="'+(seen(x)?'m-y':'')+'">'+(seen(x)?'열람':'미열람')+'</em>':'')+'</button>'; }).join(''):'<div class="m-bx"><b>'+(L.length?'해당하는 기록 없음':'보낸 기록 없음')+'</b></div>')+'<p class="m-nt">받는 사람의 이름과 번호는 이 휴대폰에만 저장됩니다.</p>'; },
  one:function(){ var x=recs().filter(function(y){ return y.s===A.s; })[0]; if(!x){ return ''; } return '<div class="m-bx"><b>'+esc(x.n||x.w)+'</b>'+(x.p?esc(x.p)+'<br>':'')+day(x.d)+' · '+esc(x.w)+'<br>'+(x.e?'봉투에 넣어서':esc(O.only||'명함만'))+(A.n?'<br>'+(seen(x)?'열람':'미열람'):'')+'</div><button type="button" class="m-go" data-a="again">다시 보내기</button>'; },
  nums:function(){ var n=A.n&&(tab().f?A.n.b:A.n.a), b='';
   if(until()){ b+='<div class="m-bx"><b>이용 기간</b>만료일: '+day(until())+' · '+leftT()+'</div>'; }
