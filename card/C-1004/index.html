@@ -104,7 +104,7 @@ a{color:inherit;text-decoration:none}
 <link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=15" as="script"><link rel="preload" href="/card/keep.js?v=4" as="script">
 <script>window.CARD_SEED={"no": "C-1004", "name": "황규찬", "sub": "사랑흐름 · 대표", "img": "https://kr.object.ncloudstorage.com/uriyagi-photo/n/C-1004/front_6c1d37fe.jpg"};</script>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
-<script src="/card/env.js?v=3.8"></script>
+<script src="/card/env.js?v=3.9"></script>
 </head>
 <body data-lf-own><div class="pg" id="pg"><div class="msg">명함을 불러오는 중입니다…</div></div>
 <div id="toast"><div><b id="tB"></b><p id="tP"></p><button type="button" id="tX">닫기</button></div></div>
@@ -125,7 +125,7 @@ if(!CD&&location.pathname!=='/card/'+NO+'/'){ history.replaceState(null,'','/car
 function jsonp(p,cb){ var n='cc'+Date.now(), s=document.createElement('script'), q=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k]);}).join('&'); window[n]=function(d){ delete window[n]; s.remove(); cb(d); }; s.onerror=function(){ cb(null); }; s.src=GAS+'?'+q+'&callback='+n; document.head.appendChild(s); }
 function keep(c,CU,a,b){ function go(){ if(window.CardKeep){ CardKeep.mount(a,{co:c.co,name:c.name||c.co,title:c.title,one:c.intro?String(c.intro).split('\n')[0]:'',tel:c.tel,web:c.web,url:CU,no:c.no},b); var dt=b&&b.querySelector('details'), cd=dt&&dt.querySelector('.ck-d'); if(cd){ var h=document.createElement('h4'); h.textContent='디지털 명함 사용법'; cd.insertBefore(h,cd.firstChild); dt.parentNode.replaceChild(cd,dt); } }   /* ★v20 사용법을 「명함 사용 안내」 한 칸 안으로 */ } function ld(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=cb; document.head.appendChild(s); } if(window.qrcode){ ld('/card/keep.js?v=4',go); } else { ld('/card/qrcode.js',function(){ ld('/card/keep.js?v=4',go); }); } }
 function kbtn(c,CU,nm){ var b=document.createElement('button'); b.type='button'; b.className='kt'; b.innerHTML='<svg viewBox="0 0 24 24"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡으로 보내기';
-  var img=c.front||c.cover||c.face||'https://uriyagi.kr/card/gift/og.jpg?v=2'; if(!/^https:/i.test(img)){ img='https://uriyagi.kr/card/gift/og.jpg?v=2'; }
+  var img=c.front||c.cover||c.face||'https://uriyagi.kr/card/gift/og.jpg?v=3'; if(!/^https:/i.test(img)){ img='https://uriyagi.kr/card/gift/og.jpg?v=3'; }
   var ds=[c.co&&c.co!==nm?c.co:'',c.title||''].filter(Boolean).join(' · ')||'디지털 명함';
   function plain(){ if(navigator.share){ navigator.share({title:nm+' · 디지털 명함',url:CU}).catch(function(){}); return; } try{ navigator.clipboard.writeText(CU).then(function(){ toast('링크를 복사했습니다','카카오톡 대화창에 붙여넣기 하세요'); }); }catch(x){ toast('이 주소를 보내 주세요',CU); } }
   function kjs(cb){ var key=(window.LF_CONFIG&&LF_CONFIG.kakaoJs)||''; if(!key){ cb(false); return; } function ok(){ try{ if(!Kakao.isInitialized()){ Kakao.init(key); } cb(!!Kakao.Share); }catch(e){ cb(false); } } if(window.Kakao){ ok(); return; } var t=setTimeout(function(){ cb(false); cb=function(){}; },6000), sc=document.createElement('script'); sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; sc.onload=function(){ clearTimeout(t); ok(); }; sc.onerror=function(){ clearTimeout(t); cb(false); }; document.head.appendChild(sc); }

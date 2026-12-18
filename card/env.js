@@ -1,4 +1,4 @@
-/* [우리이야기] card/env.js · v3.8 · 261217 · ★봉투 겉면 원칙(대표 261215 18:28 · 18:41 · 261217 22:37 「틀로 만들어서 부품으로」 · 총괄) — 받는 분은 봉인 왼쪽 가운데 · 보내는 분 이름과 서명은 오른쪽 아래(편지처럼) · 여는 봉투와 카톡 그림이 같은 자리 · c.rcv 받는 분 글 · c.sig 손 서명 그림(없으면 직인) · c.nn 이름 없음(서명만) · CardEnv.front(봉투, {rcv,name,sig}) 만드는 화면에서 글만 바꿈 · c.line 은 받는 분 글로 보고 보내는 분은 사랑흐름 · (v3.7) · 사랑흐름이 보내는 봉투(c.line)의 도장은 사랑흐름 · c.bare 봉투 없이 · c.bt/ds/t0 카톡 글 · 선물 봉투: c.line(겉면 글) · c.ct(봉투 위 글) · c.kt(카톡 제목)를 주면 그 글로 · 안 주면 그대로 · (v3.3) · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
+/* [우리이야기] card/env.js · v3.9 · 261218 · ★소리는 공통 한 자리 LFFx.sfx(실수 목록 43 · 대표 16:33) · 따로 지은 「경쾌한 띵동」 걷음 · 기본 띵동 · v3.8 · 261217 · ★봉투 겉면 원칙(대표 261215 18:28 · 18:41 · 261217 22:37 「틀로 만들어서 부품으로」 · 총괄) — 받는 분은 봉인 왼쪽 가운데 · 보내는 분 이름과 서명은 오른쪽 아래(편지처럼) · 여는 봉투와 카톡 그림이 같은 자리 · c.rcv 받는 분 글 · c.sig 손 서명 그림(없으면 직인) · c.nn 이름 없음(서명만) · CardEnv.front(봉투, {rcv,name,sig}) 만드는 화면에서 글만 바꿈 · c.line 은 받는 분 글로 보고 보내는 분은 사랑흐름 · (v3.7) · 사랑흐름이 보내는 봉투(c.line)의 도장은 사랑흐름 · c.bare 봉투 없이 · c.bt/ds/t0 카톡 글 · 선물 봉투: c.line(겉면 글) · c.ct(봉투 위 글) · c.kt(카톡 제목)를 주면 그 글로 · 안 주면 그대로 · (v3.3) · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
    + 받는 분이 명함 주소를 열 때마다 봉투가 먼저 뜸 → 봉인을 누르면 소리와 함께 열리고 명함이 보임(열 때마다 · 각인)
    + 카카오톡으로 보낼 때 그림은 봉투 겉면 한 장 · 제목 「○○ 님이 명함을 보냈습니다」 · 단추 「봉투 열기」
    + 무료 명함 = 기본 봉투 하나 · 유료 명함 = 내 명함 화면에서 봉투 · 우표 · 직인 · 봉인 · 소리를 고름(서버 ①Code v152 「봉투」 칸) · 이름 직인
@@ -7,7 +7,7 @@
    쓰는 법: CardEnv.cover(c)  · CardEnv.kakao(c, 주소, 이름, 못하면함수) · CardEnv.picker(상자, c, 정하면함수)  */
 (function(){
 if(window.CardEnv){ return; }
-var SRC='https://www.loveflow.ai.kr', FREE={env:'hanji-1',stamp:'magpie',chop:'lf',seal:'lfh',sound:'ding2'}, PAID={env:'navy-1',stamp:'pine',chop:'name',seal:'lfh',sound:'ding2'};
+var SRC='https://www.loveflow.ai.kr', FREE={env:'hanji-1',stamp:'magpie',chop:'lf',seal:'lfh',sound:'dingdong'}, PAID={env:'navy-1',stamp:'pine',chop:'name',seal:'lfh',sound:'dingdong'};
 var CSS='.cenv{position:fixed;inset:0;z-index:90;background:#F6F2EA;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .5s ease}.cenv.go{opacity:0;pointer-events:none}'+
 '.cenv .cin{width:100%;max-width:400px;text-align:center}.cenv .ct{margin:0 0 16px;font-size:18px;font-weight:800;color:#1E4A76;line-height:1.5;word-break:keep-all}'+
 '.cenv .env,.cepv .env{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer;perspective:900px}'+
@@ -40,8 +40,8 @@ function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='
 function what(c){ return (c&&c.what)||'명함'; }
 function jo(w){ var k=w.charCodeAt(w.length-1)-0xAC00; return (k>=0&&k<11172&&k%28)?'을':'를'; }
 function pk(c){ var b=paid(c)?PAID:FREE, o={}, x=(paid(c)&&c.pk)||{}; Object.keys(b).forEach(function(k){ o[k]=x[k]||b[k]; }); if(o.seal==='flow'){ o.seal='lfh'; } if(c.line){ o.chop='lf'; } if(o.chop==='nameh'&&!c.hanja){ o.chop='name'; } o.post=window.LFPack?LFPack.today():''; return norm(o); }
-function norm(o){ if(!window.LFPack){ return o; } var f=LFPack.fix(o); if(o.seal==='lfh'||o.seal==='lfw'){ f.seal=o.seal; } if(o.chop==='nameh'){ f.chop='nameh'; } if(o.sound==='ding2'){ f.sound='ding2'; } return f; }
-function lib(p){ var q={}; Object.keys(p).forEach(function(k){ q[k]=p[k]; }); if(q.seal==='lfh'||q.seal==='lfw'){ q.seal='wax'; } if(q.chop==='nameh'){ q.chop='name'; } if(q.sound==='ding2'){ q.sound='bell'; } return q; }   /* 공통 부품에 넘길 때 */
+function norm(o){ if(o&&o.sound==='ding2'){ o.sound='dingdong'; } if(!window.LFPack){ return o; } var f=LFPack.fix(o); if(o.seal==='lfh'||o.seal==='lfw'){ f.seal=o.seal; } if(o.chop==='nameh'){ f.chop='nameh'; } return f; }
+function lib(p){ var q={}; Object.keys(p).forEach(function(k){ q[k]=p[k]; }); if(q.seal==='lfh'||q.seal==='lfw'){ q.seal='wax'; } if(q.chop==='nameh'){ q.chop='name'; } return q; }   /* 공통 부품에 넘길 때 */
 var HN=0;
 function heart(anim){ var i='cfh'+(++HN); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="cfh'+(anim?' an':'')+'"><defs><linearGradient id="'+i+'g" x1="0" x2="1"><stop offset="0" stop-color="#2E8B57"/><stop offset=".5" stop-color="#C9B43A"/><stop offset="1" stop-color="#C9A96E"/></linearGradient><radialGradient id="'+i+'f" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFE3EA"/><stop offset=".6" stop-color="#FFC9A8"/><stop offset="1" stop-color="#FFE9B8"/></radialGradient></defs>'+
   '<circle cx="50" cy="50" r="46" fill="#FFFDF8" stroke="url(#'+i+'g)" stroke-width="5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#E9DFCF" stroke-width="1.2"/>'+
@@ -54,10 +54,7 @@ function sealOf(k,anim){ return k==='lfh'?heart(anim):k==='lfw'?wave(anim):LFPac
 var RED='#B3242C';
 function chu(){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="none" stroke="'+RED+'" stroke-width="6"/><text x="50" y="69" text-anchor="middle" font-size="52" font-weight="700" fill="'+RED+'" font-family="serif">祝</text></svg>'; }
 /* 경쾌한 띵동 · 명함 쪽이 지은 소리(높은 두 음 · 짧게 · 날카롭지 않게) */
-var AC=null;
-function ding2(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended'){ AC.resume(); } var t=AC.currentTime+0.02, g0=AC.createGain(); g0.gain.value=0.22; g0.connect(AC.destination);
-  [[1318.5,0],[1046.5,0.17]].forEach(function(n){ [[1,1],[2,0.18],[3,0.06]].forEach(function(h){ var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=n[0]*h[0]; g.gain.setValueAtTime(0.0001,t+n[1]); g.gain.exponentialRampToValueAtTime(h[1],t+n[1]+0.008); g.gain.exponentialRampToValueAtTime(0.0001,t+n[1]+(n[1]?0.9:0.55)); o.connect(g); g.connect(g0); o.start(t+n[1]); o.stop(t+n[1]+1); }); }); }catch(e){} }
-function snd(k){ if(k==='ding2'){ ding2(); return; } if(window.LFPack){ LFPack.sound(k); } }
+function snd(k){ if(window.LFPack){ LFPack.sound(k==='ding2'?'dingdong':k); } }   /* v3.9 소리는 공통 소리 한 자리(LFFx.sfx · 실수 목록 43 · 대표 261218 16:33) · 여기서 따로 짓지 않음 · 예전 'ding2' 는 띵동으로 */
 function chopOf(c,k){ if(k==='chuk'){ return chu(); } var who=c.name||c.co||'홍길동'; return LFPack.chop(k==='nameh'?'name':k,k==='nameh'?(c.hanja||who):who); }
 function dress(e,c,p,anim){ LFPack.dress(e,lib(p),{ink:e.querySelector('.whom')}); var sl=e.querySelector('.seal'); if(sl&&(p.seal==='lfh'||p.seal==='lfw')){ sl.innerHTML='<span class="lfpk-sl">'+sealOf(p.seal,anim)+'</span>'; } }
 function nm(c){ return c.name||c.co||'사랑흐름'; }
@@ -120,7 +117,7 @@ function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style=
     function uri(x){ return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)+'")'; }
     var CH=[{k:'post',n:'정성 배달'},{k:'name',n:'내 이름(한글)'}].concat(c.hanja?[{k:'nameh',n:'내 이름(한자)'}]:[]).concat([{k:'bok',n:'福'},{k:'chuk',n:'祝'},{k:'maeum',n:'心'},{k:'lf',n:'사랑흐름'}]);
     var SL=[{k:'lfh',n:'사랑흐름 하트'},{k:'lfw',n:'사랑흐름 물결'}].concat(LFPack.SEAL.filter(function(x){ return x.k!=='flow'; }));
-    var SO=[{k:'ding2',n:'경쾌한 띵동'},{k:'bell',n:'중후한 종'},{k:'dingdong',n:'띵동'},{k:'tuk',n:'툭'},{k:'kung',n:'쿵'},{k:'tok',n:'톡'},{k:'sagak',n:'사각'}];
+    var SO=[{k:'dingdong',n:'띵동'},{k:'sagak',n:'사각'},{k:'tuk',n:'툭'},{k:'bell',n:'종'},{k:'kung',n:'쿵'},{k:'tok',n:'톡'}];   /* 공통 소리 목록(card/pack.js)과 같은 이름 */
     function row(lb,list,key,th){ return '<div class="lb">'+lb+'</div><div class="ch" data-k="'+key+'">'+list.map(function(x){ return '<button type="button" data-v="'+x.k+'"'+(p[key]===x.k?' class="on"':'')+'>'+th(x)+'<b>'+esc(x.n)+'</b></button>'; }).join('')+'</div>'; }
     function draw(){ pv.innerHTML='<div class="env">'+body(c,p)+'</div>'; dress(pv.querySelector('.env'),c,p,1); sign(pv.querySelector('.env'),c); fit(pv.querySelector('.env'));
       var sc={}; [].forEach.call(pc.querySelectorAll('.ch'),function(x){ sc[x.getAttribute('data-k')]=x.scrollLeft; });
