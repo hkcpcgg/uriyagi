@@ -288,7 +288,7 @@ def room_samples(hub):
     h = re.sub(r'<title>.*?</title>', '<title>우리 이야기방 견본 · 우리 이야기</title>', hub, 1, re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="우리 이야기방이 어떻게 쓰이는지 보여 드리는 견본 방들">', h, 1)
     h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="우리 이야기방 견본">', h, 1)
-    h = h.replace('<link rel="canonical" href="%s/room/">' % SITE, '<link rel="canonical" href="%s/room/sample/"><meta name="robots" content="noindex">' % SITE)
+    h = h.replace('<link rel="canonical" href="%s/room/">' % SITE, '<link rel="canonical" href="%s/room/sample/">' % SITE)   # 261218 견본은 검색에 냄(실수 목록 46)
     h = re.sub(r'<main>.*?</main>', '<main><h1>우리 이야기방 견본</h1>' + ''.join(smp) + '<a class="go" href="/room/about/">우리 이야기방 만들기 ›</a></main>', h, 1, re.S)
     dd = os.path.join(ROOT, 'room', 'sample'); os.makedirs(dd, exist_ok=True)
     open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)

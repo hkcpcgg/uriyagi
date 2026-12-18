@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -146,6 +146,8 @@ for path, cd in SAMPLES.items():
     nm = cd['name']; sub = ('유료 명함 견본' if cd['kind'] == '주문 제작' else '무료 명함 견본')
     h = TPL.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- card-pages 자동 견본 · build_cards.py -->', 1)
     h = re.sub(r'<title>[^<]*</title>', '<title>' + esc(nm) + ' · ' + sub + '</title>', h, 1)
+    h = h.replace('<meta name="robots" content="noindex">\n', '', 1).replace('<meta name="robots" content="noindex">', '', 1)   # ★v6 261218 견본은 검색에 냄(실수 목록 46 · 총괄-1218-32)
+    h = h.replace('</title>', '</title>\n<meta name="description" content="' + ('사랑흐름 국민명함 견본 · 얼굴 · 사업장 사진으로 새로 꾸민 디지털 명함' if cd['kind'] == '주문 제작' else '디지털 명함(무료) 견본 · 지금 쓰는 종이 명함을 그대로 디지털 명함으로') + '">', 1)
     h = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="' + esc(nm) + ' · ' + sub + '">', h, 1)
     h = re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="https://uriyagi.kr' + (cd.get('face') or cd.get('front')) + '">', h, 1)
     h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js', '<script>window.CARD_DATA=' + json.dumps(cd, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js', 1)
