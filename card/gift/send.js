@@ -7,7 +7,7 @@ function giftCopy(url,say){ try{ navigator.clipboard.writeText(url).then(functio
 
 
 /* ② 공통 부품 card/out.js 로 잇는 다리 — 명함 쪽 값만 넘김 */
-function outJs(cb){ if(window.UriOut){ cb(); return; } var s=document.createElement('script'); s.src='/card/out.js?v=7'; s.onload=cb; document.head.appendChild(s); }
+function outJs(cb){ if(window.UriOut){ cb(); return; } var s=document.createElement('script'); s.src='/card/out.js?v=8'; s.onload=cb; document.head.appendChild(s); }
 function cardUrl(no,d,env){ var q=[d?'v=d':'',env?'':'env=0'].filter(Boolean).join('&'); return 'https://uriyagi.kr/card/'+no+'/'+(q?'?'+q:''); }
 function cardHit(no){ return function(k,f,sid){ var G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||''; if(G){ try{ fetch(G,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardHit',no:no,k:k,f:f?'1':'',s:sid||''})}).catch(function(){}); }catch(e){} } }; }
 /* 주인이 보냄 — pv 이미 고른 모습(0 국민명함 · 1 종이 명함 그대로) · x 더 넘길 것(to · start · scan · envSave · onclose) */
