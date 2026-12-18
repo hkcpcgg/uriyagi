@@ -1,4 +1,5 @@
-/* [우리이야기] card/keep.js · v2 · 261128 · 사용법 끝에 「자세히 보기 ›」 card/guide/ · (v1) 261128 · 디지털 명함 「명함 이미지 저장 · 링크 복사 · 디지털 명함 사용법」 한 덩어리
+/* [우리이야기] card/keep.js · v3 · 261218 · CardKeep.save(자료) · CardKeep.copy(주소) 를 밖에서 바로 부름(작은 관리자 줄 · mini.js v1.2) · 그 밖 v2 그대로
+   (이전) [우리이야기] card/keep.js · v2 · 261128 · 사용법 끝에 「자세히 보기 ›」 card/guide/ · (v1) 261128 · 디지털 명함 「명함 이미지 저장 · 링크 복사 · 디지털 명함 사용법」 한 덩어리
    대표 OK 11월 28일 8시 42분(시안 https://claude.ai/artifact/AeH8YHAQpMdGK5A231KMmr) · 무료 명함(404.html)과 주문 제작 명함(card/look)이 함께 부름
    쓰는 법: CardKeep.mount(단추 자리, {co,name,title,one,tel,web,url,no,col}, 사용법 자리) · 사용법 자리를 안 주면 단추 아래에 붙음  · QR 은 /card/qrcode.js 를 먼저 불러 둠(없으면 QR 없이 그림)
    그림: 가로 9 세로 5 · 1080×600 PNG · 이름 · 직함 · 상호 · 전화 · 홈페이지 · QR · 짧은 주소 · 서버에 묻지 않음 */
@@ -66,7 +67,9 @@ var GUIDE='<details><summary>디지털 명함 사용법</summary><div class="ck-
 '<h4>카톡 「나와의 채팅」에 두기</h4><p>「내 명함 보내기」에서 카카오톡을 고르고 「나와의 채팅」으로 보내 두면 찾기 쉽습니다.</p>'+
 '<p style="margin-top:10px"><a href="/card/guide/" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">자세히 보기 ›</a></p>'+
 '</div></details>';
-window.CardKeep={draw:draw,mount:function(el,d,gel){
+function prep(){ if(!document.getElementById('ckcss')){ var s=document.createElement('style'); s.id='ckcss'; s.textContent=CSS; document.head.appendChild(s); }
+  if(!document.querySelector('.ck-o')){ var o=document.createElement('div'); o.className='ck-o'; o.innerHTML='<div><img alt="명함 이미지"><p></p><button type="button">닫기</button></div>'; o.onclick=function(e){ if(e.target===o||e.target.tagName==='BUTTON'){ o.className='ck-o'; } }; document.body.appendChild(o); } }
+window.CardKeep={draw:draw,save:function(d){ prep(); save(d); },copy:function(u){ prep(); copy(u||location.href); },mount:function(el,d,gel){
   if(!el){ return; }
   if(!document.getElementById('ckcss')){ var s=document.createElement('style'); s.id='ckcss'; s.textContent=CSS; document.head.appendChild(s); }
   if(!document.querySelector('.ck-o')){ var o=document.createElement('div'); o.className='ck-o'; o.innerHTML='<div><img alt="명함 이미지"><p></p><button type="button">닫기</button></div>'; o.onclick=function(e){ if(e.target===o||e.target.tagName==='BUTTON'){ o.className='ck-o'; } }; document.body.appendChild(o); }
