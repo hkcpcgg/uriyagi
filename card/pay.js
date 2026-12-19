@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v3.2 · 261219 · 결제 상자 그리기 전 공통 부품 「길」 lf/route.js 판정(총괄-1219-36) · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -82,9 +82,24 @@
     g.onclick = function(){ g.disabled = true; g.textContent = '결제 창을 여는 중이에요…'; go(function(){ g.disabled = false; g.textContent = '결제하러 가기'; lv.classList.remove('on'); }); };
   }
 
+  /* ★v3.2 261219 공통 부품 「길」 lf/route.js(총괄-1219-36) — 결제 상자를 그리기 전에 무료 · 유료 판정 한 곳
+     상품 열쇠: CARD · PKG = namecard / HOME · PKGH = home / SHOW = poster · 판매용 주소(?sale=)는 부품이 늘 유료로 판정
+     무료로 판정되면 o.free(el, 판정) 를 부름 — 상품 화면이 무료 길(서버 무료 발급)을 줄 때만 · 없으면 결제 그대로(무료 발급 서버는 그 상품 첫 행사 때 잇기 · 총괄-1219-36 ⑥)
+     부품을 못 불러오면 결제 그대로 · 방에서 따로 무료 · 유료 장치를 두지 않음 */
+  var ROUTE = 'https://www.loveflow.ai.kr/lf/route.js';
+  function rkey(item){ var t = String(item || '').toUpperCase(); return /PKGH|HOME/.test(t) ? 'home' : /SHOW/.test(t) ? 'poster' : 'namecard'; }
+  function route(item, cb){
+    var done = false, fin = function(r){ if (done) { return; } done = true; cb(r || { free: false }); };
+    function ask(){ try{ var r = window.LFRoute.decide(rkey(item)); if (r && typeof r.then === 'function') { r.then(fin, function(){ fin(null); }); } else { fin(r); } }catch(e){ fin(null); } }
+    if (window.LFRoute && window.LFRoute.decide) { return ask(); }
+    var sc = document.createElement('script'); sc.src = ROUTE; sc.onload = function(){ if (window.LFRoute && window.LFRoute.decide) { ask(); } else { fin(null); } }; sc.onerror = function(){ fin(null); };
+    setTimeout(function(){ fin(null); }, 4000); document.head.appendChild(sc);
+  }
+
   /* 주문 넣기 뒤 — 결제 상자. cb(그렸는지) */
   function render(el, o, cb){
     cb = cb || function(){};
+    if (o && !o._routed) { return route(o.item, function(r){ o._routed = 1; if (r && r.free === true && typeof o.free === 'function') { o.free(el, r); return cb(true); } render(el, o, cb); }); }
     if (!el || !o || !/^LF-B(CARD|HOME|SHOW|PKG|PKGH)-[A-Z0-9]{12}$/.test(o.oid || '')) { fail('oid', o); return cb(false); }
     css();
     price(o.item, function(n, why){
