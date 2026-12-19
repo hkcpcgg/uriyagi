@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- [총괄] send/one.html · v1 · 261219 · 본부 「📋 발급 원장」(loveflow.ai.kr/hq/issue.html)의 「보내기」가 여는 한 장 — 우리-1219-07(대표 11:18 「발송은 어디서?」) · D-08 · D-10
+     주소 ?u=받는 링크(출고 뒤 원장이 준 것)&to=받는 분&w=gift|order → 1우리 보내는 창 CardGive(card/gift/send.js · card/out.js) 그대로(봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사)
+     서버를 부르지 않음 · 로그인 없음 · 받는 링크는 uriyagi.kr/card/gift/ 만 받음 · 화면 주인 = 1우리(고칠 일은 1우리) · noindex -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>보내기 · 사랑흐름 본부</title><link rel="icon" href="/uri-favicon-48.png">
+<style>*{box-sizing:border-box}body{margin:0;background:#FFFCF7;color:#2E3A46;font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}main{max-width:520px;margin:0 auto;padding:28px 18px;text-align:center}h1{font-size:19px;margin:0 0 6px}p{margin:0 0 14px;color:#4A525C;font-size:14.5px}button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#1E4A76;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.er{color:#8E1B14}</style>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.9"></script><script src="/card/gift/send.js?v=9"></script><script src="/card/out.js?v=8"></script>
+</head><body><main>
+<h1 id="t">보내기</h1><p id="d">보내는 창이 열립니다</p><button type="button" id="go">보내는 창 열기</button>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), u=q.get('u')||'', to=(q.get('to')||'').slice(0,20), w=q.get('w')==='order'?'order':'gift';
+  var ok=/^https:\/\/uriyagi\.kr\/card\/gift\/\?c=C-\d{4}&g=[a-f0-9]{32}$/.test(u);
+  if(!ok){ document.getElementById('t').textContent='받는 링크가 맞지 않습니다'; document.getElementById('d').innerHTML='<span class="er">본부 발급 원장에서 「보내기」를 다시 눌러 주세요</span>'; document.getElementById('go').hidden=true; return; }
+  document.getElementById('t').textContent=(to?to+' 님께 ':'')+'명함 보내기';
+  function open(){ try{ CardGive(u,to,'',w); }catch(e){ document.getElementById('d').innerHTML='<span class="er">보내는 창을 열지 못했습니다 · 새로 고쳐 주세요</span>'; } }
+  document.getElementById('go').onclick=open; open();
+})();
+</script>
+</body></html>
