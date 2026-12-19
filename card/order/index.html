@@ -304,7 +304,7 @@ else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({act
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=4" defer></script>
+<script src="/card/bar.js?v=5" defer></script>
 <script>/* 261217 아래 공통 띠가 「이전 · 다음」을 가리던 것 — 띠 높이만큼 올림 */
 (function(){ function f(){ var h=0; [].forEach.call(document.querySelectorAll('body *'),function(e){ if(e.id==='foot'||h){ return; } var c=getComputedStyle(e); if(c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'){ var r=e.getBoundingClientRect(); if(r.width>200&&r.height>40&&r.height<110&&Math.abs(r.bottom-innerHeight)<3&&!e.closest('#foot')){ h=r.height; } } }); document.documentElement.style.setProperty('--dk',h+'px'); document.body.style.paddingBottom=h?(h+90)+'px':''; } [600,1500,3000].forEach(function(t){ setTimeout(f,t); }); addEventListener('resize',f); })();</script>
 </body></html>
