@@ -83,11 +83,11 @@ function show(env,out){ post({action:'recCardGet',no:G.no,g:G.g},function(c){
      scan:function(){ CardGot(c,{scan:1}); },
      list:function(){ CardGot(c); }})); }); $('mo').hidden=true; foot(); }
   [].forEach.call(document.querySelectorAll('.vs button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('.vs button'),function(x){ x.className=x===b?'on':''; }); PV=+b.getAttribute('data-v'); draw(PV); }; });
-  function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=17',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'https://uriyagi.kr/card/'+c.no+'/',links:c.links||[]},(c.th||'dk')); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd .lk-qr'),function(x){ x.style.display='none'; });  }); }
+  function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=18',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'https://uriyagi.kr/card/'+c.no+'/',links:c.links||[]},(c.th||'dk')); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd .lk-qr'),function(x){ x.style.display='none'; });  }); }
   else { /* 디지털 명함 — 404.html 의 무료 명함 틀과 같은 차례(대표 261217 17:10 「기본 정보가 다 어디 갔나」) */
     var im=function(u){ return u?'<div class="paper"><img src="'+esc(u)+'" alt=""></div>':''; };
     $('cd').innerHTML=im(c.front)+'<div class="lk lt" id="nvz" style="background:none;box-shadow:none;margin:0 auto;min-height:0;padding:0"></div>'+(c.back?'<div style="height:14px"></div>'+im(c.back):'');
-     js('/card/look/look.js?v=17',function(){ var z=$('nvz'); if(!z){ return; } LookCard.css(); z.innerHTML=LookCard.nav({mobile:c.st||'',tel:c.tel,fax:c.fax,mail:c.mail,web:c.web,addr:c.addr}); LookCard.wire(z); }); } }
+     js('/card/look/look.js?v=18',function(){ var z=$('nvz'); if(!z){ return; } LookCard.css(); z.innerHTML=LookCard.nav({mobile:c.st||'',tel:c.tel,fax:c.fax,mail:c.mail,web:c.web,addr:c.addr}); LookCard.wire(z); }); } }
   draw(PV); window.scrollTo(0,0); foot();   /* ★v3.0 맨 아래 사랑흐름 줄은 받기 전 화면에도 늘(대표 17:00) */
   if(env&&!c.used&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to,c.way)); }
   if(out){ CardOut(c,PV); }
