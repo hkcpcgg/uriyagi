@@ -1,0 +1,2 @@
+const rec=require('./rec_uri.js'); const G=require('./gas.js');
+rec('shot',async T=>{ await T.go('https://uriyagi.kr/card/sample/k/car/',2000); await T.p.mouse.click(206,330); await T.wait(3500); await T.p.screenshot({path:__dirname+'/cardshot.png'}); },{probe:1,gas:G,init:"document.addEventListener('DOMContentLoaded',function(){var s=document.createElement('style');s.textContent='#lfhBand{display:none!important}';document.head.appendChild(s);});"});
