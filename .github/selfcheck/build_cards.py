@@ -172,6 +172,16 @@ for no in os.listdir(os.path.join(ROOT, 'card')):
         og = os.path.join(d, 'og.png')
         if os.path.exists(og) and os.path.exists(os.path.join(d, 'og.key')):
             shutil.copyfile(os.path.join(ROOT, 'og-image.png'), og); os.remove(os.path.join(d, 'og.key'))
+# v7.6 · 이미 받은 선물(전달 대기가 아니라 gift_page 를 안 거침)의 짧은 주소 화면도 「이미 받으신 명함」 처리를 넣음(대표 20:28 · 1017 이명섭)
+_USED = re.search(r"function used\(u\)\{.*?\}(?=if\(!k\|\|!G\))", open(__file__, encoding='utf-8').read().replace("\\'", "'"))
+if os.path.isdir(os.path.join(ROOT, 'g')) and _USED:
+    for gn in os.listdir(os.path.join(ROOT, 'g')):
+        gp = os.path.join(ROOT, 'g', gn, 'index.html')
+        if not (re.match(r'^\d+$', gn) and os.path.exists(gp)) or ('C-' + gn) in pre_nos: continue
+        g0 = open(gp, encoding='utf-8').read()
+        if 'function used(u)' in g0 or 'if(!k||!G){no();return;}' not in g0: continue
+        g1 = g0.replace('if(!k||!G){no();return;}', _USED.group(0) + 'if(!k||!G){no();return;}', 1).replace('location.search.slice(9));}else{no();}})', 'location.search.slice(9));}else if(d&&d.reason==="USED"){used(d.url);}else{no();}})', 1)
+        if g1 != g0: open(gp, 'w', encoding='utf-8').write(g1); print('짧은 주소 받은 뒤 처리', gn)
 # 꺼진 모바일 홈은 빈 판으로(검색에서 내려가게 · noindex)
 for no in os.listdir(os.path.join(ROOT, 'home')):
     if re.match(r'^C-\d+$', no) and no not in HOMES and hmine(no):
