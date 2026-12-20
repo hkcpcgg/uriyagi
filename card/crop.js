@@ -1,14 +1,14 @@
-/* [우리이야기] card/crop.js · v1.1 · 261220 둘레는 가장자리 한 줄을 늘려 채움 · v1.0 · 261220 사진 맞추기(대표 15:28 · 15:33 OK · 시안 「사진맞추기_시안2_1220」)
+/* [우리이야기] card/crop.js · v1.2 · 261220 밝은 바탕(대표 15:42 「검은 거 싫어해」) · v1.1 · 261220 둘레는 가장자리 한 줄을 늘려 채움 · v1.0 · 261220 사진 맞추기(대표 15:28 · 15:33 OK · 시안 「사진맞추기_시안2_1220」)
    CardCrop.open(dataURL, {kind:'face'|'cover'}, function(out){ … })  — out = 600×600(얼굴) · 1200×300(배경) jpeg dataURL · 「다시 고르기」면 out = ''
    손가락(마우스)으로 옮기기 · 크게 ↔ 작게 막대 · 얼굴은 동그라미 틀 + 「머리 끝은 이 선 아래로」 · 배경은 4:1 틀 + 얼굴 자리 점선
    틀 안이 비면 사진 가장자리 색(흐리게 늘린 같은 사진)으로 채움 — 음영 테두리 없음 */
 (function(){
 if(window.CardCrop){ return; }
 function css(){ if(document.getElementById('ccropcss')){ return; } var s=document.createElement('style'); s.id='ccropcss'; s.textContent=
-'.ccrop{position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,36,.72);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'+
+'.ccrop{position:fixed;inset:0;z-index:2147483000;background:rgba(30,45,70,.28);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'+
 '.ccrop .in{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 18px;box-sizing:border-box}'+
 '.ccrop .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.ccrop .hd b{font-size:18px;color:#1E4A76}.ccrop .hd span{font-size:13px;color:#8a8378}'+
-'.ccrop .st{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#1b1f26;touch-action:none;user-select:none;-webkit-user-select:none}'+
+'.ccrop .st{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#F3EEE6;touch-action:none;user-select:none;-webkit-user-select:none}'+
 '.ccrop canvas{display:block;width:100%;height:auto}'+
 '.ccrop .sl{display:flex;align-items:center;gap:10px;margin:12px 2px 0;font-size:14px;font-weight:700;color:#1E4A76}.ccrop input[type=range]{flex:1;accent-color:#1E4A76;height:28px}'+
 '.ccrop .tip{margin:8px 0 0;font-size:13.5px;color:#5C636B;line-height:1.5;text-align:center}'+
@@ -43,15 +43,15 @@ function open(src,o,cb){ o=o||{}; css(); var face=o.kind!=='cover', OW=face?600:
     var f=Math.round(Math.min(oc.width,oc.height)*0.07); o.globalCompositeOperation='destination-out';   /* ★ 사진 테두리를 부드럽게 녹임(이음새 안 보이게) */
     [[0,0,f,0,0,0,f,oc.height],[oc.width,0,oc.width-f,0,oc.width-f,0,f,oc.height],[0,0,0,f,0,0,oc.width,f],[0,oc.height,0,oc.height-f,0,oc.height-f,oc.width,f]].forEach(function(g,i){ if((i===0&&px<=R.x+1)||(i===1&&px+iw>=R.x+R.w-1)||(i===2&&py<=R.y+1)||(i===3&&py+ih>=R.y+R.h-1)){ return; } var gr=o.createLinearGradient(g[0],g[1],g[2],g[3]); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); o.fillStyle=gr; o.fillRect(g[4],g[5],g[6],g[7]); });
     ctx.drawImage(oc,px,py,iw,ih); ctx.restore(); }
-  function draw(){ var s=scale(); x.clearRect(0,0,VW,VH); x.fillStyle='#1b1f26'; x.fillRect(0,0,VW,VH);
-    var iw=im.naturalWidth*s, ih=im.naturalHeight*s; x.globalAlpha=0.22; x.drawImage(im,S.cx-iw/2,S.cy-ih/2,iw,ih); x.globalAlpha=1;
+  function draw(){ var s=scale(); x.clearRect(0,0,VW,VH); x.fillStyle='#F3EEE6'; x.fillRect(0,0,VW,VH);
+    var iw=im.naturalWidth*s, ih=im.naturalHeight*s; x.globalAlpha=0.28; x.drawImage(im,S.cx-iw/2,S.cy-ih/2,iw,ih); x.globalAlpha=1;
     if(face){ x.save(); x.beginPath(); x.arc(FR.x+FR.w/2,FR.y+FR.h/2,FR.w/2,0,Math.PI*2); x.clip(); paint(x,FR,0,0,s,S.cx,S.cy); x.restore();
-      x.strokeStyle='#fff'; x.lineWidth=3; x.beginPath(); x.arc(FR.x+FR.w/2,FR.y+FR.h/2,FR.w/2,0,Math.PI*2); x.stroke();
-      var gy=FR.y+FR.h*0.08; x.setLineDash([10,8]); x.strokeStyle='#F1D79A'; x.lineWidth=2; x.beginPath(); x.moveTo(FR.x+FR.w*0.18,gy); x.lineTo(FR.x+FR.w*0.82,gy); x.stroke(); x.setLineDash([]);
-      x.fillStyle='#F1D79A'; x.font='bold 22px sans-serif'; x.textAlign='center'; x.fillText('머리 끝은 이 선 아래로',VW/2,gy-10); }
-    else { paint(x,FR,0,0,s,S.cx,S.cy); x.strokeStyle='#fff'; x.lineWidth=3; x.strokeRect(FR.x+1.5,FR.y+1.5,FR.w-3,FR.h-3);
-      x.setLineDash([8,7]); x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=2; var r=FR.h*0.42; x.beginPath(); x.arc(VW/2,FR.y+FR.h,r,Math.PI,0); x.stroke(); x.setLineDash([]);
-      x.fillStyle='#fff'; x.font='bold 18px sans-serif'; x.textAlign='center'; x.fillText('얼굴 자리',VW/2,FR.y+FR.h-8); } }
+      x.strokeStyle='#1E4A76'; x.lineWidth=3; x.beginPath(); x.arc(FR.x+FR.w/2,FR.y+FR.h/2,FR.w/2,0,Math.PI*2); x.stroke();
+      var gy=FR.y+FR.h*0.08; x.setLineDash([10,8]); x.strokeStyle='#C9A96E'; x.lineWidth=2; x.beginPath(); x.moveTo(FR.x+FR.w*0.18,gy); x.lineTo(FR.x+FR.w*0.82,gy); x.stroke(); x.setLineDash([]);
+      x.fillStyle='#9A6A24'; x.font='bold 22px sans-serif'; x.textAlign='center'; x.fillText('머리 끝은 이 선 아래로',VW/2,gy-10); }
+    else { paint(x,FR,0,0,s,S.cx,S.cy); x.strokeStyle='#1E4A76'; x.lineWidth=3; x.strokeRect(FR.x+1.5,FR.y+1.5,FR.w-3,FR.h-3);
+      x.setLineDash([8,7]); var r=FR.h*0.42; x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.arc(VW/2,FR.y+FR.h,r,Math.PI,0); x.fill(); x.strokeStyle='#1E4A76'; x.lineWidth=2.5; x.beginPath(); x.arc(VW/2,FR.y+FR.h,r,Math.PI,0); x.stroke(); x.setLineDash([]);
+      x.fillStyle='#1E4A76'; x.font='bold 18px sans-serif'; x.textAlign='center'; x.fillText('얼굴 자리',VW/2,FR.y+FR.h-8); } }
   var drag=null; function pt(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*VW/r.width,y:(e.clientY-r.top)*VH/r.height}; }
   cv.addEventListener('pointerdown',function(e){ drag={p:pt(e),cx:S.cx,cy:S.cy}; try{ cv.setPointerCapture(e.pointerId); }catch(er){} });
   cv.addEventListener('pointermove',function(e){ if(!drag){ return; } var q=pt(e); S.cx=drag.cx+(q.x-drag.p.x); S.cy=drag.cy+(q.y-drag.p.y); draw(); });
