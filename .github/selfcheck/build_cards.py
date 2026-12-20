@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -114,6 +114,13 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
          '</head><body style="margin:0;background:#F6F1EA"></body></html>\n')
     p = os.path.join(d, 'index.html')
     if not os.path.exists(p) or open(p, encoding='utf-8').read() != h: open(p, 'w', encoding='utf-8').write(h); print('선물 미리보기', no)
+    # v7.4 · 261220 · 마케-1220-03 · 대표 16:26 — 짧은 주소 /g/번호넷/?열쇠앞8 : 같은 이름 미리보기 · 열면 서버(recGiftShort)가 열쇠 앞 8자리를 맞춰 보고 원래 받는 링크로(번호만으로는 안 열림)
+    gd = os.path.join(ROOT, 'g', no[2:]); os.makedirs(gd, exist_ok=True)
+    gh = h.replace(BASE + 'gift/' + no + '/"', 'https://uriyagi.kr/g/' + no[2:] + '/"')
+    gh = re.sub(r'<script>location\.replace\(.*?</script>', '<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script>(function(){var k=(location.search.match(/^\\?([a-f0-9]{8})/)||[])[1]||"",G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||"";function no(){document.body.innerHTML=\'<div style="max-width:420px;margin:28vh auto 0;padding:0 24px;text-align:center;font:16px/1.6 sans-serif;color:#2E3A46"><b style="font-size:19px">이 명함은 아직 준비 중이에요</b><p>보내 주신 분께 한 번 더 받아 주세요</p></div>\';}if(!k||!G){no();return;}fetch(G,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"recGiftShort",s:"' + no[2:] + '"+k})}).then(function(r){return r.json();}).then(function(d){if(d&&d.status==="ok"&&d.url){location.replace(d.url+location.search.slice(9));}else{no();}}).catch(no);})();</script>', gh, 1, flags=re.S)
+    gh = gh.replace('<body style="margin:0;background:#F6F1EA"></body>', '<body style="margin:0;background:#F6F1EA"><p style="text-align:center;margin-top:30vh;font:16px sans-serif;color:#5C636B">선물 명함을 여는 중이에요</p></body>')
+    gp = os.path.join(gd, 'index.html')
+    if not os.path.exists(gp) or open(gp, encoding='utf-8').read() != gh: open(gp, 'w', encoding='utf-8').write(gh); print('짧은 주소', no)
 
 start = int(os.environ.get('CARD_FROM', '1004')); miss = 0; n = start; open_nos = set(); made = 0; gone = 0; pre_nos = set()
 while miss < 30 and n < 1000000:

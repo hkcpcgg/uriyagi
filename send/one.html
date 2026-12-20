@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- [총괄] send/one.html · v1.1 · 261220 · 총괄-1220-02 · 선물 링크 = 이름 든 미리보기 주소(있을 때) · 잘못된 링크면 단추 숨김 확실히 -->
+<!-- [총괄] send/one.html · v1.2 · 261220 · 선물 짧은 주소(/g/번호넷/?열쇠앞8) 먼저 -->
+<!-- (이전) [총괄] send/one.html · v1.1 · 261220 · 총괄-1220-02 · 선물 링크 = 이름 든 미리보기 주소(있을 때) · 잘못된 링크면 단추 숨김 확실히 -->
 <!-- (이전) [총괄] send/one.html · v1 · 261219 · 본부 「📋 발급 원장」(loveflow.ai.kr/hq/issue.html)의 「보내기」가 여는 한 장 — 우리-1219-07(대표 11:18 「발송은 어디서?」) · D-08 · D-10
      주소 ?u=받는 링크(출고 뒤 원장이 준 것)&to=받는 분&w=gift|order → 1우리 보내는 창 CardGive(card/gift/send.js · card/out.js) 그대로(봉투에 넣어서 / 명함만 · 문자 · 카톡 · 링크 복사)
      서버를 부르지 않음 · 로그인 없음 · 받는 링크는 uriyagi.kr/card/gift/ 만 받음 · 화면 주인 = 1우리(고칠 일은 1우리) · noindex -->
@@ -18,7 +19,10 @@
   function open(){ try{ CardGive(u,to,'',w); }catch(e){ document.getElementById('d').innerHTML='<span class="er">보내는 창을 열지 못했습니다 · 새로 고쳐 주세요</span>'; } }
   /* v1.1 · 261220 · 총괄-1220-02 · 대표 12:16 — 선물 링크를 이름이 든 미리보기 주소(/card/gift/C-번호/?g=…)로 · 미리보기 쪽이 아직 없으면 원래 링크 그대로 */
   var m=u.match(/\?c=(C-\d{4})&g=([a-f0-9]{32})$/), u2=m?'https://uriyagi.kr/card/gift/'+m[1]+'/?g='+m[2]:'';
-  function pick(f){ if(!u2){ f(); return; } var done=0, t=setTimeout(function(){ if(!done){ done=1; f(); } },2500); fetch('/card/gift/'+m[1]+'/',{cache:'no-store'}).then(function(r){ if(!done){ done=1; clearTimeout(t); if(r.ok){ u=u2; } f(); } })['catch'](function(){ if(!done){ done=1; clearTimeout(t); f(); } }); }
+  /* v1.2 · 261220 · 마케-1220-03 · 대표 16:26 — 짧은 주소(uriyagi.kr/g/번호넷/?열쇠앞8)가 지어져 있으면 그것으로 · 없으면 이름 미리보기 주소 · 없으면 원래 링크 */
+  var u3=m?'https://uriyagi.kr/g/'+m[1].slice(2)+'/?'+m[2].slice(0,8):'';
+  function has(path,cb){ var done=0, t=setTimeout(function(){ if(!done){ done=1; cb(false); } },2500); fetch(path,{cache:'no-store'}).then(function(r){ if(!done){ done=1; clearTimeout(t); cb(r.ok); } })['catch'](function(){ if(!done){ done=1; clearTimeout(t); cb(false); } }); }
+  function pick(f){ if(!u2){ f(); return; } has('/g/'+m[1].slice(2)+'/',function(ok){ if(ok){ u=u3; f(); return; } has('/card/gift/'+m[1]+'/',function(ok2){ if(ok2){ u=u2; } f(); }); }); }
   document.getElementById('go').onclick=open; pick(open);
 })();
 </script>
