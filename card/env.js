@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.16 · 261219 · 총괄-1219-50 · [대표 19:48 카드 못 보냄] 카톡 봉투 그림을 보내기 칸이 열릴 때 미리 올림(kakaoPrep) · 누르면 바로 카톡 · 미리 올린 것 없으면 1.5초 뒤 실물 그림으로 · [무손] v3.15 전부 */
+/* [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
+/* (이전) [우리이야기] card/env.js · v3.16 · 261219 · 총괄-1219-50 · [대표 19:48 카드 못 보냄] 카톡 봉투 그림을 보내기 칸이 열릴 때 미리 올림(kakaoPrep) · 누르면 바로 카톡 · 미리 올린 것 없으면 1.5초 뒤 실물 그림으로 · [무손] v3.15 전부 */
 /* (이전) [우리이야기] card/env.js · v3.15 · 261219 · 총괄 · [6마케 13:17 ② ③가] 카톡 봉투 그림 글자 · 직인 · 우표를 가운데 안쪽으로(왼쪽 64→130 · 오른쪽 64→130 · PC 카톡 잘림) · CardEnv.kakao 카드 단추 둘(c.bt2 있으면 둘째 단추) · [무손] 그 밖 v3.14 전부 */
 /* (이전) [우리이야기] card/env.js · v3.14 · 261219 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] CardEnv.kakao 를 빨리 두 번 부르면 봉투 그림 올리기 · 카톡이 두 번 — 들어오는 곳에서 5초 막음(봉투 원본 한 곳이라 카드 7단계 · 명함 보내는 창 · 선물권 모두 같이) · [무손] 그 밖 v3.13 전부 */
 /* (이전) [우리이야기] card/env.js · v3.13 · 261218 19:25 · 총괄 · [마케-1218-06 · 대표 19:13] CardEnv.kakao 봉투 보내기에서도 c.ds(설명) · c.bt(단추 글)를 받음 — 보내는 분 이름이 든 봉투 그림은 이미 있는 길(png › 카카오 uploadImage › sendDefault) · (이전) v3.12 · 261218 18:10 · 총괄 · 카톡 그림에도 봉투 장식(LFPack.orn · 흰 포인세티아)과 두 줄 · pack v=2.1 · (이전) v3.11 · 261218 17:55 · 총괄 · [대표 17:43 「봉투 색이 두 가지로」] 카톡 그림(png) 덮개를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게(화면 봉투 pack.js v1.8 과 같게) · (이전) v3.10 · 261218 · 총괄 합침 · ★v3.9 둘을 합침 — (총괄) CardEnv.inline 화면 안 봉투 하나 · (1우리) 소리는 공통 한 자리 LFFx.sfx · 따로 지은 「경쾌한 띵동」 걷음
@@ -116,7 +117,7 @@ var KB0=0;   /* v3.14 한 번 누르면 5초 안 다시 불려도 한 번(봉투
 /* v3.16 총괄-1219-50 · 대표 19:48 「카드를 못 보냄」 — 봉투 그림을 누른 뒤에 만들어 올리면 그 사이 휴대폰 · 크롬이 카톡 창을 막아 아무 일도 안 일어남.
    보내기 칸이 열릴 때 kakaoPrep 으로 미리 만들어 올려 두고, 누르면 바로(기다림 없이) 카톡을 엶 · 미리 올린 것이 없으면 1.5초만 기다리고 실물 그림(img0)으로 바로 보냄 */
 var KPRE={k:'',u:'',busy:0};
-function kkey(c){ try{ return JSON.stringify([c.what,c.rcv,c.name,c.sig,c.nn,c.kt,c.pk,c.ds]); }catch(e){ return ''; } }
+function kkey(c){ try{ return JSON.stringify([c.name,c.co,c.title,c.hanja,c.sig,c.line,c.rcv,c.nn,c.ct,c.kind,c.pk]); }catch(e){ return ''; } }   /* v3.17 봉투 그림에 들어가는 것만(글 · 설명이 바뀌어도 미리 올린 그림 그대로 씀) */
 function kakaoPrep(c){ if(!c||c.bare){ return; } var k=kkey(c); if(KPRE.k===k&&(KPRE.u||KPRE.busy)){ return; } KPRE={k:k,u:'',busy:1};
   kjs(function(ok){ if(!ok||!Kakao.Share.uploadImage){ KPRE.busy=0; return; } png(c,function(b){ if(!b){ KPRE.busy=0; return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ var u=r&&r.infos&&r.infos.original&&r.infos.original.url; if(KPRE.k===k&&u){ KPRE.u=u; } KPRE.busy=0; }).catch(function(){ KPRE.busy=0; }); }); }); }
 function kakao(c,CU,fb,img0){ var kn=Date.now(); if(kn-KB0<5000){ return; } KB0=kn; kjs(function(ok){ if(!ok){ fb(); return; }

@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -91,11 +91,41 @@ def hpage(c):
     h = h.replace('<div id="hm"><div class="ms">불러오는 중이에요</div></div>', '<div id="hm"><div class="ms">' + txt + '</div></div>', 1)
     h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', '<script>window.HOME_NO="' + c['no'] + '";</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', 1)
     return h
-start = int(os.environ.get('CARD_FROM', '1004')); miss = 0; n = start; open_nos = set(); made = 0; gone = 0
+GMARK = '<!-- card-pages 선물 미리보기 · build_cards.py v7 -->'
+def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미리보기에 이름이 나와야 · 미리 지어 둬야」 — 이름 · 상호 · 직함만(전화 · 메일 · 사진 없음) · 열면 받는 화면(/card/gift/?c=번호&g=…)으로 바로 넘김
+    d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
+    nm = c.get('name') or c.get('co') or ''
+    sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
+    key = hashlib.md5(json.dumps([nm, sub], ensure_ascii=False).encode()).hexdigest()[:10]
+    og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
+    if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
+        if draw(og, c): open(kf, 'w').write(key)
+    img = BASE + 'gift/' + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
+    t = (nm + ' 님께 드리는 디지털 명함') if nm else '디지털 명함 선물'
+    ds = ((sub + ' · ') if sub else '') + '눌러서 봉투를 열어 보세요'
+    h = ('<!DOCTYPE html>\n' + GMARK + '\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+         '<meta name="robots" content="noindex,nofollow"><title>' + esc(t) + ' · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">'
+         '<meta property="og:type" content="website"><meta property="og:title" content="' + esc(t) + '"><meta property="og:description" content="' + esc(ds) + '">'
+         '<meta property="og:image" content="' + esc(img) + '"><meta property="og:url" content="' + BASE + 'gift/' + no + '/">'
+         '<script>location.replace("/card/gift/?c=' + no + '"+(location.search?"&"+location.search.slice(1):"")+location.hash)</script>'
+         '</head><body style="margin:0;background:#F6F1EA"></body></html>\n')
+    p = os.path.join(d, 'index.html')
+    if not os.path.exists(p) or open(p, encoding='utf-8').read() != h: open(p, 'w', encoding='utf-8').write(h); print('선물 미리보기', no)
+
+start = int(os.environ.get('CARD_FROM', '1004')); miss = 0; n = start; open_nos = set(); made = 0; gone = 0; pre_nos = set()
 while miss < 30 and n < 1000000:
     no = 'C-%d' % n; n += 1
     c = get(no)
     if c is None: sys.exit('서버에 못 닿음 · 멈춤')   # 지우기 잘못 막음
+    if c.get('status') == 'ok' and c.get('pre'):   # v7 전달 대기 선물 명함 — 받기 전에 선물 링크 미리보기(/card/gift/C-번호/)를 지어 둠
+        miss = 0; gift_page(no, c); pre_nos.add(no)
+        if mine(no) is not False:   # v7 받기 전에도 명함 주소(/card/C-번호/)에 이름 든 미리보기 — 받은 분이 바로 돌려도 이름이 뜸(운영-1220-03 ① ②) · 연락처 · 사진 · 빠른 열기(CARD_SEED)는 넣지 않음
+            d = os.path.join(ROOT, 'card', no); os.makedirs(d, exist_ok=True)
+            gi = os.path.join(ROOT, 'card', 'gift', no, 'og.png'); gk = os.path.join(ROOT, 'card', 'gift', no, 'og.key')
+            img = (BASE + 'gift/' + no + '/og.png?' + open(gk).read()) if os.path.exists(gi) and os.path.exists(gk) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
+            h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, img), 1, flags=re.S); pp = os.path.join(d, 'index.html')
+            if not os.path.exists(pp) or open(pp, encoding='utf-8').read() != h: open(pp, 'w', encoding='utf-8').write(h); made += 1
+        continue
     if c.get('status') != 'ok':
         miss = miss + 1 if c.get('reason') == 'NONE' else 0
         continue
@@ -119,7 +149,7 @@ while miss < 30 and n < 1000000:
 # 열려 있지 않은 명함의 자동 페이지는 지우지 않고 빈 판(이름 · 사진 없는 404 그대로)으로 덮음
 GEN = '<!DOCTYPE html>\n' + MARK + TPL[len('<!DOCTYPE html>'):]
 for no in os.listdir(os.path.join(ROOT, 'card')):
-    if re.match(r'^C-\d+$', no) and no not in open_nos and mine(no):
+    if re.match(r'^C-\d+$', no) and no not in open_nos and no not in pre_nos and mine(no):
         d = os.path.join(ROOT, 'card', no); p = os.path.join(d, 'index.html')
         if open(p, encoding='utf-8').read() != GEN:
             open(p, 'w', encoding='utf-8').write(GEN); gone += 1
