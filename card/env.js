@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
+/* [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
+/* (이전) [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
 /* (이전) [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
 /* (이전) [우리이야기] card/env.js · v3.16 · 261219 · 총괄-1219-50 · [대표 19:48 카드 못 보냄] 카톡 봉투 그림을 보내기 칸이 열릴 때 미리 올림(kakaoPrep) · 누르면 바로 카톡 · 미리 올린 것 없으면 1.5초 뒤 실물 그림으로 · [무손] v3.15 전부 */
 /* (이전) [우리이야기] card/env.js · v3.15 · 261219 · 총괄 · [6마케 13:17 ② ③가] 카톡 봉투 그림 글자 · 직인 · 우표를 가운데 안쪽으로(왼쪽 64→130 · 오른쪽 64→130 · PC 카톡 잘림) · CardEnv.kakao 카드 단추 둘(c.bt2 있으면 둘째 단추) · [무손] 그 밖 v3.14 전부 */
@@ -39,7 +40,7 @@ function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){ ret
 var LQ=[], LS=0;
 function load(cb){ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ return; } LS=1; var done=0;
   function fin(ok){ if(done){ return; } done=1; var q=LQ; LQ=[]; q.forEach(function(f){ f(ok&&!!window.LFPack); }); }
-  var t=setTimeout(function(){ fin(false); },3000);
+  var t=setTimeout(function(){ fin(false); },7000);   /* ★v3.19 3초 → 7초 — 카톡 안 브라우저에서 부품이 3초를 넘겨 봉투 없이 명함만 뜸(대표 261220 17:37) */
   function js(u,next){ var s=document.createElement('script'); s.src=u; s.onload=next; s.onerror=next; document.head.appendChild(s); }
   js(SRC+'/lf/fx.js?v=5',function(){ js(SRC+'/card/pack.js?v=2.1',function(){ clearTimeout(t); fin(true); }); }); }
 function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='주문 제작'; }
@@ -89,8 +90,8 @@ function cover(c){ if(!c){ return; } try{ if(new URLSearchParams(location.search
   function bye(){ if(gone){ return; } gone=1; o.classList.add('go'); document.documentElement.style.overflow=ov; setTimeout(function(){ o.remove(); },550); }
   function open(){ if(e.classList.contains('open')){ return; } e.classList.add('open'); if(p){ snd(p.sound); } setTimeout(bye,900); }
   e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; o.querySelector('.sk').onclick=bye;
-  e.innerHTML=body(c,null); o.style.visibility='hidden';
-  load(function(ok){ if(!ok){ bye(); return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); o.style.visibility=''; }); }
+  e.innerHTML=body(c,null); var ci=o.querySelector('.cin'); ci.style.visibility='hidden';   /* ★v3.19 덮개(바탕색)는 바로 깔고 봉투 글만 숨김 — 부품을 불러오는 동안 밑의 명함이 먼저 비쳤다가 봉투로 바뀌던 것(대표 17:37) */
+  load(function(ok){ if(!ok){ bye(); return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); ci.style.visibility=''; }); }
 /* 카톡 그림: 봉투 겉면 한 장(800×600) */
 function img(src,cb){ var i=new Image(); i.onload=function(){ cb(i); }; i.onerror=function(){ cb(null); }; i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src); }
 function shade(hex,f){ var n=parseInt(String(hex).slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255; function t(v){ return Math.max(0,Math.min(255,Math.round(v*(1+f)))); } return 'rgb('+t(r)+','+t(g)+','+t(b)+')'; }

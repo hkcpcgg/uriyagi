@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- [우리이야기] card/gift · v2.1 · 261220 · 총괄-1220-02 · 대표 12:18 OK — 열지 못할 때 「이 명함은 아직 준비 중이에요 / 보내 주신 분께 한 번 더 받아 주세요」 · 단추 없음 · [무손] v2 전부 -->
+<!-- [우리이야기] card/gift · v2.2 · 261220 · 총괄 · 봉투 부품 미리 불러옴(대표 17:37 명함이 비쳤다가 봉투) · [무손] v2.1 전부 -->
+<!-- (이전) [우리이야기] card/gift · v2.1 · 261220 · 총괄-1220-02 · 대표 12:18 OK — 열지 못할 때 「이 명함은 아직 준비 중이에요 / 보내 주신 분께 한 번 더 받아 주세요」 · 단추 없음 · [무손] v2 전부 -->
 <!-- [우리이야기] 만들어 드린 명함 받기 · card/gift · v2 · 261217 · 대표 15:48 · 16:11 「만든 사람은 권한 없음 · 받는 분이 첫 주인 · 대가만 다름」 — 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script src="/card/heart.js?v=1"></script><link rel="preload" as="script" href="/card/look/look.js?v=28"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><meta name="referrer" content="no-referrer">
 <title>명함이 도착했습니다 · 사랑흐름</title>
@@ -62,6 +63,7 @@ function pay(ck,o,msg){ one('결제',esc(msg||'결제하시면 바로 쓰실 수
   js('/card/pay.js?v=3.2',function(){ UriPay.render($('py'),{item:o.item,no:o.no,oid:o.oid,goods:'사랑흐름 국민명함',ck:ck,rec:GAS},function(ok){ if(!ok){ $('py').innerHTML='<p>지금은 결제를 열 수 없습니다. 잠시 뒤 다시 열어 주세요.</p>'; } }); }); }
 if(Q.get('bpay')){ ing(); var ck0=G.g; js('/card/pay.js?v=3.2',function(){ UriPay.resume({ck:ck0,rec:GAS},function(r){ history.replaceState(null,'',location.pathname); if(r.state==='paid'){ use(); } else { one('결제가 끝나지 않았습니다',esc(r.msg||''),'<button type="button" class="b" id="rt">다시 하기</button>'); $('rt').onclick=function(){ ing(); use(); }; } }); }); return; }
 if(code&&!VIEW){ login(code); return; }
+try{ if(window.CardEnv&&CardEnv.load){ CardEnv.load(function(){}); } }catch(e){}   /* ★v2.2 봉투 부품을 서버 답 기다리는 동안 미리 불러옴(대표 17:37) */
 show(1);
 var PV=0;   /* 위에서 고른 명함 — 보낼 때 다시 묻지 않음(대표 261217 17:17) */
 /* ★v3.1 261219 빨리 열기(대표 17:59 「처음 화면부터 더뎌」): 서버 한 번이 2~5초 → 이 휴대폰에 담아 둔 명함이 있으면 먼저 그리고 서버 답이 다를 때만 다시 그림 · 본부 미리 보기는 창을 닫으면 지워지는 곳(sessionStorage)에만 */
