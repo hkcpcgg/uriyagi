@@ -233,7 +233,7 @@ function hero(cs){ var w=$('hero'); if(!w){ return; } var i=Math.min(HS,cs.lengt
   w.innerHTML=pick+(wait?'<div class="hwait">결제를 마치면 명함이 열립니다</div><div class="opay" id="hpay" data-c="'+esc(c.no)+'"></div>':'')+''+
     '<div class="hcd" id="hcd">'+(paid?'':(c.front?'<img src="'+esc(c.front)+'" alt="명함 앞면">':'')+(c.back?'<img src="'+esc(c.back)+'" alt="명함 뒷면" loading="lazy">':''))+'</div>'+
     ((c.grade==='패키지'||c.grade==='홈')?'<a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'" style="display:block;margin:12px 0 0;padding:14px;border-radius:14px;background:#1E4A76;color:#fff;text-align:center;font-weight:800;text-decoration:none">'+'모바일 홈페이지 꾸미기 ›'+'<small style="display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px">사진 · 대표 상품 · 여는 시간을 한 곳에서 수정하면 모두 바뀌어요</small></a>':'')+'<div id="hbar"></div>';   /* ★v18 */
-  if(paid&&window.LookCard){ LookCard.render($('hcd'),{pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.mobile||c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:c.url,links:c.links||[]},(c.th||'dk')); }
+  if(paid&&window.LookCard){ LookCard.render($('hcd'),{camFn:function(){ try{ edit(); }catch(eE){ location.href='/card/my/?c='+encodeURIComponent(c.no)+'&edit=1'; } },pick:1,vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.mobile||c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:c.url,links:c.links||[]},(c.th||'dk')); }
   [].forEach.call(w.querySelectorAll('[data-h]'),function(b){ b.onclick=function(){ HS=+b.getAttribute('data-h'); hero(cs); }; });
   var pkl=$('pack'); if(pkl){ pkl.href='https://www.loveflow.ai.kr/use/pack/?c='+encodeURIComponent(c.no)+'&from=card'; }
   if(!c.web&&c.state==='열림'&&c.grade!=='홈'){ var hw=document.createElement('a'); hw.href='/home/'; hw.style.cssText='display:block;margin:12px 0 0;padding:13px 14px;border-radius:14px;background:#F6F1E8;color:#1D2433;text-decoration:none;font-size:15px'; hw.innerHTML='<b style="display:block;color:#1E4A76;font-size:16px">홈페이지 단추가 비어 있습니다</b>모바일 홈페이지를 만들면 명함에 홈페이지 단추가 생깁니다 <span style="color:#1E4A76;font-weight:700;white-space:nowrap">모바일 홈페이지 ›</span>'; w.appendChild(hw); }   /* ★v28 주인에게만 · 받는 분 화면에는 없음(대표 261217 16:27) */
@@ -255,7 +255,7 @@ if(CK){ load(); }
 </script>
 <script src="/card/pay.js?v=3.2"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=24"></script>
+<script src="/card/look/look.js?v=25"></script>
 <script src="/card/bar.js?v=5" defer></script>
 <script src="/card/howto.js?v=2.4" defer></script>
 <script>/* ★v19 261202 · 대표 21:47 OK 「견본 → 새로 만들기 → 내 명함 관리」 · 처음 오면 입구(견본 돌려 보기 · 강점) · ?m=1 · 카카오 돌아옴이면 관리 */
