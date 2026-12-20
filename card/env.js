@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
+/* [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
+/* (이전) [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
 /* (이전) [우리이야기] card/env.js · v3.16 · 261219 · 총괄-1219-50 · [대표 19:48 카드 못 보냄] 카톡 봉투 그림을 보내기 칸이 열릴 때 미리 올림(kakaoPrep) · 누르면 바로 카톡 · 미리 올린 것 없으면 1.5초 뒤 실물 그림으로 · [무손] v3.15 전부 */
 /* (이전) [우리이야기] card/env.js · v3.15 · 261219 · 총괄 · [6마케 13:17 ② ③가] 카톡 봉투 그림 글자 · 직인 · 우표를 가운데 안쪽으로(왼쪽 64→130 · 오른쪽 64→130 · PC 카톡 잘림) · CardEnv.kakao 카드 단추 둘(c.bt2 있으면 둘째 단추) · [무손] 그 밖 v3.14 전부 */
 /* (이전) [우리이야기] card/env.js · v3.14 · 261219 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] CardEnv.kakao 를 빨리 두 번 부르면 봉투 그림 올리기 · 카톡이 두 번 — 들어오는 곳에서 5초 막음(봉투 원본 한 곳이라 카드 7단계 · 명함 보내는 창 · 선물권 모두 같이) · [무손] 그 밖 v3.13 전부 */
@@ -23,7 +24,7 @@ var CSS='.cenv{position:fixed;inset:0;z-index:90;background:#F6F2EA;display:flex
 '.cenv .whom,.cepv .whom{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:13px;line-height:1.35;max-width:84%}.cenv .wsb,.cepv .wsb{display:block;white-space:nowrap}.cenv .wnm,.cepv .wnm{display:flex;align-items:center;justify-content:flex-end;gap:6px}.cenv .wnm b,.cepv .wnm b{font-weight:800;font-size:19px;line-height:1.25;white-space:nowrap}.cenv .wnm .lfpk-chop,.cepv .wnm .lfpk-chop{margin:0;flex:none}.cenv .wsg,.cepv .wsg{display:block;flex:none;background:currentColor}'+
 '.cenv .esT,.cepv .esT{position:absolute;left:8%;top:57%;width:31%;z-index:3;transform:translateY(-50%);text-align:left;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:19px;font-weight:800;line-height:1.3;word-break:keep-all;pointer-events:none}'+
 '.cenv .env.open .flap,.cepv .env.open .flap{transform:rotateX(180deg);opacity:0}.cenv .env.open .seal,.cepv .env.open .seal{opacity:0}.cepv.cein{max-width:380px}.cepv.cein .env{cursor:pointer}'+
-'.cenv .ch{margin:16px 0 0;font-size:15px;color:#5C636B}.cenv .sk{margin:18px auto 0;border:0;background:none;color:#8A8F96;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}'+
+'.cenv .ch{margin:16px 0 0;font-size:15px;color:#5C636B}.cenv .sk{display:block;margin:18px auto 0;min-height:44px;padding:0 20px;border:1.5px solid #1E4A76;border-radius:12px;background:#fff;color:#1E4A76;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
 '.cenv .env:not(.open) .seal{animation:cenvP 1.6s ease-in-out infinite}@keyframes cenvP{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}'+
 '.cepv{max-width:300px;margin:8px auto 4px}.cepv .env{cursor:default}'+
 '.cfh.an .hr{stroke-dasharray:100 100;animation:cfhD 3s cubic-bezier(.45,.05,.4,1) infinite}.cfh.an .hf{transform-origin:60px 55px;transform-box:view-box;animation:cfhF 3s ease-out infinite}'+
