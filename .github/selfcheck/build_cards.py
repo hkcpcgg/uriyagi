@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.6 · 261220 · 선물 카톡 미리보기 그림 = 봉투(대표 22:03 OK · 1우리) · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -50,6 +50,68 @@ def draw(path, c):
     d.text((W / 2, 520), '디지털 명함 · uriyagi.kr', font=f3, fill='#1E4A76', anchor='mm')
     im.save(path, 'PNG', optimize=True); return True
 
+def draw_env(path, c):   # v7.6 · 261220 · 대표 22:03 OK 「카톡 미리보기는 봉투 그림」 — 왼쪽 「○○ 님의 디지털 명함이 도착했어요」 · 오른쪽 받는 화면과 같은 남색 봉투(봉인 · 우표 · 소인 · 직인)
+    try:
+        from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    except ImportError:
+        return False
+    fb = fr = None
+    for f in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc']:
+        if os.path.exists(f): fb = f
+    for f in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc']:
+        if os.path.exists(f): fr = f; break
+    if not fb or not fr:
+        open('/tmp/card_needfont', 'w').write('1'); return False
+    F = lambda p, n: ImageFont.truetype(p, n, index=1)   # KR
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), '#F5EFE6'); d = ImageDraw.Draw(im)
+    nm = c.get('name') or c.get('co') or ''
+    sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
+    # 봉투
+    ew, eh = 560, 430; ex, ey = W - ew - 64, (H - eh) // 2
+    sh = Image.new('RGBA', (ew + 100, eh + 100), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([50, 62, ew + 50, eh + 56], 20, fill=(20, 30, 50, 100))
+    sh = sh.filter(ImageFilter.GaussianBlur(18)); im.paste(sh, (ex - 50, ey - 44), sh)
+    e = Image.new('RGBA', (ew, eh), (0, 0, 0, 0)); g = ImageDraw.Draw(e)
+    g.rounded_rectangle([0, 0, ew - 1, eh - 1], 18, fill='#1B2A45')
+    g.rectangle([18, 18, ew - 19, eh - 19], outline='#C9A15D', width=3); g.rectangle([28, 28, ew - 29, eh - 29], outline='#C9A15D', width=1)
+    cx, cy = ew // 2, int(eh * 0.47)
+    g.line([(8, 8), (cx, cy)], fill='#111B2E', width=3); g.line([(ew - 8, 8), (cx, cy)], fill='#111B2E', width=3)
+    g.ellipse([cx - 46, cy - 46, cx + 46, cy + 46], fill='#C9A15D'); g.ellipse([cx - 39, cy - 39, cx + 39, cy + 39], fill='#FBF7EE')
+    hx, hy = cx, cy + 2
+    g.polygon([(hx, hy + 20), (hx - 24, hy - 2), (hx - 22, hy - 16), (hx - 12, hy - 22), (hx, hy - 12), (hx + 12, hy - 22), (hx + 22, hy - 16), (hx + 24, hy - 2)], fill='#F3B9A3', outline='#C9A15D')
+    sx, sy = ew - 112, 36   # 우표
+    g.rectangle([sx, sy, sx + 70, sy + 84], fill='#F4EFE2', outline='#BFB59E', width=2)
+    g.polygon([(sx + 35, sy + 12), (sx + 16, sy + 44), (sx + 26, sy + 44), (sx + 12, sy + 62), (sx + 58, sy + 62), (sx + 44, sy + 44), (sx + 54, sy + 44)], fill='#1F6B45')
+    g.rectangle([sx + 31, sy + 62, sx + 39, sy + 70], fill='#6B4A2E')
+    g.text((sx + 35, sy + 77), '사랑흐름', font=F(fr, 11), fill='#5B5140', anchor='mm')
+    px, py = sx - 92, sy + 42   # 소인
+    g.ellipse([px - 40, py - 40, px + 40, py + 40], outline='#C9C2B4', width=2)
+    import datetime
+    g.text((px, py + 6), datetime.date.today().strftime('%Y. %m. %d'), font=F(fr, 13), fill='#C9C2B4', anchor='mm')
+    g.text((px, py - 16), '사랑흐름', font=F(fr, 11), fill='#C9C2B4', anchor='mm')
+    for k in range(3):
+        yy = py - 14 + k * 14; g.line([(px + 46, yy), (px + 60, yy - 4), (px + 74, yy), (px + 88, yy - 4)], fill='#C9C2B4', width=2)
+    if sub: g.text((ew - 58, eh - 150), (sub if len(sub) <= 22 else sub[:21] + '…'), font=F(fr, 22), fill='#E8E1D2', anchor='rm')
+    g.text((ew - 140, eh - 72), (nm[:8] + ' 드림') if nm else '사랑흐름', font=F(fb, 32), fill='#F6EEDC', anchor='rm')
+    ch = Image.new('RGBA', (78, 78), (0, 0, 0, 0)); q = ImageDraw.Draw(ch)   # 직인
+    q.rounded_rectangle([3, 3, 74, 74], 8, outline='#B3262B', width=4)
+    t = (nm[:3] + '印')[:4] if nm else '사랑흐름'
+    for i, chx in enumerate(t[:4]):
+        q.text((56 - (i // 2) * 34, 24 + (i % 2) * 32), chx, font=F(fb, 26), fill='#B3262B', anchor='mm')
+    ch = ch.rotate(-6, expand=True, resample=Image.BICUBIC); e.paste(ch, (ew - 130, eh - 118), ch)
+    im.paste(e, (ex, ey), e)
+    # 왼쪽 글
+    lx = 64
+    if nm:
+        d.text((lx, 168), (nm[:7] + ' 님의'), font=F(fb, 50), fill='#1E3E6E')
+        d.text((lx, 238), '디지털 명함이', font=F(fb, 50), fill='#283040'); d.text((lx, 308), '도착했어요', font=F(fb, 50), fill='#283040')
+    else:
+        d.text((lx, 200), '디지털 명함이', font=F(fb, 50), fill='#283040'); d.text((lx, 270), '도착했어요', font=F(fb, 50), fill='#283040')
+    d.text((lx + 2, 398), '봉투를 눌러 열어 보세요', font=F(fr, 27), fill='#6E6455')
+    d.rectangle([lx + 2, 460, lx + 56, 463], fill='#C9A15D')
+    d.text((lx + 2, 478), '사랑흐름 · uriyagi.kr', font=F(fr, 24), fill='#1E3E6E')
+    im.save(path, 'PNG', optimize=True); return True
+
 def page(c, img):
     nm = c.get('name') or c.get('co') or '디지털 명함'
     sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x]) or '디지털 명함'
@@ -99,10 +161,10 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
     d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
     nm = c.get('name') or c.get('co') or ''
     sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
-    key = hashlib.md5(json.dumps([nm, sub], ensure_ascii=False).encode()).hexdigest()[:10]
+    key = hashlib.md5(json.dumps(['env1', nm, sub], ensure_ascii=False).encode()).hexdigest()[:10]
     og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
     if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
-        if draw(og, c): open(kf, 'w').write(key)
+        if draw_env(og, c): open(kf, 'w').write(key)
     img = BASE + 'gift/' + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
     t = (nm + ' 님께 드리는 디지털 명함') if nm else '디지털 명함 선물'
     ds = ((sub + ' · ') if sub else '') + '눌러서 봉투를 열어 보세요'
