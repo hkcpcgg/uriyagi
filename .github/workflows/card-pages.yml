@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 받기 · 만들기
         run: |
+          pip install -q pillow || true   # v7.1 선물 미리보기 그림(이름)
           python3 .github/selfcheck/build_cards.py
           if [ -f /tmp/card_needfont ]; then
             sudo apt-get install -y -qq fonts-noto-cjk >/dev/null && python3 .github/selfcheck/build_cards.py

@@ -30,7 +30,10 @@ def esc(s):
     return str(s or '').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
 
 def draw(path, c):
-    from PIL import Image, ImageDraw, ImageFont
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:   # v7.1 그림 도구가 없으면 공통 그림으로(멈추지 않음)
+        return False
     fp = None
     for f in ['/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc']:
         if os.path.exists(f): fp = f; break
