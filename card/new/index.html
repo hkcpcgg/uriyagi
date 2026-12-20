@@ -76,6 +76,9 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 .done .a1{background:var(--or);color:#2E3A46}.done .a2{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 #lfFoot .lfft-links a.pv{display:inline;margin:0 5px;width:auto;border:0;border-radius:0;padding:0;background:none}   /* 사랑흐름 공통 바닥 「개인정보처리방침」(a.pv)이 이 화면의 .pv 꼴을 받지 않게 · 261201 */
 .oc{display:flex;gap:9px;align-items:flex-start;margin:0 0 10px;font-size:14.5px;line-height:1.5;cursor:pointer}.oc input{width:22px;height:22px;margin:0;flex:0 0 auto}
+/* ★ 261220 늘어진 것 줄임(대표 12:57 OK · ③) · 「보기 ›」를 동의 줄 끝으로 · 머리 한 줄 · 단추 안 눌리는 까닭 한 줄 */
+.nh{margin:6px 0 10px;font-size:21px;color:var(--navy);text-align:center;line-height:1.35}.nh small{display:block;font-size:13.5px;font-weight:500;color:var(--sub);margin-top:2px}.gowhy{margin:8px 0 0;text-align:center;font-size:13.5px;color:#9A4A1E;min-height:1px}
+.chk:has(+ .dt){padding-right:56px}.dt{margin:-40px 0 6px 28px}.dt>summary{display:block;width:max-content;margin-left:auto;padding:8px 4px}.dt>summary::after{content:' ›'}.dt[open]{margin-top:-40px}
 </style>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script></head><body><div class="pg">
 <div class="band"></div>
@@ -110,6 +113,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <div id="fm" hidden>
 <a href="#" class="prev" id="prev">‹ 이전</a>
 
+<h1 class="nh">명함 만들기 <small>종이 명함 사진을 올리면 칸을 채워 드려요</small></h1>
 <div class="kk me" id="kk"><b>카카오로 먼저 시작해 주세요</b><span id="kkTx">카카오 로그인하시면 명함 만들기 칸이 열려요.</span> 종이 명함 사진을 올리면 글자를 읽어 칸을 채워 드려요.<button type="button" class="kbtn" id="kgo"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg>카카오 로그인</button></div>
 
 <div class="stp" id="stp"><span data-s="1">1<br>카카오</span><span data-s="2">2<br>명함 사진</span><span data-s="3">3<br>글자 확인</span><span data-s="4">4<br>동의</span><span data-s="5">5<br>신청</span></div>
@@ -179,7 +183,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <details class="dt p"><summary>보기</summary>네이버 · 구글에 명함 주소를 알려 둡니다. 검색에 나오는지와 그 때는 네이버 · 구글 정책에 따릅니다. 체크하지 않으셔도 명함은 똑같이 만들어지고, 주소나 QR을 받은 분은 볼 수 있습니다. 나중에 바꿀 수 있습니다.</details>
 </div>
 
-<button type="button" class="go" id="go" disabled>무료 명함 만들기</button>
+<button type="button" class="go" id="go" disabled>무료 명함 만들기</button><p class="gowhy" id="goWhy"></p>
 <div id="payBox"></div><div class="odn" id="odn"></div>
 </div>
 <div id="lfFoot"></div><script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script><script src="/card/pay.js?v=3.2"></script><script src="/card/env.js?v=3.9"></script><script src="/card/gift/send.js?v=7"></script>
@@ -218,7 +222,7 @@ $('madd').onclick=function(){ row('ml',10,'<div class="f"><label>이름</label><
 $('ladd').onclick=function(){ row('ll',8,'<div class="f"><label>링크 주소</label><input inputmode="url" placeholder="https://"></div>'); };
 function boxes(){ return [].filter.call(document.querySelectorAll('.c'),function(c){ return !(mode==='me'&&c.classList.contains('cp')); }); }
 function chk(){ if(window.__GF&&!$('gfTo').value.trim()){ $('go').disabled=true; return; } var ok=(([].every.call(document.querySelectorAll('.req'),function(i){return i.value.trim();})) || (mode==='pay'&&!!FRONT)) && boxes().every(function(c){return c.checked;}) && (mode==='pay'||!!FRONT);   /* ★v28 주문 제작은 종이 명함 사진이 있으면 칸이 비어도 됨 */   /* ★v25 주문 제작은 종이 명함 없이도 */
-  if(mode==='pay'&&FRONT&&CK&&!RDOK){ ok=false; } if(ORD){ ok=false; } $('go').disabled=!ok; stepPaint(); $('all').checked=boxes().every(function(c){return c.checked;}); }
+  if(mode==='pay'&&FRONT&&CK&&!RDOK){ ok=false; } if(ORD){ ok=false; } $('go').disabled=!ok; stepPaint(); try{ var gw=$('goWhy'); if(gw){ var miss=boxes().some(function(x){ return !x.checked; }); gw.textContent=ok?'':(window.__GF&&!$('gfTo').value.trim()?'받으실 분을 적어 주세요':(mode!=='pay'&&!FRONT?'종이 명함 앞면 사진을 올려 주세요':(miss?'위 [필수] 칸에 모두 체크하면 눌러져요':'* 표시 칸을 모두 채우면 눌러져요'))); } }catch(eW){}   /* ★ 261220 단추가 왜 안 눌리는지 한 줄(운영-1220-04 ⑤) */ $('all').checked=boxes().every(function(c){return c.checked;}); }
 $('all').onchange=function(){ var v=$('all').checked; boxes().forEach(function(c){c.checked=v;}); chk(); };
 /* ★v11 전체 동의를 누르면 input 이 먼저 와 chk 가 전체 칸을 도로 끄던 것 고침 — 전체 동의 칸은 onchange 만 */
 /* ★v38 선물(?gift=1) — 주인은 받는 분 · 동의는 받는 분이 받을 때 본인이(대표 261217 15:48) */
