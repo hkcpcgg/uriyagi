@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -127,7 +127,10 @@ while miss < 30 and n < 1000000:
             gi = os.path.join(ROOT, 'card', 'gift', no, 'og.png'); gk = os.path.join(ROOT, 'card', 'gift', no, 'og.key')
             img = (BASE + 'gift/' + no + '/og.png?' + open(gk).read()) if os.path.exists(gi) and os.path.exists(gk) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
             h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, img), 1, flags=re.S); pp = os.path.join(d, 'index.html')
-            if not os.path.exists(pp) or 'og:type" content="profile' not in open(pp, encoding='utf-8').read() or '/card/gift/' + no + '/og.png' in open(pp, encoding='utf-8').read():   # v7.2 이미 얼굴 · 사진으로 지은 페이지(C-1018 처럼)는 덮지 않음
+            if os.path.exists(pp):   # v7.3 이미 얼굴 · 사진으로 지은 페이지(C-1018)는 그 그림(og)을 그대로 두고 몸만 새 404 로(우리-1220-16 ㄷ)
+                mo = re.search(r'<meta property="og:image" content="([^"]+)"', open(pp, encoding='utf-8').read())
+                if mo and '/card/gift/' not in mo.group(1) and 'og.jpg' not in mo.group(1): h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, mo.group(1)), 1, flags=re.S)
+            if True:
                 if not os.path.exists(pp) or open(pp, encoding='utf-8').read() != h: open(pp, 'w', encoding='utf-8').write(h); made += 1
         continue
     if c.get('status') != 'ok':
