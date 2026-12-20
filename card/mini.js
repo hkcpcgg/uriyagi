@@ -1,4 +1,4 @@
-/* [우리이야기] card/mini.js · v1.3 · 261218 보낸 기록의 손으로 그린 작은 봉투 그림 걷음(실수 목록 41) · v1.2 · 받은 명함 아래를 간결하게(대표 12:44 ~ 13:23 OK · 시안 「황규현_받은명함_시안3_1218」): 큰 단추 하나 + 작은 글자 둘(▾) · 누르면 줄이 펼쳐지고 줄 하나가 곧 단추 · 일을 하나 하면 칸이 스르륵 닫힘 · 「이용 기간 · 이용 횟수」 바로 열기(nums) · 「홈 화면에 추가」 순서 창
+/* [우리이야기] card/mini.js · v1.4 · 261220 관리 8줄 → 4줄(홈 · 간직하기 · 수정 · 보낸 기록 · 이용 기간) · 선물 꼬리표(대표 15:21 OK) · v1.3 · 261218 보낸 기록의 손으로 그린 작은 봉투 그림 걷음(실수 목록 41) · v1.2 · 받은 명함 아래를 간결하게(대표 12:44 ~ 13:23 OK · 시안 「황규현_받은명함_시안3_1218」): 큰 단추 하나 + 작은 글자 둘(▾) · 누르면 줄이 펼쳐지고 줄 하나가 곧 단추 · 일을 하나 하면 칸이 스르륵 닫힘 · 「이용 기간 · 이용 횟수」 바로 열기(nums) · 「홈 화면에 추가」 순서 창
    LFMini.bar(놓을 자리,{free,send, home,self,img,copy,rec,look,edit,nums, scan,list}) · 없는 일은 줄이 안 보임 · open(o) 에 o.start:'rec'|'nums' 를 주면 그 화면부터(뒤로 = 닫기)
    (이전) card/mini.js · v1.1 · 261218 이용 기간은 만료 30일 전부터만 보임(선물이 「사라는 말」로 읽히지 않게 · 대표 10:19) · v1 · 261217 · 작은 관리자 — 상품을 받은 분이 스스로 관리하는 화면(대표 22:01 ~ 22:35 OK · 36회차 7장)
    ★ 모든 상품 공통 틀 · 상품마다 다른 것은 값만 넘김 · 말 · 색 · 차례는 이 파일에서만 고침 · 필요: card/out.js(보내기 · 그림 · 기록)
@@ -50,7 +50,8 @@ var V={
    (M.length?M.map(function(x){ return '<button type="button" class="m-ro" data-a="one" data-s="'+esc(x.s)+'"><span><b>'+esc(x.n||x.p||(x.w==='카카오톡'?'카카오톡으로 보냄':x.w==='문자'?'문자로 보냄':x.w))+'</b>'+md(x.d)+(x.n||x.p?' · '+esc(x.w):'')+'<br>'+(x.e?'봉투에 넣어서':esc(O.only||'명함만'))+'</span>'+(A.n?'<em class="'+(seen(x)?'m-y':'')+'">'+(seen(x)?'열람':'미열람')+'</em>':'')+'</button>'; }).join(''):'<div class="m-bx"><b>'+(L.length?'해당하는 기록 없음':'보낸 기록 없음')+'</b></div>')+'<p class="m-nt">받는 사람의 이름과 번호는 이 휴대폰에만 저장됩니다.</p>'; },
  one:function(){ var x=recs().filter(function(y){ return y.s===A.s; })[0]; if(!x){ return ''; } return '<div class="m-bx"><b>'+esc(x.n||x.w)+'</b>'+(x.p?esc(x.p)+'<br>':'')+day(x.d)+' · '+esc(x.w)+'<br>'+(x.e?'봉투에 넣어서':esc(O.only||'명함만'))+(A.n?'<br>'+(seen(x)?'열람':'미열람'):'')+'</div><button type="button" class="m-go" data-a="again">다시 보내기</button>'; },
  nums:function(){ var n=A.n&&(tab().f?A.n.b:A.n.a), b='';
-  if(until()){ b+='<div class="m-bx"><b>이용 기간</b>만료일: '+day(until())+' · '+leftT()+'</div>'; }
+  if(until()){ b+=O.gift?'<div class="m-bx" style="background:#FFF6E0;border-color:#E9C77A"><b>🎁 선물 명함 · '+day(until())+'까지</b>'+leftT()+'<br><small>만료 30일 전에 연락 주시면 자동 갱신됩니다.</small></div>':'<div class="m-bx"><b>이용 기간</b>만료일: '+day(until())+' · '+leftT()+'</div>'; }
+  if(typeof O.rec==='function'||(O.l&&O.l.rec)){ b+='<button type="button" class="m-go" data-a="rec" style="margin-bottom:10px">보낸 기록 보기 ›</button>'; }   /* ★v1.4 보낸 기록 · 이용 기간 한 화면(대표 15:23) */
   if(n){ var v=A.p==='m'?n.m:n.y; b+='<div class="m-sg"><button type="button" data-p="m" aria-pressed="'+(A.p==='m')+'">이번 달</button><button type="button" data-p="y" aria-pressed="'+(A.p==='y')+'">지난 1년</button></div><div class="m-nu">'+O.numn.map(function(x,i){ return '<div><b>'+(+v[i]||0).toLocaleString('ko-KR')+'회</b><span>'+esc(x)+'</span></div>'; }).join('')+'</div>'; }
   return b||'<div class="m-bx"><b>아직 셀 것이 없습니다</b>명함을 보내면 그날부터 횟수가 쌓입니다.</div>'; },
  term:function(){ return '<div class="m-bx m-ct">만료일: '+day(until())+'<b>'+leftT()+'</b></div><div class="m-bx"><b>만료 알림</b>만료 30일 전부터 관리 화면 맨 위에 표시됩니다.</div><div class="m-bx"><b>만료 후에도 되는 것</b>'+esc(O.keep)+'</div><div class="m-bx"><b>만료 후 1년 연장하면 다시 되는 것</b>'+esc(O.back)+'</div>'+(O.pay?'<button type="button" class="m-go" data-a="pay">1년 연장하기</button>':''); },
@@ -79,9 +80,13 @@ window.LFMini={
  got:function(o){ if(box){ return; } O=o; show('got'); },
  redraw:function(){ draw(1); },
  bar:function(el,o){ css(); var l=o.l||{}, W=o.what||'명함',
-   M=[['home','📲 홈 화면에 추가','휴대폰 화면에서 바로 열기'],['self','카톡 나와의 채팅에 보내 두기','내 카톡에 넣어 두기'],['img',W+' 이미지 저장','앨범에 '+W+' 한 장'],['copy','링크 복사','메모장 · 문자에 붙여 넣기'],['rec',W+' 보낸 기록','누구에게 언제 보냈는지'],['look','보내기 방식 설정','봉투에 넣어서 보내기 · '+W+'만 보내기'],['edit',W+' 수정','글자 · 소개 · 사진 · 바탕색'],['nums','이용 기간 · 이용 횟수','만료일 · 보낸 횟수 · 열람 횟수']],
+   SUB={keep:[['self','💬','카톡 나와의 채팅'],['copy','🔗','링크 복사'],['img','🖼','이미지 저장']],fix:[['edit','✏️',W+' 수정'],['look','✉️','보내는 방식']]};
+   o.keep=o.keep||((o.self||o.copy||o.img)?function(){ sub('keep','내 '+W+' 간직하기'); }:null); o.fix=o.fix||((o.edit&&o.look)?function(){ sub('fix',W+' 수정'); }:o.edit);
+   o.recnums=o.recnums||(o.rec||null);   /* ★v1.4 대표 15:24 「선물 기간 쓰지 말 것」 — 이용 기간 줄은 뺌(유료 명함 만료 알림은 30일 전 관리 화면 맨 위에 그대로) */
+   M=[['home','📲 홈 화면에 추가','휴대폰 화면에서 바로 열기'],['keep','내 '+W+' 간직하기','카톡 나와의 채팅 · 링크 복사 · 이미지 저장'],['fix',W+' 수정','글자 · 소개 · 사진 · 바탕색 · 보내는 방식'],['recnums',W+' 보낸 기록','누구에게 언제 보냈는지 · 다시 보내기']],   /* ★v1.4 261220 8줄 → 4줄(대표 15:21 OK) */
    G=[['scan','받은 종이 명함 촬영','찍어서 이 휴대폰에 등록'],['list','받은 명함 목록','전화 · 연락처 저장 · 내 명함 보내기']];
   function rows(L){ return L.filter(function(x){ return typeof o[x[0]]==='function'; }).map(function(x){ return '<button type="button" class="m-rw" data-k="'+x[0]+'"><span>'+esc(x[1])+'<small>'+esc(x[2])+'</small></span><em>›</em></button>'; }).join(''); }
+  function sub(kind,title){ var pn=bx.querySelector('[data-n="m"]'); pn.innerHTML='<div style="padding:10px 2px 4px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:15.5px;color:#1E4A76">'+esc(title)+'</b><button type="button" data-k="_back" style="border:0;background:none;color:#8a8378;font:inherit;font-size:13px">‹ 뒤로</button></div><div style="display:grid;grid-template-columns:repeat('+SUB[kind].filter(function(x){ return typeof o[x[0]]==='function'; }).length+',1fr);gap:8px">'+SUB[kind].filter(function(x){ return typeof o[x[0]]==='function'; }).map(function(x){ return '<button type="button" data-k="'+x[0]+'" style="border:1.5px solid #C9D6E5;border-radius:14px;background:#fff;padding:10px 4px;font:inherit;font-size:13px;font-weight:700;color:#1E4A76"><span style="display:block;font-size:20px">'+x[1]+'</span>'+esc(x[2])+'</button>'; }).join('')+'</div></div>'; pn.classList.add('on'); }
   var rm=rows(M), rg=rows(G);
   el.innerHTML='<div class="lfminib m-'+(o.free?'d':'k')+'"><button type="button" class="m-go">'+esc(l.send||'내 '+W+' 보내기')+'</button><div class="m-tl">'+(rm?'<button type="button" data-p="m" aria-expanded="false">'+esc(l.admin||'내 디지털 '+W+' 관리')+' ▾</button>':'')+(rg?'<button type="button" data-p="g" aria-expanded="false">'+esc(l.got||'받은 '+W+' 관리')+' ▾</button>':'')+'</div><div class="m-pn" data-n="m">'+rm+'</div><div class="m-pn" data-n="g">'+rg+'</div></div>';
   var bx=el.firstChild;
@@ -89,7 +94,7 @@ window.LFMini={
   bx.onclick=function(e){ var b=e.target.closest('button'); if(!b){ return; }
    if(b.classList.contains('m-go')){ shut(); o.send(); return; }
    if(b.dataset.p){ var p=bx.querySelector('[data-n="'+b.dataset.p+'"]'), was=p.classList.contains('on'); shut(); if(!was){ p.classList.add('on'); b.setAttribute('aria-expanded','true'); b.textContent=b.textContent.replace(' ▾',' ▴'); } return; }
-   if(b.dataset.k){ var k=b.dataset.k; setTimeout(shut,250); o[k](); } }; },
+   if(b.dataset.k){ var k=b.dataset.k; if(k==='_back'){ bx.querySelector('[data-n="m"]').innerHTML=rm; return; } if(k==='keep'||(k==='fix'&&o.edit&&o.look)){ o[k](); return; } setTimeout(function(){ shut(); bx.querySelector('[data-n="m"]').innerHTML=rm; },250); o[k](); } }; },
  homeAdd:function(){ css(); var d=document.createElement('div'), ios=/iPhone|iPad|iPod/.test(navigator.userAgent), kk=/KAKAOTALK/i.test(navigator.userAgent); d.className='lfmhs';
   d.innerHTML='<div><h3>📲 홈 화면에 추가</h3>'+(kk?'<p>카톡에서 여셨으면 먼저 오른쪽 위 ⋮ 를 누르고 「휴대폰 기본 앱에서 열기」</p>':'')+(ios?'<ol><li>사파리로 엽니다</li><li>아래 가운데 공유 단추 누르기</li><li>「홈 화면에 추가」 누르기</li><li>오른쪽 위 「추가」</li></ol>':'<ol><li>삼성 인터넷은 오른쪽 아래 ≡, 크롬은 오른쪽 위 ⋮ 누르기</li><li>「현재 페이지 추가」 또는 「홈 화면에 추가」 누르기</li><li>「홈 화면」 고르고 「추가」</li></ol>')+'<button type="button">닫기</button></div>';
   d.onclick=function(e){ if(e.target===d||e.target.tagName==='BUTTON'){ d.remove(); } }; document.body.appendChild(d); }
