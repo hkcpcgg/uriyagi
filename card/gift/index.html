@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- [우리이야기] card/gift · v2.1 · 261220 · 총괄-1220-02 · 대표 12:18 OK — 열지 못할 때 「이 명함은 아직 준비 중이에요 / 보내 주신 분께 한 번 더 받아 주세요」 · 단추 없음 · [무손] v2 전부 -->
 <!-- [우리이야기] 만들어 드린 명함 받기 · card/gift · v2 · 261217 · 대표 15:48 · 16:11 「만든 사람은 권한 없음 · 받는 분이 첫 주인 · 대가만 다름」 — 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script src="/card/heart.js?v=1"></script><link rel="preload" as="script" href="/card/look/look.js?v=21"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><meta name="referrer" content="no-referrer">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script src="/card/heart.js?v=1"></script><link rel="preload" as="script" href="/card/look/look.js?v=22"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><meta name="referrer" content="no-referrer">
 <title>명함이 도착했습니다 · 사랑흐름</title>
 <meta property="og:title" content="사랑흐름에서 보낸 명함 선물입니다"><meta property="og:description" content="봉투를 눌러 열어 보세요"><meta property="og:image" content="https://uriyagi.kr/card/gift/og.jpg?v=3">
 <link rel="icon" href="/uri-favicon-48.png">
@@ -89,11 +89,11 @@ function show(env,out,fresh){ var SS=VIEW?window.sessionStorage:window.localStor
      scan:function(){ CardGot(c,{scan:1}); },
      list:function(){ CardGot(c); }})); }); $('mo').hidden=true; foot(); }
   [].forEach.call(document.querySelectorAll('.vs button'),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll('.vs button'),function(x){ x.className=x===b?'on':''; }); PV=+b.getAttribute('data-v'); draw(PV); }; });
-  function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=21',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'https://uriyagi.kr/card/'+c.no+'/',links:c.links||[]},(c.th||'dk')); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd .lk-qr'),function(x){ x.style.display='none'; });  }); }
+  function draw(p){ if(c.kind==='주문 제작'&&!p){ js('/card/look/look.js?v=22',function(){ LookCard.render($('cd'),{pick:1,cover:c.cover||'',name:c.name,title:c.title,brand:c.co,intro:c.intro,face:c.face,mobile:c.st||'',tel:c.tel,fax:c.fax||'',hanja:c.hanja||'',pre:c.pre||'',i18n:c.i18n||{},mail:c.mail,web:c.web,addr:c.addr,url:'https://uriyagi.kr/card/'+c.no+'/',links:c.links||[]},(c.th||'dk')); [].forEach.call(document.querySelectorAll('#cd .lk-two,#cd .lk-hp,#cd .lk-qr'),function(x){ x.style.display='none'; });  }); }
   else { /* 디지털 명함 — 404.html 의 무료 명함 틀과 같은 차례(대표 261217 17:10 「기본 정보가 다 어디 갔나」) */
     var im=function(u){ return u?'<div class="paper"><img src="'+esc(u)+'" alt=""></div>':''; };
     $('cd').innerHTML=im(c.front)+'<div class="lk lt" id="nvz" style="background:none;box-shadow:none;margin:0 auto;min-height:0;padding:0"></div>'+(c.back?'<div style="height:14px"></div>'+im(c.back):'');
-     js('/card/look/look.js?v=21',function(){ var z=$('nvz'); if(!z){ return; } LookCard.css(); z.innerHTML=LookCard.nav({mobile:c.st||'',tel:c.tel,fax:c.fax,mail:c.mail,web:c.web,addr:c.addr}); LookCard.wire(z); }); } }
+     js('/card/look/look.js?v=22',function(){ var z=$('nvz'); if(!z){ return; } LookCard.css(); z.innerHTML=LookCard.nav({mobile:c.st||'',tel:c.tel,fax:c.fax,mail:c.mail,web:c.web,addr:c.addr}); LookCard.wire(z); }); } }
   draw(PV); window.scrollTo(0,0); foot();   /* ★v3.0 맨 아래 사랑흐름 줄은 받기 전 화면에도 늘(대표 17:00) */
   if(env&&!c.used&&window.CardEnv){ CardEnv.cover(GiftEnv(c,to,c.way)); }
   if(out){ CardOut(c,PV); }
