@@ -127,7 +127,8 @@ while miss < 30 and n < 1000000:
             gi = os.path.join(ROOT, 'card', 'gift', no, 'og.png'); gk = os.path.join(ROOT, 'card', 'gift', no, 'og.key')
             img = (BASE + 'gift/' + no + '/og.png?' + open(gk).read()) if os.path.exists(gi) and os.path.exists(gk) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
             h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, img), 1, flags=re.S); pp = os.path.join(d, 'index.html')
-            if not os.path.exists(pp) or open(pp, encoding='utf-8').read() != h: open(pp, 'w', encoding='utf-8').write(h); made += 1
+            if not os.path.exists(pp) or 'og:type" content="profile' not in open(pp, encoding='utf-8').read() or '/card/gift/' + no + '/og.png' in open(pp, encoding='utf-8').read():   # v7.2 이미 얼굴 · 사진으로 지은 페이지(C-1018 처럼)는 덮지 않음
+                if not os.path.exists(pp) or open(pp, encoding='utf-8').read() != h: open(pp, 'w', encoding='utf-8').write(h); made += 1
         continue
     if c.get('status') != 'ok':
         miss = miss + 1 if c.get('reason') == 'NONE' else 0
