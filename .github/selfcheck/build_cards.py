@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.6 · 261220 · 선물 카톡 미리보기 그림 = 봉투(대표 22:03 OK · 1우리) · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.8 · 261221 · 짧은 주소가 있는 명함은 명함 주소 · 짧은 주소 미리보기 그림 = 봉투 하나(총괄-1221-07 ㄴ) · v7.6 · 261220 · 선물 카톡 미리보기 그림 = 봉투(대표 22:03 OK · 1우리) · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -112,6 +112,23 @@ def draw_env(path, c):   # v7.6 · 261220 · 대표 22:03 OK 「카톡 미리보
     d.text((lx + 2, 478), '사랑흐름 · uriyagi.kr', font=F(fr, 24), fill='#1E3E6E')
     im.save(path, 'PNG', optimize=True); return True
 
+def env_img(no, c):   # v7.8 · 261221 · 총괄-1221-07 ㄴ 【확정】 — 짧은 주소가 있는 명함은 명함 주소 · 짧은 주소 미리보기 그림을 봉투 하나로(경로 하나 = card/gift/C-번호/og.png)
+    d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
+    nm = c.get('name') or c.get('co') or ''
+    sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
+    key = hashlib.md5(json.dumps(['env1', nm, sub], ensure_ascii=False).encode()).hexdigest()[:10]
+    og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
+    if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
+        if draw_env(og, c): open(kf, 'w').write(key)
+    return BASE + 'gift/' + no + '/og.png?' + key if os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
+
+def g_og(no, img):   # v7.8 · 이미 받은 선물의 짧은 주소 화면(/g/번호넷/)도 같은 그림 주소로
+    gp = os.path.join(ROOT, 'g', no[2:], 'index.html')
+    if not os.path.exists(gp): return
+    g0 = open(gp, encoding='utf-8').read()
+    g1 = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), g0, 1)
+    if g1 != g0: open(gp, 'w', encoding='utf-8').write(g1); print('짧은 주소 그림', no)
+
 def page(c, img):
     nm = c.get('name') or c.get('co') or '디지털 명함'
     sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x]) or '디지털 명함'
@@ -201,7 +218,7 @@ while miss < 30 and n < 1000000:
             h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, img), 1, flags=re.S); pp = os.path.join(d, 'index.html')
             if os.path.exists(pp):   # v7.3 이미 얼굴 · 사진으로 지은 페이지(C-1018)는 그 그림(og)을 그대로 두고 몸만 새 404 로(우리-1220-16 ㄷ)
                 mo = re.search(r'<meta property="og:image" content="([^"]+)"', open(pp, encoding='utf-8').read())
-                if mo and '/card/gift/' not in mo.group(1) and 'og.jpg' not in mo.group(1): h = re.sub(r'<script>window\.CARD_SEED=.*?</script>\n', '', page(c, mo.group(1)), 1, flags=re.S)
+                pass   # v7.8 · 261221 · 얼굴 그림 지킴(v7.3) 걷음 — 총괄-1221-07 ㄴ 【확정】 봉투 하나로
             if True:
                 if not os.path.exists(pp) or open(pp, encoding='utf-8').read() != h: open(pp, 'w', encoding='utf-8').write(h); made += 1
         continue
@@ -218,6 +235,8 @@ while miss < 30 and n < 1000000:
         if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
             if draw(og, c): open(kf, 'w').write(key)
         img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg?v=2'
+    if os.path.isdir(os.path.join(ROOT, 'g', no[2:])):   # v7.8 · 짧은 주소가 있는 명함 = 선물로 나간 명함 → 미리보기 그림 봉투 하나
+        img = env_img(no, c); g_og(no, img)
     pgx = c.get('pg') or {}
     if c.get('grade') == '홈' and pgx.get('home') and hmine(no) is not False:
         hd = os.path.join(ROOT, 'home', no); os.makedirs(hd, exist_ok=True); hh = hpage(c); hp = os.path.join(hd, 'index.html'); HOMES.append(no)
