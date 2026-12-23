@@ -174,6 +174,18 @@ def hpage(c):
     h = h.replace('<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', '<script>window.HOME_NO="' + c['no'] + '";</script>\n<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>', 1)
     return h
 GMARK = '<!-- card-pages 선물 미리보기 · build_cards.py v7 -->'
+# v7.9 봉투 먼저(짧은 주소 화면) — U = 갈 곳 · T = 봉투를 누름 · X = 걷음
+EFJS = """window.EF=(function(){var U="",T=0,X=0,D=__NM__,N=D.name;function hrt(w,m){try{w.innerHTML=UriHeart.html(m);}catch(e){w.innerHTML="<p>"+m+"</p>";}}
+/* 봉투가 열리면 이름 · 상호 · 직함(이 화면에 이미 있는 것)이 든 명함을 원본 부품(look.js)으로 먼저 펼침 · 사진 · 연락처는 받는 화면이 이어서 */
+function wait(){var w=document.getElementById("w0");if(!w||w.getAttribute("data-on")){return;}w.setAttribute("data-on","1");if(!window.LookCard||!N){w.style.minHeight="70vh";w.style.justifyContent="center";hrt(w,"명함을 펼치는 중입니다");return;}
+w.innerHTML='<div class="tt"><b></b></div><div id="w1"></div><div id="w2" style="padding:18px 0"></div>';w.querySelector("b").textContent=N+" 님의 명함입니다";
+try{LookCard.render(document.getElementById("w1"),{pick:1,name:N,title:D.title,brand:D.co,links:[],i18n:{}},"dk");[].forEach.call(document.querySelectorAll("#w1 .lk-two,#w1 .lk-hp,#w1 .lk-qr"),function(x){x.style.display="none";});}catch(e){document.getElementById("w1").innerHTML="";}hrt(document.getElementById("w2"),"사진과 연락처를 불러오는 중입니다");}function run(){if(U&&T&&!X){X=1;location.replace(U);}}
+function on(){function f(){if(X){return;}wait();if(!window.CardEnv||!N){T=1;run();return;}CardEnv.cover({kind:"주문 제작",paid:true,name:N,line:N+" 님께",ct:"사랑흐름에서 보낸 디지털 명함 선물입니다"});var o=document.getElementById("cenv");if(!o){T=1;run();return;}
+o.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||T){return;}if(t.closest(".sk")){T=1;run();}else if(t.closest(".env")){setTimeout(function(){T=1;run();},900);}},true);
+o.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!T){setTimeout(function(){T=1;run();},900);}},true);
+setTimeout(function(){if(!T&&!document.getElementById("cenv")){T=1;run();}},8000);}if(document.body){f();}else{document.addEventListener("DOMContentLoaded",f);}}
+function off(){X=1;var o=document.getElementById("cenv");if(o){o.remove();}document.documentElement.style.overflow="";}
+return{on:on,off:off,now:function(){T=1;if(document.body){wait();}else{document.addEventListener("DOMContentLoaded",wait);}},go:function(u,used){U=u;if(used){T=1;}run();}};})();"""
 def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미리보기에 이름이 나와야 · 미리 지어 둬야」 — 이름 · 상호 · 직함만(전화 · 메일 · 사진 없음) · 열면 받는 화면(/card/gift/?c=번호&g=…)으로 바로 넘김
     d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
     nm = c.get('name') or c.get('co') or ''
@@ -200,7 +212,14 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
     gd = os.path.join(ROOT, 'g', no[2:]); os.makedirs(gd, exist_ok=True)
     gh = h.replace(BASE + 'gift/' + no + '/"', 'https://uriyagi.kr/g/' + no[2:] + '/"')
     gh = re.sub(r'<script>location\.replace\(.*?</script>', '<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script>(function(){var k=(location.search.match(/^\\?([a-f0-9]{8})/)||[])[1]||"",G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||"";function no(){document.body.innerHTML=\'<div style="max-width:420px;margin:28vh auto 0;padding:0 24px;text-align:center;font:16px/1.6 sans-serif;color:#2E3A46"><b style="font-size:19px">이 명함은 아직 준비 중이에요</b><p>보내 주신 분께 한 번 더 받아 주세요</p></div>\';}function used(u){document.body.innerHTML=\'<div style="max-width:420px;margin:28vh auto 0;padding:0 24px;text-align:center;font:16px/1.6 sans-serif;color:#2E3A46"><b style="font-size:19px">이미 받으신 명함입니다</b><p>「내 디지털 명함 관리」에서 여실 수 있습니다.</p><a href="/card/my/?m=1" style="display:block;margin:22px auto 0;max-width:300px;padding:15px 0;border-radius:14px;background:#1F4A73;color:#fff;font-weight:700;text-decoration:none">내 디지털 명함 관리</a><a href="\'+(u||"/")+\'" style="display:block;margin:12px auto 0;color:#1F4A73">명함 보기</a></div>\';}if(!k||!G){no();return;}fetch(G,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"recGiftShort",s:"' + no[2:] + '"+k,view:/[?&]view=1/.test(location.search)?1:0})}).then(function(r){return r.json();}).then(function(d){if(d&&d.status==="ok"&&d.url){try{if(d.card&&d.g){localStorage.setItem("uri_gc_' + no + '",JSON.stringify({g:d.g,c:d.card}));}}catch(e){}location.replace(d.url+location.search.slice(9));}else if(d&&d.reason==="USED"){used(d.url);}else{no();}}).catch(no);})();</script>', gh, 1, flags=re.S)
-    gh = gh.replace('<body style="margin:0;background:#F6F1EA"></body>', '<body style="margin:0;background:#F6F1EA"><p style="text-align:center;margin-top:30vh;font:16px sans-serif;color:#5C636B">선물 명함을 여는 중이에요</p></body>')
+    # v7.9 · 261223 · 총괄 · 대표 18:50 OK 「열리는 속도」 — 봉투부터 바로: 이름은 이 화면에 이미 있으므로 서버(5초 안팎)를 기다리지 않고 원본 봉투(CardEnv)를 띄움
+    #   서버 답은 뒤에서 받아 둠 → 봉투를 누르면 받는 화면으로(&env=0 = 봉투 두 번 안 뜸) · 아직이면 기다림 하트 · 이미 받으신 명함 · 틀린 열쇠면 봉투를 걷고 안내
+    ed = json.dumps({'name': nm, 'co': c.get('co') or '', 'title': c.get('title') or ''}, ensure_ascii=False).replace('<', '\\u003c')
+    gh = gh.replace('location.replace(d.url+location.search.slice(9));', 'EF.go(d.url+location.search.slice(9)+"&env=0",d.card&&d.card.used);', 1)
+    gh = gh.replace('localStorage.setItem("uri_gc_', '(/[?&]view=1/.test(location.search)?sessionStorage:localStorage).setItem("uri_gc_', 1)   # 미리 보기는 sessionStorage 에서 읽으므로 거기에 담음(서버 두 번 부르던 것)
+    gh = gh.replace('used(d.url);}else{no();}}).catch(no);', 'EF.off();used(d.url);}else{EF.off();no();}}).catch(function(){EF.off();no();});EF.on();', 1)
+    gh = gh.replace('<script>(function(){var k=', '<script src="/card/heart.js?v=1"></script><script src="/card/env.js?v=3.19"></script><script src="/card/look/look.js?v=28"></script><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="prefetch" href="/card/gift/"><style>#w0{max-width:480px;margin:0 auto;display:flex;flex-direction:column;text-align:center;font:16px/1.6 sans-serif;color:#5C636B}#w0 .tt{text-align:center;padding:18px 16px 12px}#w0 .tt b{display:block;font-size:20px;color:#1E4A76}#w0 svg.lfh{width:56px;height:auto}#w1 .lk{min-height:470px}#w1 .lk-cv{height:190px}#w1 .lk-av{visibility:hidden}#w1 .lk-lg{display:none}</style><script>' + EFJS.replace('__NM__', ed) + '</script><script>(function(){var k=', 1)
+    gh = gh.replace('<body style="margin:0;background:#F6F1EA"></body>', '<body style="margin:0;background:#F6F1EA"><div id="w0"></div></body>')
     gp = os.path.join(gd, 'index.html')
     if not os.path.exists(gp) or open(gp, encoding='utf-8').read() != gh: open(gp, 'w', encoding='utf-8').write(gh); print('짧은 주소', no)
 
@@ -261,6 +280,7 @@ if os.path.isdir(os.path.join(ROOT, 'g')) and _USED:
         gp = os.path.join(ROOT, 'g', gn, 'index.html')
         if not (re.match(r'^\d+$', gn) and os.path.exists(gp)) or ('C-' + gn) in pre_nos: continue
         g0 = open(gp, encoding='utf-8').read()
+        if 'EF.on();})();' in g0: g0 = g0.replace('EF.on();})();', 'EF.now();})();', 1); open(gp, 'w', encoding='utf-8').write(g0); print('짧은 주소 봉투 걷음(받으심)', gn)   # v7.9 받으신 뒤에는 봉투를 다시 띄우지 않음
         if 'function used(u)' in g0 or 'if(!k||!G){no();return;}' not in g0: continue
         g1 = g0.replace('if(!k||!G){no();return;}', _USED.group(0) + 'if(!k||!G){no();return;}', 1).replace('location.search.slice(9));}else{no();}})', 'location.search.slice(9));}else if(d&&d.reason==="USED"){used(d.url);}else{no();}})', 1)
         if g1 != g0: open(gp, 'w', encoding='utf-8').write(g1); print('짧은 주소 받은 뒤 처리', gn)
