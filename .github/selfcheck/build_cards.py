@@ -228,7 +228,7 @@ while miss < 30 and n < 1000000:
     no = 'C-%d' % n; n += 1
     c = get(no)
     if c is None: sys.exit('서버에 못 닿음 · 멈춤')   # 지우기 잘못 막음
-    if c.get('status') == 'ok' and c.get('pre'):   # v7 전달 대기 선물 명함 — 받기 전에 선물 링크 미리보기(/card/gift/C-번호/)를 지어 둠
+    if c.get('status') == 'ok' and str(c.get('pre')) == '1':   # v7.9.1 pre 는 전달 대기(1)일 때만 — 열린 명함의 「앞 표시」(ko · mt) 칸도 이름이 pre 라 1008 · 1018 을 받기 전으로 잘못 봤음 · v7 전달 대기 선물 명함 — 받기 전에 선물 링크 미리보기(/card/gift/C-번호/)를 지어 둠
         miss = 0; gift_page(no, c); pre_nos.add(no)
         if mine(no) is not False:   # v7 받기 전에도 명함 주소(/card/C-번호/)에 이름 든 미리보기 — 받은 분이 바로 돌려도 이름이 뜸(운영-1220-03 ① ②) · 연락처 · 사진 · 빠른 열기(CARD_SEED)는 넣지 않음
             d = os.path.join(ROOT, 'card', no); os.makedirs(d, exist_ok=True)
