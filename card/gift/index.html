@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- [우리이야기] card/gift · v3.2 · 261223 · 1우리 · 받기를 누르면 서버가 준 새 열쇠를 이 휴대폰에만 담음(rec v177 · 대표 19:56 「권고대로」) · 옛 링크는 「이미 받으신 명함」 + 명함 보기 -->
-<!-- (이전) [우리이야기] card/gift · v2.2 · 261220 · 총괄 · 봉투 부품 미리 불러옴(대표 17:37 명함이 비쳤다가 봉투) · [무손] v2.1 전부 -->
+<!-- [우리이야기] card/gift · v2.2 · 261220 · 총괄 · 봉투 부품 미리 불러옴(대표 17:37 명함이 비쳤다가 봉투) · [무손] v2.1 전부 -->
 <!-- (이전) [우리이야기] card/gift · v2.1 · 261220 · 총괄-1220-02 · 대표 12:18 OK — 열지 못할 때 「이 명함은 아직 준비 중이에요 / 보내 주신 분께 한 번 더 받아 주세요」 · 단추 없음 · [무손] v2 전부 -->
 <!-- [우리이야기] 만들어 드린 명함 받기 · card/gift · v2 · 261217 · 대표 15:48 · 16:11 「만든 사람은 권한 없음 · 받는 분이 첫 주인 · 대가만 다름」 — 링크(?c=번호&g=한 번 쓰는 열쇠) › 봉투 › 명함 › 내 명함으로 받기(본인 동의 · 카카오 로그인) › 그분 것이 됨 · 서버 recCardTake(①Code v159) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script src="/card/heart.js?v=1"></script><link rel="preload" as="script" href="/card/look/look.js?v=28"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><meta name="referrer" content="no-referrer">
@@ -45,11 +44,10 @@ var PVN={arr:'보기 전용 · 선물 링크를 처음 연 분께 보이는 화�
 function pvWire(){ [].forEach.call(document.querySelectorAll('.pvt button'),function(b){ b.onclick=function(){ PM=b.getAttribute('data-pm'); show(0); }; }); }
 function hqv(x){ if(x&&x.reason==='HQ_VIEW'){ show(0); setTimeout(function(){ say('본부에서는 미리 보기만 돼요','받는 분께 보내 주세요.'); },400); return true; } return false; }   /* ★v2.9 총괄-1219-10 ㄴ */
 function use(){ if(VIEW){ return; } post({action:'recCardUse',no:G.no,g:G.g,agree:'1',ck:ls('uri_card_ck')},function(x){
-  if(x.status==='ok'){ if(x.g&&/^[a-f0-9]{32}$/.test(x.g)){ G.g=x.g; ls('uri_gift',JSON.stringify(G)); } done(); return; }   /* ★v3.2 새 열쇠는 이 휴대폰에만 */
+  if(x.status==='ok'){ done(); return; }
   if(hqv(x)){ return; }
   if(x.reason==='PAY'&&x.pay){ pay(G.g,x.pay); return; }
-  if(x.reason==='TAKEN'){ ls('uri_gift',null); }
-  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'열지 못했습니다',esc(x.msg||''),'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>'+(x.url?'<a class="b l" href="'+esc(x.url)+'">명함 보기</a>':'')); }); }
+  one(x.reason==='TAKEN'?'이미 받으신 명함입니다':'열지 못했습니다',esc(x.msg||''),'<a class="b" href="/card/my/?m=1">내 디지털 명함 관리</a>'); }); }
 function done(){ try{ (VIEW?sessionStorage:localStorage).removeItem('uri_gc_'+G.no); }catch(e){} try{ localStorage.setItem('uri_my_card',JSON.stringify({c:G.no,u:'https://uriyagi.kr/card/'+G.no+'/',n:C?(C.name||C.co):''})); }catch(e){} show(0,1,1); }
 function edit(){ if(window.HAND_KAKAO){ HAND_KAKAO(login); return; } location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_gift&scope=profile_nickname'; }
 function login(cd){ ing(); post({action:'recCardIn',code:cd,redirect:KREDIR},function(r){ if(r.status!=='ok'||!r.ck){ show(); return; } ls('uri_card_ck',r.ck); take(r.ck); }); }
