@@ -16,7 +16,12 @@
   var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', no=(window.HOME_NO||new URLSearchParams(location.search).get('c')||'').toUpperCase(), el=document.getElementById('hm');
   function miss(t,s){ el.innerHTML='<div class="ms"><b>'+t+'</b><br>'+(s||'')+'</div>'; }   /* ★261213 고객 결과물 · 우리 안내 링크 걷음 */
   if(!/^C-\d{4}$/.test(no)||!GAS){ miss('모바일 홈페이지를 찾지 못했어요'); return; }
+  /* 261225 공개 전 모바일 홈은 주인(이 휴대폰의 카카오 열쇠)에게만 보임 · 남에게는 그대로 닫힘 */
+  function own(e){ var ck=''; try{ ck=localStorage.getItem('uri_card_ck')||''; }catch(x){} var no2=function(){ miss('지금은 볼 수 없는 모바일 홈페이지예요',(e&&e.msg)||''); }; if(!ck){ no2(); return; }
+    fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:ck})}).then(function(r){ return r.json(); }).then(function(r){ var c=null; ((r&&r.cards)||[]).forEach(function(x){ if(x.no===no){ c=x; } }); if(!c||c.state!=='결제 기다림'||c.grade!=='홈'||!c.pg){ no2(); return; }
+      CardPkg.homeV2(el,c,{}); var b=document.createElement('div'); b.id='onlyme'; b.style.cssText='background:#F4EEE4;color:#2E3A46;font-size:15px;line-height:1.5;padding:12px 16px;text-align:center'; b.innerHTML='지금은 나만 볼 수 있어요 · <a href="/card/pkg/edit/?no='+encodeURIComponent(no)+'" style="color:#1E4A76;font-weight:700">수정 ›</a>'; el.parentNode.insertBefore(b,el); var sh=document.getElementById('hmShare'); if(sh){ sh.style.display='none'; } }).catch(no2); }
   var n='hm'+Date.now(), s=document.createElement('script'); window[n]=function(c){ delete window[n];
+    if(c&&c.reason==='OFF'&&!window.HOME_NO){ own(c); return; }
     if(!c||c.status!=='ok'){ miss('지금은 볼 수 없는 모바일 홈페이지예요',(c&&c.msg)||''); return; }
     if(c.grade!=='홈'||!c.pg||!c.pg.home){ location.replace('/card/'+c.no+'/'); return; }
     CardPkg.homeV2(el,c,{});   /* ★261215 견본(/home/t/) · 미리 보기(/home/make/)와 같은 꼴 */

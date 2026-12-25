@@ -39,7 +39,7 @@ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:
  $('who').textContent=(r.name?r.name+'님 · ':'')+'모바일 홈페이지 '+hs.length+'곳';
  if(!hs.length){ $('list').innerHTML='<p class="emp">아직 만든 모바일 홈페이지가 없어요.</p>'+MK; return; }
  $('list').innerHTML=hs.map(function(c,i){ var u='https://uriyagi.kr/home/'+encodeURIComponent(c.no)+'/';
-  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state))+'</small></div><div class="g"><a class="o" href="/home/'+encodeURIComponent(c.no)+'/">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a><button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button></div></div>'; }).join('')+MK;
+  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state==='결제 기다림'?'나만 보기':c.state))+'</small></div><div class="g"><a class="o" href="'+(c.state==='열림'?'/home/'+encodeURIComponent(c.no)+'/':'/home/v/?c='+encodeURIComponent(c.no))+'">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a>'+(c.state==='열림'?'<button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button>':'')+'</div></div>'; }).join('')+MK;
  [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ var u=b.getAttribute('data-u'), d={title:b.getAttribute('data-n')+' · 모바일 홈페이지',url:u}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(u).then(function(){ tt('주소를 복사했어요'); }); }catch(e){ tt(u); } }; });
 }).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; });
 })();

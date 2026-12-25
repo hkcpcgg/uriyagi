@@ -78,7 +78,7 @@ textarea{min-height:90px;resize:vertical}
       +'<div class="sec"><h2>바로 가기</h2><p class="h">있는 것만 적어 주세요. https:// 로 시작하는 주소.</p>'
       +[['place','네이버 플레이스'],['blog','블로그'],['insta','인스타그램'],['yt','유튜브 채널'],['shop','온라인 상점']].map(function(x){ return '<label for="s_'+x[0]+'">'+x[1]+'</label><input type="url" id="s_'+x[0]+'" value="'+esc(P.sns[x[0]]||'')+'" placeholder="https://">'; }).join('')
       +'<label for="room">우리 이야기방 번호 (있으면)</label><input type="text" id="room" maxlength="6" value="'+esc(P.room||'')+'" placeholder="예: C-0301"><p class="ex">이야기방 사진과 소식으로 이어지는 칸이 생겨요.</p></div>'
-      +(home?'<div class="sec"><label class="sw"><input type="checkbox" id="home"'+(P.home?' checked':'')+'> 모바일 홈페이지 열기</label><p class="h" style="margin-top:6px">켜면 명함에 「모바일 홈페이지」 칸 · 홈 단추가 생기고, 주소 uriyagi.kr/home/v/?c='+esc(C.no)+' 로 누구나 볼 수 있어요.</p></div>':'')
+      +(home?'<div class="sec"><label class="sw"><input type="checkbox" id="home"'+(P.home?' checked':'')+'> 모바일 홈페이지 열기</label><p class="h" style="margin-top:6px">켜면 명함에 「모바일 홈페이지」 칸 · 홈 단추가 생기고, 주소 uriyagi.kr/home/v/?c='+esc(C.no)+''+(C.state==='열림'?' 로 누구나 볼 수 있어요.':' 로 들어가면 돼요. 지금은 나만 볼 수 있어요.')+'</p></div>':'')
       +'<div class="sec"><h2>검색에 나오게 하고 싶으면</h2><p class="h" style="margin:0">상호 · 주소 · 사업장 전화가 네이버 · 다음 · 구글 검색에 나오도록 등록을 도와 드려요. 다만 검색에 언제 나올지는 포털이 정해요. <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a></p></div>';
     W.innerHTML=h; $('bar').style.display=''; $('vCard').href='/card/'+C.no+'/'; if(home){ $('vHome').style.display=''; $('vHome').href='/home/v/?c='+C.no; }
     pics(); items(); faq();
