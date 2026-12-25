@@ -127,15 +127,15 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 <img class="pv" id="pv2" alt=""></div>
 
 <div class="sec"><h3><i>2</i>이름과 소개<span class="tag me">직접 작성</span></h3>
-<div class="f"><label>상호 · 회사 <b>*</b></label><input class="req" id="co"></div>
-<div class="f"><label>이름 <b>*</b></label><input class="req" id="nm"></div>
+<div class="f"><label>상호 · 회사</label><input class="req" id="co"></div>
+<div class="f"><label>이름</label><input class="req" id="nm"></div>
 <div class="f"><label>직함</label><input id="ti"></div>
 <div class="f p"><label>영문 이름(여권 철자)</label><input id="en"></div>
 <div class="f p"><label>자격이나 한 줄 소개</label><input id="one"></div></div>
 
 <div class="sec"><h3><i>3</i>연락<span class="tag me">직접 작성</span></h3>
-<div class="f"><label>전화(명함에 보임) <b>*</b></label><input class="req" id="tel" inputmode="tel"></div>
-<div class="f"><label>휴대폰(전화 · 문자 단추에 쓰임) <b>*</b></label><input class="req" id="mob" inputmode="tel"></div>
+<div class="f"><label>전화(명함에 보임)</label><input class="req" id="tel" inputmode="tel"></div>
+<div class="f"><label>휴대폰(전화 · 문자 단추에 쓰임)</label><input class="req" id="mob" inputmode="tel"></div>
 <div class="f"><label>이메일</label><input id="em" inputmode="email"></div>
 <div class="f"><label>팩스</label><input id="fx" inputmode="tel"></div>
 <div class="f"><label>홈페이지</label><input id="wb" inputmode="url" placeholder="예: www.uriyagi.kr"></div>
@@ -221,8 +221,10 @@ function row(box,max,html){ var el=$(box); if(el.children.length>=max){ toast('�
 $('madd').onclick=function(){ row('ml',10,'<div class="f"><label>이름</label><input></div><div class="f"><label>구성 · 설명</label><input></div><div class="f"><label>값</label><input inputmode="numeric"></div><div class="f"><label>사진</label><input type="file" accept="image/*"></div>'); };
 $('ladd').onclick=function(){ row('ll',8,'<div class="f"><label>링크 주소</label><input inputmode="url" placeholder="https://"></div>'); };
 function boxes(){ return [].filter.call(document.querySelectorAll('.c'),function(c){ return !(mode==='me'&&c.classList.contains('cp')); }); }
-function chk(){ if(window.__GF&&!$('gfTo').value.trim()){ $('go').disabled=true; return; } var ok=(([].every.call(document.querySelectorAll('.req'),function(i){return i.value.trim();})) || (mode==='pay'&&!!FRONT)) && boxes().every(function(c){return c.checked;}) && (mode==='pay'||!!FRONT);   /* ★v28 주문 제작은 종이 명함 사진이 있으면 칸이 비어도 됨 */   /* ★v25 주문 제작은 종이 명함 없이도 */
-  if(mode==='pay'&&FRONT&&CK&&!RDOK){ ok=false; } if(ORD){ ok=false; } $('go').disabled=!ok; stepPaint(); try{ var gw=$('goWhy'); if(gw){ var miss=boxes().some(function(x){ return !x.checked; }); gw.textContent=ok?'':(window.__GF&&!$('gfTo').value.trim()?'받으실 분을 적어 주세요':(mode!=='pay'&&!FRONT?'종이 명함 앞면 사진을 올려 주세요':(miss?'위 [필수] 칸에 모두 체크하면 눌러져요':'* 표시 칸을 모두 채우면 눌러져요'))); } }catch(eW){}   /* ★ 261220 단추가 왜 안 눌리는지 한 줄(운영-1220-04 ⑤) */ $('all').checked=boxes().every(function(c){return c.checked;}); }
+/* 261225 서버(recCardNew_)와 같은 규칙 · 상호나 이름 하나 · 전화나 휴대폰 하나 */
+function need(){ var v=function(i){ return $(i).value.trim(); }; return !v('co')&&!v('nm')?'상호나 이름 가운데 하나는 꼭 적어 주세요':(!v('tel')&&!v('mob')?'전화번호를 적어 주세요':''); }
+function chk(){ if(window.__GF&&!$('gfTo').value.trim()){ $('go').disabled=true; return; } var ok=((need()==='') || (mode==='pay'&&!!FRONT)) && boxes().every(function(c){return c.checked;}) && (mode==='pay'||!!FRONT);   /* ★v28 주문 제작은 종이 명함 사진이 있으면 칸이 비어도 됨 */   /* ★v25 주문 제작은 종이 명함 없이도 */
+  if(mode==='pay'&&FRONT&&CK&&!RDOK){ ok=false; } if(ORD){ ok=false; } $('go').disabled=!ok; stepPaint(); try{ var gw=$('goWhy'); if(gw){ var miss=boxes().some(function(x){ return !x.checked; }); gw.textContent=ok?'':(window.__GF&&!$('gfTo').value.trim()?'받으실 분을 적어 주세요':(mode!=='pay'&&!FRONT?'종이 명함 앞면 사진을 올려 주세요':(need()||(miss?'위 [필수] 칸에 모두 체크하면 눌러져요':'')))); } }catch(eW){}   /* ★ 261220 단추가 왜 안 눌리는지 한 줄(운영-1220-04 ⑤) */ $('all').checked=boxes().every(function(c){return c.checked;}); }
 $('all').onchange=function(){ var v=$('all').checked; boxes().forEach(function(c){c.checked=v;}); chk(); };
 /* ★v11 전체 동의를 누르면 input 이 먼저 와 chk 가 전체 칸을 도로 끄던 것 고침 — 전체 동의 칸은 onchange 만 */
 /* ★v38 선물(?gift=1) — 주인은 받는 분 · 동의는 받는 분이 받을 때 본인이(대표 261217 15:48) */
