@@ -252,11 +252,12 @@ function set(no,act,o,quiet){ o.action='recCardSet'; o.ck=CK; o.no=no; o.act=act
 function ask(h,p,yes,fn){ $('tB').textContent=h; $('tP').innerHTML=esc(p)+'<button type="button" id="aY" style="display:block;width:100%;margin-top:16px;border:0;border-radius:12px;background:#C9A96E;color:#2E3A46;font:inherit;font-size:17px;font-weight:700;padding:12px 0">'+esc(yes)+'</button>'; var x=$('tX'); x.textContent='취소'; x.style.background='#f3f3f3'; x.style.color='#555'; $('toast').className='on';
   function reset(){ x.textContent='닫기'; x.style.background=''; x.style.color=''; $('toast').className=''; x.onclick=function(){ $('toast').className=''; }; }
   x.onclick=reset; $('aY').onclick=function(){ reset(); fn(); }; }
-if(new URLSearchParams(location.search).get('bpay')&&window.UriPay){ UriPay.resume({ck:CK,rec:GAS},function(r){ toast(r.state==='paid'?'결제가 완료됐어요':'결제가 끝나지 않았어요',r.state==='paid'?'명함이 열렸습니다':(r.msg||'')); if(CK){ load(); } }); }   /* ★v17 토스에서 돌아옴 */
+document.addEventListener('DOMContentLoaded',function(){   /* ★261225 결제 부품(card/pay.js)이 이 글 뒤에 불려 와 돌아온 결제가 승인까지 못 가던 것 */
+if(window.UriPay&&(new URLSearchParams(location.search).get('bpay')||(UriPay.pend&&UriPay.pend()))){   /* ★261225 확인이 늦은 결제는 다시 열어도 이어서(결제-3) */ UriPay.resume({ck:CK,rec:GAS},function(r){ toast(r.state==='paid'?'결제가 완료됐어요':r.state==='wait'?'결제를 확인하고 있어요':'결제가 끝나지 않았어요',r.state==='paid'?'명함이 열렸습니다':(r.msg||'')); if(CK){ load(); } }); } });   /* ★v17 토스에서 돌아옴 */
 if(CK){ load(); }
 })();
 </script>
-<script src="/card/pay.js?v=3.2"></script>
+<script src="/card/pay.js?v=3.3"></script>
 <script src="/card/qrcode.js"></script>
 <script src="/card/crop.js?v=1" defer></script>
 <script src="/card/look/look.js?v=28"></script>
