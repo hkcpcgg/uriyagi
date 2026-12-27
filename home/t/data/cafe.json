@@ -25,10 +25,12 @@
   "hours": "오전 10시 ~ 오후 8시",
   "items": [
    {
-    "t": "오늘의 커피"
+    "t": "오늘의 커피",
+    "img": "/seed/pkg/cafe/coffee.jpg"
    },
    {
-    "t": "손으로 굽는 빵"
+    "t": "손으로 굽는 빵",
+    "img": "/seed/pkg/cafe/bread.jpg"
    }
   ],
   "pics": [
