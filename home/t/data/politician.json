@@ -20,10 +20,12 @@
     "img": "/card/sample-v3/politician/s2.jpg"
    },
    {
-    "t": "아이 키우기 좋은 동네 · 놀이터 셋"
+    "t": "아이 키우기 좋은 동네 · 놀이터 셋",
+    "img": "/seed/pkg/politician/i2.jpg"
    },
    {
-    "t": "골목 가로등 · 안전한 밤길"
+    "t": "골목 가로등 · 안전한 밤길",
+    "img": "/seed/pkg/politician/i3.jpg"
    }
   ],
   "pics": [

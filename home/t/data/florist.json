@@ -20,11 +20,12 @@
     "img": "/card/sample-v3/florist/s2.jpg"
    },
    {
-    "t": "개업 · 축하 화분"
+    "t": "개업 · 축하 화분",
+    "img": "/seed/pkg/florist/i2.jpg"
    },
    {
     "t": "꽃 수업 · 리스 만들기",
-    "img": "/seed/pkg/florist/m5.jpg"
+    "img": "/seed/pkg/florist/i3.jpg"
    }
   ],
   "book": "#smp",

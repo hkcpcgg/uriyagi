@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/leader/s2.jpg"
    },
    {
-    "t": "시제 · 제사 모시기"
+    "t": "시제 · 제사 모시기",
+    "img": "/seed/pkg/leader/i2.jpg"
    },
    {
-    "t": "장학 사업"
+    "t": "장학 사업",
+    "img": "/seed/pkg/leader/i3.jpg"
    }
   ],
   "pics": [

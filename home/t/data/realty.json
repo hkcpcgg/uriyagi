@@ -14,17 +14,19 @@
  },
  "pg": {
   "tag": "집 보는 눈, 사람 보는 마음",
-  "cover": "/card/sample-v3/realty/cover.jpg",
+  "cover": "/seed/pkg/realty/m1.jpg",
   "items": [
    {
     "t": "아파트 · 빌라 매매",
     "img": "/card/sample-v3/realty/s2.jpg"
    },
    {
-    "t": "전세 · 월세"
+    "t": "전세 · 월세",
+    "img": "/seed/pkg/realty/i2.jpg"
    },
    {
-    "t": "상가 · 사무실"
+    "t": "상가 · 사무실",
+    "img": "/seed/pkg/realty/i3.jpg"
    }
   ],
   "pics": [

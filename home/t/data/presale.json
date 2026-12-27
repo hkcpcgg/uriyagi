@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/presale/s2.jpg"
    },
    {
-    "t": "모델하우스 방문 예약"
+    "t": "모델하우스 방문 예약",
+    "img": "/seed/pkg/presale/i2.jpg"
    },
    {
-    "t": "청약 일정 안내"
+    "t": "청약 일정 안내",
+    "img": "/seed/pkg/presale/i3.jpg"
    }
   ],
   "pics": [

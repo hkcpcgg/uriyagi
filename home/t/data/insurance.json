@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/insurance/s2.jpg"
    },
    {
-    "t": "실손 · 암 · 건강 보험"
+    "t": "실손 · 암 · 건강 보험",
+    "img": "/seed/pkg/insurance/i2.jpg"
    },
    {
-    "t": "보험금 청구 도와드림"
+    "t": "보험금 청구 도와드림",
+    "img": "/seed/pkg/insurance/i3.jpg"
    }
   ],
   "pics": [

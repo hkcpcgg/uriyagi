@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/lecture/s2.jpg"
    },
    {
-    "t": "소상공인 마케팅 교육"
+    "t": "소상공인 마케팅 교육",
+    "img": "/seed/pkg/lecture/i2.jpg"
    },
    {
-    "t": "1:1 상담"
+    "t": "1:1 상담",
+    "img": "/seed/pkg/lecture/i3.jpg"
    }
   ],
   "pics": [

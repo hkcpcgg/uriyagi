@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/hanbang/s2.jpg"
    },
    {
-    "t": "한약 · 보약"
+    "t": "한약 · 보약",
+    "img": "/seed/pkg/hanbang/i2.jpg"
    },
    {
-    "t": "침 · 뜸 · 부항"
+    "t": "침 · 뜸 · 부항",
+    "img": "/seed/pkg/hanbang/i3.jpg"
    }
   ],
   "pics": [

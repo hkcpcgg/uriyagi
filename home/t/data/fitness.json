@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/fitness/s2.jpg"
    },
    {
-    "t": "아침 · 저녁 그룹반"
+    "t": "아침 · 저녁 그룹반",
+    "img": "/seed/pkg/fitness/i2.jpg"
    },
    {
-    "t": "몸 상태 재기 · 상담"
+    "t": "몸 상태 재기 · 상담",
+    "img": "/seed/pkg/fitness/i3.jpg"
    }
   ],
   "pics": [
