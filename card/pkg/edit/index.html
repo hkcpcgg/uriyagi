@@ -33,6 +33,7 @@ textarea{min-height:90px;resize:vertical}
 .msg{font-size:13.5px;text-align:center;min-height:18px;color:var(--sub)}
 .wait{text-align:center;padding:40px 10px;line-height:1.7}.wait a{color:var(--navy);font-weight:800}
 .ex{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.rmb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:10px 12px;border:1.5px solid #D9CDB8;border-radius:12px;background:#fff;color:#2E3A46;font:inherit;text-align:left;cursor:pointer}.rmb b{flex:1;min-width:0;word-break:keep-all}.rmb span{color:#1E4A76;font-weight:800;font-size:14.5px;white-space:nowrap}.rmb.on{border-color:#1E4A76;background:#EEF3F9}
 </style>
 </head><body data-lf-title="모바일 홈페이지 꾸미기">
 <div class="w" id="w"><div class="wait">불러오는 중이에요</div></div>
@@ -79,16 +80,21 @@ textarea{min-height:90px;resize:vertical}
       +'<div class="sec"><h2>자주 묻는 질문</h2><p class="h">손님이 자주 묻는 말과 답. 여섯 개까지.</p><div id="faq"></div><button type="button" class="add" id="addFq">＋ 질문 넣기</button></div>'
       +'<div class="sec"><h2>바로 가기</h2><p class="h">있는 것만 적어 주세요. https:// 로 시작하는 주소.</p>'
       +[['place','네이버 플레이스'],['blog','블로그'],['insta','인스타그램'],['yt','유튜브 채널'],['shop','온라인 상점']].map(function(x){ return '<label for="s_'+x[0]+'">'+x[1]+'</label><input type="url" id="s_'+x[0]+'" value="'+esc(P.sns[x[0]]||'')+'" placeholder="https://">'; }).join('')
-      +'<label for="room">우리 이야기방 번호 (있으면)</label><input type="text" id="room" maxlength="6" value="'+esc(P.room||'')+'" placeholder="예: C-0301"><p class="ex">이야기방 사진과 소식으로 이어지는 칸이 생겨요.</p></div>'
+      +'</div><div class="sec"><h2>우리 이야기방</h2><p class="h">내가 관리하는 이야기방을 고르면 그 방의 사진과 소식이 '+(home?'모바일 홈페이지에 함께 나와요.':'나오는 칸이 생겨요.')+' 누구나 볼 수 있게 올린 것만 나와요.</p><div id="rms"><p class="ex">내 이야기방을 불러오는 중이에요</p></div><label for="room">이야기방 번호로 넣기</label><input type="text" id="room" maxlength="6" value="'+esc(P.room||'')+'" placeholder="예: C-0301"><p class="ex">다른 분이 관리하는 이야기방은 가는 칸만 생겨요.</p></div>'
       +(home?'<div class="sec"><label class="sw"><input type="checkbox" id="home"'+(P.home?' checked':'')+'> 모바일 홈페이지 열기</label><p class="h" style="margin-top:6px">켜면 명함에 「모바일 홈페이지」 칸 · 홈 단추가 생기고, 주소 uriyagi.kr/home/v/?c='+esc(C.no)+''+(C.state==='열림'?' 로 누구나 볼 수 있어요.':' 로 들어가면 돼요. 지금은 나만 볼 수 있어요.')+'</p></div>':'')
       +'<div class="sec"><h2>검색에 나오게 하고 싶으면</h2><p class="h" style="margin:0">상호 · 주소 · 사업장 전화가 네이버 · 다음 · 구글 검색에 나오도록 등록을 도와 드려요. 다만 검색에 언제 나올지는 포털이 정해요. <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a></p></div>';
     W.innerHTML=h; $('bar').style.display=''; $('vCard').href='/card/'+C.no+'/'; if(home){ $('vHome').style.display=''; $('vHome').href='/home/v/?c='+C.no; }
-    pics(); items(); faq();
+    pics(); items(); faq(); rooms();
     $('addPic').onclick=function(){ if(P.pics.length>=8){ say('사진은 여덟 장까지예요'); return; } upPic(function(k,u){ P.pics.push({k:k,u:u}); pics(); }); };
     $('addIt').onclick=function(){ grab(); if(P.items.length>=10){ say('대표 상품은 열 개까지예요'); return; } P.items.push({t:'',d:'',p:'',img:'',u:''}); items(); };
     $('addFq').onclick=function(){ grab(); if(P.faq.length>=6){ say('질문은 여섯 개까지예요'); return; } P.faq.push({q:'',a:''}); faq(); };
     $('save').onclick=save;
   }
+  /* 261227 이야기방 골라 잇기 */
+  function rooms(){ post({action:'recCardRooms',ck:CK},function(r){ var L=(r&&r.status==='ok'&&r.rooms)||[], b=$('rms'); if(!b){ return; }
+    if(!L.length){ b.innerHTML='<p class="ex">'+(r&&r.status==='ok'?'이 카카오로 관리하는 열린 이야기방이 없어요.':'내 이야기방을 불러오지 못했어요. 번호로 넣을 수 있어요.')+'</p>'; return; }
+    function dr(){ var v=$('room').value.trim().toUpperCase(); b.innerHTML=L.map(function(x){ var on=x.com===v; return '<button type="button" class="rmb'+(on?' on':'')+'" data-c="'+esc(x.com)+'" aria-pressed="'+on+'"><b>'+esc(x.name||x.com)+'</b><span>'+(on?'✓ 고름':'고르기')+'</span></button>'; }).join(''); [].forEach.call(b.querySelectorAll('.rmb'),function(e){ e.onclick=function(){ var c=e.getAttribute('data-c'); $('room').value=$('room').value.trim().toUpperCase()===c?'':c; dr(); }; }); }
+    dr(); $('room').addEventListener('input',dr); }); }
   function pics(){ $('pics').innerHTML=P.pics.map(function(x,i){ return '<div><img src="'+esc(x.u)+'" alt=""><button type="button" class="x" data-i="'+i+'" aria-label="사진 빼기">✕</button></div>'; }).join(''); [].forEach.call(document.querySelectorAll('#pics .x'),function(b){ b.onclick=function(){ P.pics.splice(+b.getAttribute('data-i'),1); pics(); }; }); }
   function items(){ $('items').innerHTML=P.items.map(function(x,i){ return '<div class="it"><div class="r">'+(x.u?'<img src="'+esc(x.u)+'" alt="" data-i="'+i+'" class="ip">':'<div class="ph ip" data-i="'+i+'">사진<br>넣기</div>')+'<input type="text" class="t" maxlength="40" value="'+esc(x.t)+'" placeholder="이름 (예: 스케일링)"></div><input type="text" class="d" maxlength="120" value="'+esc(x.d)+'" placeholder="한 줄 설명" style="margin-top:6px"><input type="text" class="p" maxlength="30" value="'+esc(x.p)+'" placeholder="값 (적고 싶을 때만 · 예: 30,000원)" style="margin-top:6px"><button type="button" class="del" data-i="'+i+'">이 상품 삭제</button></div>'; }).join('');
     [].forEach.call(document.querySelectorAll('#items .ip'),function(b){ b.onclick=function(){ grab(); var i=+b.getAttribute('data-i'); upPic(function(k,u){ P.items[i].img=k; P.items[i].u=u; items(); }); }; });
