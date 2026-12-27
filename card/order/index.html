@@ -19,6 +19,7 @@ body{background:#EDE7DC;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sa
 .sn{padding:8px 16px 0;font-size:12.5px;color:var(--sub)}
 .body{flex:1;padding:4px 16px 110px}
 .body h2{font-size:19px;color:var(--navy);margin:4px 0 6px}
+.shut{background:#FFF1BF;color:#5C4300;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.55;word-break:keep-all}.shut a{display:inline-block;margin-top:4px;padding:6px 0;color:#1E4A76;font-weight:800;text-decoration:underline}
 p.ex{margin:0 0 12px;color:#444;font-size:14.5px}
 .foot{position:fixed;left:0;right:0;bottom:var(--dk,0px);z-index:4}
 .foot>div{max-width:520px;margin:0 auto;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
@@ -136,7 +137,7 @@ function load(){ try{ var d=JSON.parse(localStorage.getItem(DK)||'null'); if(d){
 function shrink(file,max,cb){ var fr=new FileReader(); fr.onload=function(){ toImg(fr.result,function(im){ if(!im){ cb(''); return; } var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.86)); }); }; fr.readAsDataURL(file); }
 function toImg(src,cb){ var im=new Image(); im.onload=function(){ cb(im); }; im.onerror=function(){ cb(null); }; im.src=src; }
 function rotate(d,cb){ toImg(d,function(im){ var c=document.createElement('canvas'); c.width=im.naturalHeight; c.height=im.naturalWidth; var x=c.getContext('2d'); x.translate(c.width,0); x.rotate(Math.PI/2); x.drawImage(im,0,0); cb(c.toDataURL('image/jpeg',0.88)); }); }
-var PICK='';
+var PICK='', SHUT=0;
 $('fileIn').onchange=function(){ var f=this.files[0], k=PICK; this.value=''; if(!f||!k){ return; } toast('사진을 올리는 중입니다…'); shrink(f,k==='face'?800:k==='cover'?1400:1600,function(d){ if(!d){ toast('사진을 읽지 못했습니다. 갤러리에서 다른 사진을 고르시거나, 카메라로 바로 찍어 주세요.'); return; } S[k]=d; if(k!=='face'&&k!=='cover'){ S.read=0; S.put=0; S.readErr=''; } save(); paint(); }); };
 function pick(k){ PICK=k; $('fileIn').click(); }
 function picBox(k,label,need){ var d=S[k]; if(!d){ return '<div><div class="pic" data-pick="'+k+'">📷 '+label+'<small>'+need+'</small><small>눌러서 찍기 · 앨범에서 고르기</small></div></div>'; }
@@ -186,6 +187,7 @@ function paint(){
  else if(i===0){ h='<h2>1. 카카오 로그인</h2><p class="ex">'+(window.UPKG&&UPKG.h?'모바일 홈페이지는 명함과 같은 자료 한 벌로 만들어져요. 종이 명함 사진 한 장으로 시작해서, 4단계에서 홈에 들어갈 사진 · 대표 상품 · 여는 시간을 채워요. 만든 뒤에는 한 곳에서 수정하면 명함과 홈이 함께 바뀌어요.':'카카오 로그인하면 만든 명함이 내 것으로 남아요.')+'</p>'+
    (S.login===1?'<div class="wait"><span class="spin"></span>카카오 로그인 중입니다…</div>':S.ck?'<div class="done">✓ 카카오 로그인 됨'+(S.who?' · '+esc(S.who)+'님':'')+'</div><a href="#" class="lnk" id="kout">다른 카카오로 로그인</a>':'<button type="button" class="kbtn" id="kgo">'+KSVG+'카카오 로그인</button><a class="lnk" href="'+CHAN+'" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a>'); }
  if(i===1){ h='<h2>2. 명함 사진 올리기</h2><p class="ex">지금 쓰시는 종이 명함을 찍어 올려 주세요. 양면이면 한 장 더 올리시면 됩니다. 사진 아래 단추로 바꾸기 · 돌리기 · 자르기(크기 · 위치)를 바로 하실 수 있습니다.</p>'+(S.ck?'':'<label class="oc"><input type="checkbox" id="ocB"'+(S.oc?' checked':'')+'><span>사진 앞면의 글자를 읽어 칸을 채우는 데 동의합니다. 사진은 명함을 만드실 때만 저장됩니다.</span></label>')+'<div class="pics">'+picBox('front','명함 사진','[필수]')+picBox('back','한 장 더','[다른 면이 있으면]')+'</div><p class="ex" style="margin-top:10px;font-size:13px;color:var(--sub)">네 모서리가 다 보이고 글자가 또렷하면 잘 읽힙니다.</p>'; }
+ if(SHUT&&i===(S.gift?0:1)){ h='<div class="shut"><b>주문 받기는 곧 열립니다</b><br>지금은 미리 적어 두실 수 있어요. 적으신 내용은 이 휴대폰에 저장돼요.<br><a href="/card/new/">무료 디지털 명함 만들기 ›</a></div>'+h; }
  if(i===2){ h='<h2>3. 글자 확인 · 수정</h2>'+(S.reading?'<div class="wait"><span class="spin"></span>명함 글자를 읽는 중입니다… 10초쯤 걸립니다</div>':
    !S.read?'<div class="wait"><span class="spin"></span>글자를 읽을 준비를 하고 있습니다…</div>':
    (S.readErr?'<div class="err">'+esc(S.readErr)+(S.day?'<br><button type="button" class="mini" id="kday" style="margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-weight:700">카카오 로그인하고 읽기</button>':'')+'</div>':'<p class="ex">명함에서 읽은 글자를 칸에 넣었습니다. <b>틀리거나 빈 칸은 여기서 바로 수정하세요.</b> 비워 둔 칸은 명함에 나오지 않습니다.</p>')+
@@ -303,6 +305,8 @@ if(code){ history.replaceState(null,'',location.pathname); S.login=1; paint();
  post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ S.login=0; if(r.status!=='ok'){ toast('카카오 로그인을 다시 해 주세요'); paint(); return; } S.ck=r.ck; S.maker=r.maker?1:0; S.who=r.name||''; ls('uri_card_ck',S.ck); var go=S.go; S.go=0; save(); if(S.i===0&&(!S.gift||String(S.gto).trim())){ S.i=1; save(); } paint(); if(go&&S.i===4&&!(S.gift&&S.maker)&&can()){ send(); } }); }   /* ★v8 로그인하면 바로 다음 단계 */
 else if(sp.get('kerr')){ history.replaceState(null,'',location.pathname); toast('카카오 로그인이 되지 않았습니다. 다시 해 주세요.'); paint(); }
 else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({action:'recCardMine',ck:S.ck},function(r){ if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ S.ck=''; ls('uri_card_ck',null); } } else { S.who=r.name||''; S.maker=r.maker?1:0; }   /* 261218 열쇠가 틀릴 때만 로그인 풂(잠시 바쁨 · 오류에는 그대로 · 대표 20:07) */ paint(); }); } }
+/* 261227 대표 17:43 ok 시안 넷째 — 주문 받기가 닫혀 있으면 첫 화면에서 먼저 알림 · 서버(recCardOrderOpen v182)가 닫혔다고 답할 때만 보임 · 모르면 안 보임 */
+if(!(window.UPKG&&UPKG.h)){ post({action:'recCardOrderOpen',ck:S.ck||''},function(r){ if(r&&r.status==='ok'&&r.open===0){ SHUT=1; paint(); } }); }
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
