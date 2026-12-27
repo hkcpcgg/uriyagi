@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/photo/s2.jpg"
    },
    {
-    "t": "증명 · 여권 사진"
+    "t": "증명 · 여권 사진",
+    "img": "/seed/pkg/photo/i2.jpg"
    },
    {
-    "t": "출장 촬영"
+    "t": "출장 촬영",
+    "img": "/seed/pkg/photo/i3.jpg"
    }
   ],
   "pics": [

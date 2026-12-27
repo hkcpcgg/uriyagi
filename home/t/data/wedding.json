@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/wedding/s2.jpg"
    },
    {
-    "t": "예산 맞춤 일정"
+    "t": "예산 맞춤 일정",
+    "img": "/seed/pkg/wedding/i2.jpg"
    },
    {
-    "t": "당일 진행 동행"
+    "t": "당일 진행 동행",
+    "img": "/seed/pkg/wedding/i3.jpg"
    }
   ],
   "pics": [

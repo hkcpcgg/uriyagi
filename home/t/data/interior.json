@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/interior/s2.jpg"
    },
    {
-    "t": "도배 · 바닥 · 조명"
+    "t": "도배 · 바닥 · 조명",
+    "img": "/seed/pkg/interior/i2.jpg"
    },
    {
-    "t": "주방 · 욕실 리모델링"
+    "t": "주방 · 욕실 리모델링",
+    "img": "/seed/pkg/interior/i3.jpg"
    }
   ],
   "pics": [

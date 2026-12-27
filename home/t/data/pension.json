@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/pension/s2.jpg"
    },
    {
-    "t": "가족 방 · 커플 방"
+    "t": "가족 방 · 커플 방",
+    "img": "/seed/pkg/pension/i2.jpg"
    },
    {
-    "t": "계곡 산책길"
+    "t": "계곡 산책길",
+    "img": "/seed/pkg/pension/i3.jpg"
    }
   ],
   "pics": [

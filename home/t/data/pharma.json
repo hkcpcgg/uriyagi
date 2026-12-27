@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/pharma/s2.jpg"
    },
    {
-    "t": "설치 · 교육"
+    "t": "설치 · 교육",
+    "img": "/seed/pkg/pharma/i2.jpg"
    },
    {
-    "t": "사후 관리"
+    "t": "사후 관리",
+    "img": "/seed/pkg/pharma/i3.jpg"
    }
   ],
   "pics": [

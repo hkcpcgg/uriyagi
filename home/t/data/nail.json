@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/nail/s2.jpg"
    },
    {
-    "t": "피부 관리"
+    "t": "피부 관리",
+    "img": "/seed/pkg/nail/i2.jpg"
    },
    {
-    "t": "속눈썹"
+    "t": "속눈썹",
+    "img": "/seed/pkg/nail/i3.jpg"
    }
   ],
   "pics": [

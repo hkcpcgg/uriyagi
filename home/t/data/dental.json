@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/dental/s2.jpg"
    },
    {
-    "t": "일반 진료 · 스케일링"
+    "t": "일반 진료 · 스케일링",
+    "img": "/seed/pkg/dental/i2.jpg"
    },
    {
-    "t": "어린이 치과"
+    "t": "어린이 치과",
+    "img": "/seed/pkg/dental/i3.jpg"
    }
   ],
   "pics": [

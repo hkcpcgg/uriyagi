@@ -13,17 +13,19 @@
  },
  "pg": {
   "tag": "오늘 마음을 꽃으로 전해 드려요",
-  "cover": "/card/sample-v3/florist/cover.jpg",
+  "cover": "/seed/pkg/florist/m1.jpg",
   "items": [
    {
     "t": "꽃다발 · 꽃바구니",
     "img": "/card/sample-v3/florist/s2.jpg"
    },
    {
-    "t": "개업 · 축하 화분"
+    "t": "개업 · 축하 화분",
+    "img": "/seed/pkg/florist/i2.jpg"
    },
    {
-    "t": "꽃 수업 · 리스 만들기"
+    "t": "꽃 수업 · 리스 만들기",
+    "img": "/seed/pkg/florist/i3.jpg"
    }
   ],
   "book": "#smp",

@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/farm/s2.jpg"
    },
    {
-    "t": "선물 상자 주문"
+    "t": "선물 상자 주문",
+    "img": "/seed/pkg/farm/i2.jpg"
    },
    {
-    "t": "과수원 체험"
+    "t": "과수원 체험",
+    "img": "/seed/pkg/farm/i3.jpg"
    }
   ],
   "pics": [
