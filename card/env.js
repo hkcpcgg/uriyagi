@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
+/* [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
+/* (이전) [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
 /* (이전) [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
 /* (이전) [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
 /* (이전) [우리이야기] card/env.js · v3.16 · 261219 · 총괄-1219-50 · [대표 19:48 카드 못 보냄] 카톡 봉투 그림을 보내기 칸이 열릴 때 미리 올림(kakaoPrep) · 누르면 바로 카톡 · 미리 올린 것 없으면 1.5초 뒤 실물 그림으로 · [무손] v3.15 전부 */
@@ -62,7 +63,7 @@ var RED='#B3242C';
 function chu(){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="none" stroke="'+RED+'" stroke-width="6"/><text x="50" y="69" text-anchor="middle" font-size="52" font-weight="700" fill="'+RED+'" font-family="serif">祝</text></svg>'; }
 /* 경쾌한 띵동 · 명함 쪽이 지은 소리(높은 두 음 · 짧게 · 날카롭지 않게) */
 function snd(k){ if(window.LFPack){ LFPack.sound(k==='ding2'?'dingdong':k); } }   /* v3.9 소리는 공통 소리 한 자리(LFFx.sfx · 실수 목록 43 · 대표 261218 16:33) · 여기서 따로 짓지 않음 · 예전 'ding2' 는 띵동으로 */
-function chopOf(c,k){ if(k==='chuk'){ return chu(); } var who=c.name||c.co||'홍길동'; return LFPack.chop(k==='nameh'?'name':k,k==='nameh'?(c.hanja||who):who); }
+function chopOf(c,k,en){ if(k==='chuk'){ return chu(); } var who=c.name||c.co||'홍길동'; return LFPack.chop(k==='nameh'?'name':k,k==='nameh'?(c.hanja||who):who,en); }
 function dress(e,c,p,anim){ LFPack.dress(e,lib(p),{ink:e.querySelector('.whom')}); var sl=e.querySelector('.seal'); if(sl&&(p.seal==='lfh'||p.seal==='lfw')){ sl.innerHTML='<span class="lfpk-sl">'+sealOf(p.seal,anim)+'</span>'; } }
 function nm(c){ return c.name||c.co||'사랑흐름'; }
 /* ★v3.8 봉투 겉면 두 자리 — 이 둘만 고치면 모든 상품의 봉투가 바뀜 */
@@ -98,7 +99,7 @@ function shade(hex,f){ var n=parseInt(String(hex).slice(1),16), r=n>>16, g=(n>>8
 function light(hex){ var n=parseInt(String(hex).slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150; }
 function sz(s,w,h,ex){ return String(s).replace(/<svg[^>]*>/,function(t){ return t.replace(/\s(width|height|preserveAspectRatio)="[^"]*"/g,'').replace('<svg','<svg width="'+w+'" height="'+h+'"'+(ex||'')); }); }
 /* 카톡 그림의 이름 옆 표시 — 손 서명이 있으면 글자색 서명 · 없으면 직인 */
-function mark(c,p,ink,cb){ function chop(){ img(sz(chopOf(c,p.chop),p.chop==='post'?160:78,78),cb); } if(!c.sig){ chop(); return; } var i=new Image(); i.crossOrigin='anonymous'; i.onload=function(){ var h=112, r=i.width/i.height, v=document.createElement('canvas'), y; if(h*r>272){ h=272/r; } v.width=Math.round(h*r); v.height=Math.round(h); y=v.getContext('2d'); y.drawImage(i,0,0,v.width,v.height); y.globalCompositeOperation='source-in'; y.fillStyle=ink; y.fillRect(0,0,v.width,v.height); cb(v); }; i.onerror=chop; i.src=c.sig; }
+function mark(c,p,ink,cb){ function chop(){ img(sz(chopOf(c,p.chop,p.env),p.chop==='post'?160:78,78),cb); } if(!c.sig){ chop(); return; } var i=new Image(); i.crossOrigin='anonymous'; i.onload=function(){ var h=112, r=i.width/i.height, v=document.createElement('canvas'), y; if(h*r>272){ h=272/r; } v.width=Math.round(h*r); v.height=Math.round(h); y=v.getContext('2d'); y.drawImage(i,0,0,v.width,v.height); y.globalCompositeOperation='source-in'; y.fillStyle=ink; y.fillRect(0,0,v.width,v.height); cb(v); }; i.onerror=chop; i.src=c.sig; }
 function png(c,cb){ load(function(ok){ if(!ok){ cb(null); return; } try{
   var p=pk(c), E=LFPack.ENV.filter(function(x){ return x.k===p.env; })[0]||LFPack.ENV[0], W=800, H=600, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var x=cv.getContext('2d');
   img(sz(LFPack.envSvg(lib(p).env),800,600,' preserveAspectRatio="xMidYMid slice"'),function(bg){
