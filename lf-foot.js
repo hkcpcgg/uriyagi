@@ -1,5 +1,6 @@
 /* [우리이야기] 261120 이용약관 · 개인정보처리방침 주소만 우리 페이지(/terms/ · /privacy/)로 바꿈(우리 이야기 전용 약관 시행) · 환불정책 · 소개는 사랑흐름 그대로 */
 /* [우리이야기] uriyagi.kr 사본 — 사랑흐름 lf-foot.js v10(loveflow 67a8e39)을 그대로 받음 · 바꾼 것: 본부 바로가기 → https://www.loveflow.ai.kr/hq/?hq=1 (다른 링크는 원본이 스스로 www.loveflow.ai.kr 을 붙임) */
+/* [우리이야기] 261227 총괄-1227-02 · 저작권 해가 1월 1일에 저절로 바뀜 */
 /* ═══════════════════════════════════════════════════════════════
    현재 버전 ▶ lf-foot.js · v10 · 261117 · [700 · 대표 OK 261117 07:36] 사업자 정보 양쪽 맞춤(줄이 넘치면 글자 사이가 벌어짐) → 왼쪽부터 이어 쓰기 · 글꼴이 온 뒤 · 화면을 다 연 뒤 · 2.5초 뒤 글자 크기를 다시 맞춤(실폰 결제 화면 세 줄 · © 줄 잘림). [무손] 그 밖 v9 전부.
    (이전) lf-foot.js · v9 · 261116 · [우리이야기-소통-021 · 022 · 대표 261116 17:49 「저쪽 방에 필요한 거 모두 승인」] 본부 바로가기 → /hq/?hq=1. [무손] 그 밖 v8 전부.
@@ -54,6 +55,8 @@
     '<a href="tel:' + BIZ.tel.replace(/-/g, "") + '">' + BIZ.tel + '</a>',
     '<a href="mailto:' + BIZ.mail + '">' + BIZ.mail + '</a>'
   ];
+  /* ★ 저작권 해 · 한국 시간으로 해가 바뀌면 저절로 바뀜(2026보다 앞으로는 안 감) */
+  var YR = 2026; try { YR = Math.max(2026, new Date(Date.now() + 324e5).getUTCFullYear()); } catch (e) {}
   var HTML = ""
     + '<div class="lfft">'
     +   '<div class="lfft-links">'
@@ -64,7 +67,7 @@
     +     '<a href="' + KAKAO + '" target="_blank" rel="noopener">문의</a>'
     +   '</div>'
     +   '<div class="lfft-biz"><span>' + BIZ_ITEMS.join('</span> &middot; <span>') + '</span></div>'
-    +   '<div class="lfft-c">&copy; 2026 사랑흐름 &middot; LFRI&trade; &middot; 무단 복제 &middot; 상업적 이용 금지 &middot; Unauthorized use prohibited.</div>'
+    +   '<div class="lfft-c">&copy; ' + YR + ' 사랑흐름 &middot; LFRI&trade; &middot; 무단 복제 &middot; 상업적 이용 금지 &middot; Unauthorized use prohibited.</div>'
     + '</div>';
 
   /* 폭에 맞춘 글자 크기 — 사업자 정보가 두 줄에 드는 가장 큰 글자(7~11px) · © 줄은 한 줄에 들게 */
