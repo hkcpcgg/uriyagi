@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "바른집 인테리어": "Bareunjip Interior",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "사는 사람 마음으로 고칩니다": "Renovated with those who live there in mind",
+   "현장 무료 실측": "Free On-site Measuring",
+   "도배 · 바닥 · 조명": "Wallpaper · Flooring · Lighting",
+   "주방 · 욕실 리모델링": "Kitchen · Bathroom Remodeling"
+  },
+  "zh": {
+   "바른집 인테리어": "Bareunjip Interior",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "사는 사람 마음으로 고칩니다": "用住户的心来装修",
+   "현장 무료 실측": "免费上门测量",
+   "도배 · 바닥 · 조명": "壁纸 · 地板 · 照明",
+   "주방 · 욕실 리모델링": "厨房 · 浴室翻新"
+  }
  }
 }

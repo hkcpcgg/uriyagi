@@ -58,5 +58,33 @@
   "grade": "국민",
   "status": "ok",
   "sms": 1051
+ },
+ "i18n": {
+  "en": {
+   "사랑흐름": "LOVE FLOW",
+   "경기도 파주시 매봉길 17-13": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea",
+   "사랑과 추억이 흐르는 곳": "Where love and memories flow",
+   "기록 콘텐츠": "Memory Content",
+   "마음여행 · 한 편의 기록 · 미리 써 보는 나의 자서전 · 우리 이야기 · 기관 맞춤 기록": "Heart Journey · One Story · My Memoir · Uriyagi · Custom Records for Institutions",
+   "명함 · 홈페이지": "Cards · Homepages",
+   "디지털 명함 · 모바일 홈페이지 · 시즌 카드": "Digital Cards · Mobile Homepages · Season Cards",
+   "디지털 교육": "Digital Education",
+   "스마트폰 · 디지털 기기 활용 교육 · 현장 실무 AI": "Smartphone and Device Skills · Practical AI",
+   "소프트웨어": "Software",
+   "기록 · 소통 서비스 개발 · 단체 업무를 한 화면에": "Memory and Communication Services · Group Work on One Screen"
+  },
+  "zh": {
+   "사랑흐름": "LOVE FLOW",
+   "경기도 파주시 매봉길 17-13": "17-13 Maebong-gil, Paju-si, Gyeonggi-do, Korea",
+   "사랑과 추억이 흐르는 곳": "爱与回忆流淌的地方",
+   "기록 콘텐츠": "记录内容",
+   "마음여행 · 한 편의 기록 · 미리 써 보는 나의 자서전 · 우리 이야기 · 기관 맞춤 기록": "心灵之旅 · 一篇记录 · 我的自传 · 我们的故事 · 机构定制记录",
+   "명함 · 홈페이지": "名片 · 主页",
+   "디지털 명함 · 모바일 홈페이지 · 시즌 카드": "数字名片 · 移动主页 · 节日卡片",
+   "디지털 교육": "数字教育",
+   "스마트폰 · 디지털 기기 활용 교육 · 현장 실무 AI": "智能手机与数码设备应用 · 实务AI",
+   "소프트웨어": "软件",
+   "기록 · 소통 서비스 개발 · 단체 업무를 한 화면에": "记录与沟通服务开发 · 团体事务一屏管理"
+  }
  }
 }

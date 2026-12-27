@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "한강 솔한의원": "Hangang Sol Korean Medicine Clinic",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "몸이 보내는 말을 먼저 들어요": "We listen to your body first",
+   "자세 · 통증 상담": "Posture · Pain Consultation",
+   "한약 · 보약": "Herbal Medicine · Tonics",
+   "침 · 뜸 · 부항": "Acupuncture · Moxibustion · Cupping"
+  },
+  "zh": {
+   "한강 솔한의원": "Hangang Sol Korean Medicine Clinic",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "몸이 보내는 말을 먼저 들어요": "先倾听身体的声音",
+   "자세 · 통증 상담": "体态 · 疼痛咨询",
+   "한약 · 보약": "韩药 · 补药",
+   "침 · 뜸 · 부항": "针灸 · 艾灸 · 拔罐"
+  }
  }
 }

@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "한강바른치과": "Hangang Bareun Dental Clinic",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "아프지 않게, 오래 쓰게": "Gentle care that lasts",
+   "임플란트 · 보철": "Implants · Prosthetics",
+   "일반 진료 · 스케일링": "General Care · Scaling",
+   "어린이 치과": "Children's Dentistry"
+  },
+  "zh": {
+   "한강바른치과": "Hangang Bareun Dental Clinic",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "아프지 않게, 오래 쓰게": "少痛感，更耐用",
+   "임플란트 · 보철": "种植牙 · 修复",
+   "일반 진료 · 스케일링": "普通诊疗 · 洁牙",
+   "어린이 치과": "儿童牙科"
+  }
  }
 }

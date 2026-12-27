@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "산마루 펜션": "Sanmaru Pension",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "산 공기 한가득, 쉬어 가세요": "Fresh mountain air, come and rest",
+   "바비큐 마당": "BBQ Yard",
+   "가족 방 · 커플 방": "Family Rooms · Couple Rooms",
+   "계곡 산책길": "Valley Trail"
+  },
+  "zh": {
+   "산마루 펜션": "Sanmaru Pension",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "산 공기 한가득, 쉬어 가세요": "满满山间空气，来歇一歇",
+   "바비큐 마당": "烧烤庭院",
+   "가족 방 · 커플 방": "家庭房 · 情侣房",
+   "계곡 산책길": "溪谷步道"
+  }
  }
 }

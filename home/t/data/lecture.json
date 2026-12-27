@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "나눔 교육연구소": "Nanum Education Institute",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "배운 것이 바로 쓰이도록": "Learning you can use right away",
+   "기업 · 기관 강의": "Corporate · Institutional Lectures",
+   "소상공인 마케팅 교육": "Marketing Training for Small Businesses",
+   "1:1 상담": "1:1 Consultation"
+  },
+  "zh": {
+   "나눔 교육연구소": "Nanum Education Institute",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "배운 것이 바로 쓰이도록": "学以致用",
+   "기업 · 기관 강의": "企业 · 机构讲座",
+   "소상공인 마케팅 교육": "小商户营销培训",
+   "1:1 상담": "一对一咨询"
+  }
  }
 }

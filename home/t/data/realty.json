@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "햇살 공인중개사사무소": "Haessal Real Estate Agency",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "집 보는 눈, 사람 보는 마음": "An eye for homes, a heart for people",
+   "아파트 · 빌라 매매": "Apartments · Villas for Sale",
+   "전세 · 월세": "Jeonse · Monthly Rent",
+   "상가 · 사무실": "Shops · Offices"
+  },
+  "zh": {
+   "햇살 공인중개사사무소": "Haessal Real Estate Agency",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "집 보는 눈, 사람 보는 마음": "懂房子，更懂人心",
+   "아파트 · 빌라 매매": "公寓 · 住宅买卖",
+   "전세 · 월세": "全租 · 月租",
+   "상가 · 사무실": "商铺 · 写字楼"
+  }
  }
 }

@@ -40,5 +40,23 @@
  },
  "names": {
   "best": "하는 일"
+ },
+ "i18n": {
+  "en": {
+   "한강시의회 이정훈": "Jung-hoon Lee, Hangang City Council",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "동네 일을 내 집 일처럼": "Caring for the town like my own home",
+   "어르신 쉼터 · 무료 점심": "Senior Center · Free Lunch",
+   "아이 키우기 좋은 동네 · 놀이터 셋": "A Good Place to Raise Children · Three Playgrounds",
+   "골목 가로등 · 안전한 밤길": "Street Lights · Safe Night Walks"
+  },
+  "zh": {
+   "한강시의회 이정훈": "Jung-hoon Lee, Hangang City Council",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "동네 일을 내 집 일처럼": "把社区的事当自家的事",
+   "어르신 쉼터 · 무료 점심": "老年人活动室 · 免费午餐",
+   "아이 키우기 좋은 동네 · 놀이터 셋": "适合育儿的社区 · 三个游乐场",
+   "골목 가로등 · 안전한 밤길": "小巷路灯 · 安全夜路"
+  }
  }
 }

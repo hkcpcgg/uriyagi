@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "산들과수원": "Sandeul Orchard",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "땅이 키운 맛 그대로": "Grown by the land, just as it is",
+   "사과 · 배 산지 직송": "Apples · Pears, Direct from the Farm",
+   "선물 상자 주문": "Gift Box Orders",
+   "과수원 체험": "Orchard Experience"
+  },
+  "zh": {
+   "산들과수원": "Sandeul Orchard",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "땅이 키운 맛 그대로": "大地孕育的原味",
+   "사과 · 배 산지 직송": "苹果 · 梨 产地直送",
+   "선물 상자 주문": "礼盒订购",
+   "과수원 체험": "果园体验"
+  }
  }
 }
