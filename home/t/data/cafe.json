@@ -14,13 +14,28 @@
  "pg": {
   "tag": "오늘도 따뜻하게 모실게요",
   "cover": "/card/sample-v3/cafe/cover.jpg",
-  "off": "12월 25일은 쉽니다",
+  "off": "월요일은 쉽니다",
   "book": "#smp",
   "sns": {
    "insta": "#smp",
    "blog": "#smp",
    "place": "#smp"
   },
-  "kakao": "#smp"
- }
+  "kakao": "#smp",
+  "hours": "오전 10시 ~ 오후 8시",
+  "items": [
+   {
+    "t": "오늘의 커피",
+    "img": "/seed/pkg/cafe/coffee.jpg"
+   },
+   {
+    "t": "손으로 굽는 빵",
+    "img": "/seed/pkg/cafe/bread.jpg"
+   }
+  ],
+  "pics": [
+   "/seed/pkg/cafe/p4.jpg"
+  ]
+ },
+ "one": 1
 }

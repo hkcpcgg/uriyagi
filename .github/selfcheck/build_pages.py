@@ -7,6 +7,7 @@ import os, glob, html, datetime, json, re
 ROOT = os.getcwd()
 SITE = 'https://uriyagi.kr'
 TODAY = datetime.date.today().isoformat()
+SMP1 = __import__('re').compile(r'^\(견본\) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다\.\s*')   # 261227 이름에 (견본)이 있어 목록에서는 되풀이하지 않음
 
 GUIDE = [
  ("우리 이야기에 오신 것을 환영해요", "우리의 오늘이 모여, 소중한 추억이 됩니다.\n\n주말 러닝, 동아리 엠티, 오랜만에 모인 동기 모임.\n함께한 날의 사진을 한 방에 모아 두면 언제든 그날로 돌아갈 수 있어요.\n\n이 안내는 우리 이야기를 처음 쓰는 분을 위한 사용법이에요.\n그림에서 노란 말풍선이 가리키는 곳을 그대로 눌러 보세요."),
@@ -255,12 +256,13 @@ def room_hub(made):
     for d, tags in made:
         im = next((u for it in d['items'] for u in it.get('imgs', [])), '')
         cards.append('<a class="rc" href="/room/%s/">%s<b>%s</b><small>%s</small><span>%s</span></a>' % (
-            d['com'], ('<img src="%s" alt="%s" loading="lazy">' % (esc(im), esc(d['name']))) if im else '', esc(d['name']), esc(d.get('intro') or ''), esc(' · '.join('#' + t.replace(' ', '') for t in tags[:6]))))
+            d['com'], ('<img src="%s" alt="%s" loading="lazy">' % (esc(im), esc(d['name']))) if im else '', esc(d['name']), esc(SMP1.sub('', d.get('intro') or '')), esc(' · '.join('#' + t.replace(' ', '') for t in tags[:6]))))
         for t in tags: bytag.setdefault(t.replace(' ', ''), []).append(d)
     tagsec = ''.join('<div class="tgs" id="t-%s"><b>#%s</b> %s</div>' % (esc(t), esc(t), ' '.join('<a href="/room/%s/">%s</a>' % (x['com'], esc(x['name'])) for x in ds)) for t, ds in sorted(bytag.items(), key=lambda kv: -len(kv[1])))
+    more = '<button type="button" class="rmore" id="rmore" hidden>더 보기</button><script>(function(){var A=[].slice.call(document.querySelectorAll("a.rc")),n=4,b=document.getElementById("rmore");function f(){A.forEach(function(x,i){x.hidden=i>=n});b.hidden=n>=A.length;b.textContent="더 보기 ("+(A.length-n)+")"}b.onclick=function(){n+=2;f()};f();var t=document.getElementById("tgf");function o(){if(t&&/^#t-/.test(location.hash)){t.open=true;var e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e){e.scrollIntoView()}}}window.addEventListener("hashchange",o);o()})()</script>'   # 261227 처음 넷 · 더 보기로 둘씩(대표 261211) · 글은 그대로 있어 검색이 읽음
     title = '방 둘러보기 — 동호회 · 가게 · 갤러리 · 마을 사진 이야기 · 우리 이야기'
     desc = '우리 이야기에 열린 방들 — ' + ' · '.join(d['name'] for d, _ in made)[:120]
-    css2 = '.rc{display:block;background:#fff;border-radius:16px;margin:0 0 14px;padding:0 0 12px;overflow:hidden;text-decoration:none;color:#1d2433;box-shadow:0 1px 3px rgba(0,0,0,.06)}.rc img{width:100%;height:180px;object-fit:cover;display:block}.rc b{display:block;padding:10px 14px 0;font-size:18px}.rc small{display:block;padding:2px 14px;color:#666}.rc span{display:block;padding:2px 14px;color:#1E4A76;font-size:13px}.tgs{background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14px}.tgs a{margin-right:8px}'
+    css2 = '.rc{display:block;background:#fff;border-radius:16px;margin:0 0 14px;padding:0 0 12px;overflow:hidden;text-decoration:none;color:#1d2433;box-shadow:0 1px 3px rgba(0,0,0,.06)}.rc img{width:100%;height:180px;object-fit:cover;display:block}.rc b{display:block;padding:10px 14px 0;font-size:18px}.rc small{display:block;padding:2px 14px;color:#666}.rc span{display:block;padding:2px 14px;color:#1E4A76;font-size:13px}.tgs{background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14px}.tgs a{margin-right:8px}a.rc[hidden]{display:none}.rmore{display:block;width:100%;min-height:48px;border:1.5px solid #1E4A76;border-radius:14px;background:#fff;color:#1E4A76;font:inherit;font-weight:800;font-size:16px;margin:0 0 14px;cursor:pointer}.rmore[hidden]{display:none}#tgf{margin:22px 0 14px}#tgf summary{font-size:19px;font-weight:800;padding:10px 0;cursor:pointer}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · /room/ · build_pages.py 로 만듦({TODAY}) -->
 <html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 --><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -270,8 +272,8 @@ def room_hub(made):
 <style>{CSS}{css2}</style></head><body class="s">
 <header><a href="/"><img src="/uri-icon-192.png" alt=""></a><a href="/"><b>우리 이야기</b></a><nav><a href="/guide/">사용법</a><a href="/story/">활용 · 강점</a></nav></header>
 <main><h1>방 둘러보기</h1><p class="lead">누구나 볼 수 있게 열어 둔 방들입니다. 사진을 누르면 그 방 이야기로 갑니다.</p>
-{''.join(cards)}
-<h2 style="font-size:19px;margin:26px 0 10px">태그로 찾기</h2>{tagsec}
+{''.join(cards)}{more}
+<details id="tgf"><summary>태그로 찾기</summary>{tagsec}</details>
 <a class="go" href="/">우리 이야기 마당으로 가기 ›</a></main><footer>우리 이야기 · uriyagi.kr</footer></body></html>
 '''
     dd = os.path.join(ROOT, 'room'); os.makedirs(dd, exist_ok=True)
@@ -282,6 +284,7 @@ def room_hub(made):
 
 def room_samples(hub):
     """261215 크로스 5-6 · /room/sample/ — 입구 「견본 더 보기」는 견본 방만(실제 방 · 실제 사람 사진 빼고)"""
+    more = (re.search(r'<button type="button" class="rmore".*?</script>', hub, re.S) or [''])[0]
     cards = re.findall(r'<a class="rc" href="/room/C-\d+/">.*?</a>', hub, re.S)
     smp = [c for c in cards if '<b>(견본)' in c]
     smp = [c.replace('<b>(견본) ', '<b>').replace('alt="(견본) ', 'alt="') for c in smp]
@@ -289,7 +292,7 @@ def room_samples(hub):
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="우리 이야기방이 어떻게 쓰이는지 보여 드리는 견본 방들">', h, 1)
     h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="우리 이야기방 견본">', h, 1)
     h = h.replace('<link rel="canonical" href="%s/room/">' % SITE, '<link rel="canonical" href="%s/room/sample/">' % SITE)   # 261218 견본은 검색에 냄(실수 목록 46)
-    h = re.sub(r'<main>.*?</main>', '<main><h1>우리 이야기방 견본</h1>' + ''.join(smp) + '<a class="go" href="/room/about/">우리 이야기방 만들기 ›</a></main>', h, 1, re.S)
+    h = re.sub(r'<main>.*?</main>', '<main><h1>우리 이야기방 견본</h1>' + ''.join(smp) + more + '<a class="go" href="/room/about/">우리 이야기방 만들기 ›</a></main>', h, 1, re.S)
     dd = os.path.join(ROOT, 'room', 'sample'); os.makedirs(dd, exist_ok=True)
     open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)
 

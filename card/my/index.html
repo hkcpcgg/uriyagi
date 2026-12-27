@@ -193,7 +193,7 @@ function MINE(r){
     }; }); }); }
 /* ★v20 261202 · 대표 21:37 「펼쳐 보여주지 말고 이름 · 만든 날 · 종류만 · 누르면 들어가게 · 아이콘 빼」 · 목록 = 표 한 장 · 줄 누르면 ?c=번호 그 명함 한 장 */
 var PKG={};   /* 261217 「패키지」 말 걷음(통폐합 · 대표 261215) */   /* 패키지(버전 3 · 손으로 지은 명함) · 서버 종류 칸이 생기면 그것으로 */
-function kindOf(c){ return PKG[c.no]?'패키지':c.kind==='주문 제작'?'사랑흐름 국민명함':'무료 디지털 명함'; }
+function kindOf(c){ return PKG[c.no]?'패키지':c.grade==='홈'?'모바일 홈페이지':c.kind==='주문 제작'?'사랑흐름 국민명함':'무료 디지털 명함'; }
 function dayOf(c){ var v=c.made||c.at||c.date||c.ts||c.created||''; if(!v){ return '—'; } var d=new Date(isNaN(v)?v:+v); return isNaN(d)?esc(String(v).slice(0,10)):(d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'); }
 function curNo(){ return new URLSearchParams(location.search).get('c')||''; }
 function pickHS(cs){ var n=curNo(); cs.forEach(function(c,j){ if(c.no===n){ HS=j; } }); }
@@ -230,7 +230,7 @@ function ksend(c){ var nm=c.name||c.co||'디지털 명함', CU=c.url, img=c.face
   if(window.CardEnv){ CardEnv.kakao(c,CU,plain,img); return; }   /* ★v18 봉투 그림 · 봉투 열기 */
   kjs(function(ok){ if(!ok){ plain(); return; } try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:nm+' · 디지털 명함',description:ds,imageUrl:img,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:'명함 보기',link:{mobileWebUrl:CU,webUrl:CU}}]}); }catch(e){ plain(); } }); }
 function hero(cs){ var w=$('hero'); if(!w){ return; } var i=Math.min(HS,cs.length-1), c=cs[i], paid=c.kind==='주문 제작';
-  var pick=cs.length>1?'<div class="hpk">'+cs.map(function(x,j){ return '<button type="button" data-h="'+j+'" class="'+(j===i?'on':'')+'">'+(x.kind==='주문 제작'?'사랑흐름 국민명함 · ':'무료 디지털 명함 · ')+esc(x.co||x.name||x.no)+'</button>'; }).join('')+'</div>':'';
+  var pick=cs.length>1?'<div class="hpk">'+cs.map(function(x,j){ return '<button type="button" data-h="'+j+'" class="'+(j===i?'on':'')+'">'+(x.grade==='홈'?'모바일 홈페이지 · ':x.kind==='주문 제작'?'사랑흐름 국민명함 · ':'무료 디지털 명함 · ')+esc(x.co||x.name||x.no)+'</button>'; }).join('')+'</div>':'';
   var wait=c.state==='결제 기다림';
   w.innerHTML=pick+(wait?'<div class="hwait">'+(c.grade==='홈'?'지금은 나만 볼 수 있어요':'결제를 마치면 명함이 열립니다')+'</div><div class="opay" id="hpay" data-c="'+esc(c.no)+'"></div>':'')+''+
     '<div class="hcd" id="hcd">'+(paid?'':(c.front?'<img src="'+esc(c.front)+'" alt="명함 앞면">':'')+(c.back?'<img src="'+esc(c.back)+'" alt="명함 뒷면" loading="lazy">':''))+'</div>'+
