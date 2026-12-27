@@ -1,0 +1,25 @@
+# ★ 초안 · 아직 안 돌아감(.github/workflows 밖) · v0.2 · 261227 · [0번 총괄창] main(대표 OK) + auto-pages(자동 낱장)를 합쳐 내보냄 · 두 저장소가 같은 파일을 씀
+#   켜는 차례: 시험용 저장소 › 5번 운영창 검수 › 대표 OK › .github/workflows 로 옮김 + 저장소 설정 Pages 를 「GitHub Actions」로 바꿈
+#   부르는 곳: main 에 올라왔을 때 · 자동 작업이 낱장을 담은 뒤(자동 작업이 올린 것은 다른 작업을 저절로 못 깨워서 직접 부름)
+name: 내보내기
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  workflow_call:
+permissions: { contents: read }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0, persist-credentials: false }
+      - name: 합치기 (어긋나면 여기서 멈춤 = 사이트는 앞 판 그대로)
+        run: python3 -I tools/gate/compose.py . origin/main origin/auto-pages tools/gate/rules.json "$RUNNER_TEMP/site" history
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: "${{ runner.temp }}/site" }
+      - id: d
+        uses: actions/deploy-pages@v4

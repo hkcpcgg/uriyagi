@@ -1,0 +1,37 @@
+# ★ 초안 · 아직 안 돌아감 · 261227 · [0번 총괄창] main 에 쓰지 않음 · 낱장을 auto-pages 에 담고 내보냄
+# [우리이야기] 명함 주소 미리보기 페이지 — 열린 명함마다 /card/C-번호/ 를 만들어 카톡 · 문자에 이름 · 그림이 보이게(261129 · 대표 21:26 「링크만 보임」)
+# 방 소개 페이지(room-pages.yml)와 같은 꼴 · 10분마다 + 손으로
+name: 명함 미리보기 페이지 만들기
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions: { contents: read }
+concurrency: card-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: { contents: write }
+    outputs: { changed: "${{ steps.s.outputs.changed }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          git config user.name 'card-pages'; git config user.email 'card-pages@uriyagi.kr'
+          bash tools/gate/save_auto.sh start tools/gate/rules.json
+      - name: 받기 · 만들기
+        run: |
+          pip install -q pillow || true   # v7.1 선물 미리보기 그림(이름)
+          python3 .github/selfcheck/build_cards.py
+          if [ -f /tmp/card_needfont ]; then
+            sudo apt-get install -y -qq fonts-noto-cjk >/dev/null && python3 .github/selfcheck/build_cards.py
+          fi
+      - id: s
+        name: 바뀐 것만 담음
+        run: bash tools/gate/save_auto.sh save tools/gate/rules.json "[우리이야기] 명함 미리보기 페이지 $(date -u +%FT%H%M)" card home g sitemap-home.xml
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == '1'
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/publish.yml
