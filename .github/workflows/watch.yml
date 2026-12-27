@@ -1,3 +1,4 @@
+# ★ 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 배포 실패 때 저절로 다시 돌리던 것을 뺌 → 알림만 · 자동 작업 고치기 권한(actions: write)도 뺌
 # 우리 이야기 쪽 · 일곱 상품 점검 (v1.8 · 261203 · 한 시간마다 스스로 깨어 점검(올림 · 배포 신호가 GitHub 에서 들쑥날쑥) · 맨 위 버전이 사이트에 올라간 뒤 견줌 · 올리면 바로 시작해 그 버전이 사이트에 올라갈 때까지 기다린 뒤 점검 · 배포 실패도 여기서 · 배포 신호(deployment_status)는 GitHub 이 들쑥날쑥 보내 버림 · 배포 실패면 저절로 한 번 다시 돌리고 그래도 안 되면 알림 · 알림 글을 이름으로 찾음 · 새 글엔 대표님 계정을 부름 · 돌던 점검을 끊지 않고 차례로 · 성공 신호만 봄 · 배포 완료 신호(deployment_status)로 돎 · v1 workflow_run 은 GitHub 이 안 보냄 · 총괄 · 대표 OK 12월 3일 02:59 · 보고서 261202_2355 해결 4번)
 # 이 저장소를 올려 배포가 끝나면 · 명함 · 모바일 홈 · 이야기방 화면을 휴대폰 · 카톡 화면으로 열어 원칙과 견줌
 # 점검기는 사랑흐름 저장소(.github/watch) 한 벌을 받아 씀 · 매일 아침 한 장은 사랑흐름 쪽이 두 사이트 함께 보냄
@@ -13,7 +14,6 @@ on:
 permissions:
   contents: read
   issues: write
-  actions: write
   deployments: read
 jobs:
   watch:
@@ -41,27 +41,22 @@ jobs:
           for f in watch.mjs pages.json; do curl -fsSL "https://raw.githubusercontent.com/hkcpcgg/loveflow/main/.github/watch/$f?t=$(date +%s)" -o "$f"; done
           npm init -y >/dev/null
           npm i playwright-core@1.48.2 >/dev/null
-      - name: 이 버전이 사이트에 올라갈 때까지 기다림(배포 실패면 한 번 다시 돌림)
+      - name: 이 버전이 사이트에 올라갈 때까지 기다림(배포 실패면 알리고 멈춤)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R="${{ github.repository }}"; SHA="${{ github.sha }}"; RE=0
+          R="${{ github.repository }}"; SHA="${{ github.sha }}"
           for i in $(seq 1 40); do
             ID=$(gh api "repos/$R/deployments?sha=$SHA&environment=github-pages" --jq '.[0].id // empty' || true)
             ST=$([ -n "$ID" ] && gh api "repos/$R/deployments/$ID/statuses" --jq '.[0].state // empty' || true)
             echo "$i · 배포 $ID · $ST"
             if [ "$ST" = "success" ]; then sleep 45; exit 0; fi
             if [ "$ST" = "failure" ] || [ "$ST" = "error" ]; then
-              if [ "$RE" = "0" ]; then
-                RID=$(gh run list -R "$R" --limit 30 --json databaseId,workflowName,headSha -q "[.[] | select(.workflowName == \"pages build and deployment\" and .headSha == \"$SHA\")][0].databaseId")
-                [ -n "$RID" ] && gh run rerun "$RID" -R "$R" && RE=1 && echo "배포 실패 · 저절로 한 번 다시 돌림" | tee -a "$GITHUB_STEP_SUMMARY"
-              else
-                T="일곱 상품 점검 · 우리 이야기"
-                N=$(gh issue list -R "$R" --state open --limit 100 --json number,title -q ".[] | select(.title == \"$T\") | .number" | head -1)
-                M="[배포 실패] ${SHA:0:7} 을 사이트에 올리지 못함 · 다시 돌려도 실패 · 사이트는 앞 버전 그대로 · ${{ github.server_url }}/$R/actions"
-                if [ -n "$N" ]; then gh issue comment "$N" -R "$R" -b "$M"; else gh issue create -R "$R" -t "$T" -b "$M"; fi
-                exit 1
-              fi
+              T="일곱 상품 점검 · 우리 이야기"
+              N=$(gh issue list -R "$R" --state open --limit 100 --json number,title -q ".[] | select(.title == \"$T\") | .number" | head -1)
+              M="[배포 실패] ${SHA:0:7} 을 사이트에 올리지 못함 · 사이트는 앞 버전 그대로 · 저절로 다시 돌리지 않음 · 5번 운영창이 보고 다시 돌림 · ${{ github.server_url }}/$R/actions"
+              if [ -n "$N" ]; then gh issue comment "$N" -R "$R" -b "$M"; else gh issue create -R "$R" -t "$T" -b "$M"; fi
+              exit 1
             fi
             sleep 20
           done

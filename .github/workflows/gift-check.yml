@@ -1,3 +1,4 @@
+# ★ v2 · 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 권한을 읽기만으로 못박음(적혀 있지 않던 것)
 name: 선물 받는 길 점검
 # 261220 대표 21:00 「시스템으로」 — 받는 화면 · 짧은 주소 · 봉투 · 명함 부품이 바뀌면 여섯 길을 자동으로 열어 봄 · 틀리면 빨간 불 + 메일
 on:
@@ -8,6 +9,8 @@ on:
     workflows: ['명함 미리보기 페이지 만들기']
     types: [completed]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
