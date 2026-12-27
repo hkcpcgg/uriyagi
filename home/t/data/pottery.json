@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/pottery/s2.jpg"
    },
    {
-    "t": "주말 도예반"
+    "t": "주말 도예반",
+    "img": "/seed/pkg/pottery/i2.jpg"
    },
    {
-    "t": "맞춤 그릇 · 선물 주문"
+    "t": "맞춤 그릇 · 선물 주문",
+    "img": "/seed/pkg/pottery/i3.jpg"
    }
   ],
   "pics": [

@@ -21,10 +21,12 @@
     "img": "/card/sample-v3/rental/s2.jpg"
    },
    {
-    "t": "안마의자 · 비데"
+    "t": "안마의자 · 비데",
+    "img": "/seed/pkg/rental/i2.jpg"
    },
    {
-    "t": "두 달마다 방문 관리"
+    "t": "두 달마다 방문 관리",
+    "img": "/seed/pkg/rental/i3.jpg"
    }
   ],
   "pics": [

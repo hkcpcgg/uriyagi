@@ -17,10 +17,12 @@
   "cover": "/card/sample-v3/car/cover.jpg",
   "items": [
    {
-    "t": "새 차 상담"
+    "t": "새 차 상담",
+    "img": "/seed/pkg/car/i1.jpg"
    },
    {
-    "t": "시승"
+    "t": "시승",
+    "img": "/seed/pkg/car/i2.jpg"
    }
   ],
   "pics": [
