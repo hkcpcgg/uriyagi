@@ -104,7 +104,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <div class="foot" id="foot"><div><button type="button" class="pr" id="bPr">이전</button><button type="button" class="nx" id="bNx">다음</button></div></div>
 <input type="file" accept="image/*" id="fileIn" hidden>
 <div id="toast"></div>
-<script src="/card/pay.js?v=3.2"></script>
+<script src="/card/pay.js?v=3.3"></script>
 <script src="/card/env.js?v=3.19"></script><script src="/card/gift/send.js?v=9"></script>
 <script src="/card/qrcode.js"></script>
 <script src="/card/look/look.js?v=28"></script>
@@ -297,7 +297,8 @@ load(); S.mapOn=1; if(S.i>END){ S.i=0; } if(S.i===END&&!S.ord&&!new URLSearchPar
 if(new URLSearchParams(location.search).get('hm')==='1'){ S.hm=1; }
 if(new URLSearchParams(location.search).get('gift')==='1'){ S.gift=1; save(); } else if(new URLSearchParams(location.search).get('gift')==='0'||!new URLSearchParams(location.search).get('code')){ if(S.gift){ S.gift=0; S.gto=''; S.i=0; } save(); }   /* ★v6 선물은 ?gift=1 로 들어온 그 차례에서만 · 카카오에서 돌아올 때(?code)만 이어감 · 휴대폰에 남은 선물 흐름이 주문 제작에 붙던 것 고침(대표 20시 5분) */
 var sp=new URLSearchParams(location.search), code=sp.get('code');
-if(sp.get('bpay')&&window.UriPay){ try{ var lo=JSON.parse(ls('uri_order_last')||'null'); if(lo&&lo.oid){ S.ord=lo; S.i=END; S.gift=lo.gift?1:0; S.gto=lo.gto||''; } }catch(eL){} UriPay.resume({ck:S.ck,rec:GAS},function(r){ if(r.state==='paid'&&S.ord){ S.ord.paid=1; ls('uri_order_last',JSON.stringify(S.ord)); paint(); } toast(r.state==='paid'?'결제가 완료됐어요 · 명함이 열렸습니다':(r.msg||'결제가 끝나지 않았어요')); }); }   /* ★v9 결제에서 돌아오면 그 주문 화면으로 */
+var PL=window.UriPay&&UriPay.pend&&!code&&!sp.get('gift')&&UriPay.pend(), LO0=null; try{ LO0=JSON.parse(ls('uri_order_last')||'null'); }catch(eP){} if(PL&&!(LO0&&LO0.oid===PL.oid)){ PL=null; }   /* ★261225 확인이 늦은 결제는 다시 열어도 이어서 확인(결제-3) */
+if((sp.get('bpay')||PL)&&window.UriPay){ try{ var lo=LO0; if(lo&&lo.oid){ S.ord=lo; S.i=END; S.gift=lo.gift?1:0; S.gto=lo.gto||''; } }catch(eL){} UriPay.resume({ck:S.ck,rec:GAS},function(r){ if(r.state==='paid'&&S.ord){ S.ord.paid=1; ls('uri_order_last',JSON.stringify(S.ord)); paint(); } toast(r.state==='paid'?'결제가 완료됐어요 · 명함이 열렸습니다':(r.msg||'결제가 끝나지 않았어요')); }); }   /* ★v9 결제에서 돌아오면 그 주문 화면으로 */
 if(code){ history.replaceState(null,'',location.pathname); S.login=1; paint();
  post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ S.login=0; if(r.status!=='ok'){ toast('카카오 로그인을 다시 해 주세요'); paint(); return; } S.ck=r.ck; S.maker=r.maker?1:0; S.who=r.name||''; ls('uri_card_ck',S.ck); var go=S.go; S.go=0; save(); if(S.i===0&&(!S.gift||String(S.gto).trim())){ S.i=1; save(); } paint(); if(go&&S.i===4&&!(S.gift&&S.maker)&&can()){ send(); } }); }   /* ★v8 로그인하면 바로 다음 단계 */
 else if(sp.get('kerr')){ history.replaceState(null,'',location.pathname); toast('카카오 로그인이 되지 않았습니다. 다시 해 주세요.'); paint(); }

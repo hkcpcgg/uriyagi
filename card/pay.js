@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v3.2 · 261219 · 결제 상자 그리기 전 공통 부품 「길」 lf/route.js 판정(총괄-1219-36) · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v3.3 · 261225 · 결제 뒤 확인이 늦을 때 결제 상자를 다시 내지 않고 안내를 그 자리에 남김 · UriPay.pend() 로 다시 열어도 이어서 확인(시험표 결제-3) · v3.2 · 261219 · 결제 상자 그리기 전 공통 부품 「길」 lf/route.js 판정(총괄-1219-36) · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -96,12 +96,20 @@
     setTimeout(function(){ fin(null); }, 4000); document.head.appendChild(sc);
   }
 
+  /* ★v3.3 결제 창을 마치고 돌아왔으나 아직 확인이 안 끝난 것(사흘 안) — 그동안 같은 주문의 결제 상자를 다시 내지 않음 */
+  var LATE = '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.', ASK = 0, WAITING = [];
+  function pendGet(){ var p = null; try{ p = JSON.parse(ls(PEND) || 'null'); }catch(e){} return p && (p.pk || p.confirmed) && Date.now() - Number(p.at || 0) < 3 * 24 * 3600 * 1000 ? p : null; }
+  function lateBox(w){ w.el.innerHTML = '<div class="lfpo"><h4>' + esc(w.o.goods) + '</h4><p class="msg" role="status">' + (ASK ? '결제를 확인하는 중이에요' : LATE) + '</p></div>'; }
+  function settle(cb){ return function(r){ ASK = 0; var L = WAITING; WAITING = []; cb(r); if (r.state === 'paid') { return; }
+    L.forEach(function(w){ if (!document.body.contains(w.el)) { return; } if (r.state === 'fail') { render(w.el, w.o, w.cb); } else { lateBox(w); } }); }; }
+
   /* 주문 넣기 뒤 — 결제 상자. cb(그렸는지) */
   function render(el, o, cb){
     cb = cb || function(){};
     if (o && !o._routed) { return route(o.item, function(r){ o._routed = 1; if (r && r.free === true && typeof o.free === 'function') { o.free(el, r); return cb(true); } render(el, o, cb); }); }
     if (!el || !o || !/^LF-B(CARD|HOME|SHOW|PKG|PKGH)-[A-Z0-9]{12}$/.test(o.oid || '')) { fail('oid', o); return cb(false); }
     css();
+    var late = pendGet(); if (late && late.oid === o.oid) { var w = { el: el, o: o, cb: cb }; if (ASK) { WAITING.push(w); } lateBox(w); return cb(true); }   /* ★v3.3 */
     price(o.item, function(n, why){
       if (!(n > 0)) { el.innerHTML = ''; fail(why, o); return cb(false); }   /* 값을 넣기 전 = 판매 꺼짐 */
       el.innerHTML = '<div class="lfpo"><h4>' + esc(o.goods) + '</h4>'
@@ -137,12 +145,12 @@
     rec(o.rec, { action: 'recCardPaid', ck: o.ck, no: pend.no }, function(d){
       if (d && d.status === 'ok') { ls(PEND, ''); return cb({ state: 'paid', no: pend.no, goods: pend.goods }); }
       pend.confirmed = true; ls(PEND, JSON.stringify(pend));
-      cb({ state: 'wait', no: pend.no, msg: (d && d.msg) || '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.' });
+      cb({ state: 'wait', no: pend.no, msg: (d && d.msg) || LATE });
     });
   }
   function confirm(pend, o, cb){
     jsonp(PAY, { action: 'tossConfirm', paymentKey: pend.pk, orderId: pend.oid, amount: pend.am, ag: AG, way: way(), org: org() }, function(r){
-      if (!r) { return cb({ state: 'wait', no: pend.no, msg: '결제 확인이 늦어지고 있어요. 잠시 뒤 이 화면을 다시 열면 이어서 확인해요.' }); }
+      if (!r) { return cb({ state: 'wait', no: pend.no, msg: LATE }); }
       if (r.status !== 'ok') { ls(PEND, ''); return cb({ state: 'fail', no: pend.no, msg: r.msg || '결제가 끝나지 않았어요. 돈은 나가지 않았어요.' }); }
       pend.confirmed = true; ls(PEND, JSON.stringify(pend));
       paid(pend, o, cb);
@@ -153,8 +161,9 @@
     var q = new URLSearchParams(location.search), c = q.get('bpay'), pend = null;
     try{ pend = JSON.parse(ls(PEND) || 'null'); }catch(e){ pend = null; }
     if (!c) {
-      if (pend && pend.confirmed && o.ck) { return paid(pend, o, cb); }
-      if (pend && pend.pk) { return confirm(pend, o, cb); }
+      if (!pendGet()) { return; }
+      if (pend.confirmed && o.ck) { ASK = 1; return paid(pend, o, settle(cb)); }
+      if (pend.pk) { ASK = 1; return confirm(pend, o, settle(cb)); }
       return;
     }
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
@@ -162,8 +171,8 @@
     if (!pend) { return cb({ state: 'fail', msg: '결제 정보를 찾지 못했어요. 카드에서 돈이 나갔다면 카카오톡으로 알려 주세요.' }); }
     if ((q.get('orderId') || '') !== pend.oid) { return cb({ state: 'fail', msg: '결제 정보가 맞지 않아요. 카카오톡으로 알려 주세요.' }); }
     pend.pk = q.get('paymentKey') || ''; pend.am = Number(q.get('amount') || 0); ls(PEND, JSON.stringify(pend));
-    confirm(pend, o, cb);
+    ASK = 1; confirm(pend, o, settle(cb));
   }
 
-  window.UriPay = { render: render, resume: resume, prices: prices };
+  window.UriPay = { render: render, resume: resume, prices: prices, pend: pendGet };
 })();
