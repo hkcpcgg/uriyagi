@@ -1,4 +1,4 @@
-/* [우리이야기] card/pay.js · v3.3 · 261225 · 결제 뒤 확인이 늦을 때 결제 상자를 다시 내지 않고 안내를 그 자리에 남김 · UriPay.pend() 로 다시 열어도 이어서 확인(시험표 결제-3) · v3.2 · 261219 · 결제 상자 그리기 전 공통 부품 「길」 lf/route.js 판정(총괄-1219-36) · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
+/* [우리이야기] card/pay.js · v3.4 · 261227 · 2번 상품창 · 결제 상자의 환불 안내를 환불정책으로(전에는 환불 글이 없는 약관으로 감) · (이전) v3.3 · 261225 · 결제 뒤 확인이 늦을 때 결제 상자를 다시 내지 않고 안내를 그 자리에 남김 · UriPay.pend() 로 다시 열어도 이어서 확인(시험표 결제-3) · v3.2 · 261219 · 결제 상자 그리기 전 공통 부품 「길」 lf/route.js 판정(총괄-1219-36) · v3.1 · 261212 · 법인 한 줄 걷고 「기타 문의 ›」(총괄-1212-20 · 대표 12:01) · v3 · 총괄-1212-01 ⑦ 결제 방법 「카드 결제」 · 「계좌이체」 두 단추(토스 결제 창 계좌이체 · 바로 승인 · 법인 계좌 안 됨 한 줄) · (v2) 261203 · 463 · 466번: 상자를 못 그린 까닭(oid · price0:상품 · timeout)을 gtag 「bpay_fail」로 남김 · 손님 문장은 그대로 · UriPay.prices(cb) 값표 한 번에 · (v1) 261125 — 디지털 명함 주문 제작 결제 상자(대표 21:37 시안 v1 OK)
    사랑흐름 lf/pay-one.js(마음 카드 결제 상자)의 꼴 · 말을 그대로 옮김. 다른 것은 셋:
    + 주문번호는 우리 서버(recCardOrder · ①Code v131)가 만든 것(LF-BCARD|BHOME|BSHOW-12자리)을 씀
    + 승인 뒤 「결제 끝」은 우리 서버 recCardPaid 가 결제 서버에 다시 물어 정함(손님 화면 말을 믿지 않음)
@@ -115,7 +115,7 @@
       el.innerHTML = '<div class="lfpo"><h4>' + esc(o.goods) + '</h4>'
         + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b></div>'
         + '<label><input type="checkbox" class="ag"> 결제 내용을 확인했고 결제에 동의해요</label>'
-        + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="/terms/" target="_blank" rel="noopener">이용약관</a>을 따라요</p>'
+        + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="https://www.loveflow.ai.kr/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
         + '<div class="pw"><button type="button" class="go" data-m="CARD">카드 결제</button><button type="button" class="go go2" data-m="TRANSFER">계좌이체</button></div>'
         + '<p class="s">계좌이체는 결제 창에서 내 은행 계좌로 바로 결제돼요 · <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">기타 문의 ›</a></p></div>';
       var ag = el.querySelector('.ag'), bts = el.querySelectorAll('.go');
