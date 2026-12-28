@@ -17,7 +17,7 @@ h1{font-size:21px;margin:6px 0 4px;color:var(--navy)}.lead{font-size:14.5px;line
 .sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .sec h2{font-size:16px;margin:0 0 4px;color:var(--navy)}.sec .h{font-size:13px;color:var(--sub);margin:0 0 10px;line-height:1.55}
 label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}
-input[type=text],input[type=url],textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+input[type=text],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
 textarea{min-height:90px;resize:vertical}
 .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pics div{position:relative}.pics img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
 .pics button.x{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;cursor:pointer}
@@ -42,7 +42,7 @@ textarea{min-height:90px;resize:vertical}
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script>
 (function(){
-  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', Q=new URLSearchParams(location.search), NO=(Q.get('no')||'').toUpperCase(), CK='', W=document.getElementById('w'), C=null, P=null, INIT='', KT=0, SV=0, DK='uri_edit_'+NO;
+  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', Q=new URLSearchParams(location.search), NO=(Q.get('no')||'').toUpperCase(), CK='', W=document.getElementById('w'), C=null, P=null, INIT='', KT=0, SV=0, DK='uri_edit_'+NO, BZ=[['co','상호 · 단체 이름',40],['name','대표자',20],['tel','전화',20],['addr','주소',80]];   /* 261228 대표 16:48 「ok」 시안 둘째 — 사업장 정보를 여기서 바로 */
   try{ CK=localStorage.getItem('uri_card_ck')||''; }catch(e){}
   function $(i){ return document.getElementById(i); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -68,14 +68,16 @@ textarea{min-height:90px;resize:vertical}
       var tg=$('tg'); if(tg){ tg.onclick=function(){ post({action:'recCardSet',ck:CK,no:NO,act:'grade',v:'홈'},function(x){ if(x.status==='ok'){ location.reload(); } else { alert(x.msg||'안 돼요'); } }); }; }
       return;
     }
-    P=JSON.parse(JSON.stringify(C.pg||{})); P.pics=(P.pics||[]).map(function(u){ return {k:keyOf(u),u:u}; }).filter(function(x){ return x.k; }); P.items=(P.items||[]).map(function(x){ return {t:x.t||'',d:x.d||'',p:x.p||'',img:keyOf(x.img),u:x.img||''}; }); P.faq=P.faq||[]; P.sns=P.sns||{};
-    draw(); INIT=now(); var d0=null; try{ d0=JSON.parse(localStorage.getItem(DK)||'null'); }catch(e){} if(d0&&d0.b===INIT&&d0.p){ P=JSON.parse(d0.p); draw(); say('저장을 눌러 주세요'); } else { drop(); }
+    P=JSON.parse(JSON.stringify(C.pg||{})); P.pics=(P.pics||[]).map(function(u){ return {k:keyOf(u),u:u}; }).filter(function(x){ return x.k; }); P.items=(P.items||[]).map(function(x){ return {t:x.t||'',d:x.d||'',p:x.p||'',img:keyOf(x.img),u:x.img||''}; }); P.faq=P.faq||[]; P.sns=P.sns||{}; P.biz=bizOf();
+    draw(); INIT=now(); var d0=null; try{ d0=JSON.parse(localStorage.getItem(DK)||'null'); }catch(e){} if(d0&&d0.b===INIT&&d0.p){ P=JSON.parse(d0.p); P.biz=P.biz||bizOf(); draw(); say('저장을 눌러 주세요'); } else { drop(); }
     /* 261227 만든 뒤 화면의 「더 넣을 수 있어요」에서 온 자리로 */
     var hs={'#tag':'tag','#vid':'vid','#room':'room'}[location.hash]; if(hs&&$(hs)){ var go=function(){ var y=$(hs).closest('.sec').getBoundingClientRect().top+window.pageYOffset-76; window.scrollTo(0,Math.max(0,y)); }; var off=0; ['touchstart','wheel','pointerdown','keydown'].forEach(function(e){ window.addEventListener(e,function(){ off=1; },{once:true,passive:true}); }); go(); [300,800,1500,2500].forEach(function(t){ setTimeout(function(){ if(!off){ go(); } },t); }); }
   }); }
   /* 261228 적던 것을 이 휴대폰에 두었다가 다시 열면 그대로 · 저장하면 지움 · 그새 서버 내용이 바뀌었으면 버림 */
+  function bizOf(){ return {co:C.co||'',name:C.name||'',tel:C.tel||C.mobile||C.st||'',addr:C.addr||''}; }
+  function bizSend(b){ var o={co:b.co,name:b.name,addr:b.addr}, m0=C.mobile||C.st||'', mob=/^01\d/.test(b.tel.replace(/\D/g,'')); if(b.tel!==bizOf().tel){ if(C.tel&&m0){ o.tel=b.tel; } else { o.tel=mob?'':b.tel; o.mobile=mob?b.tel:''; } } return o; }   /* 전화와 휴대폰을 둘 다 적어 둔 분은 전화 칸만 바꿈 */
   function drop(){ try{ localStorage.removeItem(DK); }catch(e){} }
-  function now(){ grab(); var o=JSON.parse(JSON.stringify(P)), v=function(i){ var e=$(i); return e?e.value:''; }; ['tag','vid','hours','off','about','room'].forEach(function(k){ o[k]=v(k); }); o.sns={}; ['place','blog','insta','yt','shop'].forEach(function(k){ var u=v('s_'+k); if(u){ o.sns[k]=u; } }); o.home=$('home')&&$('home').checked?1:0; var t=trGet(); if(t){ o.tr=t; } return JSON.stringify(o); }
+  function now(){ grab(); var o=JSON.parse(JSON.stringify(P)), v=function(i){ var e=$(i); return e?e.value:''; }; ['tag','vid','hours','off','about','room'].forEach(function(k){ o[k]=v(k); }); o.sns={}; ['place','blog','insta','yt','shop'].forEach(function(k){ var u=v('s_'+k); if(u){ o.sns[k]=u; } }); o.home=$('home')&&$('home').checked?1:0; if($('b_co')){ BZ.forEach(function(x){ o.biz[x[0]]=v('b_'+x[0]); }); } var t=trGet(); if(t){ o.tr=t; } return JSON.stringify(o); }
   function put(){ clearTimeout(KT); KT=0; if(!P||!$('tag')||SV){ return; } var n=now(); if(n===INIT){ drop(); return; } try{ localStorage.setItem(DK,JSON.stringify({b:INIT,p:n})); }catch(e){} }
   function keep(){ clearTimeout(KT); KT=setTimeout(put,150); }
   window.addEventListener('pagehide',function(){ if(KT){ put(); } });
@@ -83,7 +85,8 @@ textarea{min-height:90px;resize:vertical}
   function draw(){
     var home=C.grade==='홈', nm=C.co||C.name||'';
     var h='<h1>'+(home?'모바일 홈페이지 꾸미기':'명함 꾸미기')+'</h1><p class="lead">'+esc(nm)+' · '+esc(C.no)+'</p>'
-      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 디지털 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요. 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'&edit=1">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.</div>'
+      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 디지털 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요.'+(home?'':' 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'&edit=1">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.')+'</div>'
+      +(home?'<div class="sec"><h2>사업장 정보</h2>'+BZ.map(function(x){ return '<label for="b_'+x[0]+'">'+x[1]+'</label><input type="'+(x[0]==='tel'?'tel':'text')+'" id="b_'+x[0]+'" maxlength="'+x[2]+'" value="'+esc(P.biz[x[0]])+'">'; }).join('')+'</div>':'')
       +'<div class="sec"><h2>한 줄 소개</h2><p class="h">이름 밑에 크게 나와요. 하시는 일을 한 줄로 적어 주세요.</p><input type="text" id="tag" maxlength="80" value="'+esc(P.tag||'')+'" placeholder="예: 아프지 않게, 오래 쓰게"></div>'
       +'<div class="sec"><h2>사진</h2><p class="h">이름 밑 창에서 한 장씩 돌아가요. 사업장 · 상품 · 일하는 모습 사진이 좋아요. 여덟 장까지.</p><div class="pics" id="pics"></div><button type="button" class="add" id="addPic">＋ 사진 넣기</button></div>'
       +'<div class="sec"><h2>영상</h2><p class="h">유튜브 영상 주소를 붙여 넣으면 「영상 보기」 단추가 생겨요.</p><input type="url" id="vid" value="'+esc(P.vid||'')+'" placeholder="https://youtu.be/…"></div>'
@@ -133,8 +136,10 @@ textarea{min-height:90px;resize:vertical}
     var sns={}; ['place','blog','insta','yt','shop'].forEach(function(k){ var u=v('s_'+k); if(u){ sns[k]=u; } });
     var bad=Object.keys(sns).filter(function(k){ return !OKU.test(sns[k]); }); if(bad.length||(v('vid')&&!OKU.test(v('vid')))){ say('링크 주소를 확인해 주세요'); return; }
     var pg={ tag:v('tag'), vid:v('vid'), hours:v('hours'), off:v('off'), about:$('about')?$('about').value:'', pics:P.pics.map(function(x){ return x.k; }), items:P.items.filter(function(x){ return x.t; }).map(function(x){ return {t:x.t,d:x.d,p:x.p,img:x.img}; }), faq:P.faq.filter(function(x){ return x.q&&x.a; }), sns:sns, room:room, home:$('home')&&$('home').checked?1:0 }; var tr0=trGet(); if(tr0){ pg.tr=tr0; }
-    var b=$('save'); b.disabled=true; SV=1; say('저장하는 중이에요');
-    post({action:'recCardSet',ck:CK,no:NO,act:'pg',pg:JSON.stringify(pg)},function(r){ b.disabled=false; SV=0; if(r.status!=='ok'){ keep(); say(r.msg||'저장하지 못했어요'); return; } if($('tr')&&r.pg){ P.tr=r.pg.tr||{}; trs(); } INIT=now(); drop(); say('저장했어요 · 명함'+(C.grade==='홈'?'과 모바일 홈페이지':'')+'에 바로 반영돼요'); });
+    var bz=null; if($('b_co')){ bz={}; BZ.forEach(function(x){ bz[x[0]]=v('b_'+x[0]); }); if(!bz.co&&!bz.name){ say('상호 · 단체 이름을 적어 주세요'); $('b_co').focus(); return; } if(bz.tel.replace(/\D/g,'').length<8){ say('전화번호를 적어 주세요'); $('b_tel').focus(); return; } if(JSON.stringify(bz)===JSON.stringify(bizOf())){ bz=null; } }
+    var b=$('save'); b.disabled=true; SV=1; say('저장하는 중이에요'); var SENT=now();
+    if(bz){ var eo=bizSend(bz); eo.action='recCardSet'; eo.ck=CK; eo.no=NO; eo.act='edit'; eo.self='1'; post(eo,function(r){ if(r.status!=='ok'){ b.disabled=false; SV=0; put(); say(r.msg||'저장하지 못했어요'); return; } C.co=bz.co; C.name=bz.name; C.addr=bz.addr; if(eo.tel!==undefined){ C.tel=eo.tel; if(eo.mobile!==undefined){ C.mobile=C.st=eo.mobile; } } var ld=document.querySelector('.lead'); if(ld){ ld.textContent=(C.co||C.name)+' · '+C.no; } try{ localStorage.removeItem('uri_mine_c'); }catch(e){} pgSend(); }); } else { pgSend(); }
+    function pgSend(){ post({action:'recCardSet',ck:CK,no:NO,act:'pg',pg:JSON.stringify(pg)},function(r){ b.disabled=false; SV=0; if(r.status!=='ok'){ put(); say(r.msg||'저장하지 못했어요'); return; } if($('tr')&&r.pg){ P.tr=r.pg.tr||{}; trs(); } var NOW=now(), trs1=JSON.stringify(P.tr||{}); try{ var s1=JSON.parse(SENT), n1=JSON.parse(NOW); s1.tr=n1.tr; INIT=JSON.stringify(s1); }catch(e){ INIT=NOW; } put(); say('저장했어요 · 명함'+(C.grade==='홈'?'과 모바일 홈페이지':'')+'에 바로 반영돼요'); }); }   /* 261228 「저장하는 중」에 더 적은 글은 저장 안 된 것으로 셈(AI-1228-08 ⑤) */
   }
 })();
 </script>

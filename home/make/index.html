@@ -18,6 +18,7 @@ body{margin:0;background:#FFFCF7;color:#2E3A46;font-family:-apple-system,"Apple 
 .hmk .hero div{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 10px;background:linear-gradient(transparent,rgba(10,20,30,.78));color:#fff}.hmk .hero b{display:block;font-size:21px}.hmk .hero span{font-size:13.5px}
 .hmk .why{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:#2E3A46}.hmk .why b{color:#1E4A76}
 #lfBiz .lfb-lk{padding:10px;margin:0}#lfBiz .lfb-lk .c3{padding:10px 12px;margin:0 0 8px}#lfBiz .lfb-lk .c3:last-of-type{margin-bottom:0}
+#lfBiz .mt{display:block;margin:2px 4px 10px;font-size:16px}#lfBiz .mc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 8px;padding:10px 12px;border:1.5px solid #D9CDB8;border-radius:12px;background:#fff;color:#2E3A46;font:inherit;text-align:left;cursor:pointer}#lfBiz .mc span{flex:1;min-width:0}#lfBiz .mc b{display:block}#lfBiz .mc small{color:#4A525C}#lfBiz .mc i{font-style:normal;color:#1E4A76;font-weight:800;font-size:14.5px;white-space:nowrap}#lfBiz .mq{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0}#lfBiz .mq button{border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;color:#1E4A76;min-height:44px;padding:0 4px;cursor:pointer}
 .hmk .mem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#E3EFE7;border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:14px}.hmk .mem button{flex:none;border:0;border-radius:10px;background:#1E4A76;color:#fff;font:inherit;font-weight:800;font-size:14px;padding:10px 12px;min-height:44px}
 .hmk label.f{display:block;margin:0 0 9px}.hmk label.f span{display:block;font-weight:700;font-size:14px;margin:0 0 3px}
 input[type=text],input[type=tel],input[type=url]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #D9D2C5;border-radius:12px;background:#fff;color:#2E3A46}input:focus{outline:0;border-color:#1E4A76}
@@ -55,7 +56,7 @@ var W=document.getElementById('w');
 if(window.PV){ try{ W.removeAttribute('class'); CardPkg.homeV2(W,window.parent.HMK_CARD(),{}); document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(a&&a.id!=='hmHome'){ e.preventDefault(); e.stopPropagation(); } },true); }catch(e){} return; }
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat', DK='uri_home_draft', LO='uri_home_order', MAXP=8, NB=document.getElementById('nb');
 var DN='uri_home_done', D=0, Q=new URLSearchParams(location.search), PRICE=0, PRK=0, BUSY='', MSG='', WAIT=0;
-var S={i:0,F:{},cover:'',pics:[],items:[['','']],hours:'',off:'',more:0,ag:{},ord:null,test:0}, AG=['use','allow','terms','privacy','fin'];
+var S={i:0,F:{},cover:'',pics:[],items:[['','']],hours:'',off:'',more:0,src:'',ag:{},ord:null,test:0}, AG=['use','allow','terms','privacy','fin'];
 function $(i){ return document.getElementById(i); }
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function ls(k,v){ try{ if(v===undefined){ return localStorage.getItem(k)||''; } if(v===null){ localStorage.removeItem(k); } else { localStorage.setItem(k,v); } return 1; }catch(e){ return ''; } }
@@ -86,7 +87,15 @@ $('fi').onchange=function(){ var fs=[].slice.call(this.files||[]); this.value=''
 /* 채우기 셋에 왜 쓰는지 한 줄 — 부품(lf/biz.js)에 설명이 들어오면 걷음(총괄에 부탁 · 우리-1215-10) */
 var WHY={scan:'종이 명함을 찍으면 글자를 읽어 채워 드려요',open:'만들어 둔 디지털 명함 정보를 불러 드려요',skip:'명함이 없어도 돼요'};
 function whyUp(){ [].forEach.call(document.querySelectorAll('#lfBiz .c3'),function(b){ var t=WHY[b.getAttribute('data-a')], bb=b.querySelector('b'), s=b.querySelector('small'); if(!t||!bb){ return; } if(!s){ s=document.createElement('small'); bb.appendChild(s); } if(s.textContent!==t){ s.textContent=t; } }); }
-function take(i){ ['name','owner','tel','addr','kakao','book'].forEach(function(k){ if(i[k]){ S.F[k]=i[k]; } }); if(!S.F.kakao&&!S.F.book){ S.more=0; } else { S.more=1; } go(1); }
+function take(i,src){ S.src=src||''; ['name','owner','tel','addr','kakao','book','web'].forEach(function(k){ if(i[k]){ S.F[k]=i[k]; } }); if(!S.F.kakao&&!S.F.book&&!(src&&S.F.web)){ S.more=0; } else { S.more=1; } go(1); }
+/* 261228 대표 16:48 「ok」 시안 첫째 — 로그인한 분은 상호와 전화 끝자리를 다시 안 묻고 내 명함에서 바로 고름 · 고른 명함(S.src)은 이 홈과 짝이 되어 함께 바뀜(서버 v186) */
+var MINE=null;
+function mineTap(e){ var b=e.target.closest&&e.target.closest('[data-a="open"]'), ck=ls('uri_card_ck'); if(!b||!ck||MINE==='no'){ return; } e.stopPropagation(); e.preventDefault(); if(MINE==='wait'){ return; } MINE='wait'; var sm=b.querySelector('small'), t0=sm?sm.textContent:''; WHY.open='불러오는 중이에요'; whyUp();
+  post({action:'recCardMine',ck:ck},function(r){ WHY.open=t0; if(S.i!==0){ MINE=null; return; } var L=((r&&r.status==='ok'&&r.cards)||[]).filter(function(c){ return c.state!=='지움'&&c.grade!=='홈'; }); if(r&&r.reason==='NO_KEY'){ ls('uri_card_ck',null); } if(!L.length){ MINE='no'; whyUp(); b.click(); return; } MINE=null; mineList(L); }); }
+function mineList(L){ var k0=document.querySelector('#lfBiz .lfb-lk'); if(!k0){ return; } var k=document.createElement('div'); k.className='lfb-lk mbx'; k0.style.display='none'; k0.parentNode.insertBefore(k,k0); function shut(){ k.remove(); k0.style.display=''; whyUp(); }
+  k.innerHTML='<b class="mt">내 명함에서 불러오기</b>'+L.map(function(c,j){ return '<button type="button" class="mc" data-mc="'+j+'"><span><b>'+esc(c.co||c.name||c.no)+'</b><small>'+esc([c.co&&c.name?c.name:'',c.kind==='주문 제작'?'사랑흐름 국민명함':'무료 디지털 명함'].filter(Boolean).join(' · '))+'</small></span><i>고르기</i></button>'; }).join('')+'<p class="mq"><button type="button" class="tx" id="mq1">상호와 대표자 이름으로 찾기 ›</button><button type="button" class="tx" id="mq2">닫기</button></p>';
+  [].forEach.call(k.querySelectorAll('[data-mc]'),function(e){ e.onclick=function(ev){ ev.stopPropagation(); var c=L[+e.getAttribute('data-mc')], g=function(re){ var l=(c.links||[]).filter(function(x){ return re.test(String(x.label||'')+' '+x.u); })[0]; return l?l.u:''; }; S.F={}; take({name:c.co||c.name,owner:c.name,tel:c.tel||c.mobile||c.st,addr:c.addr,kakao:g(/카톡|카카오|(pf|open)\.kakao/),book:g(/예약|booking/),web:c.web},c.no); }; });
+  $('mq2').onclick=function(ev){ ev.stopPropagation(); shut(); }; $('mq1').onclick=function(ev){ ev.stopPropagation(); shut(); MINE='no'; var o=k0.querySelector('[data-a="open"]'); if(o){ o.click(); } MINE=null; }; }
 function remem(){ var m={}; try{ m=JSON.parse(ls('lfBiz')||'{}')||{}; }catch(e){} ['name','owner','tel','addr','kakao','book'].forEach(function(k){ m[k]=S.F[k]||''; }); ls('lfBiz',JSON.stringify(m)); }
 function paint(){ var i=S.i,h='';
   if(i===0){ var m=window.LFBiz?LFBiz.remembered():null;
@@ -95,7 +104,7 @@ function paint(){ var i=S.i,h='';
       +(m&&(m.name||m.tel)?'<div class="mem"><span>이 휴대폰에 기억된 정보 · <b>'+esc(m.name||m.tel)+'</b></span><button type="button" id="mm">그대로 쓰기</button></div>':'')+'<div id="lfBiz"></div>';
     if($('mm')){ $('mm').onclick=function(){ take(m); }; }
     nav('');
-    if(window.LFBiz){ new MutationObserver(whyUp).observe($('lfBiz'),{childList:true,subtree:true}); LFBiz.mount('lfBiz',{what:'모바일 홈페이지',ask:false,fields:false,value:{},onSelf:function(){ go(1); },onChange:function(on,x){ if(S.i===0&&x&&(x.name||x.tel)){ setTimeout(function(){ if(S.i===0){ take(x); } },600); } }}); whyUp(); } else { go(1); }
+    if(window.LFBiz){ new MutationObserver(whyUp).observe($('lfBiz'),{childList:true,subtree:true}); $('lfBiz').addEventListener('click',mineTap,true); LFBiz.mount('lfBiz',{what:'모바일 홈페이지',ask:false,fields:false,value:{},onSelf:function(){ S.src=''; go(1); },onChange:function(on,x){ if(S.i===0&&x&&(x.name||x.tel)){ setTimeout(function(){ if(S.i===0){ take(x); } },600); } }}); whyUp(); } else { go(1); }
     return; }
   if(i===1){ h='<h2>사업장 정보</h2><p class="s">전화 · 내비 단추가 저절로 생겨요. 이 휴대폰이 기억해 다른 상품을 만들 때도 다시 묻지 않아요.</p>'+fld('name','상호 · 단체 이름','예) 복요리 맛집 다복')+fld('owner','대표자','예) 홍길동','text',20)+fld('tel','전화','예) 031-000-0000','tel',20)+fld('addr','주소','예) 경기 파주시 탄현면 …','text',100)
       +(S.more?fld('kakao','카톡 문의 링크','있으면 붙여 넣기 · open.kakao.com/o/…','url',300)+fld('book','예약 · 신청 주소','있으면 붙여 넣기','url',300)+fld('web','내 링크','홈페이지 · 블로그 주소','url',300):'<button type="button" class="ln" id="mo">예약 · 카톡 · 내 링크 더 넣기 ›</button>'); }
@@ -129,7 +138,7 @@ function rq(){ var k=ls('uri_home_rq'); if(!k){ k='h'+Date.now().toString(36)+Ma
 function stop(m){ BUSY=''; WAIT=0; bad(m); }
 /* 만들기 — 주문(명함 번호) › 사진 › 꾸밈 자료 · 중간에 끊겨도 같은 요청 키라 두 번 안 만들어짐 */
 function send(){ var F=S.F,ck=ls('uri_card_ck'),m=mob(F.tel); BUSY='send'; WAIT='모바일 홈페이지를 만드는 중이에요'; MSG=''; paint();
-  var o={action:'recCardOrder',ck:ck,rq:rq(),fresh:'1',pkg:'1',hm:'1',co:F.name,name:F.owner||'',tel:m?'':F.tel,mobile:m?F.tel:'',addr:F.addr||'',web:F.web?https(F.web):'',cover:S.cover,hrs:S.hours,ml:S.items.filter(function(x){ return x[0].trim(); }).map(function(x){ return [x[0],x[1],'','']; }),ll:links().map(function(l){ return [l.u,l.label]; }),self:'1',allow:'1',terms:'1',privacy:'1',use:'1',fix:'1',fin:'1',th:'dk'};
+  var o={action:'recCardOrder',ck:ck,rq:rq(),fresh:'1',pkg:'1',hm:'1',mate:S.src||'',co:F.name,name:F.owner||'',tel:m?'':F.tel,mobile:m?F.tel:'',addr:F.addr||'',web:F.web?https(F.web):'',cover:S.cover,hrs:S.hours,ml:S.items.filter(function(x){ return x[0].trim(); }).map(function(x){ return [x[0],x[1],'','']; }),ll:links().map(function(l){ return [l.u,l.label]; }),self:'1',allow:'1',terms:'1',privacy:'1',use:'1',fix:'1',fin:'1',th:'dk'};
   post(o,function(r){ if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ ls('uri_card_ck',null); return stop('카카오 로그인을 다시 해 주세요'); } return stop(r.msg||OFFM); } if(!r.card){ return stop('만들지 못했어요. 카카오톡으로 문의해 주세요.'); }
     var ord={no:r.no,oid:r.oid,item:r.item,card:r.card,open:0}, keys=[], lost=0, ps=S.pics.slice(), I=its(), ip=I.filter(function(x){ return x.img; });
     (function up(){ var d=ps.shift(); if(d){ WAIT='사진을 올리는 중이에요'; paint(); post({action:'recCardSet',ck:ck,no:r.card,act:'pgpic',pic:d},function(x){ if(x.status==='ok'&&x.key){ keys.push(x.key); } else { lost++; } up(); }); return; }
