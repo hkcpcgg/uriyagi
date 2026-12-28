@@ -114,8 +114,8 @@
     price(o.item, function(n, why){
       if (!(n > 0)) { el.innerHTML = ''; fail(why, o); return cb(false); }   /* 값을 넣기 전 = 판매 꺼짐 */
       el.innerHTML = '<div class="lfpo"><h4>' + esc(o.goods) + '</h4>'
-        + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b> (부가세 포함)</div>'
-        + '<p class="s">디지털 콘텐츠 · 만든 날부터 1년 · 환불은 <a href="https://www.loveflow.ai.kr/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
+        + '<div class="sum">주문 번호 ' + esc(o.no) + ' · 1년 <b>' + won(n) + '</b> <span style="white-space:nowrap">(부가세 포함)</span></div>'
+        + '<p class="s">디지털 콘텐츠 · 1년 · 환불은 <a href="https://www.loveflow.ai.kr/trust.html#refund" target="_blank" rel="noopener">환불정책</a>을 따라요</p>'
         + '<p class="lim">결제하면 바로 열려 환불이 제한돼요. 결제 전에 미리 보기로 확인해 주세요.</p>'
         + '<label><input type="checkbox" class="ag"> 결제 내용과 환불이 제한되는 때를 확인했고 결제에 동의해요</label>'
         + '<div class="pw"><button type="button" class="go" data-m="CARD">카드 결제</button><button type="button" class="go go2" data-m="TRANSFER">계좌이체</button></div>'
