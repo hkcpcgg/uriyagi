@@ -1,0 +1,18 @@
+{
+ "allow": [
+  {"path": "card/C-\\d{4,6}/index\\.html", "mark": ["<!DOCTYPE html>\n<!-- card-pages 자동 · build_cards.py -->"]},
+  {"path": "card/C-\\d{4,6}/og\\.(png|key)", "own": true, "max": 3000000},
+  {"path": "card/gift/C-\\d{4,6}/index\\.html", "mark": ["<!DOCTYPE html>\n<!-- card-pages 선물 미리보기 · build_cards.py v7 -->"]},
+  {"path": "card/gift/C-\\d{4,6}/og\\.(png|key)", "own": true, "max": 3000000},
+  {"path": "card/sample/(free/)?index\\.html", "own": true},
+  {"path": "home/C-\\d{4,6}/index\\.html", "mark": ["<!DOCTYPE html>\n<!-- home-pages 자동 · build_cards.py -->"]},
+  {"path": "g/\\d{4,6}/index\\.html", "own": true},
+  {"path": "room/(C-\\d{4,6}/|sample/)?index\\.html", "own": true},
+  {"path": "seed/rooms/[A-Za-z0-9._-]+\\.json", "own": true, "max": 3000000},
+  {"path": "(guide|story)/index\\.html", "own": true},
+  {"path": "sitemap(-home)?\\.xml", "own": true}
+ ],
+ "script_from": ["404.html"],
+ "script_from_main_auto": true,
+ "min_keep": 0.5
+}
