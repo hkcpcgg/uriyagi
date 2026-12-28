@@ -46,7 +46,7 @@ if(PV){ document.body.setAttribute('data-lf-own',''); document.body.removeAttrib
 </script>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script src="/card/pkg.js?v=3.1"></script>
-<script src="/card/pay.js?v=3.3"></script>
+<script src="/card/pay.js?v=3.5"></script>
 <script src="https://www.loveflow.ai.kr/lf/biz.js?v=6"></script>
 <script>
 (function(){
@@ -140,7 +140,8 @@ load(); if(Q.get('test')==='1'){ S.test=1; } if(S.i>6||S.i<0){ S.i=0; }
 try{ var lo=JSON.parse(ls(LO)||'null'); if(lo&&lo.ord&&(Q.get('bpay')||!ls(DK))){ Object.keys(S).forEach(function(k){ if(lo[k]!==undefined){ S[k]=lo[k]; } }); S.i=7; } }catch(e){}
 if(window.UriPay){ UriPay.prices(function(r){ PRICE=Number(r&&r.bpkgh)||0; PRK=r?1:0; if(S.i===7&&S.ord&&!S.ord.open&&!S.ord.mine){ paint(); } });
   UriPay.resume({ck:ls('uri_card_ck'),rec:GAS},function(r){ if(!S.ord){ return; } if(r.state==='paid'){ MSG=''; opened(); } else { bad(r.msg||'결제가 끝나지 않았어요'); } }); }
-var code=Q.get('code'); if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); S.i=6; if(!code){ MSG='카카오 로그인이 되지 않았어요. 다시 해 주세요.'; } else { BUSY='in'; WAIT='카카오 로그인 중이에요'; post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ BUSY=''; WAIT=0; if(r.status!=='ok'||!r.ck){ bad('카카오 로그인을 다시 해 주세요'); return; } ls('uri_card_ck',r.ck); paint(); }); } }
+var code=Q.get('bpay')?'':Q.get('code');   /* 261227 결제 창에서 취소하면 토스도 ?code= 를 붙임(bpay=0&code=…) — 카카오 번호로 읽지 않음 */
+if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); S.i=6; if(!code){ MSG='카카오 로그인이 되지 않았어요. 다시 해 주세요.'; } else { BUSY='in'; WAIT='카카오 로그인 중이에요'; post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ BUSY=''; WAIT=0; if(r.status!=='ok'||!r.ck){ bad('카카오 로그인을 다시 해 주세요'); return; } ls('uri_card_ck',r.ck); paint(); }); } }
 try{ history.scrollRestoration='manual'; history.replaceState({hmk:S.i},''); }catch(e){}
 window.addEventListener('popstate',function(e){ if(BUSY||S.i===7){ return; } var s=e.state; if(s&&typeof s.hmk==='number'&&s.hmk!==S.i){ go(s.hmk,1); } });
 paint();
