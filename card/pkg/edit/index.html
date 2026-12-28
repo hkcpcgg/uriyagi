@@ -42,7 +42,7 @@ textarea{min-height:90px;resize:vertical}
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script>
 (function(){
-  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', Q=new URLSearchParams(location.search), NO=(Q.get('no')||'').toUpperCase(), CK='', W=document.getElementById('w'), C=null, P=null;
+  var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', Q=new URLSearchParams(location.search), NO=(Q.get('no')||'').toUpperCase(), CK='', W=document.getElementById('w'), C=null, P=null, INIT='', KT=0, SV=0, DK='uri_edit_'+NO;
   try{ CK=localStorage.getItem('uri_card_ck')||''; }catch(e){}
   function $(i){ return document.getElementById(i); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -50,12 +50,17 @@ textarea{min-height:90px;resize:vertical}
   function stop(t,s){ W.innerHTML='<div class="wait"><b>'+t+'</b><br>'+(s||'')+'</div>'; }
   function keyOf(u){ var m=/n\/C-\d{4}\/pg\d?_[A-Za-z0-9_-]{4,12}\.jpg/.exec(u||''); return m?m[0]:''; }
   function shrink(file,max,cb){ var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){ var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',.85)); }; im.onerror=function(){ cb(''); }; im.src=fr.result; }; fr.readAsDataURL(file); }
-  function upPic(cb){ var f=document.createElement('input'); f.type='file'; f.accept='image/*'; f.onchange=function(){ var fl=f.files&&f.files[0]; if(!fl){ return; } say('사진을 올리는 중이에요'); shrink(fl,1280,function(d){ if(!d){ say('사진을 읽지 못했어요'); return; } post({action:'recCardSet',ck:CK,no:NO,act:'pgpic',pic:d},function(r){ if(r.status!=='ok'){ say(r.msg||'사진을 올리지 못했어요'); return; } say('사진을 올렸어요 · 저장을 눌러 주세요'); cb(r.key,r.url); }); }); }; f.click(); }
+  function upPic(cb){ var f=document.createElement('input'); f.type='file'; f.accept='image/*'; f.hidden=true; document.body.appendChild(f); /* 261228 화면에 붙이지 않으면 아이폰에서 고른 사진이 가끔 안 들어옴 */ f.onchange=function(){ f.remove(); var fl=f.files&&f.files[0]; if(!fl){ return; } say('사진을 올리는 중이에요'); shrink(fl,1280,function(d){ if(!d){ say('사진을 읽지 못했어요'); return; } post({action:'recCardSet',ck:CK,no:NO,act:'pgpic',pic:d},function(r){ if(r.status!=='ok'){ say(r.msg||'사진을 올리지 못했어요'); return; } say('사진을 올렸어요 · 저장을 눌러 주세요'); cb(r.key,r.url); }); }); }; f.click(); }
   function say(t){ $('msg').textContent=t||''; }
   if(!/^C-\d{4}$/.test(NO)){ stop('꾸밀 명함을 찾지 못했어요','<a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
-  if(!CK){ stop('카카오로 먼저 들어와 주세요','내 명함 관리에서 카카오 로그인한 뒤 다시 열어 주세요.<br><br><a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
-  post({action:'recCardMine',ck:CK},function(r){
-    if(r.status!=='ok'){ stop('다시 들어와 주세요',esc(r.msg||'')+'<br><br><a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
+  /* 261228 로그인은 여기서 바로 · 돌아오면 이 홈의 꾸미기로 */
+  function kask(t,s){ stop(t,(s?s+'<br>':'')+'<br><button type="button" id="kgo" style="width:100%;max-width:320px;min-height:50px;border:0;border-radius:14px;background:#FEE500;color:#191919;font:inherit;font-weight:800;font-size:16px;cursor:pointer">카카오 로그인</button>'); $('kgo').onclick=function(){ location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=fe792945db813c2a38cacfbe273cba8d&redirect_uri='+encodeURIComponent('https://uriyagi.kr/')+'&state=home_e_'+NO+'&scope=profile_nickname'; }; }
+  var KC=Q.get('code'), KE=Q.get('kerr'); if(KC||KE){ history.replaceState(null,'',location.pathname+'?no='+NO); }
+  if(KC){ stop('카카오 로그인 중이에요'); post({action:'recCardIn',code:KC,redirect:'https://uriyagi.kr/'},function(r){ if(r.status!=='ok'||!r.ck){ kask('카카오 로그인을 다시 해 주세요'); return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} open(); }); return; }
+  if(!CK){ kask(KE?'카카오로 들어오지 못했어요':'카카오로 먼저 들어와 주세요'); return; }
+  open();
+  function open(){ post({action:'recCardMine',ck:CK},function(r){
+    if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ try{ localStorage.removeItem('uri_card_ck'); }catch(e){} } kask('다시 들어와 주세요',esc(r.msg||'')); return; }
     (r.cards||[]).forEach(function(c){ if(c.no===NO){ C=c; } });
     if(!C){ stop('내 명함이 아니에요','<a href="/card/my/?m=1">내 명함 관리 ›</a>'); return; }
     if(C.grade!=='패키지'&&C.grade!=='홈'){
@@ -64,14 +69,21 @@ textarea{min-height:90px;resize:vertical}
       return;
     }
     P=JSON.parse(JSON.stringify(C.pg||{})); P.pics=(P.pics||[]).map(function(u){ return {k:keyOf(u),u:u}; }).filter(function(x){ return x.k; }); P.items=(P.items||[]).map(function(x){ return {t:x.t||'',d:x.d||'',p:x.p||'',img:keyOf(x.img),u:x.img||''}; }); P.faq=P.faq||[]; P.sns=P.sns||{};
-    draw();
+    draw(); INIT=now(); var d0=null; try{ d0=JSON.parse(localStorage.getItem(DK)||'null'); }catch(e){} if(d0&&d0.b===INIT&&d0.p){ P=JSON.parse(d0.p); draw(); say('저장을 눌러 주세요'); } else { drop(); }
     /* 261227 만든 뒤 화면의 「더 넣을 수 있어요」에서 온 자리로 */
     var hs={'#tag':'tag','#vid':'vid','#room':'room'}[location.hash]; if(hs&&$(hs)){ var go=function(){ var y=$(hs).closest('.sec').getBoundingClientRect().top+window.pageYOffset-76; window.scrollTo(0,Math.max(0,y)); }; var off=0; ['touchstart','wheel','pointerdown','keydown'].forEach(function(e){ window.addEventListener(e,function(){ off=1; },{once:true,passive:true}); }); go(); [300,800,1500,2500].forEach(function(t){ setTimeout(function(){ if(!off){ go(); } },t); }); }
-  });
+  }); }
+  /* 261228 적던 것을 이 휴대폰에 두었다가 다시 열면 그대로 · 저장하면 지움 · 그새 서버 내용이 바뀌었으면 버림 */
+  function drop(){ try{ localStorage.removeItem(DK); }catch(e){} }
+  function now(){ grab(); var o=JSON.parse(JSON.stringify(P)), v=function(i){ var e=$(i); return e?e.value:''; }; ['tag','vid','hours','off','about','room'].forEach(function(k){ o[k]=v(k); }); o.sns={}; ['place','blog','insta','yt','shop'].forEach(function(k){ var u=v('s_'+k); if(u){ o.sns[k]=u; } }); o.home=$('home')&&$('home').checked?1:0; var t=trGet(); if(t){ o.tr=t; } return JSON.stringify(o); }
+  function put(){ clearTimeout(KT); KT=0; if(!P||!$('tag')||SV){ return; } var n=now(); if(n===INIT){ drop(); return; } try{ localStorage.setItem(DK,JSON.stringify({b:INIT,p:n})); }catch(e){} }
+  function keep(){ clearTimeout(KT); KT=setTimeout(put,150); }
+  window.addEventListener('pagehide',function(){ if(KT){ put(); } });
+  W.addEventListener('input',keep); W.addEventListener('change',keep); W.addEventListener('click',keep);
   function draw(){
     var home=C.grade==='홈', nm=C.co||C.name||'';
     var h='<h1>'+(home?'모바일 홈페이지 꾸미기':'명함 꾸미기')+'</h1><p class="lead">'+esc(nm)+' · '+esc(C.no)+'</p>'
-      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 디지털 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요. 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.</div>'
+      +'<div class="one"><b>한 곳에서 수정하면 모두 바뀌어요</b>여기서 저장하면 디지털 명함'+(home?'과 모바일 홈페이지':'')+'가 함께 바뀌어요. 이름 · 전화 · 주소는 <a href="/card/my/?m=1&c='+encodeURIComponent(C.no)+'&edit=1">내 명함 관리</a>에서 수정하면 여기에도 그대로 나와요.</div>'
       +'<div class="sec"><h2>한 줄 소개</h2><p class="h">이름 밑에 크게 나와요. 하시는 일을 한 줄로 적어 주세요.</p><input type="text" id="tag" maxlength="80" value="'+esc(P.tag||'')+'" placeholder="예: 아프지 않게, 오래 쓰게"></div>'
       +'<div class="sec"><h2>사진</h2><p class="h">이름 밑 창에서 한 장씩 돌아가요. 사업장 · 상품 · 일하는 모습 사진이 좋아요. 여덟 장까지.</p><div class="pics" id="pics"></div><button type="button" class="add" id="addPic">＋ 사진 넣기</button></div>'
       +'<div class="sec"><h2>영상</h2><p class="h">유튜브 영상 주소를 붙여 넣으면 「영상 보기」 단추가 생겨요.</p><input type="url" id="vid" value="'+esc(P.vid||'')+'" placeholder="https://youtu.be/…"></div>'
@@ -85,10 +97,10 @@ textarea{min-height:90px;resize:vertical}
       +(home?'<div class="sec"><label class="sw"><input type="checkbox" id="home"'+(P.home?' checked':'')+'> 모바일 홈페이지 열기</label><p class="h" style="margin-top:6px">켜면 명함에 「모바일 홈페이지」 칸 · 홈 단추가 생기고, 주소 uriyagi.kr/home/v/?c='+esc(C.no)+''+(C.state==='열림'?' 로 누구나 볼 수 있어요.':' 로 들어가면 돼요. 지금은 나만 볼 수 있어요.')+'</p></div>':'')
       +(home?'<div class="sec"><h2>English · 中文</h2><p class="h">저장하면 영어와 중국어가 자동으로 채워져요. 자동 번역이라 틀릴 수 있으니 보시고 수정해 주세요.</p><button type="button" class="add" id="trB" aria-expanded="false">자동으로 채운 글 보기 ▾</button><div id="tr" hidden></div></div>':'')
       +'<div class="sec"><h2>검색에 나오게 하고 싶으면</h2><p class="h" style="margin:0">상호 · 주소 · 사업장 전화가 네이버 · 다음 · 구글 검색에 나오도록 등록을 도와 드려요. 다만 검색에 언제 나올지는 포털이 정해요. <a href="https://pf.kakao.com/_ExndxfX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기 ›</a></p></div>';
-    W.innerHTML=h; $('bar').style.display=''; $('vCard').href='/card/'+C.no+'/'; if(home){ $('vHome').style.display=''; $('vHome').href='/home/v/?c='+C.no; }
+    W.innerHTML=h; $('bar').style.display=''; $('vCard').href='/card/'+C.no+'/'; if(C.state!=='열림'){ $('vCard').style.display='none'; } if(home){ $('vHome').style.display=''; $('vHome').href='/home/v/?c='+C.no; }
     if($('trB')){ $('trB').onclick=function(){ var o=$('tr').hidden; $('tr').hidden=!o; this.setAttribute('aria-expanded',o); this.textContent=o?'접기 ▴':'자동으로 채운 글 보기 ▾'; }; trs(); }
     pics(); items(); faq(); rooms();
-    $('addPic').onclick=function(){ if(P.pics.length>=8){ say('사진은 여덟 장까지예요'); return; } upPic(function(k,u){ P.pics.push({k:k,u:u}); pics(); }); };
+    $('addPic').onclick=function(){ if(P.pics.length>=8){ say('사진은 여덟 장까지예요'); return; } upPic(function(k,u){ if(P.pics.length<8){ P.pics.push({k:k,u:u}); } pics(); keep(); }); };
     $('addIt').onclick=function(){ grab(); if(P.items.length>=10){ say('대표 상품은 열 개까지예요'); return; } P.items.push({t:'',d:'',p:'',img:'',u:''}); items(); };
     $('addFq').onclick=function(){ grab(); if(P.faq.length>=6){ say('질문은 여섯 개까지예요'); return; } P.faq.push({q:'',a:''}); faq(); };
     $('save').onclick=save;
@@ -100,7 +112,7 @@ textarea{min-height:90px;resize:vertical}
     dr(); $('room').addEventListener('input',dr); }); }
   function pics(){ $('pics').innerHTML=P.pics.map(function(x,i){ return '<div><img src="'+esc(x.u)+'" alt=""><button type="button" class="x" data-i="'+i+'" aria-label="사진 빼기">✕</button></div>'; }).join(''); [].forEach.call(document.querySelectorAll('#pics .x'),function(b){ b.onclick=function(){ P.pics.splice(+b.getAttribute('data-i'),1); pics(); }; }); }
   function items(){ $('items').innerHTML=P.items.map(function(x,i){ return '<div class="it"><div class="r">'+(x.u?'<img src="'+esc(x.u)+'" alt="" data-i="'+i+'" class="ip">':'<div class="ph ip" data-i="'+i+'">사진<br>넣기</div>')+'<input type="text" class="t" maxlength="40" value="'+esc(x.t)+'" placeholder="이름 (예: 스케일링)"></div><input type="text" class="d" maxlength="120" value="'+esc(x.d)+'" placeholder="한 줄 설명" style="margin-top:6px"><input type="text" class="p" maxlength="30" value="'+esc(x.p)+'" placeholder="값 (적고 싶을 때만 · 예: 30,000원)" style="margin-top:6px"><button type="button" class="del" data-i="'+i+'">이 상품 삭제</button></div>'; }).join('');
-    [].forEach.call(document.querySelectorAll('#items .ip'),function(b){ b.onclick=function(){ grab(); var i=+b.getAttribute('data-i'); upPic(function(k,u){ P.items[i].img=k; P.items[i].u=u; items(); }); }; });
+    [].forEach.call(document.querySelectorAll('#items .ip'),function(b){ b.onclick=function(){ grab(); var i=+b.getAttribute('data-i'); var it=P.items[i]; upPic(function(k,u){ grab(); it.img=k; it.u=u; items(); keep(); }); }; });
     [].forEach.call(document.querySelectorAll('#items .del'),function(b){ b.onclick=function(){ grab(); P.items.splice(+b.getAttribute('data-i'),1); items(); }; }); }
   function faq(){ $('faq').innerHTML=P.faq.map(function(x,i){ return '<div class="it"><input type="text" class="q" maxlength="80" value="'+esc(x.q)+'" placeholder="질문 (예: 주차할 수 있나요?)"><textarea class="a" maxlength="300" placeholder="답" style="margin-top:6px;min-height:64px">'+esc(x.a)+'</textarea><button type="button" class="del" data-i="'+i+'">이 질문 삭제</button></div>'; }).join('');
     [].forEach.call(document.querySelectorAll('#faq .del'),function(b){ b.onclick=function(){ grab(); P.faq.splice(+b.getAttribute('data-i'),1); faq(); }; }); }
@@ -113,14 +125,16 @@ textarea{min-height:90px;resize:vertical}
     [].forEach.call(document.querySelectorAll('#items .it'),function(e,i){ if(!P.items[i]){ return; } P.items[i].t=e.querySelector('.t').value.trim(); P.items[i].d=e.querySelector('.d').value.trim(); P.items[i].p=e.querySelector('.p').value.trim(); });
     [].forEach.call(document.querySelectorAll('#faq .it'),function(e,i){ if(!P.faq[i]){ return; } P.faq[i].q=e.querySelector('.q').value.trim(); P.faq[i].a=e.querySelector('.a').value.trim(); });
   }
+  var OKU=/^https?:\/\/[^\s.\/]+\.[^\s]+$/i;
   function save(){
     grab(); var v=function(i){ var e=$(i); return e?e.value.trim():''; };
     var room=v('room').toUpperCase(); if(room&&!/^C-\d{4}$/.test(room)){ say('이야기방 번호는 C-0000 꼴이에요'); return; }
+    /* 261228 만들기 화면처럼 https:// 는 저절로 붙임 */ ['s_place','s_blog','s_insta','s_yt','s_shop','vid'].forEach(function(i){ var e=$(i), u=e?e.value.trim():''; if(u&&!/^https:\/\//i.test(u)){ e.value='https://'+u.replace(/^http:\/\//i,''); } });
     var sns={}; ['place','blog','insta','yt','shop'].forEach(function(k){ var u=v('s_'+k); if(u){ sns[k]=u; } });
-    var bad=Object.keys(sns).filter(function(k){ return !/^https:\/\//.test(sns[k]); }); if(bad.length||(v('vid')&&!/^https:\/\//.test(v('vid')))){ say('주소는 https:// 로 시작해야 해요'); return; }
+    var bad=Object.keys(sns).filter(function(k){ return !OKU.test(sns[k]); }); if(bad.length||(v('vid')&&!OKU.test(v('vid')))){ say('링크 주소를 확인해 주세요'); return; }
     var pg={ tag:v('tag'), vid:v('vid'), hours:v('hours'), off:v('off'), about:$('about')?$('about').value:'', pics:P.pics.map(function(x){ return x.k; }), items:P.items.filter(function(x){ return x.t; }).map(function(x){ return {t:x.t,d:x.d,p:x.p,img:x.img}; }), faq:P.faq.filter(function(x){ return x.q&&x.a; }), sns:sns, room:room, home:$('home')&&$('home').checked?1:0 }; var tr0=trGet(); if(tr0){ pg.tr=tr0; }
-    var b=$('save'); b.disabled=true; say('저장하는 중이에요');
-    post({action:'recCardSet',ck:CK,no:NO,act:'pg',pg:JSON.stringify(pg)},function(r){ b.disabled=false; if(r.status!=='ok'){ say(r.msg||'저장하지 못했어요'); return; } if($('tr')&&r.pg){ P.tr=r.pg.tr||{}; trs(); } say('저장했어요 · 명함'+(C.grade==='홈'?'과 모바일 홈페이지':'')+'에 바로 반영돼요'); });
+    var b=$('save'); b.disabled=true; SV=1; say('저장하는 중이에요');
+    post({action:'recCardSet',ck:CK,no:NO,act:'pg',pg:JSON.stringify(pg)},function(r){ b.disabled=false; SV=0; if(r.status!=='ok'){ keep(); say(r.msg||'저장하지 못했어요'); return; } if($('tr')&&r.pg){ P.tr=r.pg.tr||{}; trs(); } INIT=now(); drop(); say('저장했어요 · 명함'+(C.grade==='홈'?'과 모바일 홈페이지':'')+'에 바로 반영돼요'); });
   }
 })();
 </script>

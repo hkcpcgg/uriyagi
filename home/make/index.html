@@ -54,7 +54,7 @@ if(PV){ document.body.setAttribute('data-lf-own',''); document.body.removeAttrib
 var W=document.getElementById('w');
 if(window.PV){ try{ W.removeAttribute('class'); CardPkg.homeV2(W,window.parent.HMK_CARD(),{}); document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(a&&a.id!=='hmHome'){ e.preventDefault(); e.stopPropagation(); } },true); }catch(e){} return; }
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat', DK='uri_home_draft', LO='uri_home_order', MAXP=8, NB=document.getElementById('nb');
-var Q=new URLSearchParams(location.search), PRICE=0, PRK=0, BUSY='', MSG='', WAIT=0;
+var DN='uri_home_done', D=0, Q=new URLSearchParams(location.search), PRICE=0, PRK=0, BUSY='', MSG='', WAIT=0;
 var S={i:0,F:{},cover:'',pics:[],items:[['','']],hours:'',off:'',more:0,ag:{},ord:null,test:0}, AG=['use','allow','terms','privacy','fin'];
 function $(i){ return document.getElementById(i); }
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -72,7 +72,7 @@ window.HMK_CARD=function(){ var F=S.F; return {no:'',co:F.name||'',name:F.owner|
 function its(){ return S.items.filter(function(x){ return x[0].trim(); }).map(function(x){ return {t:x[0].trim(),d:x[1].trim(),img:x[2]||''}; }); }   /* 261227 셋째 칸 = 대표 상품 사진 */
 function fld(k,n,ph,ty,max){ return '<label class="f"><span>'+n+'</span><input type="'+(ty||'text')+'" data-k="'+k+'" maxlength="'+(max||60)+'" placeholder="'+esc(ph||'')+'" value="'+esc(S.F[k]||'')+'"></label>'; }
 function nav(next,cls){ NB.innerHTML=(MSG?'<em>'+esc(MSG)+'</em>':'')+(S.i>0&&S.i<7?'<button type="button" class="p" id="bP">이전</button>':'')+(next?'<button type="button" class="'+(cls||'')+'" id="bN"'+(BUSY?' disabled':'')+'>'+next+'</button>':''); $('nx').style.display=NB.innerHTML?'':'none'; if($('bP')){ $('bP').onclick=function(){ if(!BUSY){ go(S.i-1); } }; } if($('bN')){ $('bN').onclick=onNext; } }
-function go(i,pop){ MSG=''; S.i=i; save(); if(!pop){ try{ history.pushState({hmk:i},''); }catch(e){} } paint(); window.scrollTo(0,0); }
+function go(i,pop){ MSG=''; S.i=i; save(); if(!pop){ try{ history.pushState({hmk:i,d:++D},''); }catch(e){} } paint(); window.scrollTo(0,0); }
 function shrink(f,max,q,cb){ var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){ var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',q)); }; im.onerror=function(){ cb(''); }; im.src=r.result; }; r.onerror=function(){ cb(''); }; r.readAsDataURL(f); }
 /* 261227 배경 사진이 없는 분 — 우리 그림에서 고르기(시안 · 대표 OK 전) */
 var CG=0,CGL=[['카페','/card/sample-v3/cafe/cover.jpg'],['꽃집','/seed/pkg/florist/m1.jpg'],['농장','/card/sample-v3/farm/cover.jpg'],['병원','/card/sample-v3/pharma/cover.jpg'],['주방 · 생활','/card/sample-v3/rental/cover.jpg'],['집 · 인테리어','/card/sample-v3/interior/cover.jpg'],['강의 · 교육','/card/sample-v3/lecture/cover.jpg'],['미용','/card/sample-v3/nail/cover.jpg'],['펜션','/card/sample-v3/pension/cover.jpg'],['운동','/card/sample-v3/fitness/cover.jpg'],['공방','/card/sample-v3/pottery/cover.jpg'],['한옥 · 모임','/card/sample-v3/leader/cover.jpg']];
@@ -135,10 +135,14 @@ function send(){ var F=S.F,ck=ls('uri_card_ck'),m=mob(F.tel); BUSY='send'; WAIT=
     (function up(){ var d=ps.shift(); if(d){ WAIT='사진을 올리는 중이에요'; paint(); post({action:'recCardSet',ck:ck,no:r.card,act:'pgpic',pic:d},function(x){ if(x.status==='ok'&&x.key){ keys.push(x.key); } else { lost++; } up(); }); return; }
       var q=ip.shift(); if(q){ WAIT='사진을 올리는 중이에요'; paint(); post({action:'recCardSet',ck:ck,no:r.card,act:'pgpic',pic:q.img},function(x){ if(x.status==='ok'&&x.key){ q.img=x.key; } else { q.img=''; lost++; } up(); }); return; }   /* 261227 대표 상품 사진 */
       post({action:'recCardSet',ck:ck,no:r.card,act:'pg',pg:JSON.stringify({hours:S.hours,off:S.off,pics:keys,items:I,home:1})},function(x){ if(x.status!=='ok'){ return stop(x.msg||OFFM); }
-        BUSY=''; WAIT=0; S.ord=ord; S.i=7; MSG=lost?'사진 '+lost+'장을 올리지 못했어요. 「수정 · 관리」에서 다시 넣어 주세요.':''; ls('uri_home_rq',null); S.cover=''; S.pics=[]; S.items.forEach(function(x){ x[2]=''; }); ls(LO,JSON.stringify(S)); ls(DK,null); paint(); window.scrollTo(0,0); }); })(); }); }
+        BUSY=''; WAIT=0; S.ord=ord; S.i=7; MSG=lost?'사진 '+lost+'장을 올리지 못했어요. 「수정 · 관리」에서 다시 넣어 주세요.':''; ls('uri_home_rq',null); S.cover=''; S.pics=[]; S.items.forEach(function(x){ x[2]=''; }); ls(LO,JSON.stringify(S)); ls(DK,null); try{ sessionStorage.setItem(DN,'1'); }catch(e){} paint(); window.scrollTo(0,0); }); })(); }); }
 function opened(){ S.ord.open=1; ls(LO,null); paint(); }
 function payBox(){ var o=S.ord, el=$('pb'); function seen(){ /* 시험 계정은 결제 없이 바로 열림 — 실제로 열렸는지 서버에 물어 정함 */ post({action:'recCardGet',no:o.card},function(c){ if(S.ord===o&&c&&c.status==='ok'){ opened(); } else if(S.ord===o&&PRK&&!(PRICE>0)){ o.mine=1; ls(LO,null); paint(); } else if($('pb')){ $('pb').innerHTML='<p class="er">지금은 결제를 받지 못해요. 카카오톡으로 문의해 주세요.</p><a class="ln" href="'+CHAN+'">카카오톡으로 문의하기 ›</a>'; } }); }
   if(!(window.UriPay)){ seen(); return; } UriPay.render(el,{item:o.item,no:o.no,oid:o.oid,goods:'모바일 홈페이지',ck:ls('uri_card_ck'),rec:GAS},function(on){ if(!on){ seen(); } }); }
+/* 261228 다 만든 뒤 「뒤로」 — 비워진 만들기 칸 대신 내 모바일 홈페이지로(첫 칸까지 한 번에) */
+function doneBack(s){ var n=s&&+s.d||0; if(n>0){ history.go(-n); } else { location.replace('/home/my/'); } }
+var HS0=null, DN0=''; try{ HS0=history.state; DN0=sessionStorage.getItem(DN)||''; }catch(e){}
+if(DN0&&!ls(DK)&&!Q.get('bpay')&&!Q.get('code')&&!ls(LO)){ if(HS0&&typeof HS0.hmk==='number'){ window.addEventListener('popstate',function(e){ doneBack(e.state); }); doneBack(HS0); return; } try{ sessionStorage.removeItem(DN); }catch(e){} }
 /* 시작 */
 load(); if(Q.get('test')==='1'){ S.test=1; } if(S.i>6||S.i<0){ S.i=0; }
 try{ var lo=JSON.parse(ls(LO)||'null'); if(lo&&lo.ord&&(Q.get('bpay')||!ls(DK))){ Object.keys(S).forEach(function(k){ if(lo[k]!==undefined){ S[k]=lo[k]; } }); S.i=7; } }catch(e){}
@@ -146,8 +150,8 @@ if(window.UriPay){ UriPay.prices(function(r){ PRICE=Number(r&&r.bpkgh)||0; PRK=r
   UriPay.resume({ck:ls('uri_card_ck'),rec:GAS},function(r){ if(!S.ord){ return; } if(r.state==='paid'){ MSG=''; opened(); } else { bad(r.msg||'결제가 끝나지 않았어요'); } }); }
 var code=Q.get('bpay')?'':Q.get('code');   /* 261227 결제 창에서 취소하면 토스도 ?code= 를 붙임(bpay=0&code=…) — 카카오 번호로 읽지 않음 */
 if(code||Q.get('kerr')){ history.replaceState(null,'',location.pathname); S.i=6; if(!code){ MSG='카카오 로그인이 되지 않았어요. 다시 해 주세요.'; } else { BUSY='in'; WAIT='카카오 로그인 중이에요'; post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ BUSY=''; WAIT=0; if(r.status!=='ok'||!r.ck){ bad('카카오 로그인을 다시 해 주세요'); return; } ls('uri_card_ck',r.ck); paint(); }); } }
-try{ history.scrollRestoration='manual'; history.replaceState({hmk:S.i},''); }catch(e){}
-window.addEventListener('popstate',function(e){ if(BUSY||S.i===7){ return; } var s=e.state; if(s&&typeof s.hmk==='number'&&s.hmk!==S.i){ go(s.hmk,1); } });
+try{ history.scrollRestoration='manual'; D=HS0&&+HS0.d||0; history.replaceState({hmk:S.i,d:D},''); }catch(e){}
+window.addEventListener('popstate',function(e){ var s=e.state; D=s&&+s.d||0; if(BUSY){ return; } if(S.i===7){ if(S.ord&&(S.ord.mine||S.ord.open)){ doneBack(s); } return; } if(s&&typeof s.hmk==='number'&&s.hmk!==S.i){ go(s.hmk,1); } });
 paint();
 })();
 </script>

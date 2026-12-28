@@ -38,9 +38,16 @@ function pays(hs){ if(!window.UriPay||!hs.some(function(c){ return c.state==='�
  UriPay.prices(function(P){ if(!P){ return; } api({action:'recCardOrders',ck:CK}).then(function(r){ (r&&r.orders||[]).forEach(function(o){ if(o.pay!=='기다림'||!o.oid||!(Number(P[o.item])>0)){ return; } var b=document.querySelector('[data-pay="'+o.card+'"]'); if(b){ UriPay.render(b,{item:o.item,no:o.no,oid:o.oid,goods:'모바일 홈페이지',ck:CK,rec:G}); } }); })['catch'](function(){}); }); }
 if(window.UriPay&&CK&&G){ UriPay.resume({ck:CK,rec:G},function(r){ if(r.state==='paid'){ location.reload(); return; } tt(r.msg||'결제가 끝나지 않았어요'); }); }
 var MK='<a class="big" href="/home/make/">모바일 홈페이지 만들기</a>';
-if(!CK||!G){ $('who').textContent='카카오 로그인하시면 내 모바일 홈페이지가 보여요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'+'<a class="ln" href="/home/make/">모바일 홈페이지 만들기</a>'; return; }
-fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
- if(!r||r.status!=='ok'){ $('who').textContent='다시 들어와 주세요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'; return; }
+/* 261228 로그인은 여기서 바로 · 돌아오면 이 화면(앞은 명함 관리로 가서 한 번 더 눌러야 했고 명함 목록에 남았음) */
+function kgo(){ location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=fe792945db813c2a38cacfbe273cba8d&redirect_uri='+encodeURIComponent('https://uriyagi.kr/')+'&state=home_my&scope=profile_nickname'; }
+function ask(m){ $('who').textContent=m; $('list').innerHTML='<button type="button" class="big" id="kgo" style="width:calc(100% - 32px);border:0;font:inherit;font-weight:800;cursor:pointer;background:#FEE500;color:#191919">카카오 로그인</button><a class="ln" href="/home/make/">모바일 홈페이지 만들기</a>'; $('kgo').onclick=kgo; }
+var Q=new URLSearchParams(location.search), KC=Q.get('bpay')?'':(Q.get('code')||''), KE=Q.get('kerr');
+if(KC||KE){ history.replaceState(null,'',location.pathname); }
+if(KC&&G){ $('who').textContent='카카오 로그인 중…'; api({action:'recCardIn',code:KC,redirect:'https://uriyagi.kr/'}).then(function(r){ if(!r||r.status!=='ok'||!r.ck){ ask('카카오 로그인을 다시 해 주세요'); return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} mine(); })['catch'](function(){ ask('지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'); }); return; }
+if(!CK||!G){ ask((KE?'카카오로 들어오지 못했어요. ':'')+'카카오 로그인하시면 내 모바일 홈페이지가 보여요.'); return; }
+mine();
+function mine(){ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
+ if(!r||r.status!=='ok'){ if(r&&r.reason==='NO_KEY'){ try{ localStorage.removeItem('uri_card_ck'); }catch(e){} } ask('다시 들어와 주세요.'); return; }
  var hs=(r.cards||[]).filter(function(c){ return c.state!=='지움'&&c.grade==='홈'; });
  $('who').textContent=(r.name?r.name+'님 · ':'')+'모바일 홈페이지 '+hs.length+'곳';
  if(!hs.length){ $('list').innerHTML='<p class="emp">아직 만든 모바일 홈페이지가 없어요.</p>'+MK; return; }
@@ -48,7 +55,7 @@ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:
   return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state==='결제 기다림'?'나만 보기':c.state))+'</small></div><div class="g"><a class="o" href="'+(c.state==='열림'?'/home/'+encodeURIComponent(c.no)+'/':'/home/v/?c='+encodeURIComponent(c.no))+'">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a>'+(c.state==='열림'?'<button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button>':'')+'</div>'+(c.state==='결제 기다림'?'<div data-pay="'+esc(c.no)+'"></div>':'')+'</div>'; }).join('')+MK;
  pays(hs);
  [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ var u=b.getAttribute('data-u'), d={title:b.getAttribute('data-n')+' · 모바일 홈페이지',url:u}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(u).then(function(){ tt('주소를 복사했어요'); }); }catch(e){ tt(u); } }; });
-}).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; });
+}).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; }); }
 })();
 </script>
 <script src="/card/bar.js?v=5" defer></script>
