@@ -11,7 +11,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15   # 261228 8 › 15 · 보통 6분쯤 걸림(5운영-1228-29 ①)
     permissions: { contents: write }
     outputs: { changed: "${{ steps.s.outputs.changed }}" }
     steps:
