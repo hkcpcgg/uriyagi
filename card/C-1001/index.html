@@ -92,7 +92,7 @@ a{color:inherit;text-decoration:none}
 })();
 </script><script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script><script src="/card/env.js?v=3.20"></script><script>/* ★봉투(card/env.js v3.3 · 이미 만든 부품 그대로) · 261202 · 대표 20:48 「봉투 만들어 놓은 데 걸 가져와야지」 · 받는 분: 열 때마다 봉투 먼저 · 주인(?me=1): 봉투에 넣어 카톡으로 보내기 */
 (function(){ if(!window.CardEnv){ return; }
- var c={"no": "C-1001", "what": "명함", "paid": true, "name": "황규찬", "co": "사랑흐름", "title": "대표", "hanja": ""}, CU="https://uriyagi.kr/card/C-1001/", IMG="https://uriyagi.kr/card/C-1001/og.jpg", q=new URLSearchParams(location.search);
+ var c={"no": "C-1001", "what": "명함", "paid": true, "name": "황규찬", "co": "사랑흐름", "title": "대표", "hanja": "", "pk": {"stamp": "nysun"}}, CU="https://uriyagi.kr/card/C-1001/", IMG="https://uriyagi.kr/card/C-1001/og.jpg", q=new URLSearchParams(location.search);
  CardEnv.load(function(){});
  function link(){ if(navigator.share){ navigator.share({title:document.title,url:CU}).catch(function(){}); return; } try{ navigator.clipboard.writeText(CU); alert("주소를 복사했습니다. 카톡이나 문자에 붙여 넣어 보내 주세요"); }catch(e){ prompt("이 주소를 복사해 보내 주세요",CU); } }
  if(q.get("me")==="1"){ var b=document.getElementById("meBox"); b.hidden=false; document.getElementById("envSend").onclick=function(){ CardEnv.kakao(c,CU,link,IMG); }; document.getElementById("envLink").onclick=link; return; }
