@@ -5,7 +5,7 @@ t(){ if [ "$2" = "$3" ]; then ok=$((ok+1)); echo "된다    · $1"; else ng=$((n
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 git init -q --bare o.git; git init -q --bare work.git; git -C o.git config uploadpack.allowAnySHA1InWant true
 git init -q -b main w; cd w; git remote add origin ../o.git; git remote add work ../work.git
-mkdir -p tools/gate r/C-01; cp "$G"/*.sh "$G"/*.py tools/gate/
+mkdir -p tools/gate r/C-01; cp "$G"/*.sh "$G"/*.py "$G"/rules.json tools/gate/
 echo 'room C-01' > r/C-01/index.html; echo A > a.txt; git add -A; git commit -qm v1; V1=$(git rev-parse HEAD)
 echo B > a.txt; git commit -qam v2; git push -q origin main; git push -q work main; git fetch -q origin
 mkdir "$W/bin"; cat > "$W/bin/gh" <<'P'
