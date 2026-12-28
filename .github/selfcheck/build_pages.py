@@ -196,7 +196,9 @@ def room_page(d):
             imgs_all += it['imgs']
         arts.append('<article id="%s"><h2>%s</h2>%s%s%s</article>' % (esc(it.get('id') or ''), esc(h), ('<p class="lead" style="margin:0 0 6px">%s</p>' % esc(meta)) if meta else '', ('<p>%s</p>' % esc(it['text'])) if it.get('text') else '', ph))
     ROOM_IMGS[url] = imgs_all[:300]
-    tagh = ''.join('<a class="tg" href="/room/#t-%s">#%s</a>' % (esc(t.replace(' ', '')), esc(t.replace(' ', ''))) for t in tags)
+    tagh = ['<a class="tg" href="/room/#t-%s">#%s</a>' % (esc(t.replace(' ', '')), esc(t.replace(' ', ''))) for t in tags]
+    if len(tagh) > 6: tagh = tagh[:4] + ['<details class="tgm"><summary>꼬리표 더 보기 ▾</summary><div class="tags">' + ''.join(tagh[4:]) + '</div></details>']   # 261228 꼬리표가 첫 화면을 다 차지해 사진이 밀리던 것 — 넷만 · 나머지는 접음(글은 그대로 있어 검색에 남음)
+    tagh = ''.join(tagh)
     gos = ''.join('<a class="gob" href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (esc(g['url']), esc(g['name'])) for g in d.get('gos', []) if g.get('url'))
     rel = ''.join('<a href="%s">↑ %s ›</a>' % (room_url(u['c']), esc(u['name'])) for u in d.get('ups', []) if u.get('c')) + ''.join('<a href="%s">↓ %s ›</a>' % (room_url(u['c']), esc(u['name'])) for u in d.get('downs', []) if u.get('c'))
     others = ''.join('<a href="/room/%s/">%s ›</a>' % (x['com'], esc(x['name'])) for x in all_rooms() if x['com'] != c)
@@ -212,7 +214,7 @@ def room_page(d):
     if any(r in tags for r in ('파주',)): ldo['address'] = {'@type': 'PostalAddress', 'addressLocality': '파주시', 'addressRegion': '경기도', 'addressCountry': 'KR'}
     ld = json.dumps(ldo, ensure_ascii=False)
     og = imgs_all[0] if imgs_all else SITE + '/uri-og.png'
-    css2 = '.tags{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:3px 10px;font-size:13px;text-decoration:none;color:#555}.gos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.gob{background:#1E4A76;color:#fff;border-radius:18px;padding:7px 14px;font-size:14px;text-decoration:none}figure{margin:0;flex:0 0 auto}'
+    css2 = '.tgm{flex-basis:100%}.tgm summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:700;color:#1E4A76}.tgm summary::-webkit-details-marker{display:none}.tgm .tags{margin:4px 0 0}.tags{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:3px 10px;font-size:13px;text-decoration:none;color:#555}.gos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.gob{background:#1E4A76;color:#fff;border-radius:18px;padding:7px 14px;font-size:14px;text-decoration:none}figure{margin:0;flex:0 0 auto}'
     h = f'''<!DOCTYPE html>
 <!-- 우리 이야기 · {path} · build_pages.py 로 만듦({TODAY}) · 재료 seed/rooms/{c}.json(fetch_rooms.py) · 손으로 고치지 않음 -->
 <html lang="ko"><head><meta charset="UTF-8"><script src="https://www.loveflow.ai.kr/lf/fresh.js?v=2" async></script><!-- 늘 새 화면 · 총괄 261203 -->
