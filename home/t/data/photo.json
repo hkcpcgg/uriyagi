@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "빛담 사진관": "Bitdam Photo Studio",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘의 얼굴을 오래 남겨 드려요": "Keeping today's face for years to come",
+   "가족사진 · 돌사진": "Family · First Birthday Photos",
+   "증명 · 여권 사진": "ID · Passport Photos",
+   "출장 촬영": "On-location Shoots"
+  },
+  "zh": {
+   "빛담 사진관": "Bitdam Photo Studio",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘의 얼굴을 오래 남겨 드려요": "长久留住今天的面容",
+   "가족사진 · 돌사진": "全家福 · 周岁照",
+   "증명 · 여권 사진": "证件照 · 护照照",
+   "출장 촬영": "上门拍摄"
+  }
  }
 }

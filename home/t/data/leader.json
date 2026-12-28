@@ -41,5 +41,23 @@
  },
  "names": {
   "best": "하는 일"
+ },
+ "i18n": {
+  "en": {
+   "한강 김씨 종친회": "Hangang Kim Clan Association",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "뿌리를 잇고, 정을 나눕니다": "Keeping our roots, sharing our bond",
+   "정기 총회 · 살림 알림": "General Meetings · Finance Updates",
+   "시제 · 제사 모시기": "Ancestral Rites",
+   "장학 사업": "Scholarships"
+  },
+  "zh": {
+   "한강 김씨 종친회": "Hangang Kim Clan Association",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "뿌리를 잇고, 정을 나눕니다": "传承根脉，共享亲情",
+   "정기 총회 · 살림 알림": "定期大会 · 财务公开",
+   "시제 · 제사 모시기": "祭祖仪式",
+   "장학 사업": "奖学事业"
+  }
  }
 }

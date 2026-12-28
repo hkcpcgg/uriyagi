@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "흙결 공방": "Heulgyeol Pottery Studio",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "손으로 빚은 그릇에 하루를 담아요": "Your day, held in handmade pottery",
+   "원데이 물레 체험": "One-day Wheel Class",
+   "주말 도예반": "Weekend Pottery Class",
+   "맞춤 그릇 · 선물 주문": "Custom Pottery · Gift Orders"
+  },
+  "zh": {
+   "흙결 공방": "Heulgyeol Pottery Studio",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "손으로 빚은 그릇에 하루를 담아요": "用手作器皿盛放每一天",
+   "원데이 물레 체험": "一日拉坯体验",
+   "주말 도예반": "周末陶艺班",
+   "맞춤 그릇 · 선물 주문": "定制器皿 · 礼品订购"
+  }
  }
 }

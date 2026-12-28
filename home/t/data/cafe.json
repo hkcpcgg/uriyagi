@@ -37,5 +37,25 @@
    "/seed/pkg/cafe/p4.jpg"
   ]
  },
- "one": 1
+ "one": 1,
+ "i18n": {
+  "en": {
+   "카페 온기": "Cafe Ongi",
+   "헤이리 예술마을": "Heyri Art Village",
+   "오늘도 따뜻하게 모실게요": "A warm welcome, every day",
+   "월요일은 쉽니다": "Closed on Mondays",
+   "오전 10시 ~ 오후 8시": "10 AM – 8 PM",
+   "오늘의 커피": "Coffee of the Day",
+   "손으로 굽는 빵": "Handmade Bread"
+  },
+  "zh": {
+   "카페 온기": "Cafe Ongi",
+   "헤이리 예술마을": "Heyri 艺术村",
+   "오늘도 따뜻하게 모실게요": "每一天，都温暖相迎",
+   "월요일은 쉽니다": "周一休息",
+   "오전 10시 ~ 오후 8시": "上午10点 – 晚上8点",
+   "오늘의 커피": "今日咖啡",
+   "손으로 굽는 빵": "手工面包"
+  }
+ }
 }

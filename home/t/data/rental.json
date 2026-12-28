@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "맑은물 렌털 방문상담": "Malgeunmul Rental",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "두 달마다 찾아가는 약속": "A visit every two months, as promised",
+   "정수기 · 공기청정기": "Water · Air Purifiers",
+   "안마의자 · 비데": "Massage Chairs · Bidets",
+   "두 달마다 방문 관리": "Service Visit Every Two Months"
+  },
+  "zh": {
+   "맑은물 렌털 방문상담": "Malgeunmul Rental",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "두 달마다 찾아가는 약속": "每两个月上门的约定",
+   "정수기 · 공기청정기": "净水器 · 空气净化器",
+   "안마의자 · 비데": "按摩椅 · 智能马桶盖",
+   "두 달마다 방문 관리": "每两个月上门维护"
+  }
  }
 }

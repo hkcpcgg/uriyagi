@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "봄날 웨딩": "Bomnal Wedding",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "가장 빛나는 하루를 함께": "Together on your brightest day",
+   "예식장 · 스드메 상담": "Venue · Studio, Dress, Makeup",
+   "예산 맞춤 일정": "Plans to Fit Your Budget",
+   "당일 진행 동행": "Wedding Day Support"
+  },
+  "zh": {
+   "봄날 웨딩": "Bomnal Wedding",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "가장 빛나는 하루를 함께": "陪您度过最闪耀的一天",
+   "예식장 · 스드메 상담": "婚宴厅 · 婚纱摄影化妆咨询",
+   "예산 맞춤 일정": "按预算安排日程",
+   "당일 진행 동행": "婚礼当天全程陪同"
+  }
  }
 }

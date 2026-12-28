@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "든든라이프 보험설계": "Deundeun Life Insurance Planning",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "필요할 때 곁에 있는 보험": "Insurance by your side when you need it",
+   "보장 분석 · 맞춤 설계": "Coverage Review · Custom Plans",
+   "실손 · 암 · 건강 보험": "Medical · Cancer · Health Insurance",
+   "보험금 청구 도와드림": "Help with Claims"
+  },
+  "zh": {
+   "든든라이프 보험설계": "Deundeun Life Insurance Planning",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "필요할 때 곁에 있는 보험": "需要时就在身边的保险",
+   "보장 분석 · 맞춤 설계": "保障分析 · 定制方案",
+   "실손 · 암 · 건강 보험": "医疗 · 癌症 · 健康保险",
+   "보험금 청구 도와드림": "协助理赔"
+  }
  }
 }

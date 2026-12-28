@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "결 네일 · 스킨": "Gyeol Nail · Skin",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "손끝까지 고운 하루": "A lovely day, down to your fingertips",
+   "네일 아트 · 케어": "Nail Art · Care",
+   "피부 관리": "Skin Care",
+   "속눈썹": "Eyelashes"
+  },
+  "zh": {
+   "결 네일 · 스킨": "Gyeol Nail · Skin",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "손끝까지 고운 하루": "精致到指尖的一天",
+   "네일 아트 · 케어": "美甲 · 护理",
+   "피부 관리": "皮肤护理",
+   "속눈썹": "美睫"
+  }
  }
 }

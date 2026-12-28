@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "한빛메디칼": "Hanbit Medical",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "현장에서 답을 드립니다": "Answers, right on site",
+   "의료기기 소개 · 시연": "Medical Devices · Demonstrations",
+   "설치 · 교육": "Installation · Training",
+   "사후 관리": "After-sales Care"
+  },
+  "zh": {
+   "한빛메디칼": "Hanbit Medical",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "현장에서 답을 드립니다": "在现场给您答案",
+   "의료기기 소개 · 시연": "医疗器械介绍 · 演示",
+   "설치 · 교육": "安装 · 培训",
+   "사후 관리": "售后服务"
+  }
  }
 }

@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "한강 더힐 모델하우스": "Hangang The Hill Model House",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "살 집을 함께 그려 드립니다": "Picturing your home together",
+   "신규 분양 상담": "New Home Sales Consultation",
+   "모델하우스 방문 예약": "Book a Model House Visit",
+   "청약 일정 안내": "Application Schedule"
+  },
+  "zh": {
+   "한강 더힐 모델하우스": "Hangang The Hill Model House",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "살 집을 함께 그려 드립니다": "与您一起描绘理想的家",
+   "신규 분양 상담": "新房销售咨询",
+   "모델하우스 방문 예약": "样板间预约参观",
+   "청약 일정 안내": "认购日程说明"
+  }
  }
 }

@@ -34,5 +34,23 @@
    "blog": "#smp",
    "shop": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "꽃담 플라워": "Kkotdam Flower",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘 마음을 꽃으로 전해 드려요": "We deliver your feelings in flowers",
+   "꽃다발 · 꽃바구니": "Bouquets · Flower Baskets",
+   "개업 · 축하 화분": "Opening · Congratulation Plants",
+   "꽃 수업 · 리스 만들기": "Flower Class · Wreath Making"
+  },
+  "zh": {
+   "꽃담 플라워": "Kkotdam Flower",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘 마음을 꽃으로 전해 드려요": "用鲜花传递您的心意",
+   "꽃다발 · 꽃바구니": "花束 · 花篮",
+   "개업 · 축하 화분": "开业 · 祝贺盆栽",
+   "꽃 수업 · 리스 만들기": "花艺课 · 花环制作"
+  }
  }
 }

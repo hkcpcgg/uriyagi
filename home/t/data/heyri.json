@@ -38,5 +38,15 @@
   "grade": "국민",
   "status": "ok",
   "sms": 1337
+ },
+ "i18n": {
+  "en": {
+   "헤이리예술마을": "Heyri Art Village",
+   "경기도 파주시 탄현면 헤이리마을길 82-105/ 헤이리 커뮤니티센터": "Heyri Community Center, 82-105 Heyrimaeul-gil, Tanhyeon-myeon, Paju-si, Gyeonggi-do, Korea"
+  },
+  "zh": {
+   "헤이리예술마을": "Heyri Art Village",
+   "경기도 파주시 탄현면 헤이리마을길 82-105/ 헤이리 커뮤니티센터": "Heyri Community Center, 82-105 Heyrimaeul-gil, Tanhyeon-myeon, Paju-si, Gyeonggi-do, Korea"
+  }
  }
 }

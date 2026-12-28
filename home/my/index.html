@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<!-- [우리이야기] 내 모바일 홈페이지 · /home/my/ · v0.2 · 261214 · 총괄-1214-04 ④ 모바일 홈 입구 「이미 만드신 분 · 내 모바일 홈페이지 보기」가 명함 관리로 가던 것을 이리로 · 주인 관리 화면 · v0.1 · 261212 밤(거둔 설계도 v3 가지에서 가져옴) · ③ 내 것 · 자료는 명함과 한 벌(recCardMine 의 grade 「홈」) · 보기 · 수정 · 보내기 · 맨 위 「‹ 모바일 홈페이지 견본 보기」 -->
+<!-- [우리이야기] 내 모바일 홈페이지 · /home/my/ · v0.3 · 261227 · 2번 상품창 · [대표 12/27 22:47 유료 판매 준비] 값이 켜져 있으면 「나만 보기」인 홈 밑에 결제 상자(card/pay.js 그대로) — 저장만 해 둔 분이 나중에 결제할 길이 없던 것 · 값이 0이면 전과 같음 · (이전) v0.2 · 261214 · 총괄-1214-04 ④ 모바일 홈 입구 「이미 만드신 분 · 내 모바일 홈페이지 보기」가 명함 관리로 가던 것을 이리로 · 주인 관리 화면 · v0.1 · 261212 밤(거둔 설계도 v3 가지에서 가져옴) · ③ 내 것 · 자료는 명함과 한 벌(recCardMine 의 grade 「홈」) · 보기 · 수정 · 보내기 · 맨 위 「‹ 모바일 홈페이지 견본 보기」 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>내 모바일 홈페이지 · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<script src="/card/pay.js?v=3.5"></script>
 <style>
 :root{--navy:#1E4A76;--ink:#1F2733;--sub:#5A6472;--line:#E4E8EE;--bg:#F6F3EE}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
@@ -31,6 +32,11 @@ function $(i){ return document.getElementById(i); }
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function tt(m){ var t=$('tt'); t.textContent=m; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; },2200); }
 var G=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', CK=''; try{ CK=localStorage.getItem('uri_card_ck')||''; }catch(e){}
+/* v0.3 저장만 해 둔 홈 — 값이 켜져 있을 때만 결제 상자 */
+function api(o){ return fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }); }
+function pays(hs){ if(!window.UriPay||!hs.some(function(c){ return c.state==='결제 기다림'; })){ return; }
+ UriPay.prices(function(P){ if(!P){ return; } api({action:'recCardOrders',ck:CK}).then(function(r){ (r&&r.orders||[]).forEach(function(o){ if(o.pay!=='기다림'||!o.oid||!(Number(P[o.item])>0)){ return; } var b=document.querySelector('[data-pay="'+o.card+'"]'); if(b){ UriPay.render(b,{item:o.item,no:o.no,oid:o.oid,goods:'모바일 홈페이지',ck:CK,rec:G}); } }); })['catch'](function(){}); }); }
+if(window.UriPay&&CK&&G){ UriPay.resume({ck:CK,rec:G},function(r){ if(r.state==='paid'){ location.reload(); return; } tt(r.msg||'결제가 끝나지 않았어요'); }); }
 var MK='<a class="big" href="/home/make/">모바일 홈페이지 만들기</a>';
 if(!CK||!G){ $('who').textContent='카카오 로그인하시면 내 모바일 홈페이지가 보여요.'; $('list').innerHTML='<a class="big" href="/card/my/?m=1" style="background:#FEE500;color:#191919">카카오 로그인</a>'+'<a class="ln" href="/home/make/">모바일 홈페이지 만들기</a>'; return; }
 fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
@@ -39,7 +45,8 @@ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:
  $('who').textContent=(r.name?r.name+'님 · ':'')+'모바일 홈페이지 '+hs.length+'곳';
  if(!hs.length){ $('list').innerHTML='<p class="emp">아직 만든 모바일 홈페이지가 없어요.</p>'+MK; return; }
  $('list').innerHTML=hs.map(function(c,i){ var u='https://uriyagi.kr/home/'+encodeURIComponent(c.no)+'/';
-  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state==='결제 기다림'?'나만 보기':c.state))+'</small></div><div class="g"><a class="o" href="'+(c.state==='열림'?'/home/'+encodeURIComponent(c.no)+'/':'/home/v/?c='+encodeURIComponent(c.no))+'">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a>'+(c.state==='열림'?'<button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button>':'')+'</div></div>'; }).join('')+MK;
+  return '<div class="hm"><div class="t"><b>'+esc(c.co||c.name)+'</b><small>'+esc(c.no)+(c.state==='열림'?'':' · '+esc(c.state==='결제 기다림'?'나만 보기':c.state))+'</small></div><div class="g"><a class="o" href="'+(c.state==='열림'?'/home/'+encodeURIComponent(c.no)+'/':'/home/v/?c='+encodeURIComponent(c.no))+'">보기</a><a href="/card/pkg/edit/?no='+encodeURIComponent(c.no)+'">수정</a>'+(c.state==='열림'?'<button type="button" data-u="'+esc(u)+'" data-n="'+esc(c.co||c.name)+'">보내기</button>':'')+'</div>'+(c.state==='결제 기다림'?'<div data-pay="'+esc(c.no)+'"></div>':'')+'</div>'; }).join('')+MK;
+ pays(hs);
  [].forEach.call(document.querySelectorAll('[data-u]'),function(b){ b.onclick=function(){ var u=b.getAttribute('data-u'), d={title:b.getAttribute('data-n')+' · 모바일 홈페이지',url:u}; if(navigator.share){ navigator.share(d).catch(function(){}); return; } try{ navigator.clipboard.writeText(u).then(function(){ tt('주소를 복사했어요'); }); }catch(e){ tt(u); } }; });
 }).catch(function(){ $('who').textContent='지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'; });
 })();

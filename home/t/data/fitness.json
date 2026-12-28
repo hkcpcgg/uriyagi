@@ -38,5 +38,23 @@
    "insta": "#smp",
    "blog": "#smp"
   }
+ },
+ "i18n": {
+  "en": {
+   "힘찬 피트니스": "Himchan Fitness",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘 한 걸음, 내일은 두 걸음": "One step today, two tomorrow",
+   "1:1 운동 지도": "1:1 Training",
+   "아침 · 저녁 그룹반": "Morning · Evening Group Classes",
+   "몸 상태 재기 · 상담": "Body Check · Consultation"
+  },
+  "zh": {
+   "힘찬 피트니스": "Himchan Fitness",
+   "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
+   "오늘 한 걸음, 내일은 두 걸음": "今天一步，明天两步",
+   "1:1 운동 지도": "一对一指导",
+   "아침 · 저녁 그룹반": "早晚团体课",
+   "몸 상태 재기 · 상담": "体测 · 咨询"
+  }
  }
 }
