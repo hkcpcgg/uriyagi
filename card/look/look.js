@@ -43,7 +43,7 @@ var CSS='.lk .lk-lg{position:absolute;top:10px;left:10px;display:flex;background
 '.lk .lk-who{text-align:center;margin-top:-62px;padding:0 20px}'+
 '.lk .lk-av{width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 0%;padding-top:10px;box-sizing:border-box;border:0;box-shadow:0 1px 5px rgba(0,0,0,.08);background:transparent;display:inline-block;vertical-align:top}'+
 '.lk .lk-avw{position:relative;display:inline-block;width:116px;height:116px;border-radius:50%;overflow:hidden;vertical-align:top;box-shadow:none;border:0;background:transparent}.lk .lk-avb{display:none}.lk .lk-avw .lk-av{position:absolute;left:0;top:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;box-shadow:none;object-fit:cover;object-position:50% 0%}'+   /* ★v12.6 261220 동그라미를 예전 안쪽 크기(116)로 · 사진 맨 위 기준(머리 안 잘림 · 어깨까지 · 대표 13:40) · ★v12.5 261220 흐린 둘레 · 번짐 · 그림자 다 걷음 · 사진이 동그라미를 꽉 채움(대표 12:36 「테두리 음영 없애야 사진이 살지」) */
-'.lk .lk-av.lk-no{display:inline-grid;place-items:center;font-size:44px;font-weight:900;color:var(--ic);font-family:"Noto Serif KR",serif}'+
+'.lk .lk-av.lk-no{position:relative;display:inline-grid;place-items:center;font-size:44px;font-weight:900;color:var(--ic);font-family:"Noto Serif KR",serif}'+
 '.lk .lk-nm{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:32px;font-weight:900;letter-spacing:4px;margin:10px 0 0;line-height:1.2;word-break:keep-all}'+
 '.lk .lk-ti{font-size:16px;color:var(--sub);margin-top:4px;word-break:keep-all}.lk .lk-ti b{color:var(--or);font-weight:700}'+
 '.lk .lk-ics{display:flex;justify-content:center;flex-wrap:nowrap;gap:2px 2px;padding:20px 6px 4px}'+

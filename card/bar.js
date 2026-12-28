@@ -3,6 +3,12 @@
    이 파일은 이제 띠를 그리지 않음 · 화면 이름(data-lf-title)만 정해 주고 공통 틀을 부름.
    (v3.4) 우리 이야기 자체 위 띠(#cbar) · 돌아가는 길 lf/back.js — 공통 틀 v47 이 back.js 를 저절로 부르므로 걷음.
    쓰는 법: 그대로 <script src="/card/bar.js?v=4" defer></script> 한 줄 */
+/* 261229 링크 복사가 막힌 곳(카카오톡 안 등)에서 눌러도 아무 일이 없거나 안 됐는데 「복사했다」고 나오던 것 — 막히면 옛 방법으로 복사 · 그것도 안 되면 주소를 보여 주는 칸으로(card/bar.js · card/pkg.js 같은 글) */
+(function () { try { var N = navigator, C = N.clipboard, w0 = C && C.writeText ? C.writeText.bind(C) : null; if (window.__uriClip) { return; } window.__uriClip = 1;
+  function old(t) { var a = document.activeElement, e = document.createElement('textarea'), ok = false; e.value = t; e.setAttribute('readonly', ''); e.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(e); e.select(); try { e.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch (x) {} e.remove(); try { if (a && a.focus) { a.focus({ preventScroll: true }); } } catch (x) {} if (!ok) { window.prompt('링크를 복사해 주세요', t); } return ok; }
+  function wt(t) { t = String(t); if (!w0) { return old(t) ? Promise.resolve() : new Promise(function () {}); } return w0(t)['catch'](function () { return old(t) ? undefined : new Promise(function () {}); }); }
+  if (C) { try { C.writeText = wt; } catch (x) {} if (C.writeText !== wt) { Object.defineProperty(C, 'writeText', { value: wt, configurable: true }); } } else { Object.defineProperty(N, 'clipboard', { value: { writeText: wt }, configurable: true }); }
+} catch (e) {} })();
 (function () {
   try {
     if (window.LF_FRAME_ASKED) { return; } window.LF_FRAME_ASKED = 1;

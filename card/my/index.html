@@ -56,7 +56,7 @@ a{color:inherit;text-decoration:none}.pg{max-width:520px;margin:0 auto;backgroun
 .kbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:12px;background:#FEE500;color:#191919;cursor:pointer}
 .kbtn svg{width:20px;height:20px;fill:#191919}
 .kk .mine a{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid #E9D98A;font-weight:700;color:var(--navy)}
-.pv{display:none;margin-top:10px;width:100%;border-radius:10px;border:1px solid var(--line)}.pv.on{display:block}
+.pv:not(.lfx-top){display:none;margin-top:10px;width:100%;border-radius:10px;border:1px solid var(--line)}.pv.on{display:block}
 .rd{display:none;margin-top:8px;font-size:13px;color:var(--navy);font-weight:700}.rd.on{display:block}
 .done{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}.done.on{display:flex}
 .done>div{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px 20px;text-align:center}
@@ -270,8 +270,8 @@ if(CK){ load(); }
 <script src="/card/pay.js?v=3.6"></script>
 <script src="/card/qrcode.js"></script>
 <script src="/card/crop.js?v=1" defer></script>
-<script src="/card/look/look.js?v=28"></script>
-<script src="/card/bar.js?v=5" defer></script>
+<script src="/card/look/look.js?v=29"></script>
+<script src="/card/bar.js?v=6" defer></script>
 <script src="/card/howto.js?v=2.4" defer></script>
 <script>/* ★v19 261202 · 대표 21:47 OK 「견본 → 새로 만들기 → 내 명함 관리」 · 처음 오면 입구(견본 돌려 보기 · 강점) · ?m=1 · 카카오 돌아옴이면 관리 */
 if(!window.CARD_PICK){const q=new URLSearchParams(location.search),M=q.get('m')==='1'||q.get('code')||q.get('kerr')||q.get('bpay');document.getElementById(M?'mg':'land').hidden=false;}
