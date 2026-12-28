@@ -18,7 +18,7 @@ async def site(route):
     u = route.request.url.split('#')[0]; path = u.split('uriyagi.kr', 1)[1].split('?')[0]
     if path.startswith('/g/') and path.strip('/') != 'g':
         no = path.strip('/').split('/')[1]
-        body = gpage(no) if no in ('1999', USED_NO) else None
+        body = gpage(no) if no in ('1999', USED_NO) else open(os.path.join(R, 'g', no, 'index.html'), encoding='utf-8').read() if os.path.exists(os.path.join(R, 'g', no, 'index.html')) else None
         if body is None: body = open(os.path.join(R, '404.html'), encoding='utf-8').read(); return await route.fulfill(status=404, content_type=MIME['.html'], body=body)
         return await route.fulfill(status=200, content_type=MIME['.html'], body=body)
     f = os.path.join(R, path.lstrip('/'))
@@ -72,11 +72,17 @@ async def main():
         await c.close()
         c = await ctx(); pg = await c.new_page(); await pg.goto('https://uriyagi.kr/g/' + USED_NO + '/?' + GK[:8]); await text_has(pg, '③ 받은 뒤 열기', '이미 받으신 명함입니다'); await c.close()
         c = await ctx(); pg = await c.new_page(); await pg.goto('https://uriyagi.kr/g/1999/?deadbeef'); await text_has(pg, '④ 틀린 열쇠', '아직 준비 중'); await c.close()
+        # ⑦ 261228 · 총괄-1228-13 ⑧ 열쇠 없이 열기 — 지어진 짧은 주소 화면 모두 · 안내가 나오고 화면 오류가 없어야 함
+        for no in ['1999'] + sorted(x for x in os.listdir(os.path.join(R, 'g')) if x.isdigit()):
+            c = await ctx(); pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
+            await pg.goto('https://uriyagi.kr/g/' + no + '/'); await text_has(pg, '⑦ 열쇠 없이 열기 ' + no, '아직 준비 중')
+            if errs: bad.append('⑦ 열쇠 없이 열기 ' + no + ' · 화면 오류 ' + errs[0])
+            await c.close()
         c = await ctx(); pg = await c.new_page(); await pg.goto('https://uriyagi.kr/g/1997/?' + GK[:8]); await card_ok(pg, '⑤ 아직 안 지어진 번호'); await c.close()
         c = await ctx(); pg = await c.new_page(); await pg.goto('https://uriyagi.kr/g/1999/?' + GK[:8] + '&view=1'); await env_first(pg, '⑥ 본부 미리 보기'); await card_ok(pg, '⑥ 본부 미리 보기', view=True)
         if 'view=1' not in pg.url: bad.append('⑥ 본부 미리 보기 · 보기 전용으로 안 열림')
         await c.close(); await b.close()
-    print('선물 받는 길 점검 ·', '이상 없음 (여섯 길)' if not bad else '틀린 곳 %d' % len(bad))
+    print('선물 받는 길 점검 ·', '이상 없음 (일곱 길)' if not bad else '틀린 곳 %d' % len(bad))
     for x in bad: print('  ✕', x)
     sys.exit(1 if bad else 0)
 asyncio.run(main())
