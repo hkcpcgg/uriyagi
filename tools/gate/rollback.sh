@@ -3,10 +3,11 @@
 #   사용: rollback.sh <되돌릴 판 번호>          변경안(bot/rollback-…) 가지를 냄
 #         rollback.sh --check <변경안 판 번호>   그 변경안이 「전에 main 에 있던 판 그대로」인지 봄(맞으면 0 · 아니면 1)
 #   고를 수 있는 판: main 의 큰 줄(first-parent)에 있던 판만 · 가지에만 있던 판 · 지금 판은 거절
-#   그대로 두는 것: .github(자동 작업) · tools/gate(이 도구) — 지금 main 것을 씀 · 다만 .github/selfcheck(낱장을 짓는 프로그램)는 앞 판으로
+#   그대로 두는 것: .github(자동 작업) · tools/gate(이 도구) — 지금 main 것을 씀 · 다만 .github/selfcheck(낱장을 짓는 프로그램)는 앞 판으로 · 자동으로 지은 손님 낱장은 지금 것 그대로
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
 set -euo pipefail; shopt -s inherit_errexit
-KEEP=(.github tools/gate)   # 우리 이야기: 자동 낱장(명함 · 방)은 auto-pages 에서 나가므로 여기서 안 지켜도 닫은 것이 안 되살아남
+KEEP=(.github tools/gate)   # 우리 이야기: 자동 낱장(명함 · 방)은 아래에서 따로 지금 것을 둠
+G="$(cd "$(dirname "$0")" && pwd)"
 BACK=.github/selfcheck      # 낱장을 짓는 프로그램은 화면과 함께 앞 판으로
 OUT="${GITHUB_OUTPUT:-/dev/null}"; MAIN="${MAIN_REF:-origin/main}"
 on_main() { git rev-list --first-parent "$MAIN" | grep -x "$1" >/dev/null; }   # -q 를 쓰면 판이 많을 때 앞 명령이 끊겨 멀쩡한 판도 거절함(5운영-1226-26)
@@ -20,6 +21,9 @@ compose() { # $1 = 앞 판 · $2 = 남길 것을 가져올 판 → 트리 번호
   done
   GIT_INDEX_FILE="$ix" git rm -rfq --cached --ignore-unmatch -- "$BACK" >/dev/null
   if git rev-parse -q --verify "$1:$BACK" >/dev/null; then GIT_INDEX_FILE="$ix" git read-tree --prefix="$BACK/" "$1:$BACK"; fi
+  # 자동으로 지은 낱장(손님 명함 · 선물 · 방 소개)은 지금 것 그대로: 앞 판 것으로 두면 그 뒤 모양의 낱장을 「처음 보는 것」으로 붙들어 손님 주소가 안 열림
+  python3 -I "$G/auto_list.py" "$1" "$G/rules.json" | cut -z -f2- | GIT_INDEX_FILE="$ix" git update-index -z --force-remove --stdin
+  python3 -I "$G/auto_list.py" "$2" "$G/rules.json" | GIT_INDEX_FILE="$ix" git update-index -z --index-info
   GIT_INDEX_FILE="$ix" git write-tree; rm -f "$ix"
 }
 if [ "${1:-}" = "--check" ]; then
