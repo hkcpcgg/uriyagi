@@ -15,7 +15,7 @@ g(D, 'init', '-q', '-b', 'main', C); w(C, 'index.html', H % '1\n2\n3\n4\n5\n6\n7
 g(C, 'add', '-A'); g(C, 'commit', '-qm', '0'); g(C, 'push', '-q', M, 'main'); g(C, 'push', '-q', S, 'main'); BASE = g(C, 'rev-parse', 'HEAD')
 def br(n, f, base='main'):
     g(C, 'checkout', '-qfB', n, base); g(C, 'clean', '-fdq'); f(); g(C, 'add', '-A'); g(C, 'commit', '-qm', n, '--allow-empty'); g(C, 'push', '-qf', S, n); return g(C, 'rev-parse', 'HEAD')
-def it(b, s, r='5운영-1227-38', t='시험'): return {'branch': b, 'sha': s, 'review': r, 'title': t}
+def it(b, s, r='5운영-1227-38', t='시험', by='1', **k): return {'branch': b, 'sha': s, 'review': r, 'title': t, 'by': by, **k}
 def q(items, rawt=None):
     g(C, 'checkout', '-qf', '--orphan', 'q' + os.urandom(4).hex()); g(C, 'rm', '-rfq', '--ignore-unmatch', '.'); g(C, 'clean', '-fdq'); w(C, 'queue.json', rawt or json.dumps({'items': items}, ensure_ascii=False)); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'q'); g(C, 'push', '-qf', S, 'HEAD:submit'); g(C, 'checkout', '-qf', 'main')
 def run():
@@ -64,7 +64,7 @@ t('너무 큰 파일', False, [it('big', br('big', lambda: w(C, 'v.mp4', b'0' * 
 g(C, 'checkout', '-qf', '--orphan', 'alien'); g(C, 'commit', '-qm', 'x'); g(C, 'push', '-qf', S, 'alien'); t('main 과 남남인 가지', False, [it('alien', g(C, 'rev-parse', 'HEAD'))], '나온 가지')
 t('바뀐 것 없음', False, [it('emp', br('emp', lambda: None))], '바뀐 것')
 t('나쁜 것 하나가 섞이면 모두 멈춤', False, [it('fix-a', A), it('mk', g(S, 'rev-parse', 'mk'))], '자국')
-t('제목에 꾸밈과 부름', True, [it('fix-a', A, t='@hkcpcgg [x](http://a) <img> `| |` \n# 큰 글')], more=lambda R, b: not any(z in open(D + '/body').read().split('시작한')[0].replace('|---|---|---|---|---|', '') for z in '@[]<>`#'))
+t('제목에 꾸밈과 부름', True, [it('fix-a', A, t='@hkcpcgg [x](http://a) <img> `| |` \n# 큰 글')], more=lambda R, b: not any(z in open(D + '/body').read().split('시작한')[0].replace('|---|---|---|---|---|---|', '') for z in '@[]<>`#'))
 hk = D + '/hook'; t('가져온 파일을 실행하지 않음', True, [it('ex', br('ex', lambda: (w(C, 'setup.py', 'open(%r,"w")' % hk), w(C, 'json.py', 'open(%r,"w")' % hk))))], more=lambda R, b: not os.path.exists(hk))
 def lid(items):
     q(items); R = D + '/r2'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R); r = sh([sys.executable, '-I', T, 'id', R, S], D); return r.stdout.strip() if r.returncode == 0 else 'X'
@@ -72,6 +72,16 @@ def same(n, y):
     global good, bad
     good += y; bad += not y; print('된다' if y else '안 된다', '|', n)
 ID = lid([it('fix-a', A)]); same('목록 지문: 비면 NOTHING', lid([]) == 'NOTHING'); same('목록 지문: 제목만 바꾸면 그대로', len(ID) == 16 and lid([it('fix-a', A, t='다른 제목')]) == ID); same('목록 지문: 검수 번호가 바뀌면 새것', lid([it('fix-a', A, '5운영-1228-01')]) != ID)
+# 담당 창 (대표 12/29 10:54)
+g(C, 'checkout', '-qf', 'main'); CA = br('own-card', lambda: w(C, 'card/make.js', '1')); EN = br('own-env', lambda: w(C, 'card/env.js', '1')); SC = br('own-sc', lambda: w(C, '.github/selfcheck/build_cards.py', '1')); FK = br('own-fake', lambda: w(C, 'privacy2/a.txt', '1')); MIX = br('own-mix', lambda: (w(C, 'card/x.js', '1'), w(C, 'card/env.js', '2')))
+body = lambda s: s in open(D + '/body').read()
+t('0번이 명함 화면을 고치면 막힘', False, [it('own-card', CA, by='0')], '1번 창 몫'); t('1번이 명함 화면을 고치면 됨', True, [it('own-card', CA)]); t('1번이 낱장 짓는 프로그램을 고치면 됨', True, [it('own-sc', SC)]); t('2번이 낱장 짓는 프로그램을 고치면 막힘', False, [it('own-sc', SC, by='2')], '1번 창 몫')
+t('1번이 봉투 공통 부품을 고치면 막힘', False, [it('own-env', EN)], '0번 창 몫'); t('0번이 봉투 공통 부품을 고치면 됨', True, [it('own-env', EN, by='0')])
+t('담당 창 확인 번호가 있으면 됨 · 요청 글에 보임', True, [it('own-env', EN, ok=['총괄-1229-09'])], more=lambda R, b: body('담당 창 확인 총괄-1229-09')); t('다른 창 번호로는 안 됨', False, [it('own-env', EN, ok=['그때-1229-09'])], '0번 창 몫')
+t('여러 창 몫 가운데 하나라도 확인이 없으면 막힘', False, [it('own-mix', MIX, by='2', ok=['총괄-1229-09'])], '1번 창 몫'); t('모두 확인이 있으면 됨', True, [it('own-mix', MIX, by='2', ok=['총괄-1229-09', '우리-1229-02'])])
+t('만든 창 번호가 없으면 막힘', False, [{k: v for k, v in it('own-card', CA).items() if k != 'by'}], '만든 창'); t('없는 창 번호', False, [it('own-card', CA, by='9')], '만든 창'); t('확인 번호가 이상함', False, [it('own-card', CA, ok=['아무거나'])], '대장 번호')
+t('담당 안 적힌 자리는 막지 않고 보임', True, [it('own-fake', FK)], more=lambda R, b: body('담당 안 적힌 파일 1개'))
+g(C, 'checkout', '-qf', 'main')
 # main 이 앞서 간 뒤
 g(C, 'checkout', '-qf', 'main'); w(C, 'new.txt', 'n'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'm2'); g(C, 'push', '-q', M, 'main')
 t('main 이 앞서 갔어도 그 위에 얹음', True, [it('fix-a', A)], more=lambda R, b: tree(R, b, 'new.txt') == 'n' and 'ONE' in tree(R, b, 'index.html') and '목록 지문: ' + ID in open(D + '/body').read())
