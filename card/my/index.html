@@ -223,7 +223,7 @@ function view(cs){ var n=curNo(), one=null; cs.forEach(function(c){ if(c.no===n)
     '<table class="tb"><thead><tr><th>상호 · 이름</th><th>종류</th><th>만든 날</th></tr></thead><tbody>'+L.map(function(c){ var sub=c.co&&c.name&&c.co!==c.name?c.name:''; var st=c.state==='결제 기다림'?(c.grade==='홈'?'나만 보기':'결제 기다림'):c.state==='내림'||c.state==='닫힘'?'내림':c.state==='가림'?'살피는 중':'';
       return '<tr data-no="'+esc(c.no)+'"><td><b>'+esc(c.co||c.name||c.no)+'</b>'+(sub||st?'<small>'+esc([sub,st].filter(Boolean).join(' · '))+'</small>':'')+'</td><td class="k">'+kindOf(c)+'</td><td class="d">'+dayOf(c)+'</td></tr>'; }).join('')+'</tbody></table>'+
     (L.length?'':'<p style="text-align:center;color:var(--sub);font-size:14px">찾는 명함이 없습니다</p>')+'<a href="/card/my/" style="display:block;margin:14px 0 4px;text-align:center;padding:13px;border-radius:12px;background:#1E4A76;color:#fff;font-weight:800">새로 만들기</a>';
-  [].forEach.call(t.querySelectorAll('tr[data-no]'),function(r){ r.onclick=function(){ history.pushState(null,'','/card/my/?m=1&c='+encodeURIComponent(r.getAttribute('data-no'))); pickHS(cs); hero(cs); view(cs); window.scrollTo(0,0); }; });
+  [].forEach.call(t.querySelectorAll('tr[data-no]'),function(r){ r.onclick=function(){ var hm=cs.filter(function(x){ return x.no===r.getAttribute('data-no')&&x.grade==='홈'; })[0]; if(hm){ location.href='/home/my/?c='+encodeURIComponent(hm.no); return; } history.pushState(null,'','/card/my/?m=1&c='+encodeURIComponent(r.getAttribute('data-no'))); pickHS(cs); hero(cs); view(cs); window.scrollTo(0,0); }; });
   [].forEach.call(t.querySelectorAll('[data-t]'),function(b){ b.onclick=function(){ TT=b.getAttribute('data-t'); view(cs); }; });
   var q=$('tQ'); if(q){ q.oninput=function(){ TQ=q.value; var p=q.selectionStart; view(cs); var q2=$('tQ'); q2.focus(); try{ q2.setSelectionRange(p,p); }catch(e){} }; }
   sentDraw(); fold(); window.onpopstate=function(){ pickHS(cs); hero(cs); view(cs); };
@@ -277,7 +277,7 @@ if(CK){ load(); }
 <script src="/card/pay.js?v=3.6"></script>
 <script src="/card/crop.js?v=1" defer></script>
 <script src="/card/bar.js?v=6" defer></script>
-<script src="/card/howto.js?v=2.4" defer></script>
+<script src="/card/howto.js?v=2.5" defer></script>
 <script>/* ★v19 261202 · 대표 21:47 OK 「견본 → 새로 만들기 → 내 명함 관리」 · 처음 오면 입구(견본 돌려 보기 · 강점) · ?m=1 · 카카오 돌아옴이면 관리 */
 if(!window.CARD_PICK){const q=new URLSearchParams(location.search),M=q.get('m')==='1'||q.get('code')||q.get('kerr')||q.get('bpay');document.getElementById(M?'mg':'land').hidden=false;}
 </script>
