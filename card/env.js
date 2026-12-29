@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
+/* [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
+/* (이전) [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
 /* (이전) [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
 /* (이전) [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
 /* (이전) [우리이야기] card/env.js · v3.17 · 261220 · 총괄-1220-02 · kakaoPrep 열쇠를 봉투 그림에 드는 칸만으로(문구를 고쳐도 미리 올린 그림을 씀) · [무손] v3.16 전부 */
@@ -66,6 +67,9 @@ function snd(k){ if(window.LFPack){ LFPack.sound(k==='ding2'?'dingdong':k); } } 
 function chopOf(c,k,en){ if(k==='chuk'){ return chu(); } var who=c.name||c.co||'홍길동'; return LFPack.chop(k==='nameh'?'name':k,k==='nameh'?(c.hanja||who):who,en); }
 function dress(e,c,p,anim){ LFPack.dress(e,lib(p),{ink:e.querySelector('.whom')}); var sl=e.querySelector('.seal'); if(sl&&(p.seal==='lfh'||p.seal==='lfw')){ sl.innerHTML='<span class="lfpk-sl">'+sealOf(p.seal,anim)+'</span>'; } }
 function nm(c){ return c.name||c.co||'사랑흐름'; }
+/* ★v3.21 이름 없이 서명만 한 분 — 「사랑흐름 님이 보낸」으로 적지 않고 「마음 카드가 도착했어요」(실수 목록 45) */
+function noNm(c){ return !!c.nn&&!c.line; }
+function came(c){ var w=what(c)==='카드'?'마음 카드':what(c); return w+(jo(w)==='을'?'이':'가')+' 도착했어요'; }
 /* ★v3.8 봉투 겉면 두 자리 — 이 둘만 고치면 모든 상품의 봉투가 바뀜 */
 function rcv(c){ var t=String(c.rcv||'').trim(); return t?(/(께|에게|귀하|외 \d+분)$/.test(t)?t:t+'께'):String(c.line||'').trim(); }   /* 왼쪽 가운데 · 받는 분(모르면 비움) */
 function ln(c){ return c.nn?'':(c.line?'사랑흐름':nm(c))+' 드림'; }                  /* 오른쪽 아래 · 보내는 분 */
@@ -85,7 +89,7 @@ function front(e,o){ if(!e||!o){ return; } var t=e.querySelector('.esT'), n=e.qu
   if(n&&o.name!==undefined){ n.querySelector('b').textContent=o.name?String(o.name).replace(/\s*드림$/,'')+' 드림':''; }
   if(n&&o.sig!==undefined){ g=n.querySelector('.wsg'); if(g){ g.remove(); } var h=n.querySelector('.lfpk-chop'); if(h){ h.style.display=o.sig?'none':''; } if(o.sig){ g=document.createElement('i'); g.className='wsg'; n.appendChild(g); sign(e,{sig:o.sig}); } } fit(e); }
 function cover(c){ if(!c){ return; } try{ if(new URLSearchParams(location.search).get('env')==='0'){ return; } }catch(e){}
-  css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
+  css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):noNm(c)?esc(came(c)):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
   document.body.appendChild(o); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   var e=o.querySelector('.env'), p=null, gone=0;
   function bye(){ if(gone){ return; } gone=1; o.classList.add('go'); document.documentElement.style.overflow=ov; setTimeout(function(){ o.remove(); },550); }
@@ -125,7 +129,7 @@ function kakaoPrep(c){ if(!c||c.bare){ return; } var k=kkey(c); if(KPRE.k===k&&(
   kjs(function(ok){ if(!ok||!Kakao.Share.uploadImage){ KPRE.busy=0; return; } png(c,function(b){ if(!b){ KPRE.busy=0; return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ var u=r&&r.infos&&r.infos.original&&r.infos.original.url; if(KPRE.k===k&&u){ KPRE.u=u; } KPRE.busy=0; }).catch(function(){ KPRE.busy=0; }); }); }); }
 function kakao(c,CU,fb,img0){ var kn=Date.now(); if(kn-KB0<5000){ return; } KB0=kn; kjs(function(ok){ if(!ok){ fb(); return; }
   if(c.bare){ try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:c.t0||[c.co&&c.co!==nm(c)?c.co:'',c.title||'',nm(c)].filter(Boolean).join(' '),description:c.ds||'디지털 명함입니다',imageUrl:img0,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:c.bt||'명함 보기',link:{mobileWebUrl:CU,webUrl:CU}}]}); }catch(e){ fb(); } return; }   /* ★v3.6 봉투 없이 명함만(대표 261217 18:47) */
-  function go(u){ try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:c.kt||nm(c)+' 님이 '+what(c)+jo(what(c))+' 보냈습니다',description:c.ds!=null?c.ds:(sub(c)?sub(c)+' · ':'')+'눌러서 봉투를 열어 보세요',imageUrl:u,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:c.bt||'봉투 열기',link:{mobileWebUrl:CU,webUrl:CU}}].concat(c.bt2&&c.bt2.u?[{title:c.bt2.t||'나도 선물하기',link:{mobileWebUrl:c.bt2.u,webUrl:c.bt2.u}}]:[])}); }catch(e){ fb(); } }
+  function go(u){ try{ Kakao.Share.sendDefault({objectType:'feed',content:{title:c.kt||(noNm(c)?came(c):'')||nm(c)+' 님이 '+what(c)+jo(what(c))+' 보냈습니다',description:c.ds!=null?c.ds:(sub(c)?sub(c)+' · ':'')+'눌러서 봉투를 열어 보세요',imageUrl:u,link:{mobileWebUrl:CU,webUrl:CU}},buttons:[{title:c.bt||'봉투 열기',link:{mobileWebUrl:CU,webUrl:CU}}].concat(c.bt2&&c.bt2.u?[{title:c.bt2.t||'나도 선물하기',link:{mobileWebUrl:c.bt2.u,webUrl:c.bt2.u}}]:[])}); }catch(e){ fb(); } }
   if(KPRE.k===kkey(c)&&KPRE.u){ go(KPRE.u); return; }   /* v3.16 미리 올린 봉투 그림 — 누른 그 자리에서 바로 */
   var sent=0; function go1(u){ if(sent){ return; } sent=1; go(u); } setTimeout(function(){ go1(img0); },1500);   /* v3.16 늦으면 실물 그림으로 바로 */
   png(c,function(b){ if(!b||!Kakao.Share.uploadImage){ go1(img0); return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ go1((r&&r.infos&&r.infos.original&&r.infos.original.url)||img0); }).catch(function(){ go1(img0); }); }); }); }

@@ -13,7 +13,7 @@ body{background:#EDE7DC;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sa
 .ap{max-width:520px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column}
 .top{background:var(--navy);color:#fff;padding:12px 16px 10px}
 .top b{font-size:17px}.top small{display:block;opacity:.85;font-size:12.5px}
-.bar{display:flex;gap:4px;padding:10px 12px 8px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.bar{display:flex;gap:4px;padding:10px 12px 8px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:3}
 .bar span{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;font-size:12.5px;line-height:1.3;text-align:center;padding:6px 2px;border-radius:8px;background:#F4F1EB;color:#888}
 .bar span.on{background:var(--navy);color:#fff;font-weight:700}.bar span.dn{background:var(--okbg);color:var(--ok)}
 .sn{padding:8px 16px 0;font-size:12.5px;color:var(--sub)}
@@ -63,7 +63,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 .add{display:flex;gap:6px;margin:4px 0}.add input{flex:1;min-width:0;font:inherit;border:1.5px dashed #CDBFA8;border-radius:10px;padding:9px}.add button{font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:0 14px;cursor:pointer}
 .f{margin-bottom:8px}.f label{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}.f input,.f textarea,.f select{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff}
 .mi{display:grid;grid-template-columns:1.3fr 1fr .8fr auto;gap:5px;margin-bottom:5px}.mi input{min-width:0;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:7px}
-.pv{background:#fff;border-radius:14px;border:1px solid var(--line);padding:12px;margin-top:14px}
+.pv:not(.lfx-top){background:#fff;border-radius:14px;border:1px solid var(--line);padding:12px;margin-top:14px}
 .pv .nm{font-weight:800;font-size:16px}.pv .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .pv .bt span{font-size:11px;text-align:center;border-radius:10px;background:#F4F1EB;padding:7px 2px;line-height:1.3;overflow:hidden}
 .pv .bt b{display:block;font-size:14px}
@@ -106,9 +106,9 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <input type="file" accept="image/*" id="fileIn" hidden>
 <div id="toast"></div>
 <script src="/card/pay.js?v=3.6"></script>
-<script src="/card/env.js?v=3.20"></script><script src="/card/gift/send.js?v=9"></script>
+<script src="/card/env.js?v=3.20"></script><script src="/card/gift/send.js?v=10"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=28"></script>
+<script src="/card/look/look.js?v=29"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
@@ -149,7 +149,7 @@ function lpv(cap,th){ return '<div class="lpv"><div class="cap">'+cap+'<small>'+
 function drawPv(){ var w=$('pvw'); if(w&&window.LookCard){ LookCard.render(w,lookData(S.i!==END),S.th); } }
 
 /* 자르고 위치 맞추기 — 틀(명함 꼴) 안에 사진을 끌어 맞추고 크기 조절 */
-var CR=null;
+var CR=null, ADDL=null;
 function cropOpen(k){ toImg(S[k],function(im){ CR={k:k,im:im,z:1,dx:0,dy:0,ar:k==='face'?1:k==='cover'?2.2:1.75}; S.crop=k; paint(); }); }
 function cropDraw(){ var cv=$('cv'); if(!cv||!CR){ return; } var r=cv.getBoundingClientRect(); cv.width=r.width*2; cv.height=r.height*2; var x=cv.getContext('2d'), W=cv.width, H=cv.height;
  var fw=W*0.86, fh=fw/CR.ar; if(fh>H*0.8){ fh=H*0.8; fw=fh*CR.ar; } var fx=(W-fw)/2, fy=(H-fh)/2; CR.fr={x:fx,y:fy,w:fw,h:fh};
@@ -177,6 +177,13 @@ function pRow(){ return '<tr><td>번호 앞 표시</td><td><select id="preSel" c
 var I18=[['name','이름'],['title','직함'],['co','상호 · 단체 이름'],['addr','주소'],['intro','소개']];
 function lTable(){ S.E=S.E||{en:{},zh:{}}; var any=['en','zh'].some(function(l){ return I18.some(function(k){ return String((S.E[l]||{})[k[0]]||'').trim(); }); }); return '<details class="lg"'+(any?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ S.E[l]=S.E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p><table class="rt">'+I18.map(function(k){ return '<tr><td>'+k[1]+'</td><td><input data-e="'+l+'.'+k[0]+'" value="'+esc(S.E[l][k[0]]||'')+'"'+(l==='zh'&&k[0]==='name'?' placeholder="비우면 한자 이름이 나옵니다"':'')+'></td></tr>'; }).join('')+'</table>'; }).join('')+'</details>'; }
 function fTable(edit){ return '<table class="rt">'+FL.map(function(k){ var v=S.F[k[0]]||'', s=S.src[k[0]]; return (edit&&k[0]==='mobile'?pRow():'')+'<tr><td>'+k[1]+'</td><td>'+(edit?'<input data-f="'+k[0]+'" value="'+esc(v)+'"'+(k[0]==='tel'||k[0]==='mobile'?' inputmode="tel"':k[0]==='mail'?' inputmode="email"':'')+'>':(v?esc(v):'<span style="color:#aaa">(비어 있음)</span>'))+'</td></tr>'; }).join('')+'</table>'; }
+/* 261228 휴대폰 「뒤로」 = 앞 단계(앞은 만들기 밖으로 나갔음) · 다 만든 뒤 「뒤로」는 빈 만들기 칸 대신 내 디지털 명함 관리로 · 다시 열면 만든 화면 그대로 */
+var HI=null, HD=0, SENDING=0, DN='uri_order_done';
+function hist(){ if(S.login===1||HI===S.i){ return; } var f=HI===null||S.i===END; if(!f){ HD++; } HI=S.i; try{ history[f?'replaceState':'pushState']({co:S.i,d:HD},''); if(S.i===END){ sessionStorage.setItem(DN,'1'); } }catch(e){} }
+function doneBack(s){ var n=s&&+s.d||0; if(n>0){ history.go(-n); } else { location.replace('/card/my/?m=1'); } }
+window.addEventListener('popstate',function(e){ var s=e.state; if(!s||typeof s.co!=='number'){ return; } HD=+s.d||0; if(DONE||S.i===END){ doneBack(s); return; } if(SENDING||S.login===1){ return; } S.crop=''; S.sheet=''; CR=null; HI=S.i=s.co; save(); paint(); window.scrollTo(0,0); });
+var DONE=0;
+function typing(){ var e=document.activeElement; return !!(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&$('body').contains(e)&&e.type!=='checkbox'&&e.type!=='radio'); }   /* 261228 적는 중에 뒤늦은 서버 답으로 칸을 다시 그려 자판이 닫히던 것 */
 function paint(){
  if(S.i===0&&!S.gift){ S.i=1; } STEPS[0]=S.gift?['받으실 분','이름']:['시작','명함 한 장']; STEPS[4]=S.gift&&S.maker?['만들기','대가 · 동의']:['마침','동의 · 결제'];   /* ★v13 로그인은 맨 끝에 한 번(대표 261217 16:56) */
  var i=S.i, h='', a=S.ag;
@@ -234,7 +241,7 @@ function paint(){
  wy.textContent=(i<END&&!can())?why():''; if(i===END&&o5.card&&(o5.paid||!o5.oid)){ wy.innerHTML='<a href="https://www.loveflow.ai.kr/mine/" style="color:#1E4A76;font-weight:800;font-size:13.5px">산 것 모두 보기 · 나의 사랑흐름 ›</a>'; }   /* ★v10 261212 손님 길 표준 v1 결제 규칙 · 끝나면 나의 사랑흐름으로 */ wy.style.display=wy.textContent?'':'none';
  $('foot').style.display=(S.sheet||S.crop)?'none':'';
  [].forEach.call(document.querySelectorAll('[data-go]'),function(e){ e.onclick=function(){ var j=+e.getAttribute('data-go'); if(S.i===END){ return; } if(j<S.i){ S.i=j; save(); paint(); window.scrollTo(0,0); } else if(j>S.i){ for(var q=S.i;q<j;q++){ var keep=S.i; S.i=q; var okq=can(); S.i=keep; if(!okq){ toast('앞 단계를 먼저 마쳐 주세요'); return; } } S.i=j; save(); paint(); window.scrollTo(0,0); if(S.i>=2&&!S.read){ readBoth(); } } }; });
- bind(); drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
+ bind(); hist(); drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
 function on(id,f){ var e=$(id); if(e){ e.onclick=function(ev){ ev.preventDefault(); f(ev); }; } }
 function bind(){
  if($('ocB')){ $('ocB').onchange=function(){ S.oc=this.checked?1:0; S.read=0; save(); }; } on('kday',function(){ S.read=0; S.put=0; S.day=0; save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_o&scope=profile_nickname'; });
@@ -256,7 +263,8 @@ function bind(){
  [].forEach.call(document.querySelectorAll('[data-f]'),function(e){ e.oninput=function(){ S.F[e.getAttribute('data-f')]=e.value; save(); drawPv(); }; });
  on('fsave',function(){ [].forEach.call(document.querySelectorAll('[data-f]'),function(e){ var k=e.getAttribute('data-f'), v=e.value.trim(); if(v!==(S.F[k]||'')){ delete S.src[k]; } S.F[k]=v; }); S.edit=0; S.put=1; save(); paint(); });
  on('reread',function(){ S.read=0; S.F={}; S.src={}; paint(); readBoth(); });   /* 다시 읽기는 새로 읽은 것으로 갈음 */
- function addL(){ var u=($('lu').value||'').trim(); if(!u){ return; } if(!/^https?:\/\//i.test(u)){ u='https://'+u; } if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)){ toast('링크 주소를 확인해 주세요'); return; } var k=kind(u); S.links.push({u:u,k:k[0],t:k[0]}); save(); paint(); }
+ function addL(){ var u=($('lu').value||'').trim(); if(!u){ return 1; } if(!/^https?:\/\//i.test(u)){ u='https://'+u; } if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)){ toast('링크 주소를 확인해 주세요'); return 0; } var k=kind(u); S.links.push({u:u,k:k[0],t:k[0]}); save(); paint(); return 1; }
+ ADDL=addL;
  on('la',addL); var lu=$('lu'); if(lu){ lu.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); addL(); } }; }
  [].forEach.call(document.querySelectorAll('[data-lx]'),function(e){ e.onclick=function(){ S.links.splice(+e.getAttribute('data-lx'),1); save(); paint(); }; });
  [].forEach.call(document.querySelectorAll('[data-lt]'),function(e){ e.onchange=function(){ S.links[+e.getAttribute('data-lt')].t=e.value.trim()||S.links[+e.getAttribute('data-lt')].k; save(); paint(); }; });
@@ -279,38 +287,40 @@ function bind(){
 
 /* 다음 · 이전 */
 $('bPr').onclick=function(){ var o=S.ord||{}; if(S.i===END&&o.card){ var d={title:'디지털 명함',url:o.url}; if(navigator.share){ navigator.share(d).catch(function(){}); } else { try{ navigator.clipboard.writeText(o.url).then(function(){ toast('명함 주소를 복사했습니다 · 카카오톡이나 문자 창에 붙여넣기 하세요'); }); }catch(x){ toast(o.url); } } return; } if(S.i>0&&S.i<END){ S.i--; save(); paint(); window.scrollTo(0,0); } };
-$('bNx').onclick=function(){ var o=S.ord||{}; if(S.i===END&&o.card){ location.href=o.url; return; } if(!can()){ return; } if(S.i===4){ if(!S.ck){ S.go=1; save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_o&scope=profile_nickname'; return; } send(); return; } S.i++; save(); paint(); window.scrollTo(0,0); if(S.i===2&&!S.read){ readBoth(); } };
+$('bNx').onclick=function(){ var o=S.ord||{}; if(S.i===END&&o.card){ location.href=o.url; return; } if(!can()){ return; } if(S.i===3&&$('lu')&&ADDL&&!ADDL()){ return; }   /* 261228 「넣기」를 안 누르고 다음으로 가도 적은 링크가 들어감 */ if(S.i===4){ if(!S.ck){ S.go=1; save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_o&scope=profile_nickname'; return; } send(); return; } S.i++; save(); paint(); window.scrollTo(0,0); if(S.i===2&&!S.read){ readBoth(); } };
 
 /* 신청 */
 function rq(){ var k=ls('uri_card_rq'), kt=+ls('uri_card_rq_t')||0; if(k&&Date.now()-kt>1800000){ k=''; } if(!k){ k='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); ls('uri_card_rq',k); ls('uri_card_rq_t',String(Date.now())); } return k; }
-function send(){ var b=$('bNx'); b.disabled=true; b.innerHTML='<span class="spin" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px"></span>명함을 만들고 있습니다';
+function send(){ var b=$('bNx'); b.disabled=true; SENDING=1; b.innerHTML='<span class="spin" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px"></span>명함을 만들고 있습니다';
  if(!(PR.bhome>0)){ S.hm=0; } if(!(PR.bshow>0)){ S.shw=0; }   /* ★v10 466번 · 값 없는 함께 만들기는 풀어 bcard 로만 */
  var PKO=!!(window.UPKG&&UPKG.p), F=S.F, o={action:'recCardOrder',ck:S.ck,rq:rq(),front:S.front,back:S.back,face:S.face,cover:S.cover,hrs:PKO?S.hrs:'',pkg:window.UPKG&&UPKG.p?'1':'',hm:(S.hm||(window.UPKG&&UPKG.h))?'1':'',shw:S.shw?'1':'',ml:(PKO?S.menu:[]).filter(function(m){ return m[0]||m[1]; }).map(function(m){ return [m[0],m[1],m[2],'']; }),ll:S.links.map(function(l){ return [l.u,l.t]; }),
   map:S.mapOn&&F.addr?S.map:'',way:S.gift?(S.maker?S.hwy:''):(PKO&&S.wayOn?S.way:''),wayu:PKO&&S.wayOn?S.wayu:'',src:JSON.stringify(S.src),search:S.seo?'1':'',self:'1',allow:S.ag.allow?'1':'',terms:S.ag.terms?'1':'',privacy:S.ag.privacy?'1':'',use:S.ag.use?'1':'',fix:S.fin?'1':'',fin:S.fin?'1':'',th:S.th==='lt'?'lt':'dk',gift:S.gift?'1':'',gto:S.gift?S.gto:'',gmsg:S.gift?S.gmsg:'',amt:S.gift&&S.hwy==='cash'?S.amt:'',fresh:ls('uri_order_fresh')==='1'?'1':''};
  FL.forEach(function(k){ o[k[0]]=F[k[0]]||''; }); o.pre=S.pre||''; o.i18n=JSON.stringify(S.E||{});   /* ★v7 */
- post(o,function(r){ b.textContent='구매하기';
+ post(o,function(r){ SENDING=0; b.textContent='구매하기';
   if(r.status!=='ok'){ b.disabled=false; if(r.reason==='NOT_OPEN'){ toast('주문 받기는 곧 열립니다. 카카오 채널로 이어 드립니다.'); setTimeout(function(){ location.href=CHAN; },1200); return; } if(r.reason==='NO_KEY'){ S.ck=''; ls('uri_card_ck',null); paint(); toast('카카오 로그인을 한 번 더 해 주세요'); return; } var em=r.msg||'신청하지 못했습니다. 잠시 후 다시 눌러 주세요.'; toast(em); var wy=$('why'); if(wy){ wy.textContent=em; wy.style.display=''; wy.style.color='#C0392B'; } return; }
   ls('uri_order_fresh',null); ls('uri_card_rq',null); ls('uri_card_rq_t',null); S.ord={no:r.no,goods:r.goods,near:r.near,stage:r.stage||'접수',card:r.card||'',url:r.url||'',giftUrl:r.giftUrl||'',item:r.item||'',oid:r.oid||'',paid:r.pay==='끝'?1:0,gift:S.gift?1:0,gto:S.gto||''}; ls('uri_order_last',JSON.stringify(S.ord)); S.i=END; ls(DK,null); paint(); window.scrollTo(0,0); }); }
 
 /* 시작 — 카카오에서 돌아왔으면(?code) 로그인 마무리 */
 var PR={bhome:0,bshow:0};   /* ★v10 · 결제 서버 값표 · 값이 0인 함께 만들기는 화면에서 감춤(463 · 466번) */
-if(window.UriPay&&UriPay.prices){ UriPay.prices(function(r){ if(r){ PR.bhome=Number(r.bhome)||0; PR.bshow=Number(r.bshow)||0; } if(!(PR.bhome>0)&&S.hm){ S.hm=0; save(); } if(!(PR.bshow>0)&&S.shw){ S.shw=0; save(); } if(S.i===3&&typeof paint==='function'){ try{ paint(); }catch(e){} } }); }
-load(); S.mapOn=1; if(S.i>END){ S.i=0; } if(S.i===END&&!S.ord&&!new URLSearchParams(location.search).get('bpay')){ S.i=0; }
+if(window.UriPay&&UriPay.prices){ UriPay.prices(function(r){ if(r){ PR.bhome=Number(r.bhome)||0; PR.bshow=Number(r.bshow)||0; } if(!(PR.bhome>0)&&S.hm){ S.hm=0; save(); } if(!(PR.bshow>0)&&S.shw){ S.shw=0; save(); } if(S.i===3&&typeof paint==='function'&&(PR.bhome>0||PR.bshow>0)&&!typing()){ try{ paint(); }catch(e){} } }); }
+var DK0='uri_order_had'; ls(DK0,ls(DK)?'1':null); load(); S.mapOn=1; if(S.i>END){ S.i=0; } if(S.i===END&&!S.ord&&!new URLSearchParams(location.search).get('bpay')){ S.i=0; }
 if(new URLSearchParams(location.search).get('hm')==='1'){ S.hm=1; }
 if(new URLSearchParams(location.search).get('gift')==='1'){ S.gift=1; save(); } else if(new URLSearchParams(location.search).get('gift')==='0'||!new URLSearchParams(location.search).get('code')){ if(S.gift){ S.gift=0; S.gto=''; S.i=0; } save(); }   /* ★v6 선물은 ?gift=1 로 들어온 그 차례에서만 · 카카오에서 돌아올 때(?code)만 이어감 · 휴대폰에 남은 선물 흐름이 주문 제작에 붙던 것 고침(대표 20시 5분) */
 var sp=new URLSearchParams(location.search), code=sp.get('bpay')?'':sp.get('code');   /* 261227 결제 창에서 취소하면 토스도 ?code= 를 붙임(bpay=0&code=…) — 카카오 번호로 읽지 않음 */
 var PL=window.UriPay&&UriPay.pend&&!code&&!sp.get('gift')&&UriPay.pend(), LO0=null; try{ LO0=JSON.parse(ls('uri_order_last')||'null'); }catch(eP){} if(PL&&!(LO0&&LO0.oid===PL.oid)){ PL=null; }   /* ★261225 확인이 늦은 결제는 다시 열어도 이어서 확인(결제-3) */
 if((sp.get('bpay')||PL)&&window.UriPay){ try{ var lo=LO0; if(lo&&lo.oid){ S.ord=lo; S.i=END; S.gift=lo.gift?1:0; S.gto=lo.gto||''; } }catch(eL){} UriPay.resume({ck:S.ck,rec:GAS},function(r){ if(r.state==='paid'&&S.ord){ S.ord.paid=1; ls('uri_order_last',JSON.stringify(S.ord)); paint(); } toast(r.state==='paid'?'결제가 완료됐어요 · 명함이 열렸습니다':(r.msg||'결제가 끝나지 않았어요')); }); }   /* ★v9 결제에서 돌아오면 그 주문 화면으로 */
+(function(){ var hs=null, dn=''; try{ hs=history.state; dn=sessionStorage.getItem(DN)||''; }catch(e){} if(hs&&typeof hs.co==='number'){ HD=+hs.d||0; } if(!dn||code||sp.get('bpay')||PL||sp.get('kerr')){ return; } if(hs&&typeof hs.co==='number'&&!ls(DK0)){ ls(DK,null); if(hs.co===END&&LO0){ S.ord=LO0; S.i=END; S.gift=LO0.gift?1:0; S.gto=LO0.gto||''; } else { DONE=1; doneBack(hs); } return; } try{ sessionStorage.removeItem(DN); }catch(e){} })();
+if(DONE){ return; }
 if(code){ history.replaceState(null,'',location.pathname); S.login=1; paint();
  post({action:'recCardIn',code:code,redirect:KREDIR},function(r){ S.login=0; if(r.status!=='ok'){ toast('카카오 로그인을 다시 해 주세요'); paint(); return; } S.ck=r.ck; S.maker=r.maker?1:0; S.who=r.name||''; ls('uri_card_ck',S.ck); var go=S.go; S.go=0; save(); if(S.i===0&&(!S.gift||String(S.gto).trim())){ S.i=1; save(); } paint(); if(go&&S.i===4&&!(S.gift&&S.maker)&&can()){ send(); } }); }   /* ★v8 로그인하면 바로 다음 단계 */
 else if(sp.get('kerr')){ history.replaceState(null,'',location.pathname); toast('카카오 로그인이 되지 않았습니다. 다시 해 주세요.'); paint(); }
-else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({action:'recCardMine',ck:S.ck},function(r){ if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ S.ck=''; ls('uri_card_ck',null); } } else { S.who=r.name||''; S.maker=r.maker?1:0; }   /* 261218 열쇠가 틀릴 때만 로그인 풂(잠시 바쁨 · 오류에는 그대로 · 대표 20:07) */ paint(); }); } }
+else { if(S.ck&&S.i===0&&!S.gift){ S.i=1; save(); } paint(); if(S.ck){ post({action:'recCardMine',ck:S.ck},function(r){ if(r.status!=='ok'){ if(r.reason==='NO_KEY'){ S.ck=''; ls('uri_card_ck',null); } } else { S.who=r.name||''; S.maker=r.maker?1:0; if(typing()){ return; } }   /* 261218 열쇠가 틀릴 때만 로그인 풂(잠시 바쁨 · 오류에는 그대로 · 대표 20:07) */ paint(); }); } }
 /* 261227 대표 17:43 ok 시안 넷째 — 주문 받기가 닫혀 있으면 첫 화면에서 먼저 알림 · 서버(recCardOrderOpen v182)가 닫혔다고 답할 때만 보임 · 모르면 안 보임 */
-if(!(window.UPKG&&UPKG.h)){ post({action:'recCardOrderOpen',ck:S.ck||''},function(r){ if(r&&r.status==='ok'&&r.open===0){ SHUT=1; paint(); } }); }
+if(!(window.UPKG&&UPKG.h)){ post({action:'recCardOrderOpen',ck:S.ck||''},function(r){ if(r&&r.status==='ok'&&r.open===0){ SHUT=1; if(!typing()){ paint(); } } }); }
 window.addEventListener('pageshow',function(e){ if(e.persisted){ location.reload(); } });
 })();
 </script>
-<script src="/card/bar.js?v=5" defer></script>
+<script src="/card/bar.js?v=6" defer></script>
 <script>/* 261217 아래 공통 띠가 「이전 · 다음」을 가리던 것 — 띠 높이만큼 올림 */
 (function(){ function f(){ var h=0; [].forEach.call(document.querySelectorAll('body *'),function(e){ if(e.id==='foot'||h){ return; } var c=getComputedStyle(e); if(c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'){ var r=e.getBoundingClientRect(); if(r.width>200&&r.height>40&&r.height<110&&Math.abs(r.bottom-innerHeight)<3&&!e.closest('#foot')){ h=r.height; } } }); document.documentElement.style.setProperty('--dk',h+'px'); document.body.style.paddingBottom=h?(h+90)+'px':''; } [600,1500,3000].forEach(function(t){ setTimeout(f,t); }); addEventListener('resize',f); })();</script>
 <script src="/card/foot-fit.js?v=1" data-bar="#foot"></script>
