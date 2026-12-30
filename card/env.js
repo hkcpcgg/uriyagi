@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
+/* [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 */
+/* (이전) [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
 /* (이전) [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
 /* (이전) [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
 /* (이전) [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
@@ -9,7 +10,7 @@
 /* (이전) [우리이야기] card/env.js · v3.14 · 261219 · 총괄 · [대표 11:56 「공유 2번 뜨지 않는지」 · 크로스 체크] CardEnv.kakao 를 빨리 두 번 부르면 봉투 그림 올리기 · 카톡이 두 번 — 들어오는 곳에서 5초 막음(봉투 원본 한 곳이라 카드 7단계 · 명함 보내는 창 · 선물권 모두 같이) · [무손] 그 밖 v3.13 전부 */
 /* (이전) [우리이야기] card/env.js · v3.13 · 261218 19:25 · 총괄 · [마케-1218-06 · 대표 19:13] CardEnv.kakao 봉투 보내기에서도 c.ds(설명) · c.bt(단추 글)를 받음 — 보내는 분 이름이 든 봉투 그림은 이미 있는 길(png › 카카오 uploadImage › sendDefault) · (이전) v3.12 · 261218 18:10 · 총괄 · 카톡 그림에도 봉투 장식(LFPack.orn · 흰 포인세티아)과 두 줄 · pack v=2.1 · (이전) v3.11 · 261218 17:55 · 총괄 · [대표 17:43 「봉투 색이 두 가지로」] 카톡 그림(png) 덮개를 봉투 종이와 같은 색으로 · 접힌 금만 살짝 짙게(화면 봉투 pack.js v1.8 과 같게) · (이전) v3.10 · 261218 · 총괄 합침 · ★v3.9 둘을 합침 — (총괄) CardEnv.inline 화면 안 봉투 하나 · (1우리) 소리는 공통 한 자리 LFFx.sfx · 따로 지은 「경쾌한 띵동」 걷음
    (1우리 v3.9) · ★소리는 공통 한 자리 LFFx.sfx(실수 목록 43 · 대표 16:33) · 따로 지은 「경쾌한 띵동」 걷음 · 기본 띵동 · v3.8 · 261217 · ★봉투 겉면 원칙(대표 261215 18:28 · 18:41 · 261217 22:37 「틀로 만들어서 부품으로」 · 총괄) — 받는 분은 봉인 왼쪽 가운데 · 보내는 분 이름과 서명은 오른쪽 아래(편지처럼) · 여는 봉투와 카톡 그림이 같은 자리 · c.rcv 받는 분 글 · c.sig 손 서명 그림(없으면 직인) · c.nn 이름 없음(서명만) · CardEnv.front(봉투, {rcv,name,sig}) 만드는 화면에서 글만 바꿈 · c.line 은 받는 분 글로 보고 보내는 분은 사랑흐름 · (v3.7) · 사랑흐름이 보내는 봉투(c.line)의 도장은 사랑흐름 · c.bare 봉투 없이 · c.bt/ds/t0 카톡 글 · 선물 봉투: c.line(겉면 글) · c.ct(봉투 위 글) · c.kt(카톡 제목)를 주면 그 글로 · 안 주면 그대로 · (v3.3) · 261201 · 직인 「마음」 고르기 칸 이름을 心(공통 pack.js v1.2 · 상품 공사 278번 · 대표 15:29) · 이름이 없을 때 내 이름 직인 보기는 「홍길동」 · v3.2 · 사랑흐름 공통 봉투 부품(대표 14:33 「우리 것 나가는 것 중 봉투가 되는 것은 모두 봉투에 담아 보냄 · 이 툴을 공통 부품으로」) · 다른 상품도 부름: c.what(명함 · 카드 · 홍보 페이지 …) · c.paid(유료 고르기 여부) · v3.1 · 봉인을 덮개 끝(뾰족한 모서리) 위에 얹음(대표 14:22 「봉인이 모서리를 덮어야」) · v3 · 대표 14:14: 열 때 소리 「경쾌한 띵동」(명함 쪽이 지은 소리 · 기본) · 「○○ 드림」 한 크기 · 직인 차례 정성 배달 · 내 이름(한글 · 한자) · 福 · 祝(한자) · 마음 · 사랑흐름 · 봉인에 「사랑흐름 물결」(기다림 물결 · 움직임) 더함 · (v2) 261201 · 대표 14:01: 봉인에 사랑흐름 하트(우리 색 초록 · 금 · 주황 · 기다릴 때 그려지는 하트 · 「사랑흐름 문양」 뺌) · 직인은 「내 이름(한글)」 「내 이름(한자)」를 맨 앞 · 날짜는 저절로 · 소리는 눌러 고르는 한 칸 · 고르기 칸은 명함 쪽이 그림 · (v1) 261201 · 디지털 명함 봉투(대표 12월 1일 13:29 · 13:34)
-   + 받는 분이 명함 주소를 열 때마다 봉투가 먼저 뜸 → 봉인을 누르면 소리와 함께 열리고 명함이 보임(열 때마다 · 각인)
+   + 받는 분이 명함 주소를 처음 열 때 봉투가 먼저 뜸 → 봉인을 누르면 소리와 함께 열리고 명함이 보임(v3.23 부터 처음 한 번)
    + 카카오톡으로 보낼 때 그림은 봉투 겉면 한 장 · 제목 「○○ 님이 명함을 보냈습니다」 · 단추 「봉투 열기」
    + 무료 명함 = 기본 봉투 하나 · 유료 명함 = 내 명함 화면에서 봉투 · 우표 · 직인 · 봉인 · 소리를 고름(서버 ①Code v152 「봉투」 칸) · 이름 직인
    + 봉투 부품은 사랑흐름 공통 부품(www.loveflow.ai.kr/card/pack.js v1 · lf/fx.js v5 · 상품 공사 245번)을 그대로 불러 씀 · 여기서 따로 그리지 않음
@@ -89,13 +90,16 @@ function front(e,o){ if(!e||!o){ return; } var t=e.querySelector('.esT'), n=e.qu
   if(o.rcv!==undefined){ var v=rcv({rcv:o.rcv}); if(!v){ if(t){ t.remove(); } } else { if(!t){ t=document.createElement('div'); t.className='esT'; e.appendChild(t); } t.textContent=v; } }
   if(n&&o.name!==undefined){ n.querySelector('b').textContent=o.name?String(o.name).replace(/\s*드림$/,'')+' 드림':''; }
   if(n&&o.sig!==undefined){ g=n.querySelector('.wsg'); if(g){ g.remove(); } var h=n.querySelector('.lfpk-chop'); if(h){ h.style.display=o.sig?'none':''; } if(o.sig){ g=document.createElement('i'); g.className='wsg'; n.appendChild(g); sign(e,{sig:o.sig}); } } fit(e); }
-function cover(c){ if(!c){ return; } try{ if(new URLSearchParams(location.search).get('env')==='0'){ return; } }catch(e){}
+/* ★v3.23 받은 명함만 처음 한 번 — 이 휴대폰에 「열어 봄」을 적어 둠(명함 번호만) · 적을 수 없는 곳에서는 앞처럼 뜸 */
+function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase():''; }
+function cover(c){ if(!c){ return; } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
+  function seen(){ if(OK1){ try{ localStorage.setItem(OK1,'1'); }catch(e){} } }
   css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):noNm(c)?esc(came(c)):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
   document.body.appendChild(o); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   var e=o.querySelector('.env'), p=null, gone=0;
   function bye(){ if(gone){ return; } gone=1; o.classList.add('go'); document.documentElement.style.overflow=ov; setTimeout(function(){ o.remove(); },550); }
-  function open(){ if(e.classList.contains('open')){ return; } e.classList.add('open'); if(p){ snd(p.sound); } setTimeout(bye,900); }
-  e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; o.querySelector('.sk').onclick=bye;
+  function open(){ if(e.classList.contains('open')){ return; } seen(); e.classList.add('open'); if(p){ snd(p.sound); } setTimeout(bye,900); }
+  e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; o.querySelector('.sk').onclick=function(){ seen(); bye(); };
   e.innerHTML=body(c,null); var ci=o.querySelector('.cin'); ci.style.visibility='hidden';   /* ★v3.19 덮개(바탕색)는 바로 깔고 봉투 글만 숨김 — 부품을 불러오는 동안 밑의 명함이 먼저 비쳤다가 봉투로 바뀌던 것(대표 17:37) */
   load(function(ok){ if(!ok){ bye(); return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); ci.style.visibility=''; },c); }
 /* 카톡 그림: 봉투 겉면 한 장(800×600) */
@@ -135,7 +139,7 @@ function kakao(c,CU,fb,img0){ var kn=Date.now(); if(kn-KB0<5000){ return; } KB0=
   var sent=0; function go1(u){ if(sent){ return; } sent=1; go(u); } setTimeout(function(){ go1(img0); },1500);   /* v3.16 늦으면 실물 그림으로 바로 */
   png(c,function(b){ if(!b||!Kakao.Share.uploadImage){ go1(img0); return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ go1((r&&r.infos&&r.infos.original&&r.infos.original.url)||img0); }).catch(function(){ go1(img0); }); }); }); }
 /* 유료 명함 봉투 고르기(내 명함 화면) · v2 명함 쪽이 그림: 봉투 · 우표 · 직인(내 이름 한글 · 한자 맨 앞) · 봉인(사랑흐름 하트 맨 앞) · 소리 한 칸 · 날짜 저절로 */
-function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style="font-size:13.5px;color:#5C636B;margin:0 0 6px">받는 분이 '+esc(what(c))+jo(what(c))+' 열 때마다 이 봉투가 먼저 뜹니다</p>';
+function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style="font-size:13.5px;color:#5C636B;margin:0 0 6px">받는 분이 '+esc(what(c))+jo(what(c))+(what(c)==='명함'?' 처음 열 때':' 열 때마다')+' 이 봉투가 먼저 뜹니다</p>';
   load(function(ok){ if(!ok){ box.innerHTML='<p style="font-size:13.5px;color:#5C636B">봉투를 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요</p>'; return; }
     var p=pk(c), pv=document.createElement('div'), pc=document.createElement('div'), bt=document.createElement('button'); pv.className='cepv'; pc.className='cepk';
     function uri(x){ return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)+'")'; }

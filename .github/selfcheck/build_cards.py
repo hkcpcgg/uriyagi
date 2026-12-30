@@ -1,4 +1,4 @@
-# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.8 · 261221 · 짧은 주소가 있는 명함은 명함 주소 · 짧은 주소 미리보기 그림 = 봉투 하나(총괄-1221-07 ㄴ) · v7.6 · 261220 · 선물 카톡 미리보기 그림 = 봉투(대표 22:03 OK · 1우리) · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
+# [우리이야기] 명함 주소 미리보기 페이지 · build_cards.py · v7.11 · 261230 · 1번 우리창 · [대표 12/30 22:33 OK 명함 시안 2] 선물 링크(/card/gift/C-번호/ · /g/번호넷/)의 카톡 그림은 「사랑흐름에서 보낸 디지털 명함 선물입니다」 · 봉투에 「○○ 님께」(og-gift.png) · 주인이 돌리는 명함 주소의 그림은 「○○ 드림」(og.png) 그대로 · (이전) v7.8 · 261221 · 짧은 주소가 있는 명함은 명함 주소 · 짧은 주소 미리보기 그림 = 봉투 하나(총괄-1221-07 ㄴ) · v7.6 · 261220 · 선물 카톡 미리보기 그림 = 봉투(대표 22:03 OK · 1우리) · v7.4 · 261220 · 선물 짧은 주소 /g/번호넷/ · v7.3 · 261220 · 받기 전 명함도 몸은 늘 새 404 · 얼굴 그림(og)은 지킴(우리-1220-16) · v7 · 261220 · 총괄-1220-02 · 전달 대기 선물 명함은 /card/gift/C-번호/ 선물 링크 미리보기(이름 · 상호 · 직함)를 받기 전에 지어 둠 · 열면 받는 화면으로 넘김 · (이전) build_cards.py · v6 · 261218 견본 두 장은 noindex 걷고 설명 넣음(실수 목록 46) · v5 · 261212 · 모바일 홈페이지 정적 페이지 /home/C-번호/ · sitemap-home.xml 더함 · (v4) 261130 · 견본 두 장 card/sample/ · card/sample/free/ 도 404 로 새로 · (v3) 261130 · 머리에 CARD_SEED(이름 · 사진)를 넣어 서버 답 전에 명함 모습부터(대표 「두세 바퀴」) · (v2) 서버를 POST 로 부름(GET 은 JSON 이 안 옴)
 # 왜: 새 명함 주소(/card/C-번호/)는 404.html 로 열려(상태 404) 카톡 · 문자가 미리보기 그림을 못 만듦 · 링크만 감(대표 21:26)
 # 무엇: 열린 명함마다 /card/C-번호/index.html 을 404.html 그대로 복사하고 머리의 제목 · og 그림만 그 명함 것으로 바꿈
 #   + 그림: 무료는 앞면 사진 · 주문 제작은 배경 · 얼굴 사진 · 없으면 이름 · 상호 · 직함을 그린 og.png(브랜드 색)
@@ -50,7 +50,7 @@ def draw(path, c):
     d.text((W / 2, 520), '디지털 명함 · uriyagi.kr', font=f3, fill='#1E4A76', anchor='mm')
     im.save(path, 'PNG', optimize=True); return True
 
-def draw_env(path, c):   # v7.6 · 261220 · 대표 22:03 OK 「카톡 미리보기는 봉투 그림」 — 왼쪽 「○○ 님의 디지털 명함이 도착했어요」 · 오른쪽 받는 화면과 같은 남색 봉투(봉인 · 우표 · 소인 · 직인)
+def draw_env(path, c, gift=False):   # v7.6 · 261220 · 대표 22:03 OK 「카톡 미리보기는 봉투 그림」 — 왼쪽 「○○ 님의 디지털 명함이 도착했어요」 · 오른쪽 받는 화면과 같은 남색 봉투(봉인 · 우표 · 소인 · 직인)
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageFilter
     except ImportError:
@@ -91,18 +91,21 @@ def draw_env(path, c):   # v7.6 · 261220 · 대표 22:03 OK 「카톡 미리보
     g.text((px, py - 16), '사랑흐름', font=F(fr, 11), fill='#C9C2B4', anchor='mm')
     for k in range(3):
         yy = py - 14 + k * 14; g.line([(px + 46, yy), (px + 60, yy - 4), (px + 74, yy), (px + 88, yy - 4)], fill='#C9C2B4', width=2)
-    if sub: g.text((ew - 58, eh - 150), (sub if len(sub) <= 22 else sub[:21] + '…'), font=F(fr, 22), fill='#E8E1D2', anchor='rm')
-    g.text((ew - 140, eh - 72), (nm[:8] + ' 드림') if nm else '사랑흐름', font=F(fb, 32), fill='#F6EEDC', anchor='rm')
+    if sub and not gift: g.text((ew - 58, eh - 150), (sub if len(sub) <= 22 else sub[:21] + '…'), font=F(fr, 22), fill='#E8E1D2', anchor='rm')
+    g.text((ew - 140, eh - 72), (nm[:8] + (' 님께' if gift else ' 드림')) if nm else '사랑흐름', font=F(fb, 32), fill='#F6EEDC', anchor='rm')
     ch = Image.new('RGBA', (78, 78), (0, 0, 0, 0)); q = ImageDraw.Draw(ch)   # 직인
     q.rounded_rectangle([3, 3, 74, 74], 8, outline='#B3262B', width=4)
-    t = (nm[:3] + '印')[:4] if nm else '사랑흐름'
+    t = (nm[:3] + '印')[:4] if nm and not gift else '사랑흐름'   # 선물은 사랑흐름 도장
     for i, chx in enumerate(t[:4]):
         q.text((56 - (i // 2) * 34, 24 + (i % 2) * 32), chx, font=F(fb, 26), fill='#B3262B', anchor='mm')
     ch = ch.rotate(-6, expand=True, resample=Image.BICUBIC); e.paste(ch, (ew - 130, eh - 118), ch)
     im.paste(e, (ex, ey), e)
     # 왼쪽 글
     lx = 64
-    if nm:
+    if gift:   # v7.11 보낸 곳을 먼저 · 주문을 전해 드리는 것(way link · cash)은 받는 화면(card/gift/send.js GiftEnv)과 같은 말
+        G = ['주문하신', '디지털 명함이', '완성되었습니다'] if c.get('way') in ('link', 'cash') else ['사랑흐름에서 보낸', '디지털 명함', '선물입니다']
+        for i, x in enumerate(G): d.text((lx, 168 + i * 70), x, font=F(fb, 50), fill='#1E3E6E' if i == 0 else '#283040')
+    elif nm:
         d.text((lx, 168), (nm[:7] + ' 님의'), font=F(fb, 50), fill='#1E3E6E')
         d.text((lx, 238), '디지털 명함이', font=F(fb, 50), fill='#283040'); d.text((lx, 308), '도착했어요', font=F(fb, 50), fill='#283040')
     else:
@@ -122,9 +125,16 @@ def env_img(no, c):   # v7.8 · 261221 · 총괄-1221-07 ㄴ 【확정】 — �
         if draw_env(og, c): open(kf, 'w').write(key)
     return BASE + 'gift/' + no + '/og.png?' + key if os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
 
+def gift_img(no, c):   # v7.11 선물 링크 그림 — 받는 분이 보는 것 · 보낸 곳은 사랑흐름
+    d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
+    key = hashlib.md5(json.dumps(['gift1', c.get('name') or c.get('co') or '', c.get('way') if c.get('way') in ('link', 'cash') else ''], ensure_ascii=False).encode()).hexdigest()[:10]
+    og = os.path.join(d, 'og-gift.png'); kf = os.path.join(d, 'og-gift.key'); ok = lambda: os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key
+    if not ok() and draw_env(og, c, True): open(kf, 'w').write(key)
+    return BASE + 'gift/' + no + '/og-gift.png?' + key if ok() else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
+
 def g_og(no, img):   # v7.8 · 이미 받은 선물의 짧은 주소 화면(/g/번호넷/)도 같은 그림 주소로
-    gp = os.path.join(ROOT, 'g', no[2:], 'index.html')
-    if not os.path.exists(gp): return
+  for gp in (os.path.join(ROOT, 'g', no[2:], 'index.html'), os.path.join(ROOT, 'card', 'gift', no, 'index.html')):   # v7.11 긴 선물 링크도
+    if not os.path.exists(gp): continue
     g0 = open(gp, encoding='utf-8').read()
     g1 = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), g0, 1)
     if g1 != g0: open(gp, 'w', encoding='utf-8').write(g1); print('짧은 주소 그림', no)
@@ -190,11 +200,7 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
     d = os.path.join(ROOT, 'card', 'gift', no); os.makedirs(d, exist_ok=True)
     nm = c.get('name') or c.get('co') or ''
     sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
-    key = hashlib.md5(json.dumps(['env1', nm, sub], ensure_ascii=False).encode()).hexdigest()[:10]
-    og = os.path.join(d, 'og.png'); kf = os.path.join(d, 'og.key')
-    if not (os.path.exists(og) and os.path.exists(kf) and open(kf).read() == key):
-        if draw_env(og, c): open(kf, 'w').write(key)
-    img = BASE + 'gift/' + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg?v=3'
+    env_img(no, c); img = gift_img(no, c)   # v7.11 og.png 는 명함 주소용(드림) · 선물 링크는 og-gift.png(님께)
     t = (nm + ' 님께 드리는 디지털 명함') if nm else '디지털 명함 선물'
     ds = ((sub + ' · ') if sub else '') + '눌러서 봉투를 열어 보세요'
     h = ('<!DOCTYPE html>\n' + GMARK + '\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -219,7 +225,7 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
     gh = gh.replace('location.replace(d.url+location.search.slice(9));', 'EF.go(d.url+location.search.slice(9)+"&env=0",d.card&&d.card.used);', 1)
     gh = gh.replace('localStorage.setItem("uri_gc_', '(/[?&]view=1/.test(location.search)?sessionStorage:localStorage).setItem("uri_gc_', 1)   # 미리 보기는 sessionStorage 에서 읽으므로 거기에 담음(서버 두 번 부르던 것)
     gh = gh.replace('used(d.url);}else{no();}}).catch(no);', 'EF.off();used(d.url);}else{EF.off();no();}}).catch(function(){EF.off();no();});EF.on();', 1)
-    gh = gh.replace('<script>(function(){var k=', '<script src="/card/heart.js?v=1"></script><script src="/card/env.js?v=3.22"></script><script src="/card/look/look.js?v=31"></script><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="prefetch" href="/card/gift/"><style>#w0{max-width:480px;margin:0 auto;display:flex;flex-direction:column;text-align:center;font:16px/1.6 sans-serif;color:#5C636B}#w0 .tt{text-align:center;padding:18px 16px 12px}#w0 .tt b{display:block;font-size:20px;color:#1E4A76}#w0 svg.lfh{width:56px;height:auto}#w1 .lk{min-height:470px}#w1 .lk-cv{height:190px}#w1 .lk-av{visibility:hidden}#w1 .lk-lg{display:none}</style><script>' + EFJS.replace('__NM__', ed) + '</script><script>(function(){var k=', 1)
+    gh = gh.replace('<script>(function(){var k=', '<script src="/card/heart.js?v=1"></script><script src="/card/env.js?v=3.23"></script><script src="/card/look/look.js?v=31"></script><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="prefetch" href="/card/gift/"><style>#w0{max-width:480px;margin:0 auto;display:flex;flex-direction:column;text-align:center;font:16px/1.6 sans-serif;color:#5C636B}#w0 .tt{text-align:center;padding:18px 16px 12px}#w0 .tt b{display:block;font-size:20px;color:#1E4A76}#w0 svg.lfh{width:56px;height:auto}#w1 .lk{min-height:470px}#w1 .lk-cv{height:190px}#w1 .lk-av{visibility:hidden}#w1 .lk-lg{display:none}</style><script>' + EFJS.replace('__NM__', ed) + '</script><script>(function(){var k=', 1)
     gh = gh.replace('<body style="margin:0;background:#F6F1EA"></body>', '<body style="margin:0;background:#F6F1EA"><div id="w0"></div></body>')
     gp = os.path.join(gd, 'index.html')
     if not os.path.exists(gp) or open(gp, encoding='utf-8').read() != gh: open(gp, 'w', encoding='utf-8').write(gh); print('짧은 주소', no)
@@ -256,7 +262,7 @@ while miss < 30 and n < 1000000:
             if draw(og, c): open(kf, 'w').write(key)
         img = BASE + no + '/og.png?' + key if os.path.exists(og) else 'https://uriyagi.kr/card/gift/og.jpg?v=2'
     if os.path.isdir(os.path.join(ROOT, 'g', no[2:])):   # v7.8 · 짧은 주소가 있는 명함 = 선물로 나간 명함 → 미리보기 그림 봉투 하나
-        img = env_img(no, c); g_og(no, img)
+        img = env_img(no, c); g_og(no, gift_img(no, c))
     pgx = c.get('pg') or {}
     if c.get('grade') == '홈' and pgx.get('home') and hmine(no) is not False:
         hd = os.path.join(ROOT, 'home', no); os.makedirs(hd, exist_ok=True); hh = hpage(c); hp = os.path.join(hd, 'index.html'); HOMES.append(no)
