@@ -2,7 +2,7 @@
 # tools/gate/intake.sh 시험 · 임시 폴더에서만 · gh 는 흉내 · 261228 · 0번 총괄창
 set -u; H="$(cd "$(dirname "$0")" && pwd)"; D="$(mktemp -d)"; good=0; bad=0; cd "$D"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t DB="$D/db" GH_REPO=x/y
-mkdir bin tool; cp "$H/intake.sh" "$H/intake.py" "$H/owners.json" tool/
+mkdir bin tool; cp "$H/intake.sh" "$H/intake.py" "$H/owners.json" "$H/wide.py" tool/
 cat > bin/gh <<'P'
 #!/usr/bin/env python3
 import json, os, subprocess, sys
@@ -25,7 +25,9 @@ git init -q --bare -b main m.git; git init -q --bare -b main s.git; git init -q 
 cd w; echo 1 > a.txt; echo '{}' > d.json; git add -A; git commit -qm 0; git push -q ../m.git main
 mk() { git switch -qC "$1" main; printf '%s\n' "$3" > "$2"; git add -A; git commit -qm "$1"; git push -qf ../s.git "$1"; git rev-parse HEAD; }
 A=$(mk a a.txt A); B=$(mk b b.txt B); C=$(mk c d.json '{')
-q() { local i s=; for i in "$@"; do s="$s${s:+,}{\"branch\":\"${i%%:*}\",\"sha\":\"${i##*:}\",\"review\":\"${R:-5운영-1228-01}\",\"by\":\"0\",\"title\":\"t\"}"; done; b=$(printf '{"items":[%s]}' "$s" | git hash-object -w --stdin); t=$(printf '100644 blob %s\tqueue.json\n' "$b" | git mktree); git push -qf ../s.git "$(git commit-tree "$t" -m q):refs/heads/submit"; }
+q() { local i s=; for i in "$@"; do s="$s${s:+,}{\"branch\":\"${i%%:*}\",\"sha\":\"${i##*:}\",\"review\":\"${R:-5운영-1228-01}\",\"by\":\"0\",\"title\":\"t\"}"; done; b=$(printf '{"items":[%s]}' "$s" | git hash-object -w --stdin); t=$(printf '100644 blob %s\tqueue.json\n' "$b" | git mktree); git push -qf ../s.git "$(git commit-tree "$t" -m q):refs/heads/submit"
+  rm -rf ../f; git clone -q ../m.git ../f; python3 -I ../tool/intake.py ways ../f ../s.git > ../form 2>/dev/null || return 0; [ "$(cat ../form)" != NOTHING ] || return 0   # 넓은 검토를 적어 함께 둠
+  v=$(jq -c '.by="6"|.no="마케-1229-50"|.ways|=with_entries(.value+={result:"ok",saw:(.key+" 눌러 보니 앞과 같음")})' ../form | git hash-object -w --stdin); t=$(printf '100644 blob %s\tqueue.json\n100644 blob %s\twide.json\n' "$b" "$v" | git mktree); git push -qf ../s.git "$(git commit-tree "$t" -m q):refs/heads/submit"; }
 run() { rm -rf ../r; git clone -q ../m.git ../r; (cd ../r; SRC=../s.git GITHUB_STEP_SUMMARY="$D/sum" bash ../tool/intake.sh > "$D/out" 2>&1; echo $? > "$D/rc"); }
 st() { jq -r 'map("\(.n)\(.s[0:1])")|join(" ")' "$DB"; }
 t() { if [ "$(st)" = "$2" ] && [ "$(cat "$D/rc")" = 0 ]; then good=$((good+1)); echo "된다 | $1"; else bad=$((bad+1)); echo "안 된다 | $1 | 바란 $2 · 나온 $(st) · 끝값 $(cat "$D/rc") · $(tail -2 "$D/out")"; fi; }

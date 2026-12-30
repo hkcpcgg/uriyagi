@@ -21,6 +21,7 @@ push(){ git push -q origin "$1:refs/heads/$2"; }
 # 묶음
 git checkout -q -b fix main; echo new > n.txt; git add -A; git commit -qm fix; F=$(git rev-parse HEAD); git push -q work fix
 git checkout -q --orphan sub; git rm -rfq . ; printf '{"items":[{"branch":"fix","sha":"%s","review":"5운영-1228-01","by":"0","title":"고침"}]}' $F > queue.json; git add queue.json; git commit -qm q; git push -q work sub:submit; git checkout -q -f main
+python3 -I tools/gate/intake.py ways . "$SRC" | jq '.by="6"|.no="마케-1229-50"|.ways|=with_entries(.value+={result:"ok",saw:(.key+" 눌러 보니 앞과 같음")})' > "$W/wide.json"; git checkout -q -f sub; cp "$W/wide.json" .; git add wide.json; git commit -qm w; git push -q work sub:submit; git checkout -q -f main   # 넓은 검토
 BR=$(python3 -I tools/gate/intake.py . "$SRC" "$W/b"); H=$(git rev-parse $BR); push $BR $BR; git branch -qD $BR
 t "상품 시험 결과가 없으면 묶음은 실패" failure "$(run $BR $H)"
 mkdir -p "$W/product"; echo "상품 시험 틀림 · kakao-gift.js · 끝나는 날" > "$W/product/$H"
