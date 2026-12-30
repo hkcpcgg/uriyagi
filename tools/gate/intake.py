@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/intake.py · v0.5 시험판 · 우리 이야기 짝 · 261230 · 0번 총괄창 · 5번 운영창 검수 전 · 261230 · [5번 운영창 운영-1229-16 ② ③] 정한 검수 창과 넓게 볼 창만 받음(owners.json 의 duty) · 결제와 개인정보는 검수 번호 둘 · 넓게 볼 창이 다른 것은 한 묶음에 못 넣음 · (이전) v0.4 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치」] 만든 창 · 검수한 창 · 넓게 본 창이 모두 달라야 하고, 고친 것이 닿는 길(wide.py)마다 답이 있어야 묶음 · (이전) v0.3 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
+# ★ 현재 버전 ▶ tools/gate/intake.py · v0.6 시험판 · 261230 · [운영-1230-20 ②] 이야기방 본체는 바뀐 줄로 검수 둘(owners.json 의 two_line) · (이전) v0.5 · 우리 이야기 짝 · 261230 · 0번 총괄창 · 5번 운영창 검수 전 · 261230 · [5번 운영창 운영-1229-16 ② ③] 정한 검수 창과 넓게 볼 창만 받음(owners.json 의 duty) · 결제와 개인정보는 검수 번호 둘 · 넓게 볼 창이 다른 것은 한 묶음에 못 넣음 · (이전) v0.4 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치」] 만든 창 · 검수한 창 · 넓게 본 창이 모두 달라야 하고, 고친 것이 닿는 길(wide.py)마다 답이 있어야 묶음 · (이전) v0.3 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
 # 하는 일: 작업용 저장소에 올라온 것 가운데 「낼 것 목록」에 적힌 가지만 가져와, 지금 main 위에 하나로 묶어 변경안 가지를 만듦.
 # 안 하는 일: main 에 올리지 않음 · 가져온 파일을 실행하지 않음 · 허락 안 된 자리는 하나라도 있으면 통째로 멈춤.
 # 쓰는 법: intake.py <저장소 폴더> <작업용 저장소 주소> <내용 글을 적을 파일>     끝낸 뒤 가지 이름을 한 줄로 찍음
@@ -90,6 +90,10 @@ def wider(i, two):   # 이 건을 넓게 볼 창
 def money(i, base, sha, ch):   # 결제 · 개인정보를 건드리나: 자리로 한 번, 바뀐 줄로 한 번
     if any(p == a or (a[-1] == '/' and p.startswith(a)) for _, p in ch for a in OWN['two']):
         return True
+    for f, rx in OWN.get('two_line', {}).items():   # 큰 화면은 바뀐 줄로 봄 · 자르지 않음(한 줄이 길어도 봄)
+        if any(p == f for _, p in ch):
+            t = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '--word-diff=porcelain', '-U0', base, sha, '--', f, raw=True).decode('utf-8', 'replace')
+            if any(x[:1] in ('+', '-') and re.search(rx, x) for x in t[t.find('\n@@'):].split('\n')): return True
     d = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '-U0', base, sha, '--', '*.html', '*.js', raw=True).decode('utf-8', 'replace')
     return any(PAY.search(x) for x in d.split('\n') if x[:1] in '+-' and x[:3] not in ('+++', '---') and len(x) < 20000)
 

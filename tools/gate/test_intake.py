@@ -126,6 +126,17 @@ t('정한 창이 아닌 창이 넓게 보면 막힘', False, [it('duty', K, by='
 t('1번 것과 3번 것은 함께 묶임', True, [it('duty', K, by='1'), it('n3', N3, by='3', r='마케-1229-09')]); t('0번 것과 1번 것은 한 묶음에 못 넣고 까닭을 말함', False, [it('duty', K, by='1'), it('z0', Z, by='0')], '나눠 낼 것')
 t('결제를 한 창만 보면 막힘(바뀐 줄)', False, [it('pay', PY, by='1')], 'review2'); t('결제를 두 창이 보면 됨', True, [it('pay', PY, by='1', review2='마케-1229-08')], more=lambda R, b: body('운영-1227-38 + 마케-1229-08')); t('두 번째가 다른 창이면 막힘', False, [it('pay', PY, by='1', review2='그때-1229-08')], '6번 창 번호')
 t('0번이 만든 결제 화면은 4번이 넓게 봄', True, [it('p0', P0, by='0', review2='마케-1229-08')], more=lambda R, b: body('넓은 검토: 4번 창')); t('결제 화면 자리만으로도 두 창', False, [it('p0', P0, by='0')], 'review2')
+# 손님 이름 · 전화를 적는 화면은 검수 둘 (운영-1230-20 ②)
+for n, f in enumerate(['card/new/index.html', 'card/my/pick.js', 'card/pkg/edit/index.html', 'card/gift/index.html', 'card/keep.js', 'home/make/index.html', 'home/my/index.html', 'send/index.html']):
+    g(C, 'checkout', '-qf', 'main'); Q = br('priv%d' % n, lambda: w(C, f, H % '1' if f.endswith('html') else 'var a=1')); t('개인정보 자리는 두 창 · ' + f, False, [it('priv%d' % n, Q, by='1')], 'review2')
+t('두 창이 보면 됨', True, [it('priv7', Q, by='1', review2='마케-1229-08')])
+L0 = 'a ' * 15000
+g(C, 'checkout', '-qf', 'main'); I0 = open(C + '/index.html').read()
+Q = br('body1', lambda: w(C, 'index.html', I0.replace('5\n', '5 색\n'))); t('이야기방 본체의 색만 고치면 검수 하나', True, [it('body1', Q, by='1')])
+Q = br('body2', lambda: w(C, 'index.html', I0.replace('5\n', '5 휴대폰\n'))); t('이야기방 본체의 휴대폰 줄이면 두 창', False, [it('body2', Q, by='1')], 'review2')
+Q = br('body3', lambda: w(C, 'index.html', I0.replace('5\n', L0 + ' 전화 ' + L0 + '\n'))); t('아주 긴 줄 속이어도 두 창', False, [it('body3', Q, by='1')], 'review2')
+Q = br('body4', lambda: w(C, 'index.html', I0.replace('5\n', '++ 전화\n'))); t('더하기로 시작하는 줄도 놓치지 않음', False, [it('body4', Q, by='1')], 'review2')
+g(C, 'checkout', '-qf', 'main')
 has('함께 쓰는 부품이면 사랑흐름 줄', lambda: w(C, 'card/env.js', '1'), '사랑흐름 card/env.js'); has('낱장을 짓는 프로그램이면 그 줄', lambda: w(C, '.github/selfcheck/build_cards.py', 'zz'), '짓는 도구 .github/selfcheck/build_cards.py'); has('안 부르는 자료를 고쳐도 보임', lambda: w(C, 'seed/zz.json', '{}'), '길 못 찾음 seed/zz.json')
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/dm.html', H % ''.join('<a href="/card/mk.html?a%s=1">x</a>' % c for c in 'bcdefg')); w(C, 'card/mk.html', H % '1'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'mk'); g(C, 'push', '-q', M, 'main'); MK = br('mk2', lambda: w(C, 'card/mk.html', H % '2'))
 def nn(x, pre): [v.update(result='none', saw='글자만 고쳐서 상관없음') for k, v in x['ways'].items() if k.startswith(pre)]; return x

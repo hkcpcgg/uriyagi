@@ -23,7 +23,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      SRC: https://github.com/hkcpcgg/uriyagi-work.git   # 【대표 결정 전】 작업용 저장소 이름 · 정해지면 이 줄만 봄
+      SRC: https://github.com/hkcpcgg/uriyagi-work.git   # 작업용 저장소 · 대표가 12월 30일 18:46에 만드심
     steps:
       - uses: actions/checkout@v4
         with:
