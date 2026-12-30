@@ -55,7 +55,7 @@ if(KC||KE){ history.replaceState(null,'',location.pathname); }
 if(KC&&G){ $('who').textContent='카카오 로그인 중…'; api({action:'recCardIn',code:KC,redirect:'https://uriyagi.kr/'}).then(function(r){ if(!r||r.status!=='ok'||!r.ck){ ask('카카오 로그인을 다시 해 주세요'); return; } CK=r.ck; try{ localStorage.setItem('uri_card_ck',CK); }catch(e){} mine(); })['catch'](function(){ ask('지금은 연결되지 않아요. 잠시 뒤 다시 해 주세요.'); }); return; }
 if(!CK||!G){ ask((KE?'카카오로 들어오지 못했어요. ':'')+'카카오 로그인하시면 내 모바일 홈페이지가 보여요.'); return; }
 mine();
-function mini(f){ if(window.LFMini){ f(); return; } var e=document.createElement('script'); e.src='/card/mini.js?v=7'; e.onload=f; document.head.appendChild(e); }
+function mini(f){ if(window.LFMini){ f(); return; } var e=document.createElement('script'); e.src='/card/mini.js?v=8'; e.onload=f; document.head.appendChild(e); }
 function sure(t,p,y,f){ var d=document.createElement('div'); d.className='ak'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.innerHTML='<div><b>'+esc(t)+'</b><p>'+esc(p)+'</p><button type="button" class="y">'+esc(y)+'</button><button type="button">취소</button></div>'; d.onclick=function(e){ if(e.target===d||e.target.tagName==='BUTTON'){ d.remove(); if(e.target.className==='y'){ f(); } } }; document.body.appendChild(d); }
 function mine(){ fetch(G,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardMine',ck:CK})}).then(function(r){ return r.json(); }).then(function(r){
  if(!r||r.status!=='ok'){ if(r&&r.reason==='NO_KEY'){ try{ localStorage.removeItem('uri_card_ck'); }catch(e){} } ask('다시 들어와 주세요.'); return; }
