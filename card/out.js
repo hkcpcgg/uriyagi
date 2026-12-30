@@ -31,7 +31,7 @@ function keep(r){ if(!num(r.p)){ return; } var a=[]; try{ a=JSON.parse(ls(BK)||'
 function envDef(){ var k=PR[O.p].k; return k===3?0:O.stage==='gift'?1:O.p==='card'?(O.free||O.form?0:1):k===1?0:1; }   /* v3.2 국민명함은 처음부터 「봉투에 넣어서 보내기」(대표 261218 11:06 ~ 11:17) */
 function label(o){ var p=PR[o.p]; return o.stage==='gift'?p.n+' 선물하기':o.stage==='order'?'완성된 '+p.o+' 보내기':p.k===3?p.o+' 초대하기':'내 '+p.o+' 보내기'; }
 function cap(){ var p=PR[O.p]; return O.stage==='gift'?'사랑흐름에서 보낸 '+p.n+' 선물입니다':O.stage==='order'?'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다':(O.env&&O.env.name||'')+' 님이 보낸 '+p.n; }
-function envC(){ var e=O.env||{}, n=A.r&&A.r.n; if(O.stage==='mine'){ return {name:e.name,co:e.co,title:e.title,kind:e.kind,pk:e.pk,hanja:e.hanja,sig:e.sig,rcv:n?n+' 님께':'',what:PR[O.p].n,ct:cap()}; } return {kind:'주문 제작',pk:e.pk,name:n||'선물',line:n?n+' 님께':O.stage==='gift'?PR[O.p].n+' 선물':'완성된 '+PR[O.p].o,ct:cap(),kt:(n?n+' 님, ':'')+cap()}; }
+function envC(){ var e=O.env||{}, n=A.r&&A.r.n; if(O.stage==='mine'){ return {name:e.name,co:e.co,title:e.title,kind:e.kind,pk:e.pk,th:e.th,hanja:e.hanja,sig:e.sig,rcv:n?n+' 님께':'',what:PR[O.p].n,ct:cap()}; } return {kind:'주문 제작',pk:e.pk,name:n||'선물',line:n?n+' 님께':O.stage==='gift'?PR[O.p].n+' 선물':'완성된 '+PR[O.p].o,ct:cap(),kt:(n?n+' 님, ':'')+cap()}; }
 function hello(){ var p=PR[O.p], n=A.r&&A.r.n;
   if(O.stage==='gift'){ return '사랑흐름에서 '+(n?n+' 님께 ':'')+jo(p.n,'을','를')+' 선물로 드립니다.\n'+(p.k===2?'편하게 열어 보세요.':'정보를 확인하시고 수정사항이 있으면 수정해서 사용하세요.\n사업 번창하시기 바랍니다.'); }
   if(O.stage==='order'){ return (n?n+' 님, ':'')+'주문하신 '+jo(p.n,'이','가')+' 완성되었습니다.\n열어 보시고 바로 쓰시면 됩니다.'; }
