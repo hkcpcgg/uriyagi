@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- [우리이야기] 261228 · 올리기 화면 「사진에 아이가 나오나요?」 줄이 큰 글씨(200%)에서 화면을 옆으로 밀던 것 고침 · 1번 우리창 -->
 <!-- [우리이야기] 261129 · 유료 방 사진 용량이 다 찼을 때 올리기 누르면 알림(planFullSay) · 카카오 돌아오는 길 state=card_my 는 /card/my/ 로 · 대표 OK 11시 25분 -->
-<!-- ★ 현재 버전 ▶ rec/index.html · v236 · 261126 · [우리이야기] ☰ 맨 아래 「사랑흐름 바로 가기」 밑에 한 줄 「사랑흐름 서비스 ›」 › www.loveflow.ai.kr/use/ (총괄 47번 · 대표 OK 16:47 입구) · 명함 · 모바일 홈페이지 푸터 「사랑흐름」 글자도 /use/ 로 -->
+<!-- ★ 현재 버전 ▶ rec/index.html · v237 · 261230 · [우리이야기] 올리기 화면의 탭 「유튜브 영상」 → 「영상」(1분 이내는 파일로 바로 올릴 수 있는데 유튜브만 되는 줄 알게 하던 것) · 아무것도 안 골랐을 때의 말도 같이 · 대표 12/30 15:14 OK -->
+<!-- (이전) rec/index.html · v236 · 261126 · [우리이야기] ☰ 맨 아래 「사랑흐름 바로 가기」 밑에 한 줄 「사랑흐름 서비스 ›」 › www.loveflow.ai.kr/use/ (총괄 47번 · 대표 OK 16:47 입구) · 명함 · 모바일 홈페이지 푸터 「사랑흐름」 글자도 /use/ 로 -->
 <!-- (이전) rec/index.html · v235 · 261125 · [우리이야기] 명함 만들기 카카오 돌아오는 길 — state=card_t 면 /card/new/?code=…&t=1 (시험 표 이어 줌 · 대표 실폰 16:08) -->
 <!-- (이전) rec/index.html · v234 · 261125 · [우리이야기] lf/frame.js 사본 글 두 곳(총괄-029) — 「⋮ 메뉴(오른쪽 위)」 · 「링크를 복사했어요」 · frame.js?v=31b 로 새로 받게 함 -->
 <!-- (이전) rec/index.html · v233 · 261125 · [우리이야기] 통합 표준 v0.2 글 손질(총괄-027 · 대표 261124 21:04) — 고치기 → 수정 · 지우기 → 삭제(검색 지우기 · 관리자 지우기 규칙표는 그대로) · 성함 → 이름 · 다른 브라우저로 열기 단추 → 휴대폰 기본 앱에서 열기 · 다시 시도 → 다시 하기 · 양해 부탁 → 양해해 주세요 · 그만두기 → 취소 · 주소 복사 → 링크 복사 · 위 방 보이기 확인 → 저장 · 모양 · 동작 그대로 -->
@@ -4758,7 +4759,7 @@ function upNote(){ return A.type==='사진'?'본인이 찍었거나 올릴 권�
 function addView(){
   if(!A._vs){ A._vs=1; visUp('시작'); }   /* ★v91 426 */
   if(!A.type){ A.type='사진'; } A.step=1; scopeFix();
-  var ks=[['사진','사진'],['영상','유튜브 영상'],['글','글'],['링크','링크']];   /* ★v143 657 도식 3 2판 — 위 「취소」 하나 · 탭 넷 */
+  var ks=[['사진','사진'],['영상','영상'],['글','글'],['링크','링크']];   /* ★v143 657 도식 3 2판 — 위 「취소」 하나 · 탭 넷 */
   $('main').innerHTML='<div class="uptop"><button type="button" id="ax">취소</button><b>새 게시물</b><span></span></div>'+
     '<div class="uptabs">'+ks.map(function(k){ return '<button type="button" data-t="'+k[0]+'"'+(A.type===k[0]?' class="on" aria-current="page"':'')+'>'+k[1]+'</button>'; }).join('')+'</div><div id="kb"></div><div id="upLines"></div>';
   $('ax').onclick=function(){ if(dirty()){ leaveSheet(); } else { STACK.pop(); render(); } };
@@ -5024,7 +5025,7 @@ function urlOk(u){ if(telOk(u)){ return true; }  return /^https?:\/\/[a-z0-9.-]+
 function check(){
   if(A.type==='사진'&&!A.photos.length){ return '사진을 골라 주십시오'; }
   if(A.type==='영상'&&A.vf){ if(A.vf.st!=='ok'){ return A.vf.st==='err'?'영상을 올리지 못했습니다 · 다시 골라 주십시오':'영상을 올리는 중입니다 · 조금만 기다려 주십시오'; } if(!A.vsrc){ return '본인 제작인지 타인 제작인지 골라 주십시오'; } }
-  else if(A.type==='영상'){ if(!ytId(A.video)){ return A.video?'유튜브 영상을 찾지 못했습니다 · 주소를 확인해 주십시오':'유튜브 주소를 넣어 주십시오'; } if(!A.vsrc){ return '본인 제작인지 타인 제작인지 골라 주십시오'; } }
+  else if(A.type==='영상'){ if(!ytId(A.video)){ return A.video?'유튜브 영상을 찾지 못했습니다 · 주소를 확인해 주십시오':'영상을 고르거나 유튜브 주소를 넣어 주십시오'; } if(!A.vsrc){ return '본인 제작인지 타인 제작인지 골라 주십시오'; } }
   if(A.type==='글'&&!(A.text||'').trim()){ return '글을 적어 주십시오'; }
   if(A.type==='링크'){ if(!urlOk(A.link.url)){ return '링크 주소를 확인해 주십시오 (https:// 로 시작)'; } if(!(A.title||'').trim()){ return '링크 제목을 적어 주십시오'; } if(!A.link.mine){ return '내가 쓴 글인지 다른 사람 글인지 골라 주십시오'; } }
   return '';
