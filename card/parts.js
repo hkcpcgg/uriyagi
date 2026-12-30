@@ -1,7 +1,7 @@
 /* [우리이야기] card/parts.js · v3 · 261230 · 1번 우리창 · [상품-1230-14 ⑤ · 대표 12/30 17:24 「너무 어수선해」] ⑥ 명함 사진 읽기에 짧은 길 둘을 더함 · 안 부르면 앞과 똑같음
      가) UriParts.scan({ file:고른사진, agree:1, src:'', onDone, onCancel })  부르는 화면이 이미 고른 사진을 넘기면 첫 화면 없이 바로 읽음
      나) UriParts.scan({ row:1, agree:1, ... })  첫 화면을 한 줄(사진 찍기 · 사진 고르기 · 오른쪽 위 ✕)로
-     agree:1 은 부르는 화면의 버튼 곁에 「사진은 글자를 읽는 데만 쓰고 보관하지 않아요」를 이미 보여 준 때만. 안 주면 읽기 앞에 확인 창이 한 번 뜸(동의를 건너뛰지 않음)
+     agree:1 은 부르는 화면의 버튼 곁에 「사진은 글자를 읽는 데만 쓰고 보관하지 않아요. 내 가게 명함만 넣어 주세요.」를 이미 보여 준 때만. 안 주면 읽기 앞에 확인 창이 한 번 뜸(동의를 건너뛰지 않음)
    (이전) card/parts.js · v2 · 261206 · ⑥ UriParts.scan 더함(총괄 · 대표님 12월 6일 18시 18분 · 19시 49분 「명함 사진 찍어 정보 입력 · 부속이 있으니 갖다 쓰고 · 여기서 해」 · 소통 612) — 「받은 명함 저장」(card/scan v1.4.1) 의 동의 › 확인 창 › 찍기 · 앨범 › 하트 기다림 › 읽은 글자 고치기를 글자 그대로 떼어 한 칸으로 · 서버 길도 그 화면과 같음(recCardOcr · agree · dv · 로그인 없이) · card/scan 화면은 그대로(이 칸을 부르지 않음) · ①~⑤ 그대로
    (이전) [우리이야기] card/parts.js · v1 · 261201 · 명함 부속을 다른 상품도 부르게 뗌(총괄 263번 · 대표님 12월 1일 14시 43분 「오늘 안에 장착」 · 상품 공사 252번 크리스마스 카드)
    유료 명함 만들기(card/order)에 묶여 있던 것을 그대로 떼어 한 파일로 · 명함 화면은 그대로(이 파일을 안 부름) · 다른 방은 부르기만(고칠 일은 우리 이야기에 대장 한 줄)
@@ -89,7 +89,7 @@ function scan(o){ css(); o=o||{}; if(!document.getElementById('upsCss')){ var st
       h='<div class="rh"><h3>'+esc(o.title||'명함으로 한 번에 채우기')+'</h3><button type="button" class="rx" data-a="x" aria-label="닫기">✕</button></div>'+
         (S.err?'<div class="msg" style="margin:0 0 9px" role="alert">'+esc(S.err)+'</div>':'')+
         '<div class="rw"><button type="button" data-a="cam">사진 찍기</button><button type="button" data-a="alb">사진 고르기</button></div>'+
-        '<p class="rn">사진은 글자를 읽는 데만 쓰고 보관하지 않아요.</p>';
+        '<p class="rn">사진은 글자를 읽는 데만 쓰고 보관하지 않아요. 내 가게 명함만 넣어 주세요.</p>';
     } else if(S.step==='shot'){
       h='<h3>📷 '+esc(o.title||'명함 사진 한 장이면 기본 정보 입력 끝')+'</h3><p class="sub">찍으면 글자를 읽어 칸을 채워 드려요 · 확인만 눌러 주세요</p>'+
         '<label class="ag"><input type="checkbox" id="upsAg"'+(S.agree?' checked':'')+'><span>사진은 글자를 읽는 데만 쓰고 보관하지 않습니다. 이에 동의합니다.'+(S.agree?' <b style="color:#14593A">· 동의함</b>':'')+'</span></label>'+
