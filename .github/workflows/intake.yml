@@ -1,0 +1,39 @@
+# ★ 현재 버전 ▶ .github/workflows/intake.yml · v1 · 261228 · [공정표 8 · 9-1 · 0번 총괄창] 작업용 저장소의 「낼 것 목록」을 묶어 변경안 하나를 내고 점검을 붙임 · 승인과 합치기는 대표만 · 5번 운영창 검수 전
+#   단추(Run workflow)로 바로 돌림 · 시간표는 보조(GitHub 이 몇 시간씩 늦게 돌림)
+# 켜기 전에 필요한 것: 저장소 설정의 「자동 작업이 PR 만들기」 허용
+name: 올릴 것 묶기
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: intake
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SRC: https://github.com/hkcpcgg/uriyagi-work.git   # 【대표 결정 전】 작업용 저장소 이름 · 정해지면 이 줄만 봄
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash tools/gate/intake.sh
+  check:
+    needs: intake
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    uses: ./.github/workflows/gate-check.yml

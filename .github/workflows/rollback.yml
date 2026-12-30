@@ -1,0 +1,58 @@
+# ★ 현재 버전 ▶ .github/workflows/rollback.yml · v1.1 · 261228 · 끝에 점검 붙이기(gate-check.yml)를 부름 · 261226 · [0번 총괄창 · 대표 12/26 23:33 ok] 급할 때 앞 판으로 되돌리기 — 판 번호를 넣고 돌리면 변경안(PR) 하나가 나옴 · main 에 바로 쓰지 않음 · 대표 승인과 합치기로 끝남
+#   전에 main 에 있던 판만 됨 · 자동 작업(.github) · 되돌리는 도구(tools/gate)는 지금 것 그대로 · 낱장을 짓는 프로그램(.github/selfcheck)은 앞 판으로
+# 켜기 전에 필요한 것: 저장소 설정의 「자동 작업이 PR 만들기」 허용
+name: 앞 판으로 되돌리기
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: '되돌릴 판 번호(대장에 적힌 앞 판)'
+        required: true
+        type: string
+      why:
+        description: '까닭 한 줄'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: rollback
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 되돌리는 변경안 가지
+        id: r
+        env:
+          SHA: ${{ inputs.sha }}
+        run: bash tools/gate/rollback.sh "$SHA"
+      - name: 다시 견줌
+        env:
+          B: ${{ steps.r.outputs.branch }}
+        run: git fetch -q origin "refs/heads/$B" && bash tools/gate/rollback.sh --check FETCH_HEAD
+      - name: 변경안 내기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          B: ${{ steps.r.outputs.branch }}
+          SHA: ${{ inputs.sha }}
+          WHY: ${{ inputs.why }}
+        run: |
+          if [ -n "$(gh pr list --state open --head "$B" --json number -q '.[].number')" ]; then echo "이미 열려 있음"; exit 0; fi
+          gh pr create --base main --head "$B" --title "[급] 앞 판으로 되돌리기 · ${SHA:0:7}" --body "까닭: $WHY"$'\n\n'"전에 main 에 있던 판 그대로인지 견줌 · 맞음"
+  check:
+    needs: propose
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    uses: ./.github/workflows/gate-check.yml
