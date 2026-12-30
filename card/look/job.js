@@ -1,27 +1,27 @@
-/* [우리이야기] card/look/job.js · v1.1 · 261230 · 1번 우리창 · [대표 12/30 18:18 「기본적으로 제공하는 컬러가 나가고 … 바꾸고 싶은 사람은 색 바꾸기, 봉투 바꾸기」 · 18:23 OK] 업종별 명함 디자인
+/* [우리이야기] card/look/job.js · v1.2 · 261230 · 1번 우리창 · [대표 12/30 18:18 「기본적으로 제공하는 컬러가 나가고 … 바꾸고 싶은 사람은 색 바꾸기, 봉투 바꾸기」 · 18:23 OK] 업종별 명함 디자인
    업종을 고르면 명함 맨 위 그림 · 색 · 글씨가 그 업종의 것으로 나옴. 봉투는 저절로 명함과 같은 색
    명함 표의 「판」 칸에 t-업종-색(1~3)으로 적음. 예: t-florist-2 · 색은 card/look/trades.js 의 이름으로 찾음(이 파일보다 먼저 부름)
    LFJob.th('t-florist-2') → { j 업종, i 색 차례, c 색 여섯 } · 아니면 null
    LFJob.head(d, th) 명함 맨 위 그림(사진이 없으면 있는 사진이나 이름 첫 글자로) · LFJob.style(th) 색 · LFJob.guess(상호) 업종 짐작
    LFJob.env(th, LFPack) 봉투에 그 색을 더하고 봉투 이름을 돌려줌
    LFJob.jobs(상자,{th,co,pick}) 업종 고르기 · LFJob.colors(상자,{th,pick}) 색 바꾸기 · LFJob.envs(상자,{card,env,pick}) 봉투 보기와 바꾸기
-   지킬 것: 뾰족한 점 없음(지적 194번) · 음식점은 무늬 없음(192번) · 지역 리더에 정당 색 없음 */
+   지킬 것: 뾰족한 것과 한 점에 모이는 가는 선 없음 · 사람 사진 위에 무늬 없음(지적 194번 · 대표 12/30 18:54 「목 앞에 생선가시 … 이런 디자인은 하지 마」) · 음식점은 무늬 없음(192번) · 지역 리더에 정당 색 없음 */
 (function(w){
 if(w.LFJob){ return; }
 var BASE=/(^|\.)uriyagi\.kr$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)?'':'https://uriyagi.kr';
 /* 차례 = 보이는 차례(대표 12/30 18:41 「지역 리더를 맨 앞에 … 활동 양이 많은 사람들이 명함도 많이 쓰잖아」) · 짐작하는 차례는 GO 에 따로(바꾸지 않음) */
 var J=[
- {k:'civic',n:'지역 리더, 첫인사',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['먹과 상아','솔빛','밤색과 모래'],p:'meet',f:'Nanum Myeongjo',big:1,q:/의회|위원회|국회/},
+ {k:'civic',n:'지역 리더, 첫인사',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['먹과 상아','솔빛','밤색과 모래'],f:'Nanum Myeongjo',big:1,q:/의회|위원회|국회/},
  {k:'street',n:'지역 리더, 현장에서',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['밤색과 모래','먹과 상아','솔빛'],p:'meet',f:'Nanum Myeongjo',big:1},
- {k:'leader',n:'단체장',t:'종친회, 동문회, 협회',g:8,tr:'leader',c:['기와와 한지','대추','옥빛'],p:'tile',f:'Gowun Batang',mid:1,q:/종친회|동문회|동창회|협회|조합|연합회|향우회|부녀회|노인회|마을회/},
- {k:'insurance',n:'보험 설계',t:'보험, 금융',g:6,tr:'insurance',c:['와인','먹빛과 은빛','제비꽃'],p:'flow',f:'Nanum Myeongjo',q:/보험|라이프|생명|화재|금융|재무|자산/},
+ {k:'leader',n:'단체장',t:'종친회, 동문회, 협회',g:8,tr:'leader',c:['기와와 한지','대추','옥빛'],f:'Gowun Batang',mid:1,q:/종친회|동문회|동창회|협회|조합|연합회|향우회|부녀회|노인회|마을회/},
+ {k:'insurance',n:'보험 설계',t:'보험, 금융',g:6,tr:'insurance',c:['와인','먹빛과 은빛','제비꽃'],f:'Nanum Myeongjo',q:/보험|라이프|생명|화재|금융|재무|자산/},
  {k:'realty',n:'부동산',t:'공인중개사',g:5,tr:'realty',c:['햇살과 벽돌','창밖 하늘','나무 그늘'],p:'window',f:'Gowun Dodum',q:/부동산|공인중개|중개사|분양/},
  {k:'car',n:'자동차 영업',t:'새 차, 중고차, 정비',g:6,tr:'car',c:['밤 도로와 불빛','은빛 아침','붉은 노을'],p:'road',f:'',q:/모터스|자동차|오토|카센터|정비|렌터카|중고차|타이어/},
  {k:'office',n:'회사원',t:'영업, 사무',g:6,tr:'office',c:['선명한 파랑','깊은 초록','산호'],p:'flow',f:'',q:/주식회사|\(주\)|㈜|전자|테크|메디칼|제약|산업|상사|물산|기업|무역/},
  {k:'lecture',n:'강사',t:'교육, 컨설팅',g:7,tr:'lecture',c:['잉크와 살구','레몬차','세이지'],p:'ring',f:'Hahmlet',q:/교육|학원|강사|컨설팅|연구소|아카데미|코칭|교습/},
  {k:'interior',n:'인테리어',t:'집수리, 시공',g:5,tr:'interior',c:['테라코타','올리브','모래와 월넛'],p:'arch',f:'Nanum Myeongjo',q:/인테리어|건축|시공|설비|도배|목공|건설|집수리|리모델링|가구/},
  {k:'fitness',n:'운동 코치',t:'헬스, 요가, 필라테스',g:7,tr:'fitness',c:['깊은 물','새벽 라벤더','코랄'],p:'pulse',f:'Gowun Dodum',q:/피트니스|헬스|요가|필라테스|짐$|체육|태권도|골프|수영|댄스|gym/i},
- {k:'dental',n:'병원 · 치과',t:'치과, 의원, 약국',g:4,tr:'dental',c:['물빛','맑은 하늘','라일락'],p:'wave',f:'Gowun Dodum',q:/치과|병원|의원$|내과|외과|안과|소아|피부과|정형|약국|클리닉/},
+ {k:'dental',n:'병원 · 치과',t:'치과, 의원, 약국',g:4,tr:'dental',c:['물빛','맑은 하늘','라일락'],f:'Gowun Dodum',q:/치과|병원|의원$|내과|외과|안과|소아|피부과|정형|약국|클리닉/},
  {k:'hanbang',n:'한의원',t:'한약, 침',g:4,tr:'hanbang',c:['쑥과 한지','감초','오미자'],p:'herb',f:'Gowun Batang',mid:1,q:/한의원|한방|한약/},
  {k:'salon',n:'미용실',t:'헤어, 네일, 피부',g:2,tr:'salon',c:['자두와 버터','체리와 분홍','물빛과 흰색'],p:'hair',f:'Gowun Batang',mid:1,q:/헤어|미용|네일|살롱|뷰티|에스테틱|피부관리|이발|바버|hair/i},
  {k:'food',n:'음식점',t:'한식, 횟집, 고깃집',g:1,tr:'food',c:['나무 상','백자와 먹','옻칠'],f:'Gowun Batang',mid:1,q:/식당|맛집|횟집|고기|갈비|국수|국밥|냉면|분식|치킨|호프|포차|족발|보쌈|찜닭|감자탕|삼겹|한식|중식|일식|초밥|스시|반점|요리|밥상|만두|칼국수|순대|곱창|막창|장어|오리|백숙|레스토랑|피자/},
@@ -39,23 +39,20 @@ var GO='hanbang food cafe florist salon farm pension dental interior realty car 
 function guess(s,t){ s=String(s||'').trim(); if(!s){ return ''; } if(t&&/의원$|의장$|위원장$|당협|도지사$|^(시장|군수|구청장)$/.test(s)){ return 'civic'; } if(t&&/^(회장|이장|통장|조합장|협회장)$/.test(s)){ return 'leader'; } for(var i=0;i<GO.length;i++){ var j=job(GO[i]); if(j.q&&j.q.test(s)){ return j.k; } } return ''; }
 function R(n,f){ var s=''; for(var i=0;i<n;i++){ s+=f(i); } return s; }
 function pa(d){ return '<path d="'+d+'"/>'; }
-function fl(x,y,s,r){ return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+R(5,function(i){ return '<path d="M0-5C-15-16-13-34 0-37C13-34 15-16 0-5Z" transform="rotate('+i*72+')"/>'; })+'<circle r="4.500"/>'+pa('M4 8C12 40 6 70-8 98M7 45C24 34 38 36 46 46C32 56 18 56 7 45ZM2 68C-16 56-30 58-38 68C-24 78-10 79 2 68Z')+'</g>'; }
 var T={
  hair:function(){ return R(26,function(j){ return pa('M-10 '+j*18+R(8,function(){ return 'q12.500-13 25 0t25 0'; })); }); },
- flower:function(){ return fl(48,330,.95,-14)+fl(318,318,1.05,12)+fl(112,60,.8,20)+fl(262,70,.9,-10)+fl(24,140,.7,0)+fl(345,180,.7,25); },
+ flower:function(){ return '<g transform="translate(44 346) scale(0.95)" fill="var(--pop)" stroke="none" opacity=".55"><circle cx="0.0" cy="-21.0" r="17"/><circle cx="20.0" cy="-6.5" r="17"/><circle cx="12.3" cy="17.0" r="17"/><circle cx="-12.3" cy="17.0" r="17"/><circle cx="-20.0" cy="-6.5" r="17"/><circle r="9" fill="var(--bg)"/></g><g transform="translate(320 336) scale(1.05)" fill="var(--pop)" stroke="none" opacity=".55"><circle cx="0.0" cy="-21.0" r="17"/><circle cx="20.0" cy="-6.5" r="17"/><circle cx="12.3" cy="17.0" r="17"/><circle cx="-12.3" cy="17.0" r="17"/><circle cx="-20.0" cy="-6.5" r="17"/><circle r="9" fill="var(--bg)"/></g><g transform="translate(88 398) scale(0.5)" fill="var(--pop)" stroke="none" opacity=".55"><circle cx="0.0" cy="-21.0" r="17"/><circle cx="20.0" cy="-6.5" r="17"/><circle cx="12.3" cy="17.0" r="17"/><circle cx="-12.3" cy="17.0" r="17"/><circle cx="-20.0" cy="-6.5" r="17"/><circle r="9" fill="var(--bg)"/></g><g transform="translate(276 402) scale(0.55)" fill="var(--pop)" stroke="none" opacity=".55"><circle cx="0.0" cy="-21.0" r="17"/><circle cx="20.0" cy="-6.5" r="17"/><circle cx="12.3" cy="17.0" r="17"/><circle cx="-12.3" cy="17.0" r="17"/><circle cx="-20.0" cy="-6.5" r="17"/><circle r="9" fill="var(--bg)"/></g>'; },
  latte:function(){ return R(13,function(i){ var r=60+i*21; return pa('M'+(180-r)+' 172C'+(180-r)+' '+(172-r*1.28)+' '+(180+r*1.04)+' '+(172-r*1.3)+' '+(180+r)+' '+(172+6*Math.sin(i))+'C'+(180+r*.97)+' '+(172+r*1.36)+' '+(180-r*1.02)+' '+(172+r*1.28)+' '+(180-r)+' 172Z'); }); },
- wave:function(){ return R(17,function(i){ var y=i*27; return pa('M-10 '+(20+y)+'C70 '+(-28+y)+' 130 '+(70+y)+' 200 '+(22+y)+'S310 '+(-20+y)+' 372 '+(28+y)); }); },
  hill:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".45" d="M0 262C70 214 130 226 196 262S310 300 360 246V460H0Z"/><path opacity=".6" d="M0 316C60 288 120 296 180 322S300 350 360 300V460H0Z"/><path d="M0 372C80 336 150 350 214 370S320 392 360 362V400C250 428 110 392 0 426Z"/></g>'; },
  ridge:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".4" d="M0 268C40 232 76 214 112 246C150 208 196 200 236 244C276 214 320 220 360 254V460H0Z"/><path opacity=".6" d="M0 322C60 282 104 276 150 312C210 268 280 276 360 318V460H0Z"/><path d="M0 378C90 336 180 352 240 374S320 388 360 368V400C250 428 110 392 0 426Z"/></g>'; },
- arch:function(){ return R(3,function(g){ return R(7,function(i){ var r=66-i*9.5,x=[52,190,328][g],y=[200,96,226][g]; return pa('M'+(x-r)+' 460V'+y+'a'+r+' '+r+' 0 0 1 '+2*r+' 0V460'); }); }); },
- flow:function(){ return R(20,function(i){ return pa('M-10 '+(64+i*11)+'C80 '+(10+i*15)+' 150 '+(250-i*3)+' 236 '+(168+i*6)+'S330 '+(10+i*13)+' 372 '+(66+i*9)); }); },
- meet:function(){ return R(15,function(i){ return pa('M'+(-60+i*34)+' 440C'+(-20+i*30)+' 330 '+(120+i*8)+' 300 '+(168+i*2)+' 210S'+(230+i*6)+' 60 '+(262+i*13)+' -10'); }); },
- tile:function(){ return R(10,function(r){ return R(10,function(c){ var x=c*44+(r%2?-22:0),y=20+r*24; return pa('M'+x+' '+y+'a22 22 0 0 0 44 0M'+(x+8)+' '+y+'a14 14 0 0 0 28 0'); }); }); },
+ arch:function(){ return '<g fill="var(--pop)" stroke="none" opacity=".5"><path d="M-14 460V200a66 66 0 0 1 132 0V460Z"/><path opacity=".6" d="M262 460V226a66 66 0 0 1 132 0V460Z"/></g>'; },
+ flow:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".5" d="M0 150C70 104 130 184 200 150S310 116 360 138V460H0Z"/><path opacity=".5" d="M0 196C80 170 150 226 220 194S320 172 360 186V460H0Z"/></g>'; },
+ meet:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".5" d="M0 268C70 222 130 302 200 268S310 234 360 256V460H0Z"/><path opacity=".5" d="M0 314C80 288 150 344 220 312S320 290 360 304V460H0Z"/></g>'; },
  window:function(){ return R(8,function(r){ return R(8,function(c){ return pa('M'+(8+c*48)+' '+(44+r*58)+'V'+(22+r*58)+'a15 15 0 0 1 30 0v22a5 5 0 0 1-5 5h-20a5 5 0 0 1-5-5Z'); }); }); },
- road:function(){ return R(16,function(i){ return pa('M-10 '+(300+i*7)+'C90 '+(330-i*3)+' 130 '+(150+i*9)+' 220 '+(130+i*7)+'S340 '+(100-i*3)+' 372 '+(10+i*9)); }); },
+ road:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".5" d="M0 262C70 216 130 296 200 262S310 228 360 250V460H0Z"/><path opacity=".5" d="M0 308C80 282 150 338 220 306S320 284 360 298V460H0Z"/></g>'; },
  ring:function(){ return R(15,function(i){ return '<circle cx="236" cy="176" r="'+(40+i*22)+'"/>'; }); },
- herb:function(){ return [[40,300,-20],[318,300,18],[60,120,12],[306,110,-16]].map(function(v){ return '<g transform="translate('+v[0]+' '+v[1]+') rotate('+v[2]+')">'+pa('M0 70C2 30-2-10 0-66')+R(6,function(i){ var y=i*20; return pa('M0 '+(50-y)+'C16 '+(46-y)+' 28 '+(34-y)+' 32 '+(20-y)+'C16 '+(20-y)+' 4 '+(30-y)+' 0 '+(50-y)+'ZM0 '+(44-y)+'C-16 '+(40-y)+' -28 '+(28-y)+' -32 '+(14-y)+'C-16 '+(14-y)+' -4 '+(24-y)+' 0 '+(44-y)+'Z'); })+'</g>'; }).join(''); },
- pulse:function(){ return R(13,function(i){ var y=i*20; return pa('M-10 '+(70+y)+'C70 '+(70+y)+' 90 '+(66+y)+' 116 '+(20+y)+'S150 '+(150+i*14)+' 178 '+(120+i*17)+'S206 '+(40+y)+' 236 '+(64+y)+'S320 '+(72+y)+' 372 '+(70+y)); }); }};
+ herb:function(){ return '<g fill="var(--pop)" stroke="none"><circle opacity=".3" cx="180" cy="186" r="196"/><circle opacity=".5" cx="180" cy="186" r="166"/></g>'; },
+ pulse:function(){ return '<g fill="var(--pop)" stroke="none"><path opacity=".5" d="M0 232C70 186 130 266 200 232S310 198 360 220V460H0Z"/><path opacity=".5" d="M0 278C80 252 150 308 220 276S320 254 360 268V460H0Z"/></g>'; }};
 var U=0;
 /* 맨 위 그림 — face 얼굴 · cover 배경. 한 장만 있으면 그 한 장으로, 둘 다 없으면 이름 첫 글자 */
 function head(d,v){ var o=th(v); if(!o){ return ''; } var j=o.j,u='lj'+(++U)+'_',F=d.face||'',C=d.cover||'',ini=esc(String(d.name||d.brand||'').trim().charAt(0));
@@ -66,19 +63,18 @@ function head(d,v){ var o=th(v); if(!o){ return ''; } var j=o.j,u='lj'+(++U)+'_'
   var L=j.p?'<g fill="none" stroke="var(--pop)" stroke-width="1.7" stroke-linecap="round" '+(/^(hill|ridge)$/.test(j.p)?'':'mask="url(#'+u+'f)"')+'>'+T[j.p]()+'</g>':'';
   function S(h,df,b){ return '<svg class="lj-hd" viewBox="0 0 360 '+h+'" role="img" aria-label="'+esc((d.name||d.brand||'')+' 사진')+'"><defs><linearGradient id="'+u+'h" gradientUnits="userSpaceOnUse" x1="0" y1="'+(h-90)+'" x2="0" y2="'+(h-4)+'"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="'+u+'f" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="'+(h+40)+'"><rect x="-20" y="-20" width="400" height="'+(h+40)+'" fill="url(#'+u+'h)"/></mask>'+df+'</defs>'+b+'</svg>'; }
   function fade(h,a){ return '<linearGradient id="'+u+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="'+a+'" stop-color="#fff"/><stop offset=".99" stop-color="#000"/></linearGradient><mask id="'+u+'m"><rect width="360" height="'+h+'" fill="url(#'+u+'g)"/></mask>'; }
-  function mv(t){ return L.replace('<g fill','<g transform="'+t+'" fill').replace(/mask="[^"]*"/,''); }
   var H={
   food:function(){ return S(356,cp('a','<path d="M0 0H360V262C300 306 250 312 180 312S60 306 0 262Z"/>')+cp('b','<circle cx="180" cy="306" r="44"/>'),im('cover',0,0,360,312,ci('a'))+'<circle cx="180" cy="306" r="50" fill="var(--bg)"/>'+im('face',136,262,88,88,ci('b'))); },
   salon:function(){ return S(312,cp('a','<path d="M75 312V145a105 105 0 0 1 210 0V312Z"/>'),L+im('face',75,40,210,272,ci('a'),'',1)); },
-  florist:function(){ return S(424,cp('a','<path d="M0 0H360V256'+R(6,function(){ return 'a30 30 0 0 1-60 0'; })+'Z"/>')+cp('b',R(9,function(i){ return '<circle cx="'+(180+48*Math.cos(i*.698)).toFixed(1)+'" cy="'+(340+48*Math.sin(i*.698)).toFixed(1)+'" r="25"/>'; })+'<circle cx="180" cy="340" r="54"/>'),L+im('cover',0,0,360,290,ci('a'))+im('face',104,264,152,152,ci('b'))); },
+  florist:function(){ return S(424,cp('a','<path d="M0 0H360V258C310 296 250 296 180 278S50 262 0 286Z"/>')+cp('b','<circle cx="180" cy="334" r="74"/>'),L+im('cover',0,0,360,290,ci('a'))+'<circle cx="180" cy="334" r="81" fill="var(--bg)"/>'+im('face',104,258,152,152,ci('b'))); },
   cafe:function(){ return S(352,cp('a','<circle cx="180" cy="172" r="134"/>'),L+im('cover',46,38,268,268,ci('a'),'',1)); },
   dental:function(){ return S(366,cp('a','<path d="M0 0H360V214C300 292 220 176 128 236C78 268 34 268 0 242Z"/>')+cp('b','<circle cx="268" cy="276" r="74"/>'),'<path d="M0 0H360V252C296 322 216 206 132 266C84 300 36 300 0 276Z" fill="var(--pop)" opacity=".55"/>'+L+im('cover',0,0,360,272,ci('a'))+im('face',194,202,148,148,ci('b'))); },
   farm:function(){ return S(420,cp('a','<circle cx="180" cy="328" r="74"/>')+cp('b','<path d="M0 0H360V290C300 336 250 300 180 290S60 268 0 306Z"/>'),im('cover',0,0,360,330,ci('b'))+L+'<path d="M0 404C90 372 170 396 230 404S320 414 360 396V420H0Z" fill="var(--bg)"/>'+im('face',106,254,148,148,ci('a'))); },
   pension:function(){ return S(420,cp('a','<circle cx="180" cy="330" r="74"/>')+cp('b','<path d="M0 0H360V290C300 336 250 300 180 290S60 268 0 306Z"/>'),im('cover',0,0,360,330,ci('b'))+L+'<path d="M0 404C90 372 170 396 230 404S320 414 360 396V420H0Z" fill="var(--bg)"/>'+im('face',106,256,148,148,ci('a'))); },
   interior:function(){ return S(376,cp('a','<path d="M84 270V176a138 138 0 0 1 276-6V322C318 346 250 350 176 344Q84 338 84 270Z"/>')+cp('b','<path d="M24 292a58 58 0 0 1 116 0V318a50 50 0 0 1-50 50H74a50 50 0 0 1-50-50Z"/>'),L+im('cover',84,36,276,308,ci('a'))+im('face',20,234,124,134,ci('b'))); },
   office:function(){ return S(306,'<linearGradient id="'+u+'g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--main)"/><stop offset="1" stop-color="var(--pop)"/></linearGradient>'+cp('a','<path d="M0 0H360V196C318 268 236 120 146 196C92 242 36 246 0 214Z"/>')+cp('b','<circle cx="250" cy="198" r="92"/>'),'<g '+ci('a')+'><rect width="360" height="306" fill="url(#'+u+'g)"/>'+L+'</g>'+im('face',158,106,184,184,ci('b'),'',1)); },
-  insurance:function(){ return S(388,fade(380,.66),mv('translate(0 150)')+im('face',0,0,360,380,'mask="url(#'+u+'m)"','xMidYMin',1)); },
-  civic:function(){ return S(392,fade(384,.7),im('face',0,0,360,384,'mask="url(#'+u+'m)"','xMidYMin',1)+mv('translate(0 300) scale(1 .3)')); },
+  insurance:function(){ return S(388,fade(380,.66),im('face',0,0,360,380,'mask="url(#'+u+'m)"','xMidYMin',1)); },
+  civic:function(){ return S(392,fade(384,.7),im('face',0,0,360,384,'mask="url(#'+u+'m)"','xMidYMin',1)); },
   street:function(){ return S(366,cp('a','<path d="M0 0H360V232C296 300 214 196 126 246C78 272 34 268 0 246Z"/>')+cp('b','<circle cx="84" cy="282" r="76"/>'),L+im('cover',0,0,360,290,ci('a'))+im('face',6,204,156,156,ci('b'))); },
   leader:function(){ return S(400,cp('a','<path d="M0 0H360V212C312 244 262 256 180 256S48 244 0 212Z"/>')+cp('b','<circle cx="180" cy="300" r="86"/>'),L+im('cover',0,0,360,258,ci('a'))+im('face',92,212,176,176,ci('b'))); },
   realty:function(){ return S(350,cp('a','<path d="M24 256V152a74 74 0 0 1 148 0V238a74 74 0 0 1-148 0Z"/>')+cp('b','<path d="M190 284V110a73 73 0 0 1 146 0V267a73 73 0 0 1-146 0Z"/>'),L+im('face',10,76,176,240,ci('a'))+im('cover',188,34,150,308,ci('b'))); },
