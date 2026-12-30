@@ -169,9 +169,9 @@ page(dict(id='sample-run', title='견본 · 강변 새벽 러닝 크루', sub='�
 ]))
 
 # ③ 자동차 영업
-page(dict(id='sample-car', title='견본 · 홍길동 차장', sub='○○자동차 ○○지점 · 새 차 · 리스 · 렌트 상담', desc='자동차 영업 모바일 홈페이지 견본 · 사랑흐름',
+page(dict(id='sample-car', title='견본 · 김민준 차장', sub='○○자동차 ○○지점 · 새 차 · 리스 · 렌트 상담', desc='자동차 영업 모바일 홈페이지 견본 · 사랑흐름',
   og=S + 'hike/h6.jpg', cover=cover_svg(CAR_SEDAN, '#9DB7C9', '#1E4A76'), mk=PAY, mini=[('디지털 명함 보기', '/card/sample-v3/car/'), ('사랑흐름으로 더 풍성하게', 'https://www.loveflow.ai.kr/use/')], body=[
-  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#1E4A76"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#1E4A76"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '홍길동', '차장', '출고 1,200대 · 상담은 편하게 (가상)'),
+  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#1E4A76"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#1E4A76"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '김민준', '차장', '출고 1,200대 · 상담은 편하게 (가상)'),
   acts([('call', '전화'), ('sms', '문자'), ('kakao', '카카오톡'), ('map', '지점 위치')]),
   '<h2>판매 차종</h2>' + rows([
     ('<img src="%s" alt="" style="width:48px;height:48px;border-radius:10px;background:#FFF4DE">' % svg_uri(CAR_SMALL), '경차', '첫 차 · 출퇴근 · 세금 · 주차 부담 적게', '견적 ›'),
@@ -187,9 +187,9 @@ page(dict(id='sample-car', title='견본 · 홍길동 차장', sub='○○자동
 ]))
 
 # ④ 정치인(지역 의원) — 정당 · 실제 인물 없음
-page(dict(id='sample-council', title='견본 · ○○시의원 홍길동', sub='○○동 · ○○동 · ○○동 · 주민 곁에서', desc='지역 의원 모바일 홈페이지 견본 · 사랑흐름',
+page(dict(id='sample-council', title='견본 · ○○시의원 한도윤', sub='○○동 · ○○동 · ○○동 · 주민 곁에서', desc='지역 의원 모바일 홈페이지 견본 · 사랑흐름',
   og=S + 'bike/b4.jpg', cover=S + 'hike/h6.jpg', mk=PAY, mini=MINI_P, body=[
-  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#1E4A76"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#1E4A76"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '홍길동', '○○시의원', '○○위원회 · 가상 인물 · 견본'),
+  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#1E4A76"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#1E4A76"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '한도윤', '○○시의원', '○○위원회 · 가상 인물 · 견본'),
   acts([('doc', '민원 접수'), ('call', '사무실 전화'), ('cal', '의정 일정'), ('map', '사무실')]),
   fold('인사드립니다', '동네 일은 동네에서 듣고 풉니다.', '동네 일은 동네에서 듣고 풉니다. 매주 화요일 오후는 사무실 문을 열어 두고 주민 이야기를 듣습니다. (가상 인물 · 견본 글)'),
   '<h2>우리 동네 현안</h2>' + rows([
