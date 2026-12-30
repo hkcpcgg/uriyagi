@@ -5620,7 +5620,7 @@ function nameBuild(){
     '<div class="nbv" id="nbV"></div>'+
     '<label class="f">① 어디 · 어느 방 <small>지역 · 학교 · 기수 · 단체 이름</small></label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="nbF" maxlength="20" placeholder="지역 · 학교 · 단체 이름을 입력하세요" autocomplete="off">'+esc(st.front)+'</textarea>'+
     '<label class="f">② 누구의</label><div class="nbw">'+NB_WHO.map(function(w,i){ return '<button type="button" class="chip s'+(i===st.who?' on':'')+'" data-nw="'+i+'">'+w[0]+'</button>'; }).join('')+'</div>'+
-    '<div id="nbNe" style="display:none"><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="nbNeV" maxlength="10" placeholder="예: 홍길동" autocomplete="off">'+esc(st.ne)+'</textarea><small class="note">「○○네 가족 이야기」의 ○○</small></div>'+
+    '<div id="nbNe" style="display:none"><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="nbNeV" maxlength="10" placeholder="예: 김민수" autocomplete="off">'+esc(st.ne)+'</textarea><small class="note">「○○네 가족 이야기」의 ○○</small></div>'+
     '<div id="nbOwn" style="display:none"><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="nbOwnV" maxlength="20" placeholder="예: 그때 그 시절" autocomplete="off">'+esc(st.own)+'</textarea><small class="note">뒤에 「이야기」가 붙습니다</small></div>'+
     '<label class="f">③ 이야기</label><div class="nbe">이야기 <small>— 모든 방에 같게 붙습니다</small></div>'+
     '<div id="nbM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="nbNo" type="button">취소</button><button class="btn" id="nbOk" type="button">이 이름으로</button></div>',function(){
@@ -6265,7 +6265,7 @@ function hoDraw(d){
   h+='<p class="sl2">관리하는 분</p>'+(d.admins||[]).map(function(x){ return '<div class="sw"><span><b>'+esc(x.name||'')+(x.me?' <span class="tag t-on">나</span>':'')+'</b><small>관리자'+(x.kakao?' · 카카오 확인':'')+'</small></span></div>'; }).join('');
   pend.forEach(function(x){ h+='<div class="sw"><span><b>'+esc(x.name||'')+' <span class="tag t-wait">위임 대기</span></b><small>'+esc(x.until||'')+'까지 · 한 번</small></span><span style="display:flex;gap:6px;flex:none"><button type="button" class="sbtn" data-hre="'+esc(x.no)+'">다시 보내기</button><button type="button" class="sbtn red" data-hno="'+esc(x.no)+'">위임 취소</button>'+qh('hand')+'</span></div>'; });
   if(d.canLeave){ h+='<button class="btn" id="hoOut" type="button" style="background:#0F6E56">관리자에서 빠지기</button><p class="note">빠지시면 이 방에는 멤버로 남습니다. '+qh('hand')+'</p>'; }
-  else { h+='<label class="f" style="margin-top:12px">맡으실 분 성명</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="hoN" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></textarea><div id="hoE"></div><button class="btn kakao" id="hoGo" type="button">'+KICON+'카카오톡으로 보내기</button><button class="btn line" id="hoCp" type="button">링크 만들어 복사</button>'; }
+  else { h+='<label class="f" style="margin-top:12px">맡으실 분 성명</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="hoN" maxlength="20" placeholder="예: 김민수" autocomplete="off"></textarea><div id="hoE"></div><button class="btn kakao" id="hoGo" type="button">'+KICON+'카카오톡으로 보내기</button><button class="btn line" id="hoCp" type="button">링크 만들어 복사</button>'; }
   h+='<button class="btn line lv" id="hoX" type="button">닫기</button>';
   el.innerHTML=h; $('hoX').onclick=closeSheet;
   function make(cb){ var v=($('hoN').value||'').trim(); if(!v){ $('hoE').innerHTML='<div class="err">맡으실 분 성명을 넣어 주십시오.</div>'; $('hoN').focus(); return; }
@@ -6685,7 +6685,7 @@ function plugOff(no,nm,wt){ if(wt&&String(wt)==='2'){ api({action:'recPlug',act:
   });
 }
 function subAdmin(com,nm){
-  sheet('<h2>'+esc(nm)+' 관리자 지정</h2><p class="lead" style="margin-top:4px">관리자가 없는 아래 방에 관리자를 세웁니다. 임명 링크를 그분께 보내 주십시오.</p><label class="f">관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="saN" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></textarea>'+
+  sheet('<h2>'+esc(nm)+' 관리자 지정</h2><p class="lead" style="margin-top:4px">관리자가 없는 아래 방에 관리자를 세웁니다. 임명 링크를 그분께 보내 주십시오.</p><label class="f">관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="saN" maxlength="20" placeholder="예: 김민수" autocomplete="off"></textarea>'+
     '<div id="saM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="saNo" type="button">취소</button><button class="btn" id="saOk" type="button">링크 만들기</button></div>',function(){
     $('saNo').onclick=closeSheet;
     $('saOk').onclick=function(){ var v=$('saN').value.trim(); if(!v){ $('saM').innerHTML='<div class="err">관리자 이름을 적어 주십시오.</div>'; return; }
@@ -6828,7 +6828,7 @@ function makeSheet(){
   sheet('<h2>아래 방 열기</h2><p class="lead" style="margin-top:4px">「'+esc(ME.comName||'')+'」 아래에 새 방을 엽니다. 열면 바로 이어집니다.</p>'+
     kpHtml()+'<label class="f">이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="smN" maxlength="40" placeholder="예: 2026 가을 축제 이야기" autocomplete="off"></textarea>'+rmHtml()+
     '<label class="f">새 방 관리자</label><div class="strip" style="padding:0">'+(ME.kakao?'<button type="button" class="chip s on" data-wh="me">내가 맡기</button>':'')+'<button type="button" class="chip s'+(ME.kakao?'':' on')+'" data-wh="other">다른 분께 맡기</button></div>'+
-    '<div id="smO"'+(ME.kakao?' hidden':'')+'><label class="f">맡을 분 이름 <small>임명 링크를 그분께 보냅니다</small></label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="smA" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></textarea></div>'+
+    '<div id="smO"'+(ME.kakao?' hidden':'')+'><label class="f">맡을 분 이름 <small>임명 링크를 그분께 보냅니다</small></label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="smA" maxlength="20" placeholder="예: 김민수" autocomplete="off"></textarea></div>'+
     '<div id="smM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="smNo" type="button">취소</button><button class="btn" id="smOk" type="button">방 열기</button></div>',function(dd){
     kpWire(dd,st,$('smN'));
     each(dd,'[data-wh]',function(b){ b.onclick=function(){ who=b.getAttribute('data-wh'); each(dd,'[data-wh]',function(o){ o.classList.toggle('on',o===b); }); $('smO').hidden=(who==='me'); }; });
@@ -7822,7 +7822,7 @@ function hqConfirm(t,lead,okT,red,run){
 function hqAct(a,x){
   if(a==='plan'){ hqPlanSheet(x); return; }   /* ★v57 349 */
   if(a==='admin'){
-    sheet('<h2>관리자 지정</h2><p class="lead" style="margin-top:4px">「'+esc(x.name)+'」에 관리자를 지정합니다. 임명 링크를 그분께 보내 주십시오. 받은 분이 카카오로 확인하면 관리자가 됩니다.</p><label class="f">관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="haN" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></textarea><div id="haM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="haNo" type="button">취소</button><button class="btn" id="haOk" type="button">링크 만들기</button></div>',function(){
+    sheet('<h2>관리자 지정</h2><p class="lead" style="margin-top:4px">「'+esc(x.name)+'」에 관리자를 지정합니다. 임명 링크를 그분께 보내 주십시오. 받은 분이 카카오로 확인하면 관리자가 됩니다.</p><label class="f">관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="haN" maxlength="20" placeholder="예: 김민수" autocomplete="off"></textarea><div id="haM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="haNo" type="button">취소</button><button class="btn" id="haOk" type="button">링크 만들기</button></div>',function(){
       $('haNo').onclick=closeSheet;
       $('haOk').onclick=function(){ var v=$('haN').value.trim(); if(!v){ $('haM').innerHTML='<div class="err">관리자 이름을 적어 주십시오.</div>'; return; } var b=this; b.disabled=true;
         hqApi({action:'recHq',act:'admin',com:x.com,admin:v,_busy:'관리자 링크를 만드는 중입니다'},function(r){ b.disabled=false; if(r.status!=='ok'){ $('haM').innerHTML='<div class="err">'+esc(r.msg||'만들지 못했습니다.')+'</div>'; return; } linkSheet(v+' 님 관리자 임명 링크','받은 분이 카카오로 확인하면 「'+esc(x.name)+'」 관리자가 됩니다.',r.adminLink,'7일 안에 한 번만 쓰입니다. '+esc(r.until||'')+'까지 · 그분께만 보내 주십시오.'); hqRefresh(); }); };
@@ -7861,7 +7861,7 @@ function hqMake(){
   (function(){   /* ★v74 412 두 갈래 · 종류 */
     var st={kind:'',frame:'',room:'닫힌 방'};
     sheet('<h2>새 방 · 기록관 만들기</h2>'+kpHtml()+'<label class="f">이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="hmN" maxlength="40" placeholder="예: 문산초 59회 우리 친구들 이야기" autocomplete="off"></textarea>'+
-      '<label class="f">첫 관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="hmA" maxlength="20" placeholder="예: 홍길동" autocomplete="off"></textarea>'+rmHtml()+
+      '<label class="f">첫 관리자 이름</label><textarea class="t one" rows="1" wrap="off" enterkeyhint="done" id="hmA" maxlength="20" placeholder="예: 김민수" autocomplete="off"></textarea>'+rmHtml()+
       '<div id="hmM"></div><div class="pair" style="margin-top:14px"><button class="btn line" id="hmNo" type="button">취소</button><button class="btn" id="hmOk" type="button">만들기</button></div>',function(d){
       kpWire(d,st,$('hmN'));
       $('hmNo').onclick=closeSheet;
