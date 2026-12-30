@@ -1,4 +1,4 @@
-/* [우리이야기] card/look/job.js · v1 · 261230 · 1번 우리창 · [대표 12/30 18:18 「기본적으로 제공하는 컬러가 나가고 … 바꾸고 싶은 사람은 색 바꾸기, 봉투 바꾸기」 · 18:23 OK] 업종별 명함 디자인
+/* [우리이야기] card/look/job.js · v1.1 · 261230 · 1번 우리창 · [대표 12/30 18:18 「기본적으로 제공하는 컬러가 나가고 … 바꾸고 싶은 사람은 색 바꾸기, 봉투 바꾸기」 · 18:23 OK] 업종별 명함 디자인
    업종을 고르면 명함 맨 위 그림 · 색 · 글씨가 그 업종의 것으로 나옴. 봉투는 저절로 명함과 같은 색
    명함 표의 「판」 칸에 t-업종-색(1~3)으로 적음. 예: t-florist-2 · 색은 card/look/trades.js 의 이름으로 찾음(이 파일보다 먼저 부름)
    LFJob.th('t-florist-2') → { j 업종, i 색 차례, c 색 여섯 } · 아니면 null
@@ -9,31 +9,34 @@
 (function(w){
 if(w.LFJob){ return; }
 var BASE=/(^|\.)uriyagi\.kr$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)?'':'https://uriyagi.kr';
+/* 차례 = 보이는 차례(대표 12/30 18:41 「지역 리더를 맨 앞에 … 활동 양이 많은 사람들이 명함도 많이 쓰잖아」) · 짐작하는 차례는 GO 에 따로(바꾸지 않음) */
 var J=[
+ {k:'civic',n:'지역 리더, 첫인사',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['먹과 상아','솔빛','밤색과 모래'],p:'meet',f:'Nanum Myeongjo',big:1,q:/의회|위원회|국회/},
+ {k:'street',n:'지역 리더, 현장에서',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['밤색과 모래','먹과 상아','솔빛'],p:'meet',f:'Nanum Myeongjo',big:1},
+ {k:'leader',n:'단체장',t:'종친회, 동문회, 협회',g:8,tr:'leader',c:['기와와 한지','대추','옥빛'],p:'tile',f:'Gowun Batang',mid:1,q:/종친회|동문회|동창회|협회|조합|연합회|향우회|부녀회|노인회|마을회/},
+ {k:'insurance',n:'보험 설계',t:'보험, 금융',g:6,tr:'insurance',c:['와인','먹빛과 은빛','제비꽃'],p:'flow',f:'Nanum Myeongjo',q:/보험|라이프|생명|화재|금융|재무|자산/},
+ {k:'realty',n:'부동산',t:'공인중개사',g:5,tr:'realty',c:['햇살과 벽돌','창밖 하늘','나무 그늘'],p:'window',f:'Gowun Dodum',q:/부동산|공인중개|중개사|분양/},
+ {k:'car',n:'자동차 영업',t:'새 차, 중고차, 정비',g:6,tr:'car',c:['밤 도로와 불빛','은빛 아침','붉은 노을'],p:'road',f:'',q:/모터스|자동차|오토|카센터|정비|렌터카|중고차|타이어/},
+ {k:'office',n:'회사원',t:'영업, 사무',g:6,tr:'office',c:['선명한 파랑','깊은 초록','산호'],p:'flow',f:'',q:/주식회사|\(주\)|㈜|전자|테크|메디칼|제약|산업|상사|물산|기업|무역/},
+ {k:'lecture',n:'강사',t:'교육, 컨설팅',g:7,tr:'lecture',c:['잉크와 살구','레몬차','세이지'],p:'ring',f:'Hahmlet',q:/교육|학원|강사|컨설팅|연구소|아카데미|코칭|교습/},
+ {k:'interior',n:'인테리어',t:'집수리, 시공',g:5,tr:'interior',c:['테라코타','올리브','모래와 월넛'],p:'arch',f:'Nanum Myeongjo',q:/인테리어|건축|시공|설비|도배|목공|건설|집수리|리모델링|가구/},
+ {k:'fitness',n:'운동 코치',t:'헬스, 요가, 필라테스',g:7,tr:'fitness',c:['깊은 물','새벽 라벤더','코랄'],p:'pulse',f:'Gowun Dodum',q:/피트니스|헬스|요가|필라테스|짐$|체육|태권도|골프|수영|댄스|gym/i},
+ {k:'dental',n:'병원 · 치과',t:'치과, 의원, 약국',g:4,tr:'dental',c:['물빛','맑은 하늘','라일락'],p:'wave',f:'Gowun Dodum',q:/치과|병원|의원$|내과|외과|안과|소아|피부과|정형|약국|클리닉/},
+ {k:'hanbang',n:'한의원',t:'한약, 침',g:4,tr:'hanbang',c:['쑥과 한지','감초','오미자'],p:'herb',f:'Gowun Batang',mid:1,q:/한의원|한방|한약/},
+ {k:'salon',n:'미용실',t:'헤어, 네일, 피부',g:2,tr:'salon',c:['자두와 버터','체리와 분홍','물빛과 흰색'],p:'hair',f:'Gowun Batang',mid:1,q:/헤어|미용|네일|살롱|뷰티|에스테틱|피부관리|이발|바버|hair/i},
  {k:'food',n:'음식점',t:'한식, 횟집, 고깃집',g:1,tr:'food',c:['나무 상','백자와 먹','옻칠'],f:'Gowun Batang',mid:1,q:/식당|맛집|횟집|고기|갈비|국수|국밥|냉면|분식|치킨|호프|포차|족발|보쌈|찜닭|감자탕|삼겹|한식|중식|일식|초밥|스시|반점|요리|밥상|만두|칼국수|순대|곱창|막창|장어|오리|백숙|레스토랑|피자/},
  {k:'cafe',n:'카페',t:'커피, 빵, 디저트',g:1,tr:'cafe',c:['에스프레소와 크림','살구 라떼','밀크티와 체리'],p:'latte',f:'Gowun Dodum',mid:1,q:/카페|커피|로스터|디저트|베이커리|빵|제과|찻집|다방|coffee|cafe/i},
  {k:'florist',n:'꽃집',t:'꽃다발, 화분',g:2,tr:'florist',c:['작약','유칼립투스','수국'],p:'flower',f:'Song Myung',mid:1,q:/꽃|플라워|화원|화훼|플로|flower/i},
- {k:'salon',n:'미용실',t:'헤어, 네일, 피부',g:2,tr:'salon',c:['자두와 버터','체리와 분홍','물빛과 흰색'],p:'hair',f:'Gowun Batang',mid:1,q:/헤어|미용|네일|살롱|뷰티|에스테틱|피부관리|이발|바버|hair/i},
- {k:'farm',n:'농장',t:'과수원, 직거래',g:3,tr:'farm',c:['잘 익은 사과','햇귤','새순'],p:'hill',f:'Hahmlet',mid:1,q:/농장|과수원|농원|영농|목장|양봉|농업/},
  {k:'pension',n:'펜션',t:'민박, 숙박',g:3,tr:'pension',c:['노을','숲속 아침','별밤'],p:'ridge',f:'Hahmlet',mid:1,q:/펜션|민박|숙박|호텔|모텔|게스트|글램핑|캠핑|리조트|스테이/},
- {k:'dental',n:'병원 · 치과',t:'치과, 의원, 약국',g:4,tr:'dental',c:['물빛','맑은 하늘','라일락'],p:'wave',f:'Gowun Dodum',q:/치과|병원|의원$|내과|외과|안과|소아|피부과|정형|약국|클리닉/},
- {k:'hanbang',n:'한의원',t:'한약, 침',g:4,tr:'hanbang',c:['쑥과 한지','감초','오미자'],p:'herb',f:'Gowun Batang',mid:1,q:/한의원|한방|한약/},
- {k:'interior',n:'인테리어',t:'집수리, 시공',g:5,tr:'interior',c:['테라코타','올리브','모래와 월넛'],p:'arch',f:'Nanum Myeongjo',q:/인테리어|건축|시공|설비|도배|목공|건설|집수리|리모델링|가구/},
- {k:'realty',n:'부동산',t:'공인중개사',g:5,tr:'realty',c:['햇살과 벽돌','창밖 하늘','나무 그늘'],p:'window',f:'Gowun Dodum',q:/부동산|공인중개|중개사|분양/},
- {k:'car',n:'자동차 영업',t:'새 차, 중고차, 정비',g:6,tr:'car',c:['밤 도로와 불빛','은빛 아침','붉은 노을'],p:'road',f:'',q:/모터스|자동차|오토|카센터|정비|렌터카|중고차|타이어/},
- {k:'insurance',n:'보험 설계',t:'보험, 금융',g:6,tr:'insurance',c:['와인','먹빛과 은빛','제비꽃'],p:'flow',f:'Nanum Myeongjo',q:/보험|라이프|생명|화재|금융|재무|자산/},
- {k:'office',n:'회사원',t:'영업, 사무',g:6,tr:'office',c:['선명한 파랑','깊은 초록','산호'],p:'flow',f:'',q:/주식회사|\(주\)|㈜|전자|테크|메디칼|제약|산업|상사|물산|기업|무역/},
- {k:'lecture',n:'강사',t:'교육, 컨설팅',g:7,tr:'lecture',c:['잉크와 살구','레몬차','세이지'],p:'ring',f:'Hahmlet',q:/교육|학원|강사|컨설팅|연구소|아카데미|코칭|교습/},
- {k:'fitness',n:'운동 코치',t:'헬스, 요가, 필라테스',g:7,tr:'fitness',c:['깊은 물','새벽 라벤더','코랄'],p:'pulse',f:'Gowun Dodum',q:/피트니스|헬스|요가|필라테스|짐$|체육|태권도|골프|수영|댄스|gym/i},
- {k:'civic',n:'지역 리더, 첫인사',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['먹과 상아','솔빛','밤색과 모래'],p:'meet',f:'Nanum Myeongjo',big:1,q:/의회|위원회|국회/},
- {k:'street',n:'지역 리더, 현장에서',t:'의원, 위원장, 협회장',g:8,tr:'civic',c:['밤색과 모래','먹과 상아','솔빛'],p:'meet',f:'Nanum Myeongjo',big:1},
- {k:'leader',n:'단체장',t:'종친회, 동문회, 협회',g:8,tr:'leader',c:['기와와 한지','대추','옥빛'],p:'tile',f:'Gowun Batang',mid:1,q:/종친회|동문회|동창회|협회|조합|연합회|향우회|부녀회|노인회|마을회/}];
+ {k:'farm',n:'농장',t:'과수원, 직거래',g:3,tr:'farm',c:['잘 익은 사과','햇귤','새순'],p:'hill',f:'Hahmlet',mid:1,q:/농장|과수원|농원|영농|목장|양봉|농업/}];
 var W={'Gowun Batang':700,'Gowun Dodum':400,'Song Myung':400,'Hahmlet':600,'Nanum Myeongjo':700};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
 function job(k){ for(var i=0;i<J.length;i++){ if(J[i].k===k){ return J[i]; } } return null; }
 function col(j){ var t=w.LFTrades&&LFTrades.get(j.tr), a=(t&&t.c)||[]; return j.c.map(function(n){ return a.filter(function(x){ return x.n===n; })[0]; }).filter(Boolean); }
 function th(v){ var m=/^t-([a-z]{2,12})-([1-3])$/.exec(String(v||'')), j=m&&job(m[1]), c=j&&col(j); if(!c||!c.length){ return null; } var i=Math.min(+m[2],c.length); return {j:j,i:i,c:c[i-1],th:'t-'+j.k+'-'+i}; }
-function guess(s){ s=String(s||'').trim(); if(!s){ return ''; } var o=['hanbang'].concat(J.map(function(j){ return j.k; })); for(var i=0;i<o.length;i++){ var j=job(o[i]); if(j.q&&j.q.test(s)){ return j.k; } } return ''; }
+var GO='hanbang food cafe florist salon farm pension dental interior realty car insurance office lecture fitness civic street leader'.split(' ');
+/* t=1 이면 직함: 의원 · 위원장은 병원이 아니라 지역 리더 */
+function guess(s,t){ s=String(s||'').trim(); if(!s){ return ''; } if(t&&/의원$|의장$|위원장$|당협|도지사$|^(시장|군수|구청장)$/.test(s)){ return 'civic'; } if(t&&/^(회장|이장|통장|조합장|협회장)$/.test(s)){ return 'leader'; } for(var i=0;i<GO.length;i++){ var j=job(GO[i]); if(j.q&&j.q.test(s)){ return j.k; } } return ''; }
 function R(n,f){ var s=''; for(var i=0;i<n;i++){ s+=f(i); } return s; }
 function pa(d){ return '<path d="'+d+'"/>'; }
 function fl(x,y,s,r){ return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+R(5,function(i){ return '<path d="M0-5C-15-16-13-34 0-37C13-34 15-16 0-5Z" transform="rotate('+i*72+')"/>'; })+'<circle r="4.500"/>'+pa('M4 8C12 40 6 70-8 98M7 45C24 34 38 36 46 46C32 56 18 56 7 45ZM2 68C-16 56-30 58-38 68C-24 78-10 79 2 68Z')+'</g>'; }
@@ -101,7 +104,7 @@ function vars(o){ return LFTrades.css(o.c); }
 function name(d,v){ var o=th(v), n=String(d.name||d.brand||'이름'), sz=n.length>9?' s':n.length>6?' m':'', j=o.j; font(j); var co=[d.name?d.brand:'',d.title].filter(Boolean).join(' '); return '<div class="lj-t"><p class="lj-n'+sz+'" style="'+(j.f?'font-family:\''+j.f+'\',serif;font-weight:'+W[j.f]:'font-weight:600')+'">'+esc(n)+'</p>'+(d.hanja?'<div class="lk-hj">'+esc(d.hanja)+'</div>':'')+(co?'<p class="lj-c">'+esc(co)+'</p>':'')+'</div>'; }
 /* 봉투 — 명함과 같은 색 한 벌을 봉투 목록에 더함 */
 function env(v,P){ var o=th(v); if(!o||!P||!P.ENV){ return ''; } var k='trade-'+o.j.k+'-'+o.i; if(!P.ENV.some(function(e){ return e.k===k; })){ P.ENV.push({k:k,n:'명함과 같은 색',t:'trade',c:[o.c.bg,o.c.pop,o.c.ink]}); } return k; }
-function near(k){ var a=job(k), r=[]; if(a){ r.push(a); J.forEach(function(j){ if(j!==a&&j.g===a.g){ r.push(j); } }); } ['food','florist','office','cafe'].forEach(function(q){ var j=job(q); if(r.indexOf(j)<0){ r.push(j); } }); return r.slice(0,3); }
+function near(k){ var a=job(k), r=[]; if(a){ r.push(a); J.forEach(function(j){ if(j!==a&&j.g===a.g){ r.push(j); } }); } ['civic','insurance','realty','office'].forEach(function(q){ var j=job(q); if(r.indexOf(j)<0){ r.push(j); } }); return r.slice(0,3); }
 function til(j,on,g){ return '<button type="button" data-j="'+j.k+'" aria-pressed="'+on+'"><img src="'+BASE+'/card/look/job/'+j.k+'.jpg" alt="" loading="lazy"><span>'+esc(j.n)+'<small>'+esc(j.t)+'</small></span>'+(g?'':'<em></em>')+'</button>'; }
 function jobs(b,o){ css(); b.classList.add('ljx'); var o0=th(o.th), at=o0?o0.j.k:'', all=0, L=near(at);
   function go(k){ at=k; all=0; if(!L.some(function(j){ return j.k===k; })){ L=near(k); } dr(); o.pick('t-'+k+'-1'); }

@@ -108,7 +108,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <script src="/card/pay.js?v=3.6"></script>
 <script src="/card/env.js?v=3.22"></script><script src="/card/gift/send.js?v=11"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/trades.js?v=3"></script><script src="/card/look/job.js?v=1"></script><script src="/card/look/look.js?v=31"></script>
+<script src="/card/look/trades.js?v=3"></script><script src="/card/look/job.js?v=2"></script><script src="/card/look/look.js?v=31"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
@@ -148,7 +148,7 @@ function lookData(pre){ var F=S.F, o=S.ord||{}; return {cover:S.cover,name:F.nam
 /* 261230 업종 디자인(대표 18:18 · 18:23 OK) — 업종을 고르면 어울리는 색의 명함과 봉투가 저절로 · 바꾸고 싶은 분만 「색 바꾸기」 「봉투 바꾸기」 */
 var PKN=!!(window.UPKG&&UPKG.p);
 function TJ(){ return /^t-/.test(S.th||'')&&window.LFJob&&!!LFJob.th(S.th); }
-function autoJob(){ if(PKN||S.jb||!window.LFJob){ return; } var k=LFJob.guess(S.F.co)||LFJob.guess(S.F.title); S.th=k?'t-'+k+'-1':'dk'; }
+function autoJob(){ if(PKN||S.jb||!window.LFJob){ return; } var k=LFJob.guess(S.F.co)||LFJob.guess(S.F.title,1); S.th=k?'t-'+k+'-1':'dk'; }
 function envCard(){ return {name:S.F.name||S.F.co||'',co:S.F.co||'',title:S.F.title||'',hanja:S.F.hanja||'',th:S.th,rcv:'받는 분'}; }
 function jobUi(){ if(PKN||!window.LFJob){ return; } var a=$('jbx'), b=$('cbx'), d=$('ebx'), CB=null, EB=null; function chg(v){ S.th=v; S.jb=1; save(); drawPv(); }
  if(b){ CB=LFJob.colors(b,{th:S.th,pick:function(v){ chg(v); if(EB){ EB.draw(); } }}); }
