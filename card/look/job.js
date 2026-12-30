@@ -105,7 +105,9 @@ function vars(o){ return LFTrades.css(o.c); }
 /* 이름과 상호 줄 */
 function name(d,v){ var o=th(v), n=String(d.name||d.brand||'이름'), sz=n.length>9?' s':n.length>6?' m':'', j=o.j; font(j); var co=[d.name?d.brand:'',d.title].filter(Boolean).join(' '); return '<div class="lj-t"><p class="lj-n'+sz+'" style="'+(j.f?'font-family:\''+j.f+'\',serif;font-weight:'+W[j.f]:'font-weight:600')+'">'+esc(n)+'</p>'+(d.hanja?'<div class="lk-hj">'+esc(d.hanja)+'</div>':'')+(co?'<p class="lj-c">'+esc(co)+'</p>':'')+'</div>'; }
 /* 봉투 — 명함과 같은 색 한 벌을 봉투 목록에 더함 */
-function env(v,P){ var o=th(v); if(!o||!P||!P.ENV){ return ''; } var k='trade-'+o.j.k+'-'+o.i; if(!P.ENV.some(function(e){ return e.k===k; })){ P.ENV.push({k:k,n:'명함과 같은 색',t:'trade',c:[o.c.bg,o.c.pop,o.c.ink]}); } return k; }
+/* 바탕이 아주 짙은 색(검게 보임)은 그 명함의 무늬 색으로 — 대표 12/30 23:38 */
+function dark(h){ var n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<70; }
+function env(v,P){ var o=th(v); if(!o||!P||!P.ENV){ return ''; } var k='trade-'+o.j.k+'-'+o.i; if(!P.ENV.some(function(e){ return e.k===k; })){ P.ENV.push({k:k,n:'명함과 같은 색',t:'trade',c:dark(o.c.bg)?[o.c.pop,o.c.bg,o.c.ink]:[o.c.bg,o.c.pop,o.c.ink]}); } return k; }
 function near(k){ var a=job(k), r=[]; if(a){ r.push(a); J.forEach(function(j){ if(j!==a&&j.g===a.g){ r.push(j); } }); } ['civic','insurance','realty','office'].forEach(function(q){ var j=job(q); if(r.indexOf(j)<0){ r.push(j); } }); return r.slice(0,3); }
 function til(j,on,g){ return '<button type="button" data-j="'+j.k+'" aria-pressed="'+on+'"><img src="'+BASE+'/card/look/job/'+j.k+'.jpg" alt="" loading="lazy"><span>'+esc(j.n)+'<small>'+esc(j.t)+'</small></span>'+(g?'':'<em></em>')+'</button>'; }
 function jobs(b,o){ css(); b.classList.add('ljx'); var o0=th(o.th), at=o0?o0.j.k:'', all=0, L=near(at);
@@ -125,7 +127,7 @@ function envs(b,o){ css(); b.classList.add('ljx'); var ek=o.env||'', op=0, al=0;
   function uri(x){ return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)+'")'; }
   function ok(e){ return !/^(gift|holly|check|trade)$/.test(e.t); }   /* 크리스마스 봉투는 뺌 */
   function show(){ var c=o.card(); c.kind='주문 제작'; c.rcv=c.rcv||'받는 분'; c.pk=ek?{env:ek}:{}; CardEnv.inline(ev,c,{still:1}); }
-  function dr(){ var P=w.LFPack, me=env(o.card().th,P), E=P.ENV, of=function(k){ return E.filter(function(e){ return e.k===k; })[0]; }, F=al?E.filter(ok):[of('hanji-1'),of('navy-1')]; if(!al&&ek&&!F.some(function(e){ return e.k===ek; })&&of(ek)){ F=[F[0],of(ek)]; } var s0=bx.querySelector('.ec.a'), st=s0?s0.scrollTop:0;
+  function dr(){ var P=w.LFPack, me=env(o.card().th,P)||(CardEnv.auto?CardEnv.auto(o.card()):''), E=P.ENV, of=function(k){ return E.filter(function(e){ return e.k===k; })[0]; }, F=al?E.filter(ok):[of('hanji-1'),of('navy-1')]; if(!al&&ek&&!F.some(function(e){ return e.k===ek; })&&of(ek)){ F=[F[0],of(ek)]; } var s0=bx.querySelector('.ec.a'), st=s0?s0.scrollTop:0;
     bx.innerHTML='<button type="button" class="mo" aria-expanded="'+!!op+'">'+(op?'닫기':'봉투 바꾸기')+'</button>'+(op?'<div class="ec'+(al?' a':'')+'">'+(me?[of(me)]:[]).concat(F).map(function(e){ var t=e.k===me; return '<button type="button" data-v="'+(t?'':e.k)+'" aria-pressed="'+(t?!ek:ek===e.k)+'"><i></i>'+esc(e.n)+'</button>'; }).join('')+'</div>'+(al?'':'<button type="button" class="mo mr">다른 봉투 보기</button>'):'');
     [].forEach.call(bx.querySelectorAll('.ec button'),function(e){ e.firstChild.style.backgroundImage=uri(P.envSvg(e.getAttribute('data-v')||me)); e.onclick=function(){ ek=e.getAttribute('data-v'); dr(); show(); o.pick(ek); }; });
     var s1=bx.querySelector('.ec.a'); if(s1){ s1.scrollTop=st; } bx.querySelector('.mo').onclick=function(){ op=!op; al=0; dr(); }; var m=bx.querySelector('.mr'); if(m){ m.onclick=function(){ al=1; dr(); }; } }

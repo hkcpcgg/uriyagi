@@ -1,4 +1,4 @@
-/* [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 · [상품-1230-20 ⑦ · 대표 12/30 22:40 「ok」 여러분께 보내기 흐름] 카톡 5초 막기는 같은 분께 같은 주소를 두 번 부를 때만(다음 분은 바로 됨) */
+/* [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 · [상품-1230-20 ⑦ · 대표 12/30 22:40 「ok」 여러분께 보내기 흐름] 카톡 5초 막기는 같은 분께 같은 주소를 두 번 부를 때만(다음 분은 바로 됨) · [대표 12/30 23:41 「ok」] 업종을 안 고른 명함의 봉투도 명함 바탕색을 따라감(검게 보이던 남색 걷음 · 손님이 따로 고른 봉투는 그대로) · 이름도 상호도 없으면 사랑흐름 도장(총괄-1230-41 ③) */
 /* (이전) [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
 /* (이전) [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
 /* (이전) [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
@@ -50,7 +50,10 @@ function load(cb,c){ if(c&&/^t-/.test(c.th||'')&&!window.LFJob&&!c.__lj){ c.__lj
 function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='주문 제작'; }
 function what(c){ return (c&&c.what)||'명함'; }
 function jo(w){ var k=w.charCodeAt(w.length-1)-0xAC00; return (k>=0&&k<11172&&k%28)?'을':'를'; }
-function pk(c){ var b=paid(c)?PAID:FREE, o={}, x=(paid(c)&&c.pk)||{}, tj=paid(c)&&(!x.env||/^trade/.test(x.env))&&window.LFJob&&window.LFPack?LFJob.env(c.th,LFPack):''; if(tj){ var x0=x; x={}; Object.keys(x0).forEach(function(k){ x[k]=x0[k]; }); x.env=tj; }  Object.keys(b).forEach(function(k){ o[k]=x[k]||b[k]; }); if(o.seal==='flow'){ o.seal='lfh'; } if(c.line){ o.chop='lf'; } if(o.chop==='nameh'&&!c.hanja){ o.chop='name'; } o.post=window.LFPack?LFPack.today():''; return norm(o); }
+/* ★v3.23 명함 바탕색과 같은 봉투 — 업종 디자인은 card/look/job.js · 나머지 바탕색은 여기 한 벌(build_cards.py 의 카톡 그림도 이 표를 읽음) · 명함에만 */
+var BASE={dk:['#2A5C95','#7FA9D6','#FFF8E8'],ink:['#55637A','#9AA6B8','#FFF8E8'],grn:['#247F7A','#7CC2BD','#FFF8E8'],wine:['#8A58B4','#C3A3DD','#FFF8E8'],brn:['#8F6220','#D6A548','#FFF8E8']};
+function auto(c){ if(!window.LFPack){ return ''; } var j=window.LFJob?LFJob.env(c.th,LFPack):''; if(j||what(c)!=='명함'){ return j; } var t=BASE[c.th]?c.th:'dk', k='trade-base-'+t; if(!LFPack.ENV.some(function(e){ return e.k===k; })){ LFPack.ENV.push({k:k,n:'명함과 같은 색',t:'trade',c:BASE[t]}); } return k; }
+function pk(c){ var b=paid(c)?PAID:FREE, o={}, x=(paid(c)&&c.pk)||{}, tj=paid(c)&&(!x.env||/^trade/.test(x.env))?auto(c):''; if(tj){ var x0=x; x={}; Object.keys(x0).forEach(function(k){ x[k]=x0[k]; }); x.env=tj; }  Object.keys(b).forEach(function(k){ o[k]=x[k]||b[k]; }); if(o.seal==='flow'){ o.seal='lfh'; } if(c.line||(!c.name&&!c.co&&/^name/.test(o.chop))){ o.chop='lf'; } if(o.chop==='nameh'&&!c.hanja){ o.chop='name'; } o.post=window.LFPack?LFPack.today():''; return norm(o); }
 function norm(o){ if(o&&o.sound==='ding2'){ o.sound='dingdong'; } if(!window.LFPack){ return o; } var f=LFPack.fix(o); if(o.seal==='lfh'||o.seal==='lfw'){ f.seal=o.seal; } if(o.chop==='nameh'){ f.chop='nameh'; } return f; }
 function lib(p){ var q={}; Object.keys(p).forEach(function(k){ q[k]=p[k]; }); if(q.seal==='lfh'||q.seal==='lfw'){ q.seal='wax'; } if(q.chop==='nameh'){ q.chop='name'; } return q; }   /* 공통 부품에 넘길 때 */
 var HN=0;
@@ -150,7 +153,7 @@ function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style=
     function row(lb,list,key,th){ return '<div class="lb">'+lb+'</div><div class="ch" data-k="'+key+'">'+list.map(function(x){ return '<button type="button" data-v="'+x.k+'"'+(p[key]===x.k?' class="on"':'')+'>'+th(x)+'<b>'+esc(x.n)+'</b></button>'; }).join('')+'</div>'; }
     function draw(){ pv.innerHTML='<div class="env">'+body(c,p)+'</div>'; dress(pv.querySelector('.env'),c,p,1); sign(pv.querySelector('.env'),c); fit(pv.querySelector('.env'));
       var sc={}; [].forEach.call(pc.querySelectorAll('.ch'),function(x){ sc[x.getAttribute('data-k')]=x.scrollLeft; });
-      pc.innerHTML=row('봉투',LFPack.ENV.filter(function(x){ return x.t==='trade'&&window.LFJob&&LFJob.env(c.th,LFPack)===x.k; }).concat(LFPack.ENV.filter(function(x){ return x.t!=='trade'; })),'env',function(x){ return '<div class="im" style=\''+'background-image:'+uri(LFPack.envSvg(x.k))+'\'></div>'; })+
+      pc.innerHTML=row('봉투',LFPack.ENV.filter(function(x){ return x.t==='trade'&&auto(c)===x.k; }).concat(LFPack.ENV.filter(function(x){ return x.t!=='trade'; })),'env',function(x){ return '<div class="im" style=\''+'background-image:'+uri(LFPack.envSvg(x.k))+'\'></div>'; })+
         row('우표',LFPack.STAMP,'stamp',function(x){ return '<div class="im2">'+LFPack.stampSvg(x.k)+'</div>'; })+
         row('직인',CH,'chop',function(x){ return '<div class="im3">'+chopOf(c,x.k)+'</div>'; })+
         row('봉인',SL,'seal',function(x){ return '<div class="im3">'+sealOf(x.k,1)+'</div>'; })+
@@ -170,5 +173,5 @@ function inline(h,c,o){ if(!h||!c){ return null; } o=o||{}; css(); h.classList.a
   if(!o.still){ e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; }
   load(function(ok){ if(!ok){ return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); if(o.ready){ o.ready(e,p); } },c);
   return { el:e, open:open, shut:function(){ e.classList.remove('open'); } }; }
-window.CardEnv={cover:cover,inline:inline,front:front,kakao:kakao,kakaoPrep:kakaoPrep,png:png,picker:picker,load:load,pack:pk};
+window.CardEnv={auto:auto,cover:cover,inline:inline,front:front,kakao:kakao,kakaoPrep:kakaoPrep,png:png,picker:picker,load:load,pack:pk};
 })();
