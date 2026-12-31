@@ -3,8 +3,8 @@
  "one": 1,
  "card": {
   "no": "견본",
-  "co": "한강시의회 이정훈",
-  "name": "이정훈",
+  "co": "한강시의회 한도윤",
+  "name": "한도윤",
   "title": "의원 · 행정자치위원회",
   "tel": "010-0000-0000",
   "addr": "경기도 파주시",
@@ -43,7 +43,7 @@
  },
  "i18n": {
   "en": {
-   "한강시의회 이정훈": "Jung-hoon Lee, Hangang City Council",
+   "한강시의회 한도윤": "Do-yun Han, Hangang City Council",
    "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
    "동네 일을 내 집 일처럼": "Caring for the town like my own home",
    "어르신 쉼터 · 무료 점심": "Senior Center · Free Lunch",
@@ -51,7 +51,7 @@
    "골목 가로등 · 안전한 밤길": "Street Lights · Safe Night Walks"
   },
   "zh": {
-   "한강시의회 이정훈": "Jung-hoon Lee, Hangang City Council",
+   "한강시의회 한도윤": "Do-yun Han, Hangang City Council",
    "경기도 파주시": "Paju-si, Gyeonggi-do, Korea",
    "동네 일을 내 집 일처럼": "把社区的事当自家的事",
    "어르신 쉼터 · 무료 점심": "老年人活动室 · 免费午餐",
