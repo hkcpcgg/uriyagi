@@ -1,3 +1,4 @@
+/* 261231 · 1번 우리창 · 받는 분 이름(n=)을 여기서도 읽고 주소에서 뗌(마케-1231-23 ③ ⑤) */
 /* [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 · [상품-1230-20 ⑦ · 대표 12/30 22:40 「ok」 여러분께 보내기 흐름] 카톡 5초 막기는 같은 분께 같은 주소를 두 번 부를 때만(다음 분은 바로 됨) · [대표 12/30 23:41 「ok」] 업종을 안 고른 명함의 봉투도 명함 바탕색을 따라감(검게 보이던 남색 걷음 · 손님이 따로 고른 봉투는 그대로) · 이름도 상호도 없으면 사랑흐름 도장(총괄-1230-41 ③) */
 /* (이전) [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
 /* (이전) [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
@@ -96,7 +97,9 @@ function front(e,o){ if(!e||!o){ return; } var t=e.querySelector('.esT'), n=e.qu
   if(n&&o.sig!==undefined){ g=n.querySelector('.wsg'); if(g){ g.remove(); } var h=n.querySelector('.lfpk-chop'); if(h){ h.style.display=o.sig?'none':''; } if(o.sig){ g=document.createElement('i'); g.className='wsg'; n.appendChild(g); sign(e,{sig:o.sig}); } } fit(e); }
 /* ★v3.23 받은 명함만 처음 한 번 — 이 휴대폰에 「열어 봄」을 적어 둠(명함 번호만) · 적을 수 없는 곳에서는 앞처럼 뜸 */
 function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase():''; }
-function cover(c){ if(!c){ return; } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
+/* 261231 여러 분께 보낸 링크의 받는 분 이름(n=) — 맨 위에서 못 읽은 화면(다시 지어지기 앞의 명함)도 여기서 읽고 주소에서 뗌 · 봉투에만 씀(공유할 때는 안 따라감) */
+if(window.LFN===undefined){ window.LFN=''; try{ var nq=/[?&]n=([\w-]{2,240})/.exec(location.search); if(nq&&/^\/card\/C-\d+/i.test(location.pathname)){ history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])n=[\w-]*&?/,'$1').replace(/[?&]$/,'')+location.hash); var nt=decodeURIComponent(escape(atob(nq[1].replace(/-/g,'+').replace(/_/g,'/')))); if(nt.length<=40&&!/[<>&"\x00-\x1f]|https?:|www\./i.test(nt)){ window.LFN=nt; } } }catch(eN){} }
+function cover(c){ if(!c){ return; } if(window.LFN&&!c.rcv&&!c.line&&what(c)==='명함'){ c=Object.assign({},c,{rcv:window.LFN}); } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
   function seen(){ if(OK1){ try{ localStorage.setItem(OK1,'1'); }catch(e){} } }
   css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):noNm(c)?esc(came(c)):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
   document.body.appendChild(o); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
