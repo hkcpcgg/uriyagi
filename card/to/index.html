@@ -12,15 +12,13 @@
 <div id="say" role="status" hidden></div>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
 <script src="/card/env.js?v=3.23"></script>
-<script src="https://www.loveflow.ai.kr/card/list.js?v=2"></script><script src="https://www.loveflow.ai.kr/card/sender.js?v=2"></script>
+<script src="https://www.loveflow.ai.kr/card/list.js?v=2"></script><script src="https://www.loveflow.ai.kr/card/sender.js?v=3"></script>
 <script>
 (function(){
-var LF='https://www.loveflow.ai.kr', GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', NO=((/[?&]c=(C-\d{4,6})/i.exec(location.search)||[])[1]||'').toUpperCase(), MY='/card/my/'+(NO?'?m=1&c='+NO:'?m=1'), $=function(i){ return document.getElementById(i); };
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', NO=((/[?&]c=(C-\d{4,6})/i.exec(location.search)||[])[1]||'').toUpperCase(), MY='/card/my/'+(NO?'?m=1&c='+NO:'?m=1'), $=function(i){ return document.getElementById(i); };
 function quit(){ location.href=MY; }
 $('xx').onclick=quit; $('bk').onclick=function(){ if(!(window.LF_WAY&&LF_WAY.back())){ quit(); } };
 window.LFX_crumb=function(a,t){ $('tt').textContent=t&&t!=='받는 분'?t:'내 명함 보내기'; };   /* 부품이 화면을 바꿀 때마다 맨 위 이름 */
-/* 엑셀 양식은 부품이 있는 곳에서 받음(우리 주소에는 그 파일이 없음) */
-document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="/card/list-form.xlsx"]'); if(a){ a.href=LF+'/card/list-form.xlsx'; } },true);
 function stop(t,h,b){ if(window.LFSender){ LFSender.stop(t,h,b); } else { $('w').innerHTML='<p style="text-align:center;font:17px/1.6 sans-serif">'+t+'<br><a href="'+h+'">'+b+'</a></p>'; } }
 if(!window.LFSender||!window.LFList){ stop('보내기 화면을 불러오지 못했어요','javascript:location.reload()','다시 불러오기 ›'); return; }
 if(!NO){ stop('보낼 명함을 먼저 골라 주세요',MY,'내 디지털 명함 관리 ›'); return; }
