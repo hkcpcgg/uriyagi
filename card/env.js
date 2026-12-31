@@ -96,7 +96,8 @@ function front(e,o){ if(!e||!o){ return; } var t=e.querySelector('.esT'), n=e.qu
   if(n&&o.name!==undefined){ n.querySelector('b').textContent=o.name?String(o.name).replace(/\s*드림$/,'')+' 드림':''; }
   if(n&&o.sig!==undefined){ g=n.querySelector('.wsg'); if(g){ g.remove(); } var h=n.querySelector('.lfpk-chop'); if(h){ h.style.display=o.sig?'none':''; } if(o.sig){ g=document.createElement('i'); g.className='wsg'; n.appendChild(g); sign(e,{sig:o.sig}); } } fit(e); }
 /* ★v3.23 받은 명함만 처음 한 번 — 이 휴대폰에 「열어 봄」을 적어 둠(명함 번호만) · 적을 수 없는 곳에서는 앞처럼 뜸 */
-function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase():''; }
+function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase()+(window.LFN?'_'+tag(window.LFN):''):''; }   /* 261231 이름을 적어 보낸 링크는 그 이름으로 처음 한 번 더 뜸(마케-1231-24 ④) · 이름 대신 숫자로만 적어 둠 */
+function tag(t){ var h=5381; for(var i=0;i<t.length;i++){ h=(h*33+t.charCodeAt(i))%4294967291; } return h.toString(36); }
 /* 261231 여러 분께 보낸 링크의 받는 분 이름(n=) — 맨 위에서 못 읽은 화면(다시 지어지기 앞의 명함)도 여기서 읽고 주소에서 뗌 · 봉투에만 씀(공유할 때는 안 따라감) */
 if(window.LFN===undefined){ window.LFN=''; try{ var nq=/[?&]n=([\w-]{2,240})/.exec(location.search); if(nq&&/^\/card\/C-\d+/i.test(location.pathname)){ history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])n=[\w-]*&?/,'$1').replace(/[?&]$/,'')+location.hash); var nt=decodeURIComponent(escape(atob(nq[1].replace(/-/g,'+').replace(/_/g,'/')))); if(nt.length<=40&&!/[<>&"\x00-\x1f]|https?:|www\./i.test(nt)){ window.LFN=nt; } } }catch(eN){} }
 function cover(c){ if(!c){ return; } if(window.LFN&&!c.rcv&&!c.line&&what(c)==='명함'){ c=Object.assign({},c,{rcv:window.LFN}); } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
