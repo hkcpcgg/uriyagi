@@ -1,4 +1,7 @@
-/* [우리이야기] card/parts.js · v3 · 261230 · 1번 우리창 · [상품-1230-14 ⑤ · 대표 12/30 17:24 「너무 어수선해」] ⑥ 명함 사진 읽기에 짧은 길 둘을 더함 · 안 부르면 앞과 똑같음
+/* [우리이야기] card/parts.js · v4 · 261231 · 1번 우리창 · [상품-1231-03] ⑥ 읽은 글자를 보여 줄 칸을 부르는 화면이 고름 · 안 주면 앞과 똑같이 여덟 칸
+     UriParts.scan({ fields:['co','tel','addr'], ... })  고를 수 있는 칸: co name title tel mobile addr mail web
+     tel 만 고르고 mobile 을 안 골랐는데 휴대폰만 읽혔으면 그 번호를 전화 칸에 보임 · 돌려주는 F 에는 보여 준 칸만 값이 있음(나머지는 빈 글)
+   (이전) card/parts.js · v3 · 261230 · 1번 우리창 · [상품-1230-14 ⑤ · 대표 12/30 17:24 「너무 어수선해」] ⑥ 명함 사진 읽기에 짧은 길 둘을 더함 · 안 부르면 앞과 똑같음
      가) UriParts.scan({ file:고른사진, agree:1, src:'', onDone, onCancel })  부르는 화면이 이미 고른 사진을 넘기면 첫 화면 없이 바로 읽음
      나) UriParts.scan({ row:1, agree:1, ... })  첫 화면을 한 줄(사진 찍기 · 사진 고르기 · 오른쪽 위 ✕)로
      agree:1 은 부르는 화면의 버튼 곁에 「사진은 글자를 읽는 데만 쓰고 보관하지 않아요. 내 가게 명함만 넣어 주세요.」를 이미 보여 준 때만. 안 주면 읽기 앞에 확인 창이 한 번 뜸(동의를 건너뛰지 않음)
@@ -20,7 +23,7 @@
         로그인 없이(받은 명함 저장과 같은 길 · 동의 + 기기 번호) · 사진과 읽은 글자는 서버에 남지 않음 · src 는 서버가 어디서 왔는지 셀 때 씀
    [원칙] 백틱 금지 · 문자열 연결(+)만 · 바깥 라이브러리 없음 */
 (function(){
-if(window.UriParts&&window.UriParts.v>=3){ return; }   /* v3: 앞 판이 먼저 와 있어도 덮음 */
+if(window.UriParts&&window.UriParts.v>=4){ return; }   /* v3: 앞 판이 먼저 와 있어도 덮음 */
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'https://script.google.com/macros/s/AKfycbyxGWMrhY9Ffihk56ve-8s_S87fdkg_WEMpJO7q3FZRkdlBZWwkWo8m2Gs-fBbrhoVMOg/exec';
 var LT=[['인스타그램','IG','#C13584',/instagram\.com/i],['페이스북','f','#1877F2',/facebook\.com|fb\.me/i],['유튜브','▶','#FF0000',/youtube\.com|youtu\.be/i],['네이버 플레이스','N','#03C75A',/place\.naver|naver\.me|map\.naver/i],['블로그','B','#03C75A',/blog\.naver|tistory|brunch\.co|velog/i],['카카오 채널','K','#3C1E1E',/pf\.kakao|open\.kakao/i],['예약','예','#1E4A76',/booking|reserv|catchtable|tablenow|예약/i],['쇼핑몰','🛒','#7A5A20',/smartstore|shop|store/i],['홈페이지','🌐','#5B6B7B',/./]];
 var TIC={swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',rot:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',crop:'<path d="M6 2v16h16"/><path d="M2 6h16v16"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'};
@@ -77,7 +80,9 @@ var SCSS='.lfh{display:block;width:120px;height:112px;margin:14px auto 6px;overf
 '.ups .nt{text-align:center;font-size:13.5px;color:#5C636B;margin:0 0 8px}.ups-cf{position:fixed;inset:0;z-index:4001;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}'+
 '.ups-cf>div{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px 16px}.ups-cf h3{margin:0 0 8px;font-size:17px;color:#1E4A76}.ups .rh{display:flex;align-items:center;gap:8px;margin:0 0 6px}.ups .rh h3{flex:1;margin:0;text-align:left}.ups .rx{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;color:#4A525C;font:inherit;font-size:20px;cursor:pointer}.ups .rw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ups .rw button{min-height:52px;border:1.5px solid #1E4A76;border-radius:13px;background:#fff;color:#1E4A76;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.ups .rw button:first-child{background:#1E4A76;color:#fff}.ups .rn{margin:9px 0 0;font-size:14px;line-height:1.5;color:#4A525C;word-break:keep-all}.ups-cf ul{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.75;color:#2E3A46}';
 function scan(o){ css(); o=o||{}; if(!document.getElementById('upsCss')){ var st=document.createElement('style'); st.id='upsCss'; st.textContent=SCSS; document.head.appendChild(st); }
-  var FL=[['co','상호 · 회사'],['name','이름'],['title','직함'],['tel','전화'],['mobile','휴대폰'],['addr','주소'],['mail','이메일'],['web','홈페이지']];
+  var FL=[['co','상호 · 회사'],['name','이름'],['title','직함'],['tel','전화'],['mobile','휴대폰'],['addr','주소'],['mail','이메일'],['web','홈페이지']], ALL=FL.map(function(k){ return k[0]; });
+  if(o.fields&&o.fields.length){ var pf=FL.filter(function(k){ return o.fields.indexOf(k[0])>=0; }); if(pf.length){ FL=pf; } }   /* ★v4 */
+  var has=function(k){ return FL.some(function(x){ return x[0]===k; }); };
   var ROW=!!(o.row||o.file), S={step:'shot',agree:String(o.agree)==='1'?1:0,img:'',F:{},err:''}, DV='', CK='';
   try{ DV=localStorage.getItem('uri_dv')||''; if(!DV){ DV='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,12); localStorage.setItem('uri_dv',DV); } CK=localStorage.getItem('uri_card_ck')||''; }catch(e){ DV=DV||('d'+Date.now().toString(36)); }
   var sh=document.createElement('div'); sh.className='upt-sh'; sh.style.zIndex='4000'; sh.innerHTML='<div class="ups"></div>'; document.body.appendChild(sh);
@@ -111,7 +116,7 @@ function scan(o){ css(); o=o||{}; if(!document.getElementById('upsCss')){ var st
       else if(a==='cam'){ if(need()){ fc.click(); } } else if(a==='alb'){ if(need()){ fa.click(); } }
       else if(a==='x'){ close(); } else if(a==='self'){ sh.remove(); if(o.onSelf){ o.onSelf(); } else if(o.onCancel){ o.onCancel(); } }
       else if(a==='again'){ S.step='shot'; S.err=''; paint(); }
-      else if(a==='ok'){ var F={}; FL.forEach(function(k){ F[k[0]]=String(S.F[k[0]]||'').trim(); }); if(!(F.co||F.name)&&!(F.tel||F.mobile)){ S.err='상호(또는 이름)나 전화 가운데 하나는 넣어 주세요.'; paint(); return; } sh.remove(); if(o.onDone){ o.onDone(F); } } }; });
+      else if(a==='ok'){ var F={}; ALL.forEach(function(k){ F[k]=''; }); FL.forEach(function(k){ F[k[0]]=String(S.F[k[0]]||'').trim(); }); if(!(F.co||F.name)&&!(F.tel||F.mobile)){ S.err='상호(또는 이름)나 전화 가운데 하나는 넣어 주세요.'; paint(); return; } sh.remove(); if(o.onDone){ o.onDone(F); } } }; });
     [].forEach.call(box.querySelectorAll('input[data-k]'),function(i){ i.oninput=function(){ S.F[i.getAttribute('data-k')]=i.value; }; });
   }
   function confirmPriv(yes,no){ var c=document.createElement('div'); c.className='ups-cf'; c.innerHTML='<div role="dialog" aria-label="개인정보 확인"><h3>찍기 전에 꼭 확인해 주세요</h3><ul>'+
@@ -123,7 +128,7 @@ function scan(o){ css(); o=o||{}; if(!document.getElementById('upsCss')){ var st
     document.body.appendChild(c); c.querySelector('.y').onclick=function(){ c.remove(); S.agree=1; S.err=''; if(yes){ yes(); return; } paint(); }; c.querySelector('.w').onclick=function(){ c.remove(); S.agree=0; if(no){ no(); return; } if(!yes){ paint(); } }; }
   function got(f){ if(!f){ return; } shrink(f,1600,function(d){ if(!d){ S.err='사진을 읽지 못했어요. 다시 찍어 주세요.'; paint(); return; } S.img=d; S.step='read'; S.err=''; paint();
     post({action:'recCardOcr',ck:CK,agree:'1',dv:DV,src:o.src||'',imgs:[d]},function(r){ S.F={};
-      if(r&&r.status==='ok'){ var g=r.fields||{}; FL.forEach(function(k){ S.F[k[0]]=String(g[k[0]]||'').trim(); }); S.err=r.read?'':'글자를 읽지 못했어요. 칸을 직접 채워 주세요.'; }
+      if(r&&r.status==='ok'){ var g=r.fields||{}; FL.forEach(function(k){ S.F[k[0]]=String(g[k[0]]||'').trim(); }); if(has('tel')&&!has('mobile')&&!S.F.tel){ S.F.tel=String(g.mobile||'').trim(); } S.err=r.read?'':'글자를 읽지 못했어요. 칸을 직접 채워 주세요.'; }
       else if(r&&(r.reason==='DAY'||r.reason==='BUSY'||r.reason==='MANY')){ S.step='shot'; S.err=r.msg||'지금은 글자 읽기가 많아요. 잠시 뒤 다시 해 주세요.'; paint(); return; }
       else { S.err=((r&&r.msg)||'글자를 읽지 못했어요.')+' 칸을 직접 채워 주셔도 돼요.'; }
       S.step='edit'; paint(); }); }); }
@@ -135,5 +140,5 @@ function link(u){ for(var i=0;i<LT.length;i++){ if(LT[i][3].test(String(u||'')))
 function linkIcon(u,sz){ css(); var l=link(u); sz=sz||28; return '<span class="upt-li" style="width:'+sz+'px;height:'+sz+'px;background:'+l.color+';font-size:'+Math.round(sz*0.42)+'px" title="'+esc(l.name)+'">'+esc(l.mark)+'</span>'; }
 function mapUrl(a,w){ return a?(w==='kakao'?'https://map.kakao.com/?q=':'https://map.naver.com/p/search/')+encodeURIComponent(a):''; }
 function naviUrl(a){ return a?'https://map.kakao.com/link/search/'+encodeURIComponent(a):''; }
-window.UriParts={v:3,photo:photo,crop:crop,card:card,read:read,scan:scan,link:link,linkIcon:linkIcon,mapUrl:mapUrl,naviUrl:naviUrl,GAS:GAS};
+window.UriParts={v:4,photo:photo,crop:crop,card:card,read:read,scan:scan,link:link,linkIcon:linkIcon,mapUrl:mapUrl,naviUrl:naviUrl,GAS:GAS};
 })();
