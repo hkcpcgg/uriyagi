@@ -34,7 +34,7 @@ CSS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.css'),enc
 JS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.js'),encoding='utf-8').read()
 def build(d):
   hid=d['id']; url='https://uriyagi.kr/home/%s/'%hid; o=[]
-  if d.get('sample'): o.append('<div class="smpbar">견본 · 이 모양으로 만들어 드립니다 · <a href="/card/new/">디지털 명함 만들기 ›</a></div>')
+  if d.get('sample'): o.append('<div class="smpbar">견본 · 이 모양으로 만들어 드립니다 · <a href="/card/">디지털 명함 만들기 ›</a></div>')
   h='<header class="hero">'
   if d.get('logo'): h+='<img class="lg" src="%s" alt="%s" width="150" height="150">'%(e(d['logo']),e(d['title']))
   h+='<h1>%s</h1>'%e(d['title'])+('<p>%s</p>'%e(d['sub']) if d.get('sub') else '')

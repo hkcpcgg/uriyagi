@@ -114,7 +114,7 @@ function toast(b,p){ var t=document.getElementById('toast'); document.getElement
 window.cardToast=toast; document.getElementById('tX').onclick=function(){ document.getElementById('toast').className=''; };
 function esc(v){ return String(v||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 var FT='<div style="text-align:right;padding:12px 18px 4px"><a class="rp" href="#" id="rp" style="font-size:12px;color:inherit;opacity:.55;text-decoration:underline;text-underline-offset:3px;background:none;border:0">신고</a></div>';   /* ★v25 고객 결과물(총괄-1213-11 · 17): 「종이 명함 찍어 저장」 · 서비스 띠 · © 사랑흐름 줄 걷음 · 맨 아래 두 줄은 공통 틀 frame.js v55 가 붙임 · 신고만 남김 */
-function miss(h,p){ document.title='사랑흐름'; pg.innerHTML='<div class="band"></div><div class="msg"><h1>'+h+'</h1><p>'+(p||'')+'</p><a href="/card/new/">디지털 명함 만들기 ›</a><br><a href="/" style="color:#1E4A76">우리 이야기 ›</a></div>'; }
+function miss(h,p){ document.title='사랑흐름'; pg.innerHTML='<div class="band"></div><div class="msg"><h1>'+h+'</h1><p>'+(p||'')+'</p><a href="/card/">디지털 명함 만들기 ›</a><br><a href="/" style="color:#1E4A76">우리 이야기 ›</a></div>'; }
 if(!m){ miss('페이지를 찾지 못했습니다','주소를 한 번 더 확인해 주세요.'); return; }
 (function(){ var sd=window.CARD_SEED; if(!sd||String(sd.no).toUpperCase()!==m[1].toUpperCase()){ return; } document.title=(sd.name||'')+' · 디지털 명함';   /* ★v13 서버 답 전에 이름 · 사진부터(미리보기 페이지에 든 것만 · 연락처는 없음) */
   pg.innerHTML=(sd.img?'<div class="paper"><img src="'+esc(sd.img)+'" alt=""></div>':'')+'<div class="msg" style="padding:28px 24px"><h1>'+esc(sd.name||'')+'</h1><p>'+esc(sd.sub||'')+'</p><p style="font-size:13px;color:#8a8076">연락처를 불러오는 중입니다…</p></div>'; })();
