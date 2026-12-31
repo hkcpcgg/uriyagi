@@ -1,3 +1,4 @@
+/* 261231 직함에 「한의원 · 내과의원」을 적으면 시의원 디자인을 권하던 것 고침(운영-1231-17 ⑥) */
 /* [우리이야기] card/look/job.js · v1.3 · 261230 · 1번 우리창 · [대표 12/30 22:33 OK 명함 시안 4] 배경 사진이 없는 분이 준비된 그림에서 고름 LFJob.covers(상자,{th,face,open,pick}) · 고른 업종의 그림이 먼저 · 사람이 나오는 그림은 없음
    (이전) v1.2 · 261230 · 1번 우리창 · [대표 12/30 18:18 「기본적으로 제공하는 컬러가 나가고 … 바꾸고 싶은 사람은 색 바꾸기, 봉투 바꾸기」 · 18:23 OK] 업종별 명함 디자인
    업종을 고르면 명함 맨 위 그림 · 색 · 글씨가 그 업종의 것으로 나옴. 봉투는 저절로 명함과 같은 색
@@ -41,7 +42,7 @@ function col(j){ var t=w.LFTrades&&LFTrades.get(j.tr), a=(t&&t.c)||[]; return j.
 function th(v){ var m=/^t-([a-z]{2,12})-([1-3])$/.exec(String(v||'')), j=m&&job(m[1]), c=j&&col(j); if(!c||!c.length){ return null; } var i=Math.min(+m[2],c.length); return {j:j,i:i,c:c[i-1],th:'t-'+j.k+'-'+i}; }
 var GO='hanbang food cafe florist salon farm pension dental interior realty car insurance office lecture fitness civic street leader'.split(' ');
 /* t=1 이면 직함: 의원 · 위원장은 병원이 아니라 지역 리더 */
-function guess(s,t){ s=String(s||'').trim(); if(!s){ return ''; } if(t&&/의원$|의장$|위원장$|당협|도지사$|^(시장|군수|구청장)$/.test(s)){ return 'civic'; } if(t&&/^(회장|이장|통장|조합장|협회장)$/.test(s)){ return 'leader'; } for(var i=0;i<GO.length;i++){ var j=job(GO[i]); if(j.q&&j.q.test(s)){ return j.k; } } return ''; }
+function guess(s,t){ s=String(s||'').trim(); if(!s){ return ''; } if(t&&!/(한|과|한방|요양|병)의원$/.test(s)&&/의원$|의장$|위원장$|당협|도지사$|^(시장|군수|구청장)$/.test(s)){ return 'civic'; } if(t&&/^(회장|이장|통장|조합장|협회장)$/.test(s)){ return 'leader'; } for(var i=0;i<GO.length;i++){ var j=job(GO[i]); if(j.q&&j.q.test(s)){ return j.k; } } return ''; }
 function R(n,f){ var s=''; for(var i=0;i<n;i++){ s+=f(i); } return s; }
 function pa(d){ return '<path d="'+d+'"/>'; }
 var T={
