@@ -76,7 +76,8 @@ function nm(c){ return c.name||c.co||'사랑흐름'; }
 function noNm(c){ return !!c.nn&&!c.line; }
 function came(c){ var w=what(c)==='카드'?'마음 카드':what(c); return w+(jo(w)==='을'?'이':'가')+' 도착했어요'; }
 /* ★v3.8 봉투 겉면 두 자리 — 이 둘만 고치면 모든 상품의 봉투가 바뀜 */
-function rcv(c){ var t=String(c.rcv||'').trim(); return t?(/(께|에게|귀하|외 \d+분)$/.test(t)?t:t+'께'):String(c.line||'').trim(); }   /* 왼쪽 가운데 · 받는 분(모르면 비움) */
+function rcv(c){ var t=String(c.rcv||'').trim(), g=0, k; if(!t){ t=String(c.line||'').trim(); if(!/ 님께$/.test(t)){ return t; } g=1; t=t.replace(/ 님께$/,'').trim(); }
+  k=t.replace(/[\s~!.,^♡♥❤\uFE0F…]+$/,'')||t; if(/(께|에게|귀하|외 \d+분)$/.test(k)){ return t; } return k+(g&&!/님$/.test(k)?' 님께':'께'); }   /* 「어머니께~ ^^」 「김민수님」처럼 적어도 「께」 「님」이 두 번 안 붙음(운영-1231-02 ⑧ 과 같은 흠) */   /* 왼쪽 가운데 · 받는 분(모르면 비움) */
 function ln(c){ return c.nn?'':(c.line?'사랑흐름':nm(c))+' 드림'; }                  /* 오른쪽 아래 · 보내는 분 */
 function sub(c){ if(c.line){ return ''; } return [c.co&&c.co!==nm(c)?c.co:'',c.title||''].filter(Boolean).join(' · '); }
 /* 받는 분 글도 봉투 글자색 · 길면 글자를 줄여 봉인에 닿지 않고 석 줄 안 · 보내는 분은 한 줄 */

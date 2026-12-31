@@ -84,6 +84,9 @@ def tone(c):   # (봉투 바탕, 봉투 글자, 그림 바탕, 큰 글자, 첫 �
     if not out: b = B.get(th) or B['dk']; out = (b[0], b[2], '#F5EFE6', '#283040', b[0])
     p = pack_env(e) if e and not e.startswith('trade') else None
     return (p[0], p[2]) + ((out[2:]) if m else ('#F5EFE6', '#283040', '#1E4A76')) if p else out
+def to_nm(s):   # 받는 분 뒤에 「님께」 · env.js rcv() 와 같은 규칙(이미 적혀 있으면 두 번 안 붙임)
+    s = str(s).strip(); k = re.sub(r'[\s~!.,^♡♥❤\uFE0F…]+$', '', s) or s
+    return s if re.search(r'(께|에게|귀하|외 \d+분)$', k) else k + ('께' if k.endswith('님') else ' 님께')
 def draw_env(path, c, gift=False):   # 카톡 미리보기 = 봉투 · gift 는 선물 링크(○○ 님께 · 사랑흐름 드림) · 아니면 주인이 돌리는 것(○○ 드림)
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -125,7 +128,7 @@ def draw_env(path, c, gift=False):   # 카톡 미리보기 = 봉투 · gift 는 
     rx, by = P(503), P(395)
     who = '사랑흐름' if gift or not nm else nm
     if gift and nm:
-        f, t = fit(fb, nm + ' 님께', 30, 200); g.text((P(248), P(254)), t, font=f, fill=ink, anchor='rm')
+        f, t = fit(fb, to_nm(nm), 30, 200); g.text((P(248), P(254)), t, font=f, fill=ink, anchor='rm')
     if gift or not nm:   # 사랑흐름 둥근 도장
         g.ellipse([rx - P(56), by - P(28), rx, by + P(28)], fill='#C02A32'); g.ellipse([rx - P(51), by - P(23), rx - P(5), by + P(23)], outline='#F6D9D6', width=S)
         g.text((rx - P(28), by - P(8)), '사랑', font=F(fb, P(14)), fill='#fff', anchor='mm'); g.text((rx - P(28), by + P(8)), '흐름', font=F(fb, P(14)), fill='#fff', anchor='mm')
@@ -232,7 +235,7 @@ def gift_page(no, c):   # v7 · 261220 · 총괄-1220-02 · 대표 12:16 「미�
     nm = c.get('name') or c.get('co') or ''
     sub = ' · '.join([x for x in [c.get('co') if c.get('co') != nm else '', c.get('title')] if x])
     env_img(no, c); img = gift_img(no, c)   # v7.11 og.png 는 명함 주소용(드림) · 선물 링크는 og-gift.png(님께)
-    t = (nm + ' 님께 드리는 디지털 명함') if nm else '디지털 명함 선물'
+    t = (to_nm(nm) + ' 드리는 디지털 명함') if nm else '디지털 명함 선물'
     ds = ((sub + ' · ') if sub else '') + '눌러서 봉투를 열어 보세요'
     h = ('<!DOCTYPE html>\n' + GMARK + '\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          '<meta name="robots" content="noindex,nofollow"><title>' + esc(t) + ' · 사랑흐름</title><link rel="icon" href="/uri-favicon-48.png">'
