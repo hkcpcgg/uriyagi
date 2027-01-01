@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
+/* [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
+/* (이전) [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
 /* (이전) [우리이야기] card/env.js · v3.20 · 261227 · 2번 상품창 · [대표 12/27 15:01 OK · 상품-1227-06 ⑥] 카톡 봉투 그림의 이름 도장도 봉투 색에 맞춤 — 봉투 이름을 LFPack.chop 셋째 자리에 넘김(loveflow card/pack.js v2.3 짝 · 앞 판 pack.js 와도 전처럼 됨) · [무손] v3.19 전부 */
 /* (이전) [우리이야기] card/env.js · v3.19 · 261220 · 총괄 · [대표 17:37 카톡에서 명함이 비쳤다가 봉투 · 봉투 안 뜸] 덮개는 바로 · 봉투 글만 부품 뒤 · 부품 기다림 3 → 7초 · [무손] v3.18 전부 */
 /* (이전) [우리이야기] card/env.js · v3.18 · 261220 · 총괄 · 우리-1220-05 Ⅱ ㄷ(운영 ②) 봉투 밑 「바로 보기」 흐린 회색 13 → 감색 테두리 단추 15 · 높이 44 · [무손] v3.17 전부 */
@@ -21,7 +22,7 @@ var CSS='.cenv{position:fixed;inset:0;z-index:90;background:#F6F2EA;display:flex
 '.cenv .cin{width:100%;max-width:400px;text-align:center}.cenv .ct{margin:0 0 16px;font-size:18px;font-weight:800;color:#1E4A76;line-height:1.5;word-break:keep-all}'+
 '.cenv .env,.cepv .env{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer;perspective:900px}'+
 '.cenv .back,.cepv .back{position:absolute;inset:0;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.22)}'+
-'.cenv .flap,.cepv .flap{position:absolute;left:0;right:0;top:0;height:50%;z-index:3;transform-origin:top;transition:transform .8s ease,opacity .3s ease .5s}.cenv .flap svg,.cepv .flap svg{width:100%;height:100%;display:block}'+
+'.cenv .flap,.cepv .flap{position:absolute;left:0;right:0;top:0;height:50%;z-index:3;border-radius:14px 14px 0 0;overflow:hidden;transform-origin:top;transition:transform .8s ease,opacity .3s ease .5s}.cenv .flap svg,.cepv .flap svg{width:100%;height:100%;display:block}'+
 '.cenv .seal,.cepv .seal{position:absolute;left:50%;top:48.3%;transform:translate(-50%,-50%);width:58px;height:58px;z-index:4;transition:opacity .3s}'+
 '.cenv .front,.cepv .front{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 8% 7.5%;text-align:right}'+
 '.cenv .whom,.cepv .whom{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:13px;line-height:1.35;max-width:84%}.cenv .wsb,.cepv .wsb{display:block;white-space:nowrap}.cenv .wnm,.cepv .wnm{display:flex;align-items:center;justify-content:flex-end;gap:6px}.cenv .wnm b,.cepv .wnm b{font-weight:800;font-size:19px;line-height:1.25;white-space:nowrap}.cenv .wnm .lfpk-chop,.cepv .wnm .lfpk-chop{margin:0;flex:none}.cenv .wsg,.cepv .wsg{display:block;flex:none;background:currentColor}'+
@@ -40,7 +41,7 @@ var CSS='.cenv{position:fixed;inset:0;z-index:90;background:#F6F2EA;display:flex
 function css(){ if(document.getElementById('cenvCss')){ return; } var s=document.createElement('style'); s.id='cenvCss'; s.textContent=CSS; document.head.appendChild(s); }
 function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
 var LQ=[], LS=0;
-function load(cb){ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ return; } LS=1; var done=0;
+function load(cb,c){ if(c&&/^t-/.test(c.th||'')&&!window.LFJob&&!c.__lj){ c.__lj=1; var L0=/(^|\.)uriyagi\.kr$|^localhost$|^127\./.test(location.hostname)?'':'https://uriyagi.kr', js0=function(u,n){ var s=document.createElement('script'); s.src=L0+u; s.onload=n; s.onerror=n; document.head.appendChild(s); }; js0('/card/look/trades.js?v=3',function(){ js0('/card/look/job.js?v=3',function(){ load(cb,c); }); }); return; }   /* ★v3.22 */ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ return; } LS=1; var done=0;
   function fin(ok){ if(done){ return; } done=1; var q=LQ; LQ=[]; q.forEach(function(f){ f(ok&&!!window.LFPack); }); }
   var t=setTimeout(function(){ fin(false); },7000);   /* ★v3.19 3초 → 7초 — 카톡 안 브라우저에서 부품이 3초를 넘겨 봉투 없이 명함만 뜸(대표 261220 17:37) */
   function js(u,next){ var s=document.createElement('script'); s.src=u; s.onload=next; s.onerror=next; document.head.appendChild(s); }
@@ -48,7 +49,7 @@ function load(cb){ if(window.LFPack){ cb(true); return; } LQ.push(cb); if(LS){ r
 function paid(c){ if(c&&c.paid!=null){ return !!c.paid; } return (c&&c.kind)==='주문 제작'; }
 function what(c){ return (c&&c.what)||'명함'; }
 function jo(w){ var k=w.charCodeAt(w.length-1)-0xAC00; return (k>=0&&k<11172&&k%28)?'을':'를'; }
-function pk(c){ var b=paid(c)?PAID:FREE, o={}, x=(paid(c)&&c.pk)||{}; Object.keys(b).forEach(function(k){ o[k]=x[k]||b[k]; }); if(o.seal==='flow'){ o.seal='lfh'; } if(c.line){ o.chop='lf'; } if(o.chop==='nameh'&&!c.hanja){ o.chop='name'; } o.post=window.LFPack?LFPack.today():''; return norm(o); }
+function pk(c){ var b=paid(c)?PAID:FREE, o={}, x=(paid(c)&&c.pk)||{}, tj=paid(c)&&(!x.env||/^trade/.test(x.env))&&window.LFJob&&window.LFPack?LFJob.env(c.th,LFPack):''; if(tj){ var x0=x; x={}; Object.keys(x0).forEach(function(k){ x[k]=x0[k]; }); x.env=tj; }  Object.keys(b).forEach(function(k){ o[k]=x[k]||b[k]; }); if(o.seal==='flow'){ o.seal='lfh'; } if(c.line){ o.chop='lf'; } if(o.chop==='nameh'&&!c.hanja){ o.chop='name'; } o.post=window.LFPack?LFPack.today():''; return norm(o); }
 function norm(o){ if(o&&o.sound==='ding2'){ o.sound='dingdong'; } if(!window.LFPack){ return o; } var f=LFPack.fix(o); if(o.seal==='lfh'||o.seal==='lfw'){ f.seal=o.seal; } if(o.chop==='nameh'){ f.chop='nameh'; } return f; }
 function lib(p){ var q={}; Object.keys(p).forEach(function(k){ q[k]=p[k]; }); if(q.seal==='lfh'||q.seal==='lfw'){ q.seal='wax'; } if(q.chop==='nameh'){ q.chop='name'; } return q; }   /* 공통 부품에 넘길 때 */
 var HN=0;
@@ -96,7 +97,7 @@ function cover(c){ if(!c){ return; } try{ if(new URLSearchParams(location.search
   function open(){ if(e.classList.contains('open')){ return; } e.classList.add('open'); if(p){ snd(p.sound); } setTimeout(bye,900); }
   e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; o.querySelector('.sk').onclick=bye;
   e.innerHTML=body(c,null); var ci=o.querySelector('.cin'); ci.style.visibility='hidden';   /* ★v3.19 덮개(바탕색)는 바로 깔고 봉투 글만 숨김 — 부품을 불러오는 동안 밑의 명함이 먼저 비쳤다가 봉투로 바뀌던 것(대표 17:37) */
-  load(function(ok){ if(!ok){ bye(); return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); ci.style.visibility=''; }); }
+  load(function(ok){ if(!ok){ bye(); return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); ci.style.visibility=''; },c); }
 /* 카톡 그림: 봉투 겉면 한 장(800×600) */
 function img(src,cb){ var i=new Image(); i.onload=function(){ cb(i); }; i.onerror=function(){ cb(null); }; i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src); }
 function shade(hex,f){ var n=parseInt(String(hex).slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255; function t(v){ return Math.max(0,Math.min(255,Math.round(v*(1+f)))); } return 'rgb('+t(r)+','+t(g)+','+t(b)+')'; }
@@ -118,13 +119,13 @@ function png(c,cb){ load(function(ok){ if(!ok){ cb(null); return; } try{
           var OR=(LFPack.orn&&LFPack.orn(E.t))||''; img(OR?sz(OR,600,520):'<svg xmlns="http://www.w3.org/2000/svg"/>',function(oi){ if(OR&&oi){ x.drawImage(oi,-24,-40,W*.44,W*.44*520/600); }   /* v3.12 포인세티아 */
           mark(c,p,ink,function(ch){ var cw=ch?ch.width+12:0; x.fillStyle=ink; x.textAlign='right'; x.font='800 44px sans-serif'; if(ch){ x.drawImage(ch,RX-ch.width,BY-15-ch.height/2,ch.width,ch.height); } x.fillText(ln(c),RX-cw,BY,W*.5); if(sub(c)){ x.font='600 28px sans-serif'; x.fillText(sub(c),RX,BY-62,W*.5); }
           try{ cv.toBlob(function(b){ cb(b); },'image/png'); }catch(e){ cb(null); } }); }); }); }); });
-  }); }catch(e){ cb(null); } }); }
+  }); }catch(e){ cb(null); } },c); }
 function kjs(cb){ var key=(window.LF_CONFIG&&LF_CONFIG.kakaoJs)||''; if(!key){ cb(false); return; } function ok(){ try{ if(!Kakao.isInitialized()){ Kakao.init(key); } cb(!!Kakao.Share); }catch(e){ cb(false); } } if(window.Kakao){ ok(); return; } var t=setTimeout(function(){ cb(false); cb=function(){}; },6000), s=document.createElement('script'); s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js'; s.onload=function(){ clearTimeout(t); ok(); }; s.onerror=function(){ clearTimeout(t); cb(false); }; document.head.appendChild(s); }
 var KB0=0;   /* v3.14 한 번 누르면 5초 안 다시 불려도 한 번(봉투 그림 만들기 · 올리기 · 카톡 모두) — 카드 7단계 · 명함 보내는 창 공유 두 번 뜸(총괄 크로스 체크 12/19) */
 /* v3.16 총괄-1219-50 · 대표 19:48 「카드를 못 보냄」 — 봉투 그림을 누른 뒤에 만들어 올리면 그 사이 휴대폰 · 크롬이 카톡 창을 막아 아무 일도 안 일어남.
    보내기 칸이 열릴 때 kakaoPrep 으로 미리 만들어 올려 두고, 누르면 바로(기다림 없이) 카톡을 엶 · 미리 올린 것이 없으면 1.5초만 기다리고 실물 그림(img0)으로 바로 보냄 */
 var KPRE={k:'',u:'',busy:0};
-function kkey(c){ try{ return JSON.stringify([c.name,c.co,c.title,c.hanja,c.sig,c.line,c.rcv,c.nn,c.ct,c.kind,c.pk]); }catch(e){ return ''; } }   /* v3.17 봉투 그림에 들어가는 것만(글 · 설명이 바뀌어도 미리 올린 그림 그대로 씀) */
+function kkey(c){ try{ return JSON.stringify([c.name,c.co,c.title,c.hanja,c.sig,c.line,c.rcv,c.nn,c.ct,c.kind,c.pk,c.th]); }catch(e){ return ''; } }   /* v3.17 봉투 그림에 들어가는 것만(글 · 설명이 바뀌어도 미리 올린 그림 그대로 씀) */
 function kakaoPrep(c){ if(!c||c.bare){ return; } var k=kkey(c); if(KPRE.k===k&&(KPRE.u||KPRE.busy)){ return; } KPRE={k:k,u:'',busy:1};
   kjs(function(ok){ if(!ok||!Kakao.Share.uploadImage){ KPRE.busy=0; return; } png(c,function(b){ if(!b){ KPRE.busy=0; return; } Kakao.Share.uploadImage({file:[new File([b],'envelope.png',{type:'image/png'})]}).then(function(r){ var u=r&&r.infos&&r.infos.original&&r.infos.original.url; if(KPRE.k===k&&u){ KPRE.u=u; } KPRE.busy=0; }).catch(function(){ KPRE.busy=0; }); }); }); }
 function kakao(c,CU,fb,img0){ var kn=Date.now(); if(kn-KB0<5000){ return; } KB0=kn; kjs(function(ok){ if(!ok){ fb(); return; }
@@ -144,7 +145,7 @@ function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style=
     function row(lb,list,key,th){ return '<div class="lb">'+lb+'</div><div class="ch" data-k="'+key+'">'+list.map(function(x){ return '<button type="button" data-v="'+x.k+'"'+(p[key]===x.k?' class="on"':'')+'>'+th(x)+'<b>'+esc(x.n)+'</b></button>'; }).join('')+'</div>'; }
     function draw(){ pv.innerHTML='<div class="env">'+body(c,p)+'</div>'; dress(pv.querySelector('.env'),c,p,1); sign(pv.querySelector('.env'),c); fit(pv.querySelector('.env'));
       var sc={}; [].forEach.call(pc.querySelectorAll('.ch'),function(x){ sc[x.getAttribute('data-k')]=x.scrollLeft; });
-      pc.innerHTML=row('봉투',LFPack.ENV,'env',function(x){ return '<div class="im" style=\''+'background-image:'+uri(LFPack.envSvg(x.k))+'\'></div>'; })+
+      pc.innerHTML=row('봉투',LFPack.ENV.filter(function(x){ return x.t==='trade'&&window.LFJob&&LFJob.env(c.th,LFPack)===x.k; }).concat(LFPack.ENV.filter(function(x){ return x.t!=='trade'; })),'env',function(x){ return '<div class="im" style=\''+'background-image:'+uri(LFPack.envSvg(x.k))+'\'></div>'; })+
         row('우표',LFPack.STAMP,'stamp',function(x){ return '<div class="im2">'+LFPack.stampSvg(x.k)+'</div>'; })+
         row('직인',CH,'chop',function(x){ return '<div class="im3">'+chopOf(c,x.k)+'</div>'; })+
         row('봉인',SL,'seal',function(x){ return '<div class="im3">'+sealOf(x.k,1)+'</div>'; })+
@@ -156,13 +157,13 @@ function picker(box,c,save){ if(!box){ return; } css(); box.innerHTML='<p style=
     box.appendChild(pv); box.appendChild(pc); draw();
     bt.type='button'; bt.textContent='이 봉투로 정하기'; bt.style.cssText='display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;background:#1E4A76;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer';
     bt.onclick=function(){ save({env:p.env,stamp:p.stamp,chop:p.chop,seal:p.seal,sound:p.sound}); bt.disabled=true; };
-    box.appendChild(bt); }); }
+    box.appendChild(bt); },c); }
 /* v3.9 화면 안 봉투 하나 — 원본 그대로(겉면 원칙 · 꾸러미 · 서명 · 소리) */
 function inline(h,c,o){ if(!h||!c){ return null; } o=o||{}; css(); h.classList.add('cepv','cein'); h.innerHTML='<div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div>';
   var e=h.firstChild, p=null; e.innerHTML=body(c,null);
   function open(){ if(e.classList.contains('open')){ return; } e.classList.add('open'); if(p){ snd(p.sound); } if(o.onopen){ setTimeout(function(){ o.onopen(e); },o.delay||900); } }
   if(!o.still){ e.onclick=open; e.onkeydown=function(v){ if(v.key==='Enter'||v.key===' '){ v.preventDefault(); open(); } }; }
-  load(function(ok){ if(!ok){ return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); if(o.ready){ o.ready(e,p); } });
+  load(function(ok){ if(!ok){ return; } p=pk(c); e.innerHTML=body(c,p); dress(e,c,p,1); sign(e,c); fit(e); if(o.ready){ o.ready(e,p); } },c);
   return { el:e, open:open, shut:function(){ e.classList.remove('open'); } }; }
 window.CardEnv={cover:cover,inline:inline,front:front,kakao:kakao,kakaoPrep:kakaoPrep,png:png,picker:picker,load:load,pack:pk};
 })();

@@ -106,14 +106,14 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <input type="file" accept="image/*" id="fileIn" hidden>
 <div id="toast"></div>
 <script src="/card/pay.js?v=3.6"></script>
-<script src="/card/env.js?v=3.21"></script><script src="/card/gift/send.js?v=10"></script>
+<script src="/card/env.js?v=3.22"></script><script src="/card/gift/send.js?v=11"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/look.js?v=30"></script>
+<script src="/card/look/trades.js?v=3"></script><script src="/card/look/job.js?v=3"></script><script src="/card/look/look.js?v=31"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
 var KSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg>';
-var STEPS=[['시작','카카오 로그인'],['사진','올리고 맞추기'],['글자','읽고 수정'],['꾸미기','사진 · 링크 · 판'],['결제','동의 · 결제']], END=5;
+var STEPS=[['시작','카카오 로그인'],['사진','올리고 맞추기'],['글자','읽고 수정'],['꾸미기','업종 · 색 · 봉투'],['결제','동의 · 결제']], END=5;
 if(window.UPKG&&UPKG.h){ STEPS[1][1]='명함 사진 · 홈에도 그대로'; STEPS[3]=['꾸미기','홈 사진 · 상품 · 여는 시간']; }   /* ★261214 총괄-1214-04 ① 모바일 홈페이지로 들어오면 단계 이름을 홈 쪽으로 */
 var TIC={swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',rot:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',crop:'<path d="M6 2v16h16"/><path d="M2 6h16v16"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'};
 function tsv(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TIC[k]+'</svg>'; }
@@ -129,7 +129,7 @@ function kind(u){ for(var i=0;i<LT.length;i++){ if(LT[i][3].test(u)){ return LT[
 function ico(t){ for(var i=0;i<LT.length;i++){ if(LT[i][0]===t){ return LT[i]; } } return LT[LT.length-1]; }
 
 /* 상태 — 이 휴대폰에 적어 둠(전화 · 카톡 · 카카오 로그인 다녀와도 그대로) */
-var S={i:0,ck:ls('uri_card_ck'),who:'',login:0,front:'',back:'',face:'',read:0,reading:0,readErr:'',put:0,edit:0,F:{},src:{},links:[],map:'naver',mapOn:1,wayOn:0,way:'',wayu:'',hrs:'',menu:[],hm:0,shw:0,ag:{use:0,allow:0,terms:0,privacy:0},seo:0,fin:0,ord:null,sheet:'',crop:'',th:'dk',gift:0,gto:'',gmsg:'',cover:'',maker:0,hwy:'',amt:''};
+var S={i:0,ck:ls('uri_card_ck'),who:'',login:0,front:'',back:'',face:'',read:0,reading:0,readErr:'',put:0,edit:0,F:{},src:{},links:[],map:'naver',mapOn:1,wayOn:0,way:'',wayu:'',hrs:'',menu:[],hm:0,shw:0,ag:{use:0,allow:0,terms:0,privacy:0},seo:0,fin:0,ord:null,sheet:'',crop:'',th:'dk',jb:0,env:'',gift:0,gto:'',gmsg:'',cover:'',maker:0,hwy:'',amt:''};
 function save(){ var d={}; Object.keys(S).forEach(function(k){ if(['sheet','crop','login','reading','who','ck'].indexOf(k)<0){ d[k]=S[k]; } }); try{ localStorage.setItem(DK,JSON.stringify(d)); }catch(e){ try{ d.back=''; d.face=''; localStorage.setItem(DK,JSON.stringify(d)); }catch(e2){} } }
 function load(){ try{ var d=JSON.parse(localStorage.getItem(DK)||'null'); if(d){ Object.keys(d).forEach(function(k){ S[k]=d[k]; }); } }catch(e){} S.sheet=''; S.crop=''; }
 
@@ -145,12 +145,21 @@ function picBox(k,label,need){ var d=S[k]; if(!d){ return '<div><div class="pic"
 /* 완성 명함 미리 보기 — card/look 틀 · 고치면 바로 바뀜 */
 var LKK={'인스타그램':'insta','유튜브':'youtube','블로그':'blog','카카오 채널':'kakao','예약':'book','네이버 플레이스':'map'};
 function lookData(pre){ var F=S.F, o=S.ord||{}; return {cover:S.cover,name:F.name,title:F.title,brand:F.co,intro:F.intro,face:S.face,mobile:F.mobile,tel:F.tel,fax:F.fax,hanja:F.hanja,pre:S.pre||'',i18n:S.E||{},mail:F.mail,web:F.web,addr:F.addr,mapUrl:F.addr?(S.map==='kakao'?'https://map.kakao.com/?q=':'https://map.naver.com/p/search/')+encodeURIComponent(F.addr):'',links:S.links.map(function(l){ return {k:LKK[l.k]||'web',u:l.u,label:l.t&&l.t!==l.k?l.t:(LKK[l.k]?'':l.t)}; }),preview:pre,url:pre?'':(o.url||'')}; }
-function lpv(cap,th){ return '<div class="lpv"><div class="cap">'+cap+'<small>'+(S.i===END?(S.ord&&S.ord.oid&&!S.ord.paid?'':'이 명함이 지금 열려 있습니다'):'수정하면 바로 바뀝니다')+'</small></div>'+(th?'<div class="th"><button type="button" data-th="dk" class="'+(S.th!=='lt'?'on':'')+'">짙은 판</button><button type="button" data-th="lt" class="'+(S.th==='lt'?'on':'')+'">밝은 판</button></div>':'')+'<div class="pvw" id="pvw"></div></div>'; }
+/* 261230 업종 디자인(대표 18:18 · 18:23 OK) — 업종을 고르면 어울리는 색의 명함과 봉투가 저절로 · 바꾸고 싶은 분만 「색 바꾸기」 「봉투 바꾸기」 */
+var PKN=!!(window.UPKG&&UPKG.p);
+function TJ(){ return /^t-/.test(S.th||'')&&window.LFJob&&!!LFJob.th(S.th); }
+function autoJob(){ if(PKN||S.jb||!window.LFJob){ return; } var k=LFJob.guess(S.F.co)||LFJob.guess(S.F.title,1); S.th=k?'t-'+k+'-1':'dk'; }
+function envCard(){ return {name:S.F.name||S.F.co||'',co:S.F.co||'',title:S.F.title||'',hanja:S.F.hanja||'',th:S.th,rcv:'받는 분'}; }
+function jobUi(){ if(PKN||!window.LFJob){ return; } var a=$('jbx'), b=$('cbx'), d=$('ebx'), CB=null, EB=null; function chg(v){ S.th=v; S.jb=1; save(); drawPv(); }
+ if(b){ CB=LFJob.colors(b,{th:S.th,pick:function(v){ chg(v); if(EB){ EB.draw(); } }}); }
+ if(d){ EB=LFJob.envs(d,{card:envCard,env:S.env||'',pick:function(k){ S.env=k; save(); }}); }
+ if(a){ LFJob.jobs(a,{th:S.th,pick:function(v){ chg(v); if(CB){ CB.set(v); } if(EB){ EB.draw(); } toast('명함과 봉투를 어울리는 색으로 바꿨어요'); }}); } }
+function lpv(cap,th){ if(th&&!PKN&&window.LFJob){ return '<div class="lpv"><div class="cap">'+cap+'<small>수정하면 바로 바뀝니다</small></div><div id="cbx" style="padding:0 16px 12px"></div><div class="pvw" id="pvw"></div></div><h3>봉투 <small>· 받는 분이 먼저 보는 모습</small></h3><div id="ebx"></div>'; }  return '<div class="lpv"><div class="cap">'+cap+'<small>'+(S.i===END?(S.ord&&S.ord.oid&&!S.ord.paid?'':'이 명함이 지금 열려 있습니다'):'수정하면 바로 바뀝니다')+'</small></div>'+(th?'<div class="th"><button type="button" data-th="dk" class="'+(S.th!=='lt'?'on':'')+'">짙은 판</button><button type="button" data-th="lt" class="'+(S.th==='lt'?'on':'')+'">밝은 판</button></div>':'')+'<div class="pvw" id="pvw"></div></div>'; }
 function drawPv(){ var w=$('pvw'); if(w&&window.LookCard){ LookCard.render(w,lookData(S.i!==END),S.th); } }
 
 /* 자르고 위치 맞추기 — 틀(명함 꼴) 안에 사진을 끌어 맞추고 크기 조절 */
 var CR=null, ADDL=null;
-function cropOpen(k){ toImg(S[k],function(im){ CR={k:k,im:im,z:1,dx:0,dy:0,ar:k==='face'?1:k==='cover'?2.2:1.75}; S.crop=k; paint(); }); }
+function cropOpen(k){ toImg(S[k],function(im){ CR={k:k,im:im,z:1,dx:0,dy:0,ar:k==='face'?1:k==='cover'?(TJ()?1.25:2.2):1.75}; S.crop=k; paint(); }); }
 function cropDraw(){ var cv=$('cv'); if(!cv||!CR){ return; } var r=cv.getBoundingClientRect(); cv.width=r.width*2; cv.height=r.height*2; var x=cv.getContext('2d'), W=cv.width, H=cv.height;
  var fw=W*0.86, fh=fw/CR.ar; if(fh>H*0.8){ fh=H*0.8; fw=fh*CR.ar; } var fx=(W-fw)/2, fy=(H-fh)/2; CR.fr={x:fx,y:fy,w:fw,h:fh};
  var base=Math.max(fw/CR.im.naturalWidth,fh/CR.im.naturalHeight), s=base*CR.z, iw=CR.im.naturalWidth*s, ih=CR.im.naturalHeight*s; CR.s=s; CR.ix=W/2-iw/2+CR.dx*2; CR.iy=H/2-ih/2+CR.dy*2;
@@ -200,7 +209,7 @@ function paint(){
    (S.readErr?'<div class="err">'+esc(S.readErr)+(S.day?'<br><button type="button" class="mini" id="kday" style="margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-weight:700">카카오 로그인하고 읽기</button>':'')+'</div>':'<p class="ex">명함에서 읽은 글자를 칸에 넣었습니다. <b>틀리거나 빈 칸은 여기서 바로 수정하세요.</b> 비워 둔 칸은 명함에 나오지 않습니다.</p>')+
    fTable(1)+lTable()+'<a href="#" class="lnk" id="reread">사진을 바꿨으면 다시 읽기</a>'+lpv('완성 명함 미리 보기',0)); }
  var PKX=!!(window.UPKG&&UPKG.p);   /* 261225 대표 17:41 국민명함에서는 오시는 길 · 여는 시간 · 대표 상품 칸을 뺌(명함에 안 나오던 칸) */
- if(i===3){ h='<h2>4. 꾸미기 (넣지 않으셔도 됩니다)</h2><p class="ex">넣는 대로 아래 완성 명함에 바로 붙습니다. 맨 아래에서 짙은 판 · 밝은 판을 고르세요.</p>'+
+ if(i===3){ autoJob(); h='<h2>4. 꾸미기</h2>'+(PKN||!window.LFJob?'<p class="ex">넣는 대로 아래 완성 명함에 바로 붙습니다.</p>':'<h3 style="margin-top:4px">어떤 일을 하세요?</h3><p class="ex">고르시면 어울리는 색의 명함과 봉투가 나와요. 바꾸고 싶으시면 아래에서 바꾸실 수 있어요.</p><div id="jbx"></div>')+
    '<h3>링크 <small>· 주소를 붙여 넣으면 종류를 알아봅니다</small></h3>'+
    S.links.map(function(l,j){ var k=ico(l.k); return '<div class="lkr"><span class="ic" style="background:'+k[2]+'">'+esc(k[1])+'</span><div style="flex:1;min-width:0"><input data-lt="'+j+'" value="'+esc(l.t)+'" maxlength="20"><small>'+esc(l.u)+'</small></div><button type="button" class="x" data-lx="'+j+'" aria-label="빼기">×</button></div>'; }).join('')+
    (S.links.length<8?'<div class="add"><input id="lu" inputmode="url" placeholder="https:// 홈페이지 · 인스타 · 블로그 · 예약 …"><button type="button" id="la">넣기</button></div>':'')+
@@ -210,7 +219,7 @@ function paint(){
    (PKX?'<h3>여는 시간 · 쉬는 날</h3><div class="f"><input id="hrs" maxlength="120" placeholder="예: 오전 11시 ~ 오후 3시 · 수요일 쉼" value="'+esc(S.hrs)+'"></div>':'')+
    (PKX?'<h3>하시는 일 · 대표 상품 <small>· 이름 · 설명 · 값 (10개까지)</small></h3>'+S.menu.map(function(m,j){ return '<div class="mi"><input data-m="'+j+'" data-k="0" placeholder="이름" value="'+esc(m[0])+'"><input data-m="'+j+'" data-k="1" placeholder="설명" value="'+esc(m[1])+'"><input data-m="'+j+'" data-k="2" placeholder="값" value="'+esc(m[2])+'"><button type="button" class="x" data-mx="'+j+'" style="border:0;background:none;color:#aaa;font-size:20px">×</button></div>'; }).join('')+(S.menu.length<10?'<button type="button" class="w big" id="madd" style="margin-top:4px">＋ 대표 상품 더하기</button>':''):'')+
    ((PR.bhome>0||PR.bshow>0)?'<h3>함께 만들기 <small>· 값이 더 붙습니다</small></h3>'+(PR.bhome>0?'<label class="ag"><input type="checkbox" id="hm"'+(S.hm?' checked':'')+'><span><b>모바일 홈페이지</b>도 같은 자료로 만듭니다</span></label>':'')+(PR.bshow>0?'<label class="ag"><input type="checkbox" id="shw"'+(S.shw?' checked':'')+'><span><b>상품 진열 · 사진 더 보기</b>(우리 이야기 방 쇼룸)</span></label>':''):'')+
-   lpv('명함 색 고르기',1); }
+   lpv('완성 명함',1); }
  if(i===4){ var A=[['use','<b class="r">[필수]</b> 올린 명함 사진의 글씨와 개인정보(상호 · 이름 · 전화 · 휴대폰 · 이메일 · 주소)를 <b>제 디지털 명함을 만드는 데에만</b> 쓰는 것에 동의합니다. 광고 · 판매에 쓰거나 다른 곳에 넘기지 않습니다.'],['allow','<b class="r">[필수]</b> 제 명함이거나, 명함 주인의 허락을 받았습니다.'],['terms','<b class="r">[필수]</b> 이용약관에 동의합니다. <a href="/terms/" target="_blank" rel="noopener">보기</a>'],['privacy','<b class="r">[필수]</b> 개인정보 수집 · 이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noopener">보기</a>']];
    var mk=S.gift&&S.maker?'<h3>대가</h3>'+[['gift','선물로 드립니다'],['link','받는 분이 링크에서 결제합니다'],['cash','현장에서 받았습니다']].map(function(x){ return '<label class="ag"><input type="radio" name="hw" data-hw="'+x[0]+'"'+(S.hwy===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>'; }).join('')+(S.hwy==='cash'?'<div class="f"><label>받으신 금액</label><input id="hamt" inputmode="numeric" maxlength="12" placeholder="예: 49000" value="'+esc(S.amt||'')+'"></div>':'')+'<p class="ex" style="font-size:13px">어느 쪽이든 명함의 주인은 받는 분입니다. 만든 분은 받으셨는지만 봅니다.</p>':'';
    if(S.gift){ A=A.filter(function(x){ return x[0]!=='allow'; }); A[0][1]=A[0][1].replace('제 디지털 명함','받는 분의 디지털 명함'); }   /* ★v12 받는 분 동의는 받을 때 본인이 */
@@ -241,7 +250,7 @@ function paint(){
  wy.textContent=(i<END&&!can())?why():''; if(i===END&&o5.card&&(o5.paid||!o5.oid)){ wy.innerHTML='<a href="https://www.loveflow.ai.kr/mine/" style="color:#1E4A76;font-weight:800;font-size:13.5px">산 것 모두 보기 · 나의 사랑흐름 ›</a>'; }   /* ★v10 261212 손님 길 표준 v1 결제 규칙 · 끝나면 나의 사랑흐름으로 */ wy.style.display=wy.textContent?'':'none';
  $('foot').style.display=(S.sheet||S.crop)?'none':'';
  [].forEach.call(document.querySelectorAll('[data-go]'),function(e){ e.onclick=function(){ var j=+e.getAttribute('data-go'); if(S.i===END){ return; } if(j<S.i){ S.i=j; save(); paint(); window.scrollTo(0,0); } else if(j>S.i){ for(var q=S.i;q<j;q++){ var keep=S.i; S.i=q; var okq=can(); S.i=keep; if(!okq){ toast('앞 단계를 먼저 마쳐 주세요'); return; } } S.i=j; save(); paint(); window.scrollTo(0,0); if(S.i>=2&&!S.read){ readBoth(); } } }; });
- bind(); hist(); drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
+ bind(); hist(); if(S.i===3){ jobUi(); } drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
 function on(id,f){ var e=$(id); if(e){ e.onclick=function(ev){ ev.preventDefault(); f(ev); }; } }
 function bind(){
  if($('ocB')){ $('ocB').onchange=function(){ S.oc=this.checked?1:0; S.read=0; save(); }; } on('kday',function(){ S.read=0; S.put=0; S.day=0; save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_o&scope=profile_nickname'; });
@@ -294,7 +303,7 @@ function rq(){ var k=ls('uri_card_rq'), kt=+ls('uri_card_rq_t')||0; if(k&&Date.n
 function send(){ var b=$('bNx'); b.disabled=true; SENDING=1; b.innerHTML='<span class="spin" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px"></span>명함을 만들고 있습니다';
  if(!(PR.bhome>0)){ S.hm=0; } if(!(PR.bshow>0)){ S.shw=0; }   /* ★v10 466번 · 값 없는 함께 만들기는 풀어 bcard 로만 */
  var PKO=!!(window.UPKG&&UPKG.p), F=S.F, o={action:'recCardOrder',ck:S.ck,rq:rq(),front:S.front,back:S.back,face:S.face,cover:S.cover,hrs:PKO?S.hrs:'',pkg:window.UPKG&&UPKG.p?'1':'',hm:(S.hm||(window.UPKG&&UPKG.h))?'1':'',shw:S.shw?'1':'',ml:(PKO?S.menu:[]).filter(function(m){ return m[0]||m[1]; }).map(function(m){ return [m[0],m[1],m[2],'']; }),ll:S.links.map(function(l){ return [l.u,l.t]; }),
-  map:S.mapOn&&F.addr?S.map:'',way:S.gift?(S.maker?S.hwy:''):(PKO&&S.wayOn?S.way:''),wayu:PKO&&S.wayOn?S.wayu:'',src:JSON.stringify(S.src),search:S.seo?'1':'',self:'1',allow:S.ag.allow?'1':'',terms:S.ag.terms?'1':'',privacy:S.ag.privacy?'1':'',use:S.ag.use?'1':'',fix:S.fin?'1':'',fin:S.fin?'1':'',th:S.th==='lt'?'lt':'dk',gift:S.gift?'1':'',gto:S.gift?S.gto:'',gmsg:S.gift?S.gmsg:'',amt:S.gift&&S.hwy==='cash'?S.amt:'',fresh:ls('uri_order_fresh')==='1'?'1':''};
+  map:S.mapOn&&F.addr?S.map:'',way:S.gift?(S.maker?S.hwy:''):(PKO&&S.wayOn?S.way:''),wayu:PKO&&S.wayOn?S.wayu:'',src:JSON.stringify(S.src),search:S.seo?'1':'',self:'1',allow:S.ag.allow?'1':'',terms:S.ag.terms?'1':'',privacy:S.ag.privacy?'1':'',use:S.ag.use?'1':'',fix:S.fin?'1':'',fin:S.fin?'1':'',th:TJ()?S.th:S.th==='lt'?'lt':'dk',pk:JSON.stringify(!PKN&&S.env?{env:S.env}:{}),gift:S.gift?'1':'',gto:S.gift?S.gto:'',gmsg:S.gift?S.gmsg:'',amt:S.gift&&S.hwy==='cash'?S.amt:'',fresh:ls('uri_order_fresh')==='1'?'1':''};
  FL.forEach(function(k){ o[k[0]]=F[k[0]]||''; }); o.pre=S.pre||''; o.i18n=JSON.stringify(S.E||{});   /* ★v7 */
  post(o,function(r){ SENDING=0; b.textContent='구매하기';
   if(r.status!=='ok'){ b.disabled=false; if(r.reason==='NOT_OPEN'){ toast('주문 받기는 곧 열립니다. 카카오 채널로 이어 드립니다.'); setTimeout(function(){ location.href=CHAN; },1200); return; } if(r.reason==='NO_KEY'){ S.ck=''; ls('uri_card_ck',null); paint(); toast('카카오 로그인을 한 번 더 해 주세요'); return; } var em=r.msg||'신청하지 못했습니다. 잠시 후 다시 눌러 주세요.'; toast(em); var wy=$('why'); if(wy){ wy.textContent=em; wy.style.display=''; wy.style.color='#C0392B'; } return; }

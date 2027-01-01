@@ -1,4 +1,4 @@
-/* [우리이야기] card/crop.js · v1.2 · 261220 밝은 바탕(대표 15:42 「검은 거 싫어해」) · v1.1 · 261220 둘레는 가장자리 한 줄을 늘려 채움 · v1.0 · 261220 사진 맞추기(대표 15:28 · 15:33 OK · 시안 「사진맞추기_시안2_1220」)
+/* [우리이야기] card/crop.js · v1.3 · 261230 업종 디자인 명함의 큰 사진(kind:'photo' · 4:3) · v1.2 · 261220 밝은 바탕(대표 15:42 「검은 거 싫어해」) · v1.1 · 261220 둘레는 가장자리 한 줄을 늘려 채움 · v1.0 · 261220 사진 맞추기(대표 15:28 · 15:33 OK · 시안 「사진맞추기_시안2_1220」)
    CardCrop.open(dataURL, {kind:'face'|'cover'}, function(out){ … })  — out = 600×600(얼굴) · 1200×300(배경) jpeg dataURL · 「다시 고르기」면 out = ''
    손가락(마우스)으로 옮기기 · 크게 ↔ 작게 막대 · 얼굴은 동그라미 틀 + 「머리 끝은 이 선 아래로」 · 배경은 4:1 틀 + 얼굴 자리 점선
    틀 안이 비면 사진 가장자리 색(흐리게 늘린 같은 사진)으로 채움 — 음영 테두리 없음 */
@@ -15,16 +15,16 @@ function css(){ if(document.getElementById('ccropcss')){ return; } var s=documen
 '.ccrop .bt{display:flex;gap:8px;margin-top:12px}.ccrop .bt button{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.ccrop .bt .n{background:#f1f1f1;color:#555}.ccrop .bt .y{background:#1E4A76;color:#fff}'+
 '.ccrop .sm{margin-top:6px;font-size:12px;color:#9aa1a8;text-align:center}';
 document.head.appendChild(s); }
-function open(src,o,cb){ o=o||{}; css(); var face=o.kind!=='cover', OW=face?600:1200, OH=face?600:300;
+function open(src,o,cb){ o=o||{}; css(); var big=o.kind==='photo', face=o.kind!=='cover'&&!big, OW=face?600:1200, OH=face?600:big?900:300;   /* v1.3 photo = 업종 디자인 명함의 큰 사진 4:3 */
   var box=document.createElement('div'); box.className='ccrop'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
   box.innerHTML='<div class="in"><div class="hd"><b>'+(face?'얼굴 맞추기':'배경 맞추기')+'</b><span>손가락으로 옮기기</span></div><div class="st"><canvas></canvas></div>'+
     '<div class="sl"><span>크게</span><input type="range" min="0" max="100" value="50" aria-label="사진 크기"><span>작게</span></div>'+
-    '<p class="tip">'+(face?'동그라미 안에 머리부터 어깨까지 들어오게 맞춰 주세요.<br>둘레가 비면 사진 가장자리 색으로 채워져요.':'밝은 틀 안이 명함 위에 보여요.<br>점선 동그라미 자리는 얼굴이 가려요.')+'</p>'+
+    '<p class="tip">'+(face?'동그라미 안에 머리부터 어깨까지 들어오게 맞춰 주세요.<br>둘레가 비면 사진 가장자리 색으로 채워져요.':big?'밝은 틀 안이 명함 위에 크게 보여요.<br>아래쪽은 얼굴이나 곡선에 조금 가려요.':'밝은 틀 안이 명함 위에 보여요.<br>점선 동그라미 자리는 얼굴이 가려요.')+'</p>'+
     '<div class="bt"><button type="button" class="n">다시 고르기</button><button type="button" class="y">이대로 쓰기</button></div><p class="sm">저장할 때 '+OW+'×'+OH+'으로 맞춰 넣어요</p></div>';
   document.body.appendChild(box); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   var cv=box.querySelector('canvas'), x=cv.getContext('2d'), rg=box.querySelector('input'), im=new Image();
   /* 보이는 판: 얼굴 = 정사각 판 안 동그라미(판의 78%) · 배경 = 판 가로 · 틀 높이 = 폭/4 */
-  var VW=600, VH=face?600:420, FR=face?{x:VW*0.11,y:VH*0.11,w:VW*0.78,h:VH*0.78}:{x:0,y:(VH-VW/4)/2,w:VW,h:VW/4};
+  var VW=600, VH=face?600:big?450:420, FR=face?{x:VW*0.11,y:VH*0.11,w:VW*0.78,h:VH*0.78}:big?{x:0,y:0,w:VW,h:VH}:{x:0,y:(VH-VW/4)/2,w:VW,h:VW/4};
   cv.width=VW; cv.height=VH;
   var S={k:1,cx:0,cy:0,base:1};
   function fit(){ var iw=im.naturalWidth, ih=im.naturalHeight; S.base=Math.max(FR.w/iw,FR.h/ih); S.k=1; S.cx=FR.x+FR.w/2; S.cy=face?FR.y+ih*S.base/2:FR.y+FR.h/2; }
@@ -49,6 +49,7 @@ function open(src,o,cb){ o=o||{}; css(); var face=o.kind!=='cover', OW=face?600:
       x.strokeStyle='#1E4A76'; x.lineWidth=3; x.beginPath(); x.arc(FR.x+FR.w/2,FR.y+FR.h/2,FR.w/2,0,Math.PI*2); x.stroke();
       var gy=FR.y+FR.h*0.08; x.setLineDash([10,8]); x.strokeStyle='#C9A96E'; x.lineWidth=2; x.beginPath(); x.moveTo(FR.x+FR.w*0.18,gy); x.lineTo(FR.x+FR.w*0.82,gy); x.stroke(); x.setLineDash([]);
       x.fillStyle='#9A6A24'; x.font='bold 22px sans-serif'; x.textAlign='center'; x.fillText('머리 끝은 이 선 아래로',VW/2,gy-10); }
+    else if(big){ paint(x,FR,0,0,s,S.cx,S.cy); }
     else { paint(x,FR,0,0,s,S.cx,S.cy); x.strokeStyle='#1E4A76'; x.lineWidth=3; x.strokeRect(FR.x+1.5,FR.y+1.5,FR.w-3,FR.h-3);
       x.setLineDash([8,7]); var r=FR.h*0.42; x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.arc(VW/2,FR.y+FR.h,r,Math.PI,0); x.fill(); x.strokeStyle='#1E4A76'; x.lineWidth=2.5; x.beginPath(); x.arc(VW/2,FR.y+FR.h,r,Math.PI,0); x.stroke(); x.setLineDash([]);
       x.fillStyle='#1E4A76'; x.font='bold 18px sans-serif'; x.textAlign='center'; x.fillText('얼굴 자리',VW/2,FR.y+FR.h-8); } }
