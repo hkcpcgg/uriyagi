@@ -5892,10 +5892,10 @@ function chkView(){
 }
 
 /* ══ ★v146 653 게시물 관리(도식 4 2판) — 탭 전체 · 숨김 · 삭제됨(30일) · 사진 한 장 단위로 고름 · 아래 띠에서 처리 ══ */
-var PMG={t:'all',sel:{},all:[],hid:[],del:[]};
+var PMG={t:'all',sel:{},all:[],hid:[],del:[],gone:{}};   /* gone: 방금 삭제한 사진 — 서버 목록이 늦게 바뀌어도 「전체」 · 「숨김」에 다시 보이지 않게 */
 function pmgTh(id,pv){ return pv||PVC[id]||PHC['s:'+id]||duUrl(id,480)||''; }
 function pmgView(keep){
-  if(!keep){ PMG.sel={}; PMG.t='all'; } $('body').innerHTML='<div id="pmH"></div><div id="pmL"></div><div class="pmbar" id="pmBar" hidden></div>'; wait($('pmL'),'게시물을 모으는 중입니다');
+  if(!keep){ PMG.sel={}; PMG.t='all'; PMG.gone={}; } $('body').innerHTML='<div id="pmH"></div><div id="pmL"></div><div class="pmbar" id="pmBar" hidden></div>'; wait($('pmL'),'게시물을 모으는 중입니다');
   var Q=null, L=null, n=0;
   function done(){ if(++n<2||VIEW!=='pmg'){ return; }
     if(!Q||Q.status!=='ok'){ $('pmL').innerHTML='<div class="msg">'+esc((Q&&Q.msg)||'불러오지 못했습니다.')+'</div>'; return; }
@@ -5905,6 +5905,7 @@ function pmgView(keep){
       if(it.video){ PMG.all.push({id:it.id,th:it.video.thumb,vid:1,hid:!!hidIds[it.id]}); return; }
       if(it.photos&&it.photos.length>1){ it.photos.forEach(function(p){ PMG.all.push({id:p.id,th:pmgTh(p.id,p.pv),hid:!!hidIds[p.id]}); }); return; }
       if(it.photo||it.pv){ PMG.all.push({id:it.id,th:pmgTh(it.id,it.pv),hid:!!hidIds[it.id]}); } });
+    function live(x){ return !PMG.gone[x.id]; } PMG.all=PMG.all.filter(live); PMG.hid=PMG.hid.filter(live);
     pmgDraw(); }
   api({action:'recQueue'},function(d){ Q=d; done(); });
   api({action:'recList',mode:'new'},function(d){ L=d; done(); });
@@ -5942,9 +5943,12 @@ function pmgAct(a,ids){
       var sub=[]; if(r.own){ sub.push('올린 분이 「이 방만」으로 고른 사진 '+r.own+'장은 그대로 둡니다'); } if(r.kid){ sub.push('아이 사진 '+r.kid+'장은 이 방에서만 보입니다'); }
       after(r.n?(sc==='공개'?'사진 '+r.n+'장을 전체 공개로 바꾸었습니다':'사진 '+r.n+'장을 이 방만 보기로 바꾸었습니다'):'바꾼 사진이 없습니다',sub.join(' · ')); }); return; }
   var act={hide:'가림',show:'실음',del:'지움',undo:'삭제 되돌림'}[a];
-  function run(){ var ok=0, skip=0, i=0; busyOn(a==='del'?'삭제하는 중입니다':'처리하는 중입니다');
+  function run(){ var ok=0, skip=0, i=0, bt=a==='del'?'삭제하는 중입니다':'처리하는 중입니다';   /* 여러 장이면 몇 장째인지 함께 보임 */
+    function step(){ return ids.length>1?bt+' · '+Math.min(i+1,ids.length)+' / '+ids.length+'장':bt; }
+    var t0=Date.now(); busyOn(step());
     (function next(){ if(i>=ids.length){ busyOff(); after(a==='hide'?'사진 '+ok+'장을 숨겼습니다':a==='show'?'사진 '+ok+'장을 다시 보이게 했습니다':a==='del'?'사진 '+ok+'장을 삭제했습니다':'사진 '+ok+'장을 되돌렸습니다',(a==='del'?'30일 안에 「삭제됨」에서 되돌릴 수 있습니다':'')+(skip?(a==='del'?' · ':'')+skip+'장은 처리하지 못했습니다'+(a==='show'?'(삭제 요청이 있는 사진은 「승인 대기 · 삭제 요청」에서)':''):'')); return; }
-      api({action:'recReview',act:act,id:ids[i++],_quiet:1},function(r){ if(r.status==='ok'){ ok++; } else { skip++; } next(); }); })(); }
+      busyText(step()); if(Date.now()-t0<450){ setTimeout(function(){ if(i<ids.length){ busyText(step()); } },450-(Date.now()-t0)); }
+      var id=ids[i]; api({action:'recReview',act:act,id:id,_quiet:1},function(r){ i++; if(r.status==='ok'){ ok++; if(a==='del'){ PMG.gone[id]=1; } else if(a==='undo'){ delete PMG.gone[id]; } } else { skip++; } next(); }); })(); }
   if(a==='del'){ sheet('<h2>사진 '+ids.length+'장 삭제</h2><p class="lead" style="margin-top:6px">삭제한 사진은 30일 안에 되돌릴 수 있습니다. 30일이 지나면 완전히 삭제됩니다.</p><div class="pair" style="margin-top:16px"><button class="btn line" id="pdNo" type="button">취소</button><button class="btn red" id="pdGo" type="button">삭제</button></div>',function(){ $('pdNo').onclick=closeSheet; $('pdGo').onclick=function(){ closeSheet(); run(); }; }); return; }
   run();
 }
