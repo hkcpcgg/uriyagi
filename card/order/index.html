@@ -92,6 +92,7 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 .issued{background:var(--okbg);border:1px solid #BFE3D1;border-radius:14px;padding:14px;text-align:center}.issued b{display:block;font-size:19px;color:var(--ok)}.issued p{margin:6px 0 0;font-size:14.5px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(30,30,30,.9);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:88vw;text-align:center}
 #lfFoot .lfft-links a.pv{display:inline;margin:0 5px;width:auto;border:0;border-radius:0;padding:0;background:none}   /* 사랑흐름 공통 바닥 「개인정보처리방침」(a.pv)이 이 화면의 .pv 꼴을 받지 않게 · 261201 */
+.askm{background:#FFFCF3;border:1.5px solid #D9BE82;border-radius:14px;padding:13px 15px 15px;margin:0 0 14px}.askm b{display:block;color:var(--navy);font-size:17px}.askm b small{font-weight:400;color:var(--sub);font-size:14px}.askm p{margin:4px 0 10px;font-size:15px;line-height:1.55;word-break:keep-all}.askm input{width:100%;font:inherit;font-size:16px;border:1px solid #D9CFC0;border-radius:10px;padding:11px 12px;background:#fff}
 .oc{display:flex;gap:9px;align-items:flex-start;margin:10px 0 12px;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid #E6DCC9;font-size:14.5px;line-height:1.5;cursor:pointer}.oc input{width:22px;height:22px;margin:0;flex:0 0 auto}
 </style>
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script></head><body>
@@ -106,9 +107,9 @@ h3{font-size:15px;color:var(--navy);margin:16px 0 6px}h3 small{font-weight:400;c
 <input type="file" accept="image/*" id="fileIn" hidden>
 <div id="toast"></div>
 <script src="/card/pay.js?v=3.6"></script>
-<script src="/card/env.js?v=3.22"></script><script src="/card/gift/send.js?v=11"></script>
+<script src="/card/env.js?v=3.23"></script><script src="/card/gift/send.js?v=11"></script>
 <script src="/card/qrcode.js"></script>
-<script src="/card/look/trades.js?v=3"></script><script src="/card/look/job.js?v=3"></script><script src="/card/look/look.js?v=31"></script>
+<script src="/card/look/trades.js?v=3"></script><script src="/card/look/job.js?v=4"></script><script src="/card/look/look.js?v=31"></script>
 <script>
 (function(){
 var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', KREST='fe792945db813c2a38cacfbe273cba8d', KREDIR='https://uriyagi.kr/', CHAN='https://pf.kakao.com/_ExndxfX/chat';
@@ -150,7 +151,9 @@ var PKN=!!(window.UPKG&&UPKG.p);
 function TJ(){ return /^t-/.test(S.th||'')&&window.LFJob&&!!LFJob.th(S.th); }
 function autoJob(){ if(PKN||S.jb||!window.LFJob){ return; } var k=LFJob.guess(S.F.co)||LFJob.guess(S.F.title,1); S.th=k?'t-'+k+'-1':'dk'; }
 function envCard(){ return {name:S.F.name||S.F.co||'',co:S.F.co||'',title:S.F.title||'',hanja:S.F.hanja||'',th:S.th,rcv:'받는 분'}; }
-function jobUi(){ if(PKN||!window.LFJob){ return; } var a=$('jbx'), b=$('cbx'), d=$('ebx'), CB=null, EB=null; function chg(v){ S.th=v; S.jb=1; save(); drawPv(); }
+/* 261230 [대표 22:33 OK 명함 시안 4] 배경 사진이 없는 분은 준비된 그림에서 */
+var CVB=null; function covUi(){ var g=$('cvx'); CVB=null; if(!g||!window.LFJob){ return; } CVB=LFJob.covers(g,{th:PKN?'':S.th,open:1,face:function(){ return !!S.face; },pick:function(d){ S.cover=d; save(); paint(); toast('배경에 넣었어요'); }}); }
+function jobUi(){ if(PKN||!window.LFJob){ return; } var a=$('jbx'), b=$('cbx'), d=$('ebx'), CB=null, EB=null; function chg(v){ S.th=v; S.jb=1; save(); drawPv(); if(CVB){ CVB.set(v); } }
  if(b){ CB=LFJob.colors(b,{th:S.th,pick:function(v){ chg(v); if(EB){ EB.draw(); } }}); }
  if(d){ EB=LFJob.envs(d,{card:envCard,env:S.env||'',pick:function(k){ S.env=k; save(); }}); }
  if(a){ LFJob.jobs(a,{th:S.th,pick:function(v){ chg(v); if(CB){ CB.set(v); } if(EB){ EB.draw(); } toast('명함과 봉투를 어울리는 색으로 바꿨어요'); }}); } }
@@ -185,6 +188,9 @@ var PRS=[['','없음'],['mt','M · T · F · E · H · A'],['hp','HP · TEL · F
 function pRow(){ return '<tr><td>번호 앞 표시</td><td><select id="preSel" class="pf">'+PRS.map(function(o){ return '<option value="'+o[0]+'"'+((S.pre||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></td></tr>'; }
 var I18=[['name','이름'],['title','직함'],['co','상호 · 단체 이름'],['addr','주소'],['intro','소개']];
 function lTable(){ S.E=S.E||{en:{},zh:{}}; var any=['en','zh'].some(function(l){ return I18.some(function(k){ return String((S.E[l]||{})[k[0]]||'').trim(); }); }); return '<details class="lg"'+(any?' open':'')+'><summary>English · 中文 <small>(선택)</small></summary>'+['en','zh'].map(function(l){ S.E[l]=S.E[l]||{}; return '<p class="lh">'+(l==='en'?'English':'中文')+'</p><table class="rt">'+I18.map(function(k){ return '<tr><td>'+k[1]+'</td><td><input data-e="'+l+'.'+k[0]+'" value="'+esc(S.E[l][k[0]]||'')+'"'+(l==='zh'&&k[0]==='name'?' placeholder="비우면 한자 이름이 나옵니다"':'')+'></td></tr>'; }).join('')+'</table>'; }).join('')+'</details>'; }
+/* 261230 [대표 22:33 OK 명함 시안 3] 전화만 적은 분께 한 번 권함 — 휴대폰 · 이메일 · 카카오 채널이 모두 없을 때만 · 비워도 다음으로 감 */
+function askBox(){ var F=S.F; if(!String(F.tel||'').trim()||String(F.mobile||'').trim()||String(F.mail||'').trim()||S.links.some(function(l){ return l.k==='카카오 채널'||/pf\.kakao|open\.kakao/i.test(l.u); })){ return ''; }
+ return '<div class="askm"><b>글로도 문의받기 <small>(선택)</small></b><p>지금은 연락 버튼이 전화뿐입니다. 휴대폰 번호를 적으시면 명함에 문자 버튼이 함께 나옵니다.</p><input id="askM" inputmode="tel" autocomplete="tel" maxlength="20" aria-label="휴대폰 번호" placeholder="휴대폰 번호"></div>'; }
 function fTable(edit){ return '<table class="rt">'+FL.map(function(k){ var v=S.F[k[0]]||'', s=S.src[k[0]]; return (edit&&k[0]==='mobile'?pRow():'')+'<tr><td>'+k[1]+'</td><td>'+(edit?'<input data-f="'+k[0]+'" value="'+esc(v)+'"'+(k[0]==='tel'||k[0]==='mobile'?' inputmode="tel"':k[0]==='mail'?' inputmode="email"':'')+'>':(v?esc(v):'<span style="color:#aaa">(비어 있음)</span>'))+'</td></tr>'; }).join('')+'</table>'; }
 /* 261228 휴대폰 「뒤로」 = 앞 단계(앞은 만들기 밖으로 나갔음) · 다 만든 뒤 「뒤로」는 빈 만들기 칸 대신 내 디지털 명함 관리로 · 다시 열면 만든 화면 그대로 */
 var HI=null, HD=0, SENDING=0, DN='uri_order_done';
@@ -207,7 +213,7 @@ function paint(){
  if(i===2){ h='<h2>3. 글자 확인 · 수정</h2>'+(S.reading?'<div class="wait"><span class="spin"></span>명함 글자를 읽는 중입니다… 10초쯤 걸립니다</div>':
    !S.read?'<div class="wait"><span class="spin"></span>글자를 읽을 준비를 하고 있습니다…</div>':
    (S.readErr?'<div class="err">'+esc(S.readErr)+(S.day?'<br><button type="button" class="mini" id="kday" style="margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid #1E4A76;border-radius:11px;background:#fff;color:#1E4A76;font:inherit;font-weight:700">카카오 로그인하고 읽기</button>':'')+'</div>':'<p class="ex">명함에서 읽은 글자를 칸에 넣었습니다. <b>틀리거나 빈 칸은 여기서 바로 수정하세요.</b> 비워 둔 칸은 명함에 나오지 않습니다.</p>')+
-   fTable(1)+lTable()+'<a href="#" class="lnk" id="reread">사진을 바꿨으면 다시 읽기</a>'+lpv('완성 명함 미리 보기',0)); }
+   askBox()+fTable(1)+lTable()+'<a href="#" class="lnk" id="reread">사진을 바꿨으면 다시 읽기</a>'+lpv('완성 명함 미리 보기',0)); }
  var PKX=!!(window.UPKG&&UPKG.p);   /* 261225 대표 17:41 국민명함에서는 오시는 길 · 여는 시간 · 대표 상품 칸을 뺌(명함에 안 나오던 칸) */
  if(i===3){ autoJob(); h='<h2>4. 꾸미기</h2>'+(PKN||!window.LFJob?'<p class="ex">넣는 대로 아래 완성 명함에 바로 붙습니다.</p>':'<h3 style="margin-top:4px">어떤 일을 하세요?</h3><p class="ex">고르시면 어울리는 색의 명함과 봉투가 나와요. 바꾸고 싶으시면 아래에서 바꾸실 수 있어요.</p><div id="jbx"></div>')+
    '<h3>링크 <small>· 주소를 붙여 넣으면 종류를 알아봅니다</small></h3>'+
@@ -215,7 +221,7 @@ function paint(){
    (S.links.length<8?'<div class="add"><input id="lu" inputmode="url" placeholder="https:// 홈페이지 · 인스타 · 블로그 · 예약 …"><button type="button" id="la">넣기</button></div>':'')+
    (PKX?'<h3>오시는 길 <small>· 주차 · 대중교통 · 들어오는 길</small></h3><label class="ag"><input type="checkbox" id="wOn"'+(S.wayOn?' checked':'')+'><span>「오시는 길」 단추 넣기</span></label>'+(S.wayOn?'<div class="f"><textarea id="way" rows="3" maxlength="300" placeholder="예: 헤이리 3번 출입구로 들어와 50m · 주차는 사업장 앞 2대">'+esc(S.way)+'</textarea></div><div class="f"><label>만들어 둔 오시는 길 페이지가 있으면 (선택)</label><input id="wayu" inputmode="url" placeholder="https://" value="'+esc(S.wayu)+'"></div>':''):'')+
    '<h3>얼굴 사진 · 로고 <small>· 명함 가운데 동그랗게 들어감</small></h3><div class="pics" style="grid-template-columns:1fr 1fr">'+picBox('face','얼굴 · 로고','[선택]')+'<div></div></div>'+
-   '<h3>배경 사진 <small>· 사업장 · 풍경 · 명함 맨 위 넓게 들어감</small></h3><div class="pics">'+picBox('cover','배경 · 사업장 사진','[선택]')+'</div>'+
+   '<h3>배경 사진 <small>· 사업장 · 풍경 · 명함 맨 위 넓게 들어감</small></h3><div class="pics">'+picBox('cover','배경 · 사업장 사진','[선택]')+'</div>'+(S.cover?'':'<div id="cvx"></div>')+
    (PKX?'<h3>여는 시간 · 쉬는 날</h3><div class="f"><input id="hrs" maxlength="120" placeholder="예: 오전 11시 ~ 오후 3시 · 수요일 쉼" value="'+esc(S.hrs)+'"></div>':'')+
    (PKX?'<h3>하시는 일 · 대표 상품 <small>· 이름 · 설명 · 값 (10개까지)</small></h3>'+S.menu.map(function(m,j){ return '<div class="mi"><input data-m="'+j+'" data-k="0" placeholder="이름" value="'+esc(m[0])+'"><input data-m="'+j+'" data-k="1" placeholder="설명" value="'+esc(m[1])+'"><input data-m="'+j+'" data-k="2" placeholder="값" value="'+esc(m[2])+'"><button type="button" class="x" data-mx="'+j+'" style="border:0;background:none;color:#aaa;font-size:20px">×</button></div>'; }).join('')+(S.menu.length<10?'<button type="button" class="w big" id="madd" style="margin-top:4px">＋ 대표 상품 더하기</button>':''):'')+
    ((PR.bhome>0||PR.bshow>0)?'<h3>함께 만들기 <small>· 값이 더 붙습니다</small></h3>'+(PR.bhome>0?'<label class="ag"><input type="checkbox" id="hm"'+(S.hm?' checked':'')+'><span><b>모바일 홈페이지</b>도 같은 자료로 만듭니다</span></label>':'')+(PR.bshow>0?'<label class="ag"><input type="checkbox" id="shw"'+(S.shw?' checked':'')+'><span><b>상품 진열 · 사진 더 보기</b>(우리 이야기 방 쇼룸)</span></label>':''):'')+
@@ -250,7 +256,7 @@ function paint(){
  wy.textContent=(i<END&&!can())?why():''; if(i===END&&o5.card&&(o5.paid||!o5.oid)){ wy.innerHTML='<a href="https://www.loveflow.ai.kr/mine/" style="color:#1E4A76;font-weight:800;font-size:13.5px">산 것 모두 보기 · 나의 사랑흐름 ›</a>'; }   /* ★v10 261212 손님 길 표준 v1 결제 규칙 · 끝나면 나의 사랑흐름으로 */ wy.style.display=wy.textContent?'':'none';
  $('foot').style.display=(S.sheet||S.crop)?'none':'';
  [].forEach.call(document.querySelectorAll('[data-go]'),function(e){ e.onclick=function(){ var j=+e.getAttribute('data-go'); if(S.i===END){ return; } if(j<S.i){ S.i=j; save(); paint(); window.scrollTo(0,0); } else if(j>S.i){ for(var q=S.i;q<j;q++){ var keep=S.i; S.i=q; var okq=can(); S.i=keep; if(!okq){ toast('앞 단계를 먼저 마쳐 주세요'); return; } } S.i=j; save(); paint(); window.scrollTo(0,0); if(S.i>=2&&!S.read){ readBoth(); } } }; });
- bind(); hist(); if(S.i===3){ jobUi(); } drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
+ bind(); hist(); if(S.i===3){ jobUi(); covUi(); } drawPv(); if(S.crop){ setTimeout(cropDraw,0); } if(i===2&&!S.read&&!S.reading){ setTimeout(readBoth,0); } }
 function on(id,f){ var e=$(id); if(e){ e.onclick=function(ev){ ev.preventDefault(); f(ev); }; } }
 function bind(){
  if($('ocB')){ $('ocB').onchange=function(){ S.oc=this.checked?1:0; S.read=0; save(); }; } on('kday',function(){ S.read=0; S.put=0; S.day=0; save(); location.href='https://kauth.kakao.com/oauth/authorize?response_type=code&client_id='+KREST+'&redirect_uri='+encodeURIComponent(KREDIR)+'&state=card_o&scope=profile_nickname'; });
@@ -269,7 +275,8 @@ function bind(){
  var cz=$('cz'); if(cz){ cz.oninput=function(){ CR.z=+cz.value; cropDraw(); }; }
  var cv=$('cv'); if(cv){ var st=null; cv.onpointerdown=function(e){ st={x:e.clientX-CR.dx,y:e.clientY-CR.dy}; cv.setPointerCapture(e.pointerId); }; cv.onpointermove=function(e){ if(!st){ return; } CR.dx=e.clientX-st.x; CR.dy=e.clientY-st.y; cropDraw(); }; cv.onpointerup=cv.onpointercancel=function(){ st=null; }; }
  (function(){ var ps=$('preSel'); if(ps){ ps.onchange=function(){ S.pre=ps.value; save(); drawPv(); }; } })(); [].forEach.call(document.querySelectorAll('[data-e]'),function(e){ e.oninput=function(){ var q=e.getAttribute('data-e').split('.'); S.E=S.E||{en:{},zh:{}}; S.E[q[0]]=S.E[q[0]]||{}; S.E[q[0]][q[1]]=e.value; save(); drawPv(); }; });   /* ★v7 */
- [].forEach.call(document.querySelectorAll('[data-f]'),function(e){ e.oninput=function(){ S.F[e.getAttribute('data-f')]=e.value; save(); drawPv(); }; });
+ [].forEach.call(document.querySelectorAll('[data-f]'),function(e){ e.oninput=function(){ var k=e.getAttribute('data-f'); S.F[k]=e.value; if(k==='mobile'&&$('askM')){ $('askM').value=e.value; } save(); drawPv(); }; });
+ var am=$('askM'); if(am){ am.oninput=function(){ S.F.mobile=am.value; var t=document.querySelector('[data-f="mobile"]'); if(t){ t.value=am.value; } save(); drawPv(); }; }
  on('fsave',function(){ [].forEach.call(document.querySelectorAll('[data-f]'),function(e){ var k=e.getAttribute('data-f'), v=e.value.trim(); if(v!==(S.F[k]||'')){ delete S.src[k]; } S.F[k]=v; }); S.edit=0; S.put=1; save(); paint(); });
  on('reread',function(){ S.read=0; S.F={}; S.src={}; paint(); readBoth(); });   /* 다시 읽기는 새로 읽은 것으로 갈음 */
  function addL(){ var u=($('lu').value||'').trim(); if(!u){ return 1; } if(!/^https?:\/\//i.test(u)){ u='https://'+u; } if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)){ toast('링크 주소를 확인해 주세요'); return 0; } var k=kind(u); S.links.push({u:u,k:k[0],t:k[0]}); save(); paint(); return 1; }

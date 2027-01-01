@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://kr.object.ncloudstorage.com">
 <link rel="preload" href="/card/qrcode.js" as="script"><link rel="preload" href="/card/look/look.js?v=31" as="script"><link rel="preload" href="/card/keep.js?v=4" as="script">
 <script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
-<script src="/card/env.js?v=3.22"></script>
+<script src="/card/env.js?v=3.23"></script>
 </head>
 <body data-lf-own><div class="pg" id="pg"><div class="msg">명함을 불러오는 중입니다…</div></div>
 <div id="toast"><div><b id="tB"></b><p id="tP"></p><button type="button" id="tX">닫기</button></div></div>
@@ -156,7 +156,7 @@ LOAD({action:'recCardGet',no:NO},function(c){
   var VD=c.kind==='주문 제작'&&c.front&&(/[?&]v=d\b/.test(location.search)||window.CARD_VD), nm=c.name||c.co, CU='https://uriyagi.kr/card/'+c.no+'/'+(VD?'?v=d':'');   /* ★v27 국민명함 한 장에 두 모습 · ?v=d = 종이 명함 그대로(대표 261217 16:48) */
   window.CARD_C=c; document.title=nm+' · 디지털 명함';
   if(!CD){ var sh=document.createElement('script'); sh.src='/card/hit.js?v=1'; sh.onload=function(){ CardHit.view(c.no,VD?1:0); }; document.head.appendChild(sh); }   /* ★v28 열람 · 저장 · 전화와 문자 횟수(주인이 본 것은 세지 않음 · 대표 261217 22:35) */
-  if(window.CardEnv){ CardEnv.cover(c); }   /* ★v21 열 때마다 봉투 */
+  if(window.CardEnv){ CardEnv.cover(c); }   /* ★v21 봉투 · 261230 받은 명함은 처음 한 번(env.js v3.23) */
   (function(){ var n=0, t=setInterval(function(){ if(document.querySelector('[data-lf-svc]')){ clearInterval(t); var sv=document.createElement('script'); sv.src='https://www.loveflow.ai.kr/lf/svc-strip.js'; document.body.appendChild(sv); } else if(++n>40){ clearInterval(t); } },250); })();   /* ★v22 서비스 띠는 명함을 그린 뒤 부름(띠 부품은 처음 한 번만 칸을 찾음) */
   if(!VD&&(c.grade==='패키지'||c.grade==='홈')&&c.pg&&Object.keys(c.pg).length){ /* ★v24 패키지 명함 · 손님이 넣은 꾸밈으로 그림(card/pkg.js · 대표 261212) */
     var s1=document.createElement('script'); s1.src='/card/pkg.js?v=1.1'; s1.onload=function(){ pg.style.background='transparent'; CardPkg.card(pg,c,{vcfUrl:GAS?GAS+'?action=recCardVcf&no='+encodeURIComponent(c.no):'',url:CU,ft:FT}); var r0=document.getElementById('rp'); if(r0){ r0.onclick=rpOpen; } window.cardVcf=vcf(c); var s2=document.createElement('script'); s2.src='/card/send.js?v=15'; document.body.appendChild(s2); }; document.head.appendChild(s1); return;
