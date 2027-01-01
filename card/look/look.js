@@ -1,3 +1,4 @@
+/* look.js v17 · 270101 · 1번 우리창 · [대표 1/1 18:05 지적 245번 「나를 소개하는 건데 왜 갑자기 …」 · 18:51 「ok」] 「받은 명함 연락처에 저장」을 소개와 연락처 아래로 되돌림(12/2 정하신 차례) · v16 의 저장한 다음 내 연락처 보내기는 그대로 */
 /* look.js v16 · 261231 · 1번 우리창 · [대표 12/31 12:40 「먼저 지어서 보여줘 봐」] 「받은 명함 연락처에 저장」을 아이콘 줄 바로 밑으로(명함을 열면 첫 화면에 보임) · 소개와 연락처는 그 밑 */
 /* look.js v15 · 261230 · 1번 우리창 · [대표 12/30 18:23 OK] 판이 t-업종-색 이면 업종별 디자인(card/look/job.js · trades.js 를 그때만 부름) · 나머지 판은 앞과 같음 · 말(한국어 · English · 中文)을 바꾸면 바탕색이 남색으로 돌아가던 것 고침 */
 /* look.js v14 · 261229 · 1번 우리창 · [대표 12/29 11:21 · 12:23 · 13:26 OK] QR 을 연락처 칸 안으로(펼치면 보임 · 제목 「연락처 · QR」) · 명함 주소 글 뺌 · 주인 화면(d.own)은 「명함 드릴 분에게 이 QR을 보여주세요.」 · 주인 화면에서 겹치던 두 단추(연락처에 저장 · 내 명함 보내기)와 설명 줄 안 냄 · [무손] v13.3 전부 */
@@ -111,7 +112,6 @@ function render(el,d,th){ css(); if(/^t-/.test(th||'')&&!window.LFJob&&!el.__ljn
    '<div class="lk-nm">'+esc(d.name||'이름')+'</div>'+(d.hanja?'<div class="lk-hj">'+esc(d.hanja)+'</div>':'')+
    '<div class="lk-ti">'+(d.brand?'<b>'+esc(d.brand)+'</b>':'')+(d.brand&&d.title?' · ':'')+esc(d.title||'')+'</div></div>');
   h+=nav(d,T);
-  if(!d.own) h+='<div class="lk-two lk-up"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'받은 명함 연락처에 저장')+'</a></div>';   /* ★v16 */
   if(d.intro) h+='<div class="lk-sc lk-in"><h2>'+(T?T.intro:'소개')+'</h2><p>'+esc(d.intro)+'</p></div>';
   var PF=PRE[d.pre]||null, R=[]; if(d.mobile) R.push(['mobile',d.mobile,PF&&PF[0]]); if(d.tel) R.push(['call',d.tel,PF&&PF[1]]); if(d.fax) R.push(['fax',d.fax,PF&&PF[2]]); if(d.mail) R.push(['mail',d.mail,PF&&PF[3]]);
   if(d.web) R.push(['web',String(d.web).replace(/^https?:\/\//,'').replace(/\/$/,''),PF&&PF[4]]); if(d.addr) R.push(['map',d.addr,PF&&PF[5]]);
@@ -119,6 +119,7 @@ function render(el,d,th){ css(); if(/^t-/.test(th||'')&&!window.LFJob&&!el.__ljn
       QT=QG?'<div class="lk-qr"'+(R.length?'':' style="margin:0;padding:0;border:0"')+'>'+QG+'<p>'+(T?(d.own?T.qrs:T.qr):(d.own?'명함 드릴 분에게 이 QR을 보여주세요.':'이 QR을 찍으면 이 명함이 열립니다'))+'</p></div>':'',
       CT=[R.length?(T?T.contact:'연락처'):'',QT?(T===LB2.zh?'二维码':'QR'):''].filter(Boolean).join(' · ');
   if(CT) h+='<div class="lk-sc" data-fold="'+CT+'"><h2>'+CT+'</h2>'+R.map(function(r){ var u=r[0]==='mobile'||r[0]==='call'?'tel:'+digits(r[1]):r[0]==='mail'?'mailto:'+r[1]:r[0]==='web'?(/^https?:/i.test(d.web)?d.web:'https://'+d.web):r[0]==='map'?'https://map.kakao.com/link/search/'+encodeURIComponent(String(d0.addr||r[1]).split(',')[0].trim()):'#fax'; return '<a class="lk-rw" href="#" data-cp="'+esc(r[1])+'" data-ck="'+esc(r[0])+'" style="color:inherit;text-decoration:none">'+(r[2]?'<b class="lk-pf">'+esc(r[2])+'</b>':g(r[0]))+'<span>'+esc(r[1])+'</span><i class="lk-cpy">'+(T===LB2.en?'Copy':T===LB2.zh?'复制':'복사')+'</i></a>'; }   /* ★v13.3 연락처 펼치면 누르면 복사(대표 16:44 · 16:48 OK) */).join('')+QT+'</div>';
+  if(!d.own) h+='<div class="lk-two lk-up"><a class="lk-bt lk-sv" data-lk="save" href="'+esc(d.vcfUrl||d.vcf||'#')+'"'+(d.vcf&&!d.vcfUrl?' download':'')+'>'+g('save')+(T?T.save:'받은 명함 연락처에 저장')+'</a></div>';   /* ★v17 정하신 차례: 소개 › 연락처 › 저장 › 보내기 */
   if(!d.own) h+='<div class="lk-two"><button class="lk-bt lk-sd" type="button" data-lk="send">'+g('share')+(T?T.send:'내 명함 보내기')+'</button></div>'+
      '<p class="lk-hp">'+(T?T.hp:'누르면 이 명함의 이름 · 전화 · 이메일이 내 휴대폰 연락처에 들어갑니다')+'</p>';
   h+='</div>';   /* ★261213 고객 결과물(총괄-1213-17): 「디지털 명함 만들기」 · 사랑흐름 · 우리 이야기 줄 걷음 · 맨 아래 두 줄은 공통 틀 */
