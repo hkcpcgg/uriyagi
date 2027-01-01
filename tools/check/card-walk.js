@@ -1,6 +1,6 @@
-/* ★ 현재 버전 ▶ tools/check/card-walk.js · v0.2 · 270101 · ★v0.2 [1번 우리창 · 마케-0101-07 ⑤ ⑥ · 대표 1/1 17:40 「ok」] 저장 버튼을 실제로 눌러 그 명함의 연락처로 가는지 · 전화와 문자는 눈에 보이고 눌리는 것만 셈 · (이전) v0.1 · 1번 우리창 · 명함 걷기 [총괄-0101-01 공정표 17번 · 대표 12/31 23:59 「시스템으로 막을 수 있는 거 최대한 다 막아서」]
+/* ★ 현재 버전 ▶ tools/check/card-walk.js · v0.3 · 270101 · ★v0.3 [1번 우리창 · 대표 1/1 18:05 지적 245번 · 총괄-0101-13 ③ · 18:51 「ok」] 「저장 버튼이 첫 화면 안」을 「정하신 차례대로인가」로 바꿈 · 업종 디자인 명함과 견본도 봄 · (이전) ★v0.2 [1번 우리창 · 마케-0101-07 ⑤ ⑥ · 대표 1/1 17:40 「ok」] 저장 버튼을 실제로 눌러 그 명함의 연락처로 가는지 · 전화와 문자는 눈에 보이고 눌리는 것만 셈 · (이전) v0.1 · 1번 우리창 · 명함 걷기 [총괄-0101-01 공정표 17번 · 대표 12/31 23:59 「시스템으로 막을 수 있는 거 최대한 다 막아서」]
    명함을 받은 분처럼 봉투를 열고 버튼을 눌러 봄. 통과와 틀림은 프로그램이 정함
-   막는 것: ① 받는 분 앞에서 명함이 안 열림(12/18 ~ 20) ② 다시 열 때 봉투가 또 뜸(12/30 22:33) ③ 저장 버튼이 첫 화면 밖 ④ 전화와 문자 번호가 틀림 ⑤ 같은 이름의 버튼이 다른 화면으로 감(지적 234) ⑥ 봉인이 이름을 가림 ⑦ 옆으로 넘침과 화면 오류 ⑧ 저장 버튼을 눌러도 아무 일이 없거나 다른 명함이 저장됨 ⑨ 전화와 문자 버튼이 숨거나 덮임(1/1 10:07) ⑩ 저장된 연락처에 번호가 빠짐(1/1 17:50 무료 명함에서 찾음)
+   막는 것: ① 받는 분 앞에서 명함이 안 열림(12/18 ~ 20) ② 다시 열 때 봉투가 또 뜸(12/30 22:33) ③ 정하신 차례가 어긋남: 이름 › 소개하는 칸 › 연락처 › 저장과 보내기(대표 12/2 18:47 · 19:17). 종이 명함 그대로인 무료 명함은 명함 › 아이콘 › 저장 › 뒷면(대표 11/25 19:15) ④ 전화와 문자 번호가 틀림 ⑤ 같은 이름의 버튼이 다른 화면으로 감(지적 234) ⑥ 봉인이 이름을 가림 ⑦ 옆으로 넘침과 화면 오류 ⑧ 저장 버튼을 눌러도 아무 일이 없거나 다른 명함이 저장됨 ⑨ 전화와 문자 버튼이 숨거나 덮임(1/1 10:07) ⑩ 저장된 연락처에 번호가 빠짐(1/1 17:50 무료 명함에서 찾음)
    돌리기: node tools/check/card-walk.js · 「틀림 0」이어야 함 · 서버는 가짜 답 · 바깥으로는 안 나감(사랑흐름 부품은 LF_REPO 폴더, 없으면 실제 사이트에서 읽기만)
    못 보는 것: 실제 휴대폰 · 실제 카카오톡 · 실제 서버
    새 흠이 나오면: 고치기 앞에 여기에 한 줄을 더해 「틀림」을 먼저 봄 › 고친 뒤 「통과」
@@ -9,7 +9,7 @@
 const { run, t, KA, ROOT } = require('./lib.js'), fs = require('fs'), path = require('path');
 const U = 'https://uriyagi.kr', GK = 'a1b2c3d4' + 'e5f6'.repeat(6);
 const BASE = { status: 'ok', kind: '주문 제작', name: '한나래', co: '꽃담 플라워', title: '대표', to: '한나래', front: U + '/og-image.png', back: '', face: '', cover: '', th: 'dk', st: '010-0000-0000', mobile: '010-0000-0000', tel: '031-000-0000', fax: '', mail: 'hello@example.com', web: '', addr: '경기도 파주시 꽃길 1', intro: '꽃다발과 화분을 만듭니다', links: [], i18n: {}, hanja: '', pk: {}, state: '열림', hall: 0 };
-const CARDS = { 'C-9901': { ...BASE, no: 'C-9901', url: U + '/card/C-9901/', grade: '국민' }, 'C-9902': { ...BASE, no: 'C-9902', url: U + '/card/C-9902/', grade: '무료', kind: '무료' } };
+const CARDS = { 'C-9901': { ...BASE, no: 'C-9901', url: U + '/card/C-9901/', grade: '국민' }, 'C-9902': { ...BASE, no: 'C-9902', url: U + '/card/C-9902/', grade: '무료', kind: '무료' }, 'C-9903': { ...BASE, no: 'C-9903', url: U + '/card/C-9903/', grade: '국민', th: 't-florist-1' } };
 const GIFT = { way: 'gift', paid: 1, state: '', hand: '1', pre: '' };   /* 아직 안 받은 선물 */
 const html = f => ({ contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(ROOT, f)) });
 async function wire(c) {   /* 가짜 서버 · 아직 안 지어진 명함 주소는 404.html 로 열림(실제와 같음) */
@@ -23,6 +23,11 @@ async function wire(c) {   /* 가짜 서버 · 아직 안 지어진 명함 주�
 const see = (p, s) => p.evaluate(s => { const e = document.querySelector(s); return !!e && e.checkVisibility(); }, s);
 const len = p => p.evaluate(() => { const e = document.getElementById('cenv'); return document.body.innerText.replace(e ? e.innerText : '', '').trim().length; });
 const hideOut = p => p.evaluate(() => { const k = document.getElementById('lfKkOut'); if (k) k.remove(); });
+/* 차례: 나를 소개하는 칸과 연락처가 모두 저장보다 위, 보내기와 공유는 저장과 같은 줄이거나 아래 */
+const order = p => p.evaluate(() => { const top = e => Math.round(e.getBoundingClientRect().top + scrollY), vis = e => e.checkVisibility() && e.getBoundingClientRect().height > 4, txt = e => (e.innerText || '').replace(/\s+/g, ' ').trim();
+  const sv = [...document.querySelectorAll('a,button')].find(e => vis(e) && /연락처에 저장/.test(txt(e))), nm = [...document.querySelectorAll('h1,.lk-nm,.lj-hd,[class*="lj-n"]')].find(vis); if (!sv || !nm) return [false, sv ? '이름을 못 찾음' : '저장을 못 찾음'];
+  const me = [...document.querySelectorAll('.lk-sc,.lff,.sec,a.go')].filter(e => vis(e) && !e.contains(sv)), give = [...document.querySelectorAll('a,button')].filter(e => vis(e) && /^(내 명함도 드리기|내 명함 보내기|공유하기)/.test(txt(e))), y = top(sv);
+  const over = me.filter(e => top(e) >= y), up = give.filter(e => top(e) < y - 4); return [me.length > 0 && top(nm) < y && !over.length && !up.length, over.length ? '저장 아래에 있음: ' + txt(over[0]).slice(0, 20) : up.length ? '저장 위에 있음: ' + txt(up[0]).slice(0, 20) : '소개하는 칸 ' + me.length + ' › 저장']; });
 /* 전화와 문자: 눈에 보이고(숨김 · 투명 · 크기 0 아님) 가운데를 누르면 그 버튼이 눌리는 것만 */
 const calls = p => p.evaluate(() => { const y = scrollY, a = [...document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]')].filter(e => { if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = e.getBoundingClientRect(), h = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return b.width > 9 && b.height > 9 && !!h && (e === h || e.contains(h)); }).map(e => e.getAttribute('href')); scrollTo({ top: y, behavior: 'instant' }); return a; });
 /* 저장: 눌러서 파일이 내려받아지거나 주소가 움직여야 함. 간 곳이 이 명함의 연락처인지까지 봄 */
@@ -53,7 +58,7 @@ run(async open => {
     await p.waitForTimeout(900); const n = await len(p), body = await p.evaluate(() => document.body.innerText);
     t(N + ' · 봉투 뒤에 명함이 보임', n > 80 && (no === 'C-9902' ? await p.evaluate(() => [...document.images].some(i => /og-image/.test(i.src) && i.naturalWidth > 100 && i.checkVisibility())) : !name || body.replace(/\s/g, '').includes(name)), n + '자');
     const S = await p.evaluate(() => { const a = [...document.querySelectorAll('button,a')].filter(e => /연락처\s*저장|휴대폰에 저장|저장/.test(e.innerText) && e.checkVisibility()); return a.length ? Math.round(Math.min(...a.map(e => e.getBoundingClientRect().bottom + scrollY))) : 0; });
-    t(N + ' · 저장 버튼이 있음', S > 0); if (/^C-99/.test(no)) t(N + ' · 저장 버튼이 첫 화면 안', S > 0 && S <= 800, S);
+    t(N + ' · 저장 버튼이 있음', S > 0); if (no === 'C-9902') t(N + ' · 저장 버튼이 첫 화면 안', S > 0 && S <= 800, S); else t(N + ' · 정하신 차례대로(소개 › 연락처 › 저장 › 보내기)', ...(await order(p)));
     const T = await calls(p); t(N + ' · 전화와 문자 버튼이 보이고 눌림', T.length > 0, T.length + '개');
     if (/^C-99/.test(no)) t(N + ' · 전화와 문자 번호가 명함과 같음', T.length > 0 && T.every(h => /^(tel|sms):(010-?0000-?0000|031-?000-?0000)/.test(h)), T.slice(0, 3).join(' '));
     t(N + ' · 옆으로 안 넘침', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
@@ -63,6 +68,7 @@ run(async open => {
     await p.goto(U + '/card/' + no + '/', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3200); t(N + ' · 다시 열면 봉투 없이 바로 명함', !(await see(p, '#cenv')) && (await len(p)) > 80);
     await c.close();
   }
+  for (const [nm, u] of [['업종 디자인', '/card/C-9903/'], ['견본 카페', '/card/sample/k/cafe/'], ['견본 지역 리더', '/card/sample/k/leader/'], ['견본', '/card/sample/']]) { const { p, c, err } = await open(undefined, 360); await wire(c); await p.goto(U + u); await p.waitForTimeout(3000); await hideOut(p); if (await see(p, '#cenv')) await p.locator('#cenv button', { hasText: '바로 보기' }).click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(1500); t(nm + ' · 정하신 차례대로(소개 › 연락처 › 저장 › 보내기)', ...(await order(p))); t(nm + ' · 화면 오류 0', !err.length, err[0]); await c.close(); }
   for (const [who, ua, w] of WHO) {   /* 선물로 받은 명함 · 12월 20일에 빈칸이 나오던 길 */
     const { p, c, err } = await open(ua, w); await wire(c); const ok = async nm => { await p.waitForTimeout(4500); await hideOut(p); if (await see(p, '#cenv')) { await p.locator('#cenv button', { hasText: '바로 보기' }).click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(1500); }
       t(who + ' · 선물 명함 · ' + nm, await p.evaluate(() => { const e = document.getElementById('cd'); return !!e && e.innerHTML.length > 200 && e.checkVisibility(); }), new URL(p.url()).pathname); };
