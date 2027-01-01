@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- [우리이야기] 261228 · 올리기 화면 「사진에 아이가 나오나요?」 줄이 큰 글씨(200%)에서 화면을 옆으로 밀던 것 고침 · 1번 우리창 -->
 <!-- [우리이야기] 261129 · 유료 방 사진 용량이 다 찼을 때 올리기 누르면 알림(planFullSay) · 카카오 돌아오는 길 state=card_my 는 /card/my/ 로 · 대표 OK 11시 25분 -->
-<!-- ★ 현재 버전 ▶ rec/index.html · v237 · 261230 · [우리이야기] 올리기 화면의 탭 「유튜브 영상」 → 「영상」(1분 이내는 파일로 바로 올릴 수 있는데 유튜브만 되는 줄 알게 하던 것) · 아무것도 안 골랐을 때의 말도 같이 · 대표 12/30 15:14 OK -->
+<!-- ★ 현재 버전 ▶ rec/index.html · v238 · 270102 · [우리이야기] 마당에 빈 사진칸이 생기던 것(영상 표지를 못 바꿈 · 지운 글이 남은 목록에 있음) · 컴퓨터에서 영상 글의 표지가 검게 나오던 것 · 대표 1/1 23:45 · 23:46 · 1번 우리창 -->
+<!-- (이전) rec/index.html · v237 · 261230 · [우리이야기] 올리기 화면의 탭 「유튜브 영상」 → 「영상」(1분 이내는 파일로 바로 올릴 수 있는데 유튜브만 되는 줄 알게 하던 것) · 아무것도 안 골랐을 때의 말도 같이 · 대표 12/30 15:14 OK -->
 <!-- (이전) rec/index.html · v236 · 261126 · [우리이야기] ☰ 맨 아래 「사랑흐름 바로 가기」 밑에 한 줄 「사랑흐름 서비스 ›」 › www.loveflow.ai.kr/use/ (총괄 47번 · 대표 OK 16:47 입구) · 명함 · 모바일 홈페이지 푸터 「사랑흐름」 글자도 /use/ 로 -->
 <!-- (이전) rec/index.html · v235 · 261125 · [우리이야기] 명함 만들기 카카오 돌아오는 길 — state=card_t 면 /card/new/?code=…&t=1 (시험 표 이어 줌 · 대표 실폰 16:08) -->
 <!-- (이전) rec/index.html · v234 · 261125 · [우리이야기] lf/frame.js 사본 글 두 곳(총괄-029) — 「⋮ 메뉴(오른쪽 위)」 · 「링크를 복사했어요」 · frame.js?v=31b 로 새로 받게 함 -->
@@ -2476,7 +2477,7 @@ function duScan(o,d){ d=d||0; if(!o||typeof o!=='object'||d>6){ return; } if(Arr
 var NCP_BASE='https://kr.object.ncloudstorage.com/uriyagi-photo/', NU={}; var PHT={};   /* ★v219 서명 주소 받은 때 */   /* ★v183 S7 사진 국내 보관 — 공개 사진은 네이버에서 바로 */
 function duUrl(id,w){ var n=NU[id], ww=w||480; if(n){ if(ww<=300&&n.t){ return NCP_BASE+n.t; } if(ww<=520&&n.s){ return NCP_BASE+n.s; } if(ww<=1000&&n.m){ return NCP_BASE+n.m; } if(ww<=1000&&DU[id]){ return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(DU[id])+'&sz=w'+ww; } return NCP_BASE+(n.m||n.p); }   /* ★v184 작게 = 작은 그림 · 보통 = 가로 800 · 없으면 드라이브(원본을 통째로 받지 않음) */ return DU[id]?'https://drive.google.com/thumbnail?id='+encodeURIComponent(DU[id])+'&sz=w'+(w||480):''; }
 function duLoad(id,w,cb){ var u=duUrl(id,w); if(!u){ cb(''); return; } var im=new Image(), done=false; function fin(x){ if(done){ return; } done=true; cb(x); }
-  im.onload=function(){ fin(im.naturalWidth>1?u:''); }; im.onerror=function(){ if(NU[id]&&DU[id]){ delete NU[id]; done=true; duLoad(id,w,cb); return; } fin(''); }; setTimeout(function(){ fin(''); },8000); im.src=u; }   /* ★v183 네이버가 안 되면 드라이브로 */
+  im.onload=function(){ fin(im.naturalWidth>1?u:''); }; im.onerror=function(){ if(NU[id]&&DU[id]){ delete NU[id]; done=true; duLoad(id,w,cb); return; } fin(''); }; setTimeout(function(){ if(!done){ done=true; cb('',1); } },8000); im.src=u; }   /* ★v238 둘째 값 1 = 늦는 중(없는 사진이 아님) */   /* ★v183 네이버가 안 되면 드라이브로 */
 function sigU(u){ return typeof u==='string'&&/[?&]X-Amz-Signature=/.test(u); }   /* ★v220 10분짜리 서명 주소는 담아 두지 않음(닫히면 깨진 그림) */
 function phFresh(k){ var u=PHC[k]; if(u&&PHT[k]&&Date.now()-PHT[k]>480000){ delete PHC[k]; delete PHT[k]; return ''; } return u||''; }
 try{ var pv0=JSON.parse(localStorage.getItem(PVK)||'{}'), pvBad=0; for(var pk0 in pv0){ if(sigU(pv0[pk0])){ delete pv0[pk0]; pvBad=1; continue; } PVC[pk0]=pv0[pk0]; } if(pvBad){ localStorage.setItem(PVK,JSON.stringify(pv0)); } }catch(e){}   /* ★v220 v219 때 담긴 닫힌 주소를 치움 */
@@ -2599,7 +2600,27 @@ function pzTile(x,room){ var yt=x.yt?'https://i.ytimg.com/vi/'+encodeURIComponen
     (mv?'<video class="tv" muted loop playsinline preload="none" data-mv="'+esc(mv)+'"></video>':'')+(x.yt?'<span class="pl"></span>':'')+'<i class="rt">'+esc(room.name)+'</i></button>'; }
 /* ★v117 방 아래 「우리 이야기 마당」 — 다른 방 공개 사진 12장을 옆으로 밀어 보기 · 누르면 마당 */
 function pzPics(el){ each(el,'[data-pu]',function(t){ var id=t.getAttribute('data-pu'); t.removeAttribute('data-pu'); spdPend(1);
-  duLoad(id,480,function(u){ if(u){ spdPic(); PVC[id]=u; pvKeep(id,u); t.style.backgroundImage='url('+u+')'; t.classList.remove('wait'); } else if(t.classList.contains('tl')){ t.hidden=true; } spdPend(-1); }); }); spdPend(0); }
+  duLoad(id,480,function(u,slow){ if(u){ spdPic(); PVC[id]=u; pvKeep(id,u); t.style.backgroundImage='url('+u+')'; t.classList.remove('wait'); } else if(slow){ u=duUrl(id,480); if(u){ t.style.backgroundImage='url('+u+')'; } } else if(t.hasAttribute('data-vz')){ pzDrop(id); } else if(t.classList.contains('tl')){ t.hidden=true; } spdPend(-1); }); }); spdPend(0); }
+/* ★v238 270102 마당 빈 사진칸(대표 1/1 23:45 · 23:46) — ① 5초마다 사진이 맞바뀔 때 영상 파일의 표지를 못 불러 빈 칸이 되던 것 ② 지운 글의 사진이 이 기기에 남은 목록에서 빈 칸으로 나오고 누르면 「볼 수 있는 기록이 아니에요」가 되던 것. 이제 사진을 받아 본 뒤에만 보이고, 없는 것은 그 자리를 다른 사진으로 채움 */
+var PZBAD={}, PZMT=0;
+function pzImg(x){ return !x?'':x.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(x.yt)+'/mqdefault.jpg':(x.vt||PVC[x.id]||duUrl(x.id,480)||''); }
+function pzSee(u,cb){ var im=new Image(), d=0; function fin(v){ if(d){ return; } d=1; cb(v); } im.onload=function(){ fin(/i\.ytimg\.com/.test(u)&&im.naturalWidth<=120?0:im.naturalWidth>1?1:0); }; im.onerror=function(){ fin(navigator.onLine===false?2:0); }; setTimeout(function(){ fin(2); },12000); im.src=u; }   /* 1 보임 · 0 없음 · 2 아직 모름(느림 · 끊김) */
+function pzForget(id){ delete PVC[id]; try{ var o=JSON.parse(localStorage.getItem(PVK)||'{}'); if(o[id]){ delete o[id]; localStorage.setItem(PVK,JSON.stringify(o)); } }catch(e){} }
+function pzDrop(id){ if(!id||PZBAD[id]){ return; } PZBAD[id]=1; pzForget(id); if(!PZMT){ PZMT=setTimeout(pzMend,350); } }
+function pzMend(){ PZMT=0; if(VIEW!=='plaza'){ return; } if(VWON||formUp()||document.querySelector('.dim')){ PZMT=setTimeout(pzMend,1500); return; }
+  try{ var a=JSON.parse(localStorage.getItem(SNK)||'[]'), ch=0; a.forEach(function(z){ if(z.id==='plaza'&&z.d&&z.d.items){ var n0=z.d.items.length; z.d.items=z.d.items.filter(function(x){ return !PZBAD[x.id]; }); if(z.d.items.length!==n0){ ch=1; } } }); if(ch){ localStorage.setItem(SNK,JSON.stringify(a)); } }catch(e){}
+  var C=PZL.cells, hit=0; PZL.over=PZL.over.filter(function(x){ return !PZBAD[x.id]; });
+  for(var i=0;i<C.length;i++){ if(!PZBAD[C[i].x.id]){ continue; } hit=1;
+    while(C.length-1>i&&PZBAD[C[C.length-1].x.id]){ C.pop(); }
+    if(C.length-1>i){ C[i].x=C[C.length-1].x; C.pop(); } else { C.pop(); } }
+  if(!hit){ return; } PLZ.items=PLZ.items.filter(function(x){ return !PZBAD[x.id]; }); var y=window.scrollY||0; plazaDraw(); window.scrollTo(0,y); }
+function pzGuard(){ each($('main'),'#pzg .tl[data-vz]',function(t){ var c=PZL.cells[+t.getAttribute('data-vz')], x=c&&c.x; if(!x||x._ok||t.classList.contains('wait')){ return; } var u=pzImg(x); if(!u){ pzDrop(x.id); return; }
+    pzSee(u,function(v){ if(v===1){ x._ok=1; return; } if(v===2){ return; } if(x.yt||x.vt||!duHas(x.id)){ pzDrop(x.id); return; } pzForget(x.id);
+      duLoad(x.id,480,function(n,slow){ if(n){ x._ok=1; PVC[x.id]=n; pvKeep(x.id,n); if(document.contains(t)&&PZL.cells[+t.getAttribute('data-vz')]===c&&c.x===x){ t.style.backgroundImage='url('+n+')'; } } else if(!slow){ pzDrop(x.id); } }); }); });
+  each($('main'),'nav.sto .st[data-pg] .c i',function(i){ var m=/url\(["']?(.*?)["']?\)/.exec(i.style.backgroundImage||''); if(!m||i._ok){ return; } pzSee(m[1],function(v){ if(v){ i._ok=1; return; } var g=i.closest('.st').getAttribute('data-pg'), r=PLZ.rooms.filter(function(q){ return q.g===g; })[0]||{}, cv=r.cover||{}; i.style.backgroundImage=''; if(cv.id){ pzForget(cv.id); } duLoad(cv.id||'',240,function(n){ if(n){ i.style.backgroundImage='url('+n+')'; } else { i.innerHTML=FR_ICON[r.frame]||URI_GR; } }); }); }); }
+/* 이 기기에 남은 목록과 지금 공개 목록을 견줌 — 그사이 지웠거나 닫은 글은 사진 파일이 남아 있어도 내림 */
+function pzFresh(){ if(!window.LFPub||!LFPub.get){ return; } LFPub.get('plaza',function(o){ if(!o||!o.items||!o.items.length||VIEW!=='plaza'){ return; } var on={}; o.items.forEach(function(x){ on[x.id]=1; }); (o.rooms||[]).forEach(function(r){ if(r.cover&&r.cover.id){ on[r.cover.id]=1; } });
+    PZL.cells.forEach(function(c){ if(!on[c.x.id]){ pzDrop(c.x.id); } }); }); }
 function pzWire(el){
   each(el,'[data-lk]',function(b){ b.onclick=function(){ lockSheet((PLZ.locks||[])[+b.getAttribute('data-lk')]); }; });   /* ★v181 ⑧ */
   each(el,'[data-pg]',function(b){ b.onclick=function(){ var id=b.getAttribute('data-pz'); location.href=location.pathname+'?g='+encodeURIComponent(b.getAttribute('data-pg'))+(id?'&r='+encodeURIComponent(id):'')+'&go=1'; }; });
@@ -2622,7 +2643,7 @@ var PZ_OUT={'우리 이야기 안내':1};
 var GUIDE_G='306bb8cd2b8d4dd1a384152d909913d8';   /* ★v216 「우리 이야기 안내」 방(C-0295 · 열린 방 초대 열쇠) — 사용법 문 셋(마당 첫인사 · ☰ · 내 방)이 모두 여기로 */
 function guideGo(){ if(ME&&PZ_OUT[ME.comName]&&VIEW==='feed'){ window.scrollTo(0,0); return; } location.href=location.pathname+'?g='+GUIDE_G+'&go=1'; }
 function pzAdd(items){
-  var g={}, n=0; (items||[]).forEach(function(x){ if(!PLZ.rooms[x.c]||PZL.seen[x.id]||PZ_OUT[PLZ.rooms[x.c].name]){ return; }   /* ★v209 안내 방 그림은 마당 사진칸에서 뺌(위 동그라미 줄엔 그대로) */ PZL.seen[x.id]=1; if((PZL.rc[x.c]||0)>=PZ_CAP){ PZL.over.push(x); return; } PZL.rc[x.c]=(PZL.rc[x.c]||0)+1;   /* ★v187 방마다 12장 */ x._a=PZL.age++; (g[x.c]=g[x.c]||[]).push(x); n++; });
+  var g={}, n=0; (items||[]).forEach(function(x){ if(!PLZ.rooms[x.c]||PZL.seen[x.id]||PZBAD[x.id]||PZ_OUT[PLZ.rooms[x.c].name]){ return; }   /* ★v209 안내 방 그림은 마당 사진칸에서 뺌(위 동그라미 줄엔 그대로) */ PZL.seen[x.id]=1; if((PZL.rc[x.c]||0)>=PZ_CAP){ PZL.over.push(x); return; } PZL.rc[x.c]=(PZL.rc[x.c]||0)+1;   /* ★v187 방마다 12장 */ x._a=PZL.age++; (g[x.c]=g[x.c]||[]).push(x); n++; });
   if(!n){ return; }
   var done=PZL.cells.length; pzGrow(done+n);
   var free=PZL.sl.filter(function(s){ return !s.make; }).slice(done,done+n);
@@ -2643,7 +2664,7 @@ function pzCell(o,i,noTag){
   var big=!!s.big, yt=x.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(x.yt)+'/'+(big?'hqdefault':'mqdefault')+'.jpg':(x.vt||''), bg=yt||PVC[x.id]||'', mv=!x.yt&&MV[x.id];
   var pos='grid-row:'+s.r+(big?' / span 2':'')+';grid-column:'+s.c+(big?' / span 2':'');
   return '<button type="button" class="tl'+(big?' big':'')+(bg?'':' wait')+'" data-vz="'+i+'"'+(!bg&&(x.u||duHas(x.id))?' data-pu="'+esc(x.id)+'"':'')+(big&&(x.u||duHas(x.id))?' data-pb="'+esc(x.id)+'"':'')+' style="'+pos+(bg?';background-image:url('+esc(bg)+')':'')+'" aria-label="'+esc((x.t||'사진')+' · '+r.name)+'">'+
-    (mv?'<video class="tv" muted loop playsinline preload="none" data-mv="'+esc(mv)+'"></video><span class="mvi">▶</span>':'')+(x.yt?'<span class="pl"></span>':'')+(noTag?'':'<i class="rt go"><span>🏠 '+esc(r.name)+'</span><b>›</b></i>')+'</button>';   /* ★v106 563 누르면 그 방 */
+    (mv?'<video class="tv" muted loop playsinline preload="none" data-mv="'+esc(mv)+'"></video><span class="mvi">▶</span>':'')+(x.yt||x.vu?'<span class="pl"></span>':'')+(noTag?'':'<i class="rt go"><span>🏠 '+esc(r.name)+'</span><b>›</b></i>')+'</button>';   /* ★v106 563 누르면 그 방 */
 }
 function pzMake(r){ return '<div class="mkc"'+(r?' style="grid-row:'+r+' / span 2"':'')+'><h3>나의 일상부터 우리 모두의 이야기까지</h3>'+
     '<button type="button" class="go mkGo">＋ 우리 이야기방 만들기</button></div>'; }
@@ -2692,7 +2713,7 @@ function plazaBoot(){
     if(lfGone()){ return; }   /* ★v73 */
     if(!d||d.status!=='ok'||!(d.rooms||[]).length){ if(!sn&&VIEW==='plaza'&&!formUp()){ lfLog('튕김','마당을 못 받아 메인 방으로 · '+((d&&(d.msg||d.status))||'대답 없음')); lfFlush(); location.replace(location.pathname+'?main=1'); } return; }   /* 서버 v20 이면 recPlaza 를 몰라 메인 방으로 */
     snapPut('plaza',d); if(sn&&snapSig(sn)===snapSig(d)){ return; }
-    if(sn&&(sn.rooms||[]).map(function(r){ return r.com; }).join()===(d.rooms||[]).map(function(r){ return r.com; }).join()){ PLZ.more=d.more?1:0; PLZ.next=d.next||0; return; }   /* ★v107 남겨 둔 것을 섞어 이미 보였으면 다시 그리지 않음(같은 방들) · 넘겨 보기는 새 차례로 */
+    if(sn&&(sn.rooms||[]).map(function(r){ return r.com; }).join()===(d.rooms||[]).map(function(r){ return r.com; }).join()){ PLZ.more=d.more?1:0; PLZ.next=d.next||0; pzFresh(); return; }   /* ★v107 남겨 둔 것을 섞어 이미 보였으면 다시 그리지 않음(같은 방들) · 넘겨 보기는 새 차례로 */
     if(VIEW!=='plaza'||formUp()){ PLZ.late=d; lfLog('튕김','막음 · 마당 대답이 늦게 옴(만들기 열려 있음)'); return; }   /* ★v73 412 만들기 화면이 열려 있으면 마당을 다시 그리지 않음(튕김의 까닭) */
     var y=sn?(window.scrollY||0):0; plazaSet(d); plazaDraw(); if(y){ window.scrollTo(0,y); } });
 }
@@ -2764,7 +2785,7 @@ function plazaDraw(){
   if(!PLZ.myr){ PLZ.myr=1; myrLoad(function(ch){ if(ch){ pzRingRedo(); } }); }   /* ★v67 396 새 기억 빛 */
   each(el,'[data-vz]',function(b){ b.onclick=function(ev){ pzToRoom(+b.getAttribute('data-vz'),!!(ev&&ev.target&&ev.target.closest&&ev.target.closest('.go'))); }; });   /* ★v156 대표 261115 0시 — 사진 = 게시물 · 「🏠 방 이름 ›」 = 방 첫 화면(인스타 탐색처럼) */   /* ★v106 562 사진 → 그 방 안 그 사진 */
   each(el,'[data-pb]',function(t){ var id=t.getAttribute('data-pb'); duLoad(id,800,function(u){ if(u){ t.style.backgroundImage='url('+u+')'; t.classList.remove('wait'); } }); });   /* 큰 칸은 큰 그림으로 */
-  spdFirst(el); SPD.room='우리 이야기 마당'; pzBackY(); pzSpin();   /* ★v107 */   /* ★v106 562 방에서 돌아오면 보던 자리 */
+  spdFirst(el); SPD.room='우리 이야기 마당'; pzBackY(); pzSpin(); pzGuard();   /* ★v107 · ★v238 */   /* ★v106 562 방에서 돌아오면 보던 자리 */
   if(PZO){ try{ PZO.disconnect(); }catch(e){} PZO=null; }
   var m=$('pzMore'); if(m&&window.IntersectionObserver){ PZO=new IntersectionObserver(function(es){ if(es[0]&&es[0].isIntersecting){ plazaMore(); } },{rootMargin:'400px'}); PZO.observe(m); }
   else if(m){ m.textContent='더 보기'; m.style.cursor='pointer'; m.onclick=plazaMore; }
@@ -3563,18 +3584,35 @@ function pzToRoom(i,only){ var c=PZL.cells[i], x=c&&c.x, r=x&&PLZ.rooms[x.c]; if
   try{ sessionStorage.setItem('lf_pz_y',String(window.scrollY||0)); sessionStorage.setItem('lf_from_pz','1'); }catch(e){}
   location.href=location.pathname+'?g='+encodeURIComponent(r.g)+(only?'':'&r='+encodeURIComponent(x.b||x.id)); }   /* ★v156 only = 「🏠 방 이름 ›」 → 방 첫 화면 */   /* ★v107 묶음 안 사진은 그 묶음으로 */
 function pzBackY(){ var y=0; try{ y=parseInt(sessionStorage.getItem('lf_pz_y'),10)||0; sessionStorage.removeItem('lf_pz_y'); }catch(e){} if(y){ setTimeout(function(){ window.scrollTo(0,y); },60); } }
-/* ★v107 마당이 살아 있게 — 5초마다 화면 안 사진 한 칸을 화면 밖(아래) 다른 사진과 사르르 맞바꿈 · 보고 있을 때만 */
-var PZSPIN=0;
-function pzSpin(){ if(PZSPIN){ return; } PZSPIN=setInterval(function(){ try{
-  if(VIEW!=='plaza'||VWON||document.hidden||document.querySelector('.dim')){ return; }
-  var tl=Array.prototype.slice.call(document.querySelectorAll('#pzg .tl[data-vz]')), H=window.innerHeight, vis=[], out=[];
-  tl.forEach(function(t){ var i=+t.getAttribute('data-vz'), c=PZL.cells[i]; if(!c||!c.x||c.x.yt||MV[c.x.id]||t.classList.contains('wait')||t.hidden){ return; } var r=t.getBoundingClientRect(); if(r.bottom>60&&r.top<H-40){ vis.push(t); } else { out.push(t); } });
-  if(!vis.length||!out.length){ return; }
-  var a=vis[Math.floor(Math.random()*vis.length)], b=out[Math.floor(Math.random()*out.length)];
-  var ia=+a.getAttribute('data-vz'), ib=+b.getAttribute('data-vz'), xa=PZL.cells[ia].x, xb=PZL.cells[ib].x;
-  function put(t,x){ var r=PLZ.rooms[x.c]||{}, bg=PVC[x.id]||duUrl(x.id,480); t.style.backgroundImage=bg?'url('+bg+')':''; var lb=t.querySelector('.rt span'); if(lb){ lb.textContent='🏠 '+(r.name||''); } t.setAttribute('aria-label',(x.t||'사진')+' · '+(r.name||'')); }
-  a.classList.add('spin'); setTimeout(function(){ PZL.cells[ia].x=xb; PZL.cells[ib].x=xa; put(a,xb); put(b,xa); pzTags(); a.classList.remove('spin'); },450);
-}catch(e){} },5000); }
+/* ★v107 마당이 살아 있게 · ★v238 대표 1/1 23:56 「영상도 랜덤으로 … 실증 안 나게 돌리라고」 — 그려진 칸끼리 바꾸지 않고, 공개된 것 전체(사진 · 여러 장 올린 글 속 한 장씩 · 우리가 올린 영상 · 유튜브)에서 뽑음 · 다 나오기 전에는 되풀이하지 않음 · 네 번에 한 번은 영상 · 방마다 고르게 · 보고 있을 때만 · 5분 동안 손대지 않으면 쉼 */
+var PZSPIN=0, PZPOOL=null, PZDK={v:{},p:{}}, PZLAST='', PZTURN=0, PZHAND=Date.now();
+['touchstart','scroll','pointermove','keydown'].forEach(function(k){ window.addEventListener(k,function(){ PZHAND=Date.now(); },{passive:true}); });
+function pzPool(){ if(PZPOOL||!window.LFPub||!LFPub.get){ return; } LFPub.get('plaza',function(o){ if(!o||!o.items||PZPOOL){ return; } o=JSON.parse(JSON.stringify(o)); duScan(o);
+    var at={}; PLZ.rooms.forEach(function(r,i){ at[r.com||r.g]=i; }); PZPOOL=[];
+    o.items.forEach(function(x){ var r=(o.rooms||[])[x.c], i=r?at[r.com||r.g]:undefined; if(i===undefined||PZ_OUT[r.name]){ return; } x.c=i; PZPOOL.push(x); }); }); }
+function pzPick(){ var now={}, grp={}; PZL.cells.forEach(function(c){ now[c.x.id]=1; if(c.x.b){ grp[c.x.b]=1; } grp[c.x.id]=1; });
+  var kind=(++PZTURN%4===0)?'v':'p', dk=PZDK[kind];
+  function left(){ return PZPOOL.filter(function(x){ return ((x.yt||x.vu)?'v':'p')===kind&&!now[x.id]&&!PZBAD[x.id]&&!dk[x.id]&&pzImg(x); }); }
+  var L=left(); if(!L.length){ dk=PZDK[kind]={}; L=left(); } if(!L.length){ return null; }
+  var M=L.filter(function(x){ return !grp[x.b||x.id]; }); if(M.length){ L=M; }   /* 같은 글의 다른 장이 이미 보이면 나중에 */
+  var sm=L.filter(function(x){ return /^\(견본\)/.test((PLZ.rooms[x.c]||{}).name||''); }), rl=L.filter(function(x){ return sm.indexOf(x)<0; }); L=(sm.length&&(!rl.length||Math.random()<.3))?sm:rl;   /* 견본 방은 열에 셋(대표 261210) */
+  var by={}; L.forEach(function(x){ (by[x.c]=by[x.c]||[]).push(x); }); var ks=Object.keys(by), q=by[ks[Math.floor(Math.random()*ks.length)]]; if(Math.random()<.5){ q=L; }
+  return q[Math.floor(Math.random()*q.length)]; }
+function pzSpin(){ pzPool(); if(PZSPIN){ return; } PZSPIN=setInterval(function(){ try{
+  if(VIEW!=='plaza'||VWON||document.hidden||Date.now()-PZHAND>300000||document.querySelector('.dim')){ return; } if(!PZPOOL){ pzPool(); return; }
+  var H=window.innerHeight, vis=Array.prototype.slice.call(document.querySelectorAll('#pzg .tl[data-vz]')).filter(function(t){ if(t.hidden||t.classList.contains('spin')){ return false; } var r=t.getBoundingClientRect(); return r.bottom>60&&r.top<H-40; });
+  if(vis.length>1){ vis=vis.filter(function(t){ return t.getAttribute('data-vz')!==PZLAST; }); } if(!vis.length){ return; }
+  var x=pzPick(); if(!x){ return; } var t=vis[Math.floor(Math.random()*vis.length)];
+  if((x.yt)&&t.classList.contains('big')){ var sm=vis.filter(function(z){ return !z.classList.contains('big'); }); if(sm.length){ t=sm[Math.floor(Math.random()*sm.length)]; } }   /* 유튜브 표지는 작은 칸에 */
+  var i=+t.getAttribute('data-vz'), c=PZL.cells[i], x0=c&&c.x; if(!c){ return; }
+  pzSee(pzImg(x),function(v){ if(v===0){ pzDrop(x.id); return; } if(v!==1||VIEW!=='plaza'||VWON||!document.contains(t)||PZL.cells[i]!==c||c.x!==x0){ return; }   /* 받아 본 뒤에만 바꿈 */
+    t.classList.add('spin'); setTimeout(function(){ if(!document.contains(t)||PZL.cells[i]!==c||c.x!==x0){ t.classList.remove('spin'); return; }
+      PZDK[(x.yt||x.vu)?'v':'p'][x.id]=1; PZL.seen[x.id]=1; PZLAST=String(i); x._ok=1; if(!x.yt&&!x.vt&&!PVC[x.id]){ PVC[x.id]=pzImg(x); } c.x=x;
+      var w=document.createElement('div'); w.innerHTML=pzCell(c,i,true); var n=w.firstChild; n.classList.add('spin'); n.removeAttribute('data-pu'); n.removeAttribute('data-pb'); t.parentNode.replaceChild(n,t);
+      n.onclick=function(ev){ pzToRoom(i,!!(ev&&ev.target&&ev.target.closest&&ev.target.closest('.go'))); }; pzTags(); mvWire(n);
+      if(n.classList.contains('big')&&!x.yt&&!x.vt){ duLoad(x.id,800,function(u){ if(u&&c.x===x&&document.contains(n)){ n.style.backgroundImage='url('+u+')'; } }); }
+      setTimeout(function(){ n.classList.remove('spin'); },30); },450); });
+}catch(e){} },3500); }
 function vwPlaza(i){ vwOpen(PZL.cells.map(function(o){ return vwFromPz(o.x); }),i,'plaza'); }
 /* 위 바 — 마당 · 방 첫 화면에서 내리면 숨고 올리면 나옴 */
 var TBY=0, TBT=0;
@@ -3879,7 +3917,7 @@ function media(it,inItem){
     return '<div class="g9">'+ps.map(function(p,i){ return p.pv?'<i data-z="'+i+'" style="background-image:url('+p.pv+')"></i>':'<i class="wait" data-phs="'+esc(p.id)+'" data-z="'+i+'"></i>'; }).join('')+'<span class="badge">'+it.photos.length+'장</span></div>';
   }
   if(it.photo){ if(!it.pv&&it.id){ NEEDPV[it.id]=1; } var s=it.src||(it.photos&&it.photos[0]&&it.photos[0].src)||''; if(s==='확인 필요'){ s=''; }   /* ★v92 출처를 고르지 않고 올린 사진 — 표시 없음 */ return inItem?'<img class="media" id="ph" alt="사진"'+(it.pv?' src="'+it.pv+'"':' style="min-height:220px"')+'>'+(s?'<div class="note" style="padding:6px 16px 0">출처 · '+esc(srcL(s))+'</div>':''):'<div class="pic'+(it.pv?'':' wait')+'" data-ph="'+esc(it.id)+'"'+(it.pv?' style="background-image:url('+it.pv+')"':'')+'>'+(s?'<span class="badge">'+esc(srcL(s))+'</span>':'')+'</div>'; }
-  if(it.video){ return '<div class="pic vid'+(inItem?'" id="yt" style="cursor:pointer;':'')+'" style="background-image:url('+esc(it.video.thumb)+')"><span class="play"></span>'+(it.made?'<span class="badge">'+esc(srcL(it.made))+'</span>':'')+'</div>'; }
+  if(it.video){ return '<div class="pic vid"'+(inItem?' id="yt"':'')+' style="'+(inItem?'cursor:pointer;':'')+'background:#1F2B3A url('+esc(it.video.thumb)+') center/'+(inItem?'contain':'cover')+' no-repeat"><span class="play"></span>'+(it.made?'<span class="badge">'+esc(srcL(it.made))+'</span>':'')+'</div>'; }
   if(it.kind==='글'){ return '<div class="txt"><div class="k">'+ic('text','sm')+'글</div>'+(it.title?'<h3>'+esc(it.title)+'</h3>':'')+(it.text?'<p class="'+(inItem?'open':'')+'">'+esc(it.text)+'</p>'+(inItem||String(it.text).length<90&&String(it.text).split('\n').length<4?'':'<button class="more" type="button" data-more="1">더 보기</button>'):'')+'</div>'; }
   if(it.kind==='링크'&&it.link){ return linkCard(it); }
   return '';
@@ -6974,7 +7012,7 @@ window.addEventListener('appinstalled',function(){ PWA_EV=null; var b=$('pwaGo')
 try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js',{scope:'/'})['catch'](function(){});
   /* ★v62 375 새 화면 파일을 받아 오면 한 번 바꿔 엶 — 첫 화면 · 광장에서만(쓰는 중에는 기다렸다가 첫 화면으로 돌아올 때) */
   navigator.serviceWorker.addEventListener('message',function(ev){ if(!ev.data||ev.data.t!=='lf-new'){ return; } NEWV=1; newGo(); }); } }catch(e){}
-var NEWV=0, REC_VER=237;   /* ★v83 이 화면 버전 — 남겨 둔 화면이 이보다 새로우면 바꿔 엶 */
+var NEWV=0, REC_VER=238;   /* ★v83 이 화면 버전 — 남겨 둔 화면이 이보다 새로우면 바꿔 엶 */
 function newChk(){ try{ if(!window.caches){ return; } caches.open('lf-rec-shell-v2').then(function(c){ return c.match('/'); }).then(function(r){ return r?r.text():''; }).then(function(t){ var m=/rec\/index\.html · v(\d+)/.exec(String(t).slice(0,600)); if(m&&parseInt(m[1],10)>REC_VER){ NEWV=1; newGo(); } })['catch'](function(){}); }catch(e){} }   /* ★v62 375 알림을 놓쳐도 남겨 둔 파일 버전을 직접 봄 */
 setTimeout(newChk,5000); setTimeout(newChk,15000);
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ setTimeout(newChk,1500); } });
