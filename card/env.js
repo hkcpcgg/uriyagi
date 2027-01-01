@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.24 · 270101 · 2번 상품창이 고치고 1번 우리창이 이음(상품-0101-10 · 상품-0101-08 ⑤ · 대표 1/1 18:24 · 18:51 「ok」) · 서명이 있는 봉투에서 긴 보내는 분 이름이 왼쪽 밖으로 나가던 것: 안 들어가면 두 줄 · 서명을 조금 줄임 · 짧은 이름은 그대로 · [무손] v3.23 전부 */
+/* [우리이야기] card/env.js · v3.25 · 270101 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · 6번 전수-27: 국민명함 봉투의 기본 우표 소나무가 크리스마스트리처럼 보여 까치로 · 손님이 직접 고른 우표는 그대로 · [무손] v3.24 전부 */
+/* (이전) [우리이야기] card/env.js · v3.24 · 270101 · 2번 상품창이 고치고 1번 우리창이 이음(상품-0101-10 · 상품-0101-08 ⑤ · 대표 1/1 18:24 · 18:51 「ok」) · 서명이 있는 봉투에서 긴 보내는 분 이름이 왼쪽 밖으로 나가던 것: 안 들어가면 두 줄 · 서명을 조금 줄임 · 짧은 이름은 그대로 · [무손] v3.23 전부 */
 /* (이전) [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 · [상품-1230-20 ⑦ · 대표 12/30 22:40 「ok」 여러분께 보내기 흐름] 카톡 5초 막기는 같은 분께 같은 주소를 두 번 부를 때만(다음 분은 바로 됨) · [대표 12/30 23:41 「ok」] 업종을 안 고른 명함의 봉투도 명함 바탕색을 따라감(검게 보이던 남색 걷음 · 손님이 따로 고른 봉투는 그대로) · 이름도 상호도 없으면 사랑흐름 도장(총괄-1230-41 ③) */
 /* (이전) [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
 /* (이전) [우리이야기] card/env.js · v3.21 · 261228 · 0번 총괄창 · [대표 12/28 21:40 「서명만 해서 보내면 사랑흐름님이 보낸 카드가 도착했다고 오네?」] 이름이 없으면(c.nn) 봉투 위 글과 카톡 제목을 「마음 카드가 도착했어요」로 · 이름이 있으면 그대로 · [무손] v3.20 전부 */
@@ -19,7 +20,7 @@
    쓰는 법: CardEnv.cover(c)  · CardEnv.kakao(c, 주소, 이름, 못하면함수) · CardEnv.picker(상자, c, 정하면함수)  */
 (function(){
 if(window.CardEnv){ return; }
-var SRC='https://www.loveflow.ai.kr', FREE={env:'hanji-1',stamp:'magpie',chop:'lf',seal:'lfh',sound:'dingdong'}, PAID={env:'navy-1',stamp:'pine',chop:'name',seal:'lfh',sound:'dingdong'};
+var SRC='https://www.loveflow.ai.kr', FREE={env:'hanji-1',stamp:'magpie',chop:'lf',seal:'lfh',sound:'dingdong'}, PAID={env:'navy-1',stamp:'magpie',chop:'name',seal:'lfh',sound:'dingdong'};
 var CSS='.cenv{position:fixed;inset:0;z-index:90;background:#F6F2EA;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .5s ease}.cenv.go{opacity:0;pointer-events:none}'+
 '.cenv .cin{width:100%;max-width:400px;text-align:center}.cenv .ct{margin:0 0 16px;font-size:18px;font-weight:800;color:#1E4A76;line-height:1.5;word-break:keep-all}'+
 '.cenv .env,.cepv .env{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer;perspective:900px}'+
