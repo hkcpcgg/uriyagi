@@ -17,7 +17,7 @@ function css(){ if(document.getElementById('ccropcss')){ return; } var s=documen
 document.head.appendChild(s); }
 function open(src,o,cb){ o=o||{}; css(); var big=o.kind==='photo', face=o.kind!=='cover'&&!big, OW=face?600:1200, OH=face?600:big?900:300;   /* v1.3 photo = 업종 디자인 명함의 큰 사진 4:3 */
   var box=document.createElement('div'); box.className='ccrop'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
-  box.innerHTML='<div class="in"><div class="hd"><b>'+(face?'얼굴 맞추기':'배경 맞추기')+'</b><span>손가락으로 옮기기</span></div><div class="st"><canvas></canvas></div>'+
+  box.innerHTML='<div class="in"><div class="hd"><b>'+(face?'본인 사진 맞추기':'배경 맞추기')+'</b><span>손가락으로 옮기기</span></div><div class="st"><canvas></canvas></div>'+
     '<div class="sl"><span>크게</span><input type="range" min="0" max="100" value="50" aria-label="사진 크기"><span>작게</span></div>'+
     '<p class="tip">'+(face?'동그라미 안에 머리부터 어깨까지 들어오게 맞춰 주세요.<br>둘레가 비면 사진 가장자리 색으로 채워져요.':big?'밝은 틀 안이 명함 위에 크게 보여요.<br>아래쪽은 얼굴이나 곡선에 조금 가려요.':'밝은 틀 안이 명함 위에 보여요.<br>점선 동그라미 자리는 얼굴이 가려요.')+'</p>'+
     '<div class="bt"><button type="button" class="n">다시 고르기</button><button type="button" class="y">이대로 쓰기</button></div><p class="sm">저장할 때 '+OW+'×'+OH+'으로 맞춰 넣어요</p></div>';

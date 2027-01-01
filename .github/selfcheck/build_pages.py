@@ -2,6 +2,7 @@
 # 261120 검색에 여는 안내 페이지 — /guide/ (사용법 · 안내 방 C-0295) · /story/ (활용 · 강점 · C-0030)
 # 쓰는 법: python3 .github/selfcheck/build_pages.py  (저장소 맨 위에서) → guide/index.html · story/index.html · sitemap.xml
 # 글은 시트 「기록」 의 안내 방 · 활용 방 게시물과 같게 맞춰 둠(방 글을 고치면 여기도 고쳐 다시 돌림)
+# 270101 v2 (6번 전수-29) 방 둘러보기 · 견본 · 사용법 · 활용 네 화면은 사랑흐름 공통 위 띠와 바닥(lf/frame.js · lf-foot.js) · 버튼은 표준 남색 · 방마다 있는 화면(/room/C-번호/)은 머리 그대로
 import os, glob, html, datetime, json, re
 
 ROOT = os.getcwd()
@@ -65,10 +66,13 @@ main{max-width:640px;margin:0 auto;padding:22px 16px 40px}h1{font-size:25px;line
 .toc{background:#fff;border-radius:14px;padding:12px 16px;margin:0 0 24px;columns:2;column-gap:18px;font-size:14px}.toc a{display:block;text-decoration:none;padding:3px 0}
 article{background:#fff;border-radius:16px;padding:18px 16px 16px;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}article h2{font-size:19px;margin:0 0 8px}
 article p{margin:0 0 10px;white-space:pre-line}.ph{display:flex;gap:8px;overflow-x:auto;margin:10px -4px 0;padding:0 4px}.ph img:first-child{margin-left:auto}.ph img:last-child{margin-right:auto}.ph img{flex:0 0 auto;border-radius:12px;background:#eee;max-width:100%;height:auto}.ph figure{flex:0 0 auto;margin:0;max-width:100%}.ph figure img{display:block;width:100%}.g .ph figure{width:calc(50% - 4px);min-width:150px}.s .ph figure{width:100%}
-.g .ph img{width:calc(50% - 4px);min-width:150px}.s .ph img{width:100%}.no{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:#F08A24;color:#fff;text-align:center;font-size:13px;margin-right:6px;vertical-align:2px}
+.g .ph img{width:calc(50% - 4px);min-width:150px}.s .ph img{width:100%}.no{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:#1E4A76;color:#fff;text-align:center;font-size:13px;margin-right:6px;vertical-align:2px}
 .rooms{background:#fff;border-radius:16px;padding:16px;margin:26px 0 0}.rooms h2{font-size:18px;margin:0 0 8px}.rooms a{display:block;padding:8px 0;border-top:1px solid #eee;text-decoration:none}
-.go{display:block;text-align:center;background:#F08A24;color:#fff;border-radius:26px;padding:13px;margin:24px 0 0;text-decoration:none;font-weight:700}
-footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}"""
+.go{display:block;text-align:center;background:#1E4A76;color:#fff;border-radius:26px;padding:13px;margin:24px 0 0;text-decoration:none;font-weight:700}
+footer{text-align:center;color:#888;font-size:13px;padding:10px 0 30px}article,.tgs{scroll-margin-top:66px}.sub2{margin:-8px 0 16px;font-size:15px;font-weight:700}.sub2 a{display:inline-block;padding:10px 16px 10px 0;text-decoration:none}"""
+
+
+FOOT = '<div id="lfFoot"></div>\n<script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script><script src="https://www.loveflow.ai.kr/lf/frame.js?v=55.7" defer></script>'   # 공통 위 띠(뒤로 · 전체 서비스 · 로그인)와 바닥
 
 
 def esc(s):
@@ -272,11 +276,12 @@ def room_hub(made):
 <meta property="og:type" content="website"><meta property="og:site_name" content="우리 이야기"><meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/uri-og.png">
 <meta name="theme-color" content="#1E4A76"><link rel="icon" type="image/png" sizes="48x48" href="/uri-favicon-48.png?v=261118">
 <style>{CSS}{css2}</style></head><body class="s">
-<header><a href="/"><img src="/uri-icon-192.png" alt=""></a><a href="/"><b>우리 이야기</b></a><nav><a href="/guide/">사용법</a><a href="/story/">활용 · 강점</a></nav></header>
 <main><h1>방 둘러보기</h1><p class="lead">누구나 볼 수 있게 열어 둔 방들입니다. 사진을 누르면 그 방 이야기로 갑니다.</p>
+<p class="sub2"><a href="/guide/">사용법 ›</a><a href="/story/">활용 · 강점 ›</a></p>
 {''.join(cards)}{more}
 <details id="tgf"><summary>태그로 찾기</summary>{tagsec}</details>
-<a class="go" href="/">우리 이야기 마당으로 가기 ›</a></main><footer>우리 이야기 · uriyagi.kr</footer></body></html>
+<a class="go" href="/">우리 이야기 마당으로 가기 ›</a></main>
+{FOOT}</body></html>
 '''
     dd = os.path.join(ROOT, 'room'); os.makedirs(dd, exist_ok=True)
     open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(h)
@@ -327,7 +332,6 @@ def page(path, title, desc, h1, lead, posts, folder, cls, other):
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head>
 <body class="{cls}">
-<header><a href="/"><img src="/uri-icon-192.png" alt=""></a><a href="/"><b>우리 이야기</b></a><nav><a href="/guide/">사용법</a><a href="/story/">활용 · 강점</a></nav></header>
 <main>
 <h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p>
@@ -337,7 +341,7 @@ def page(path, title, desc, h1, lead, posts, folder, cls, other):
 <section class="rooms"><h2>둘러볼 수 있는 방</h2>{rooms}</section>
 <p style="margin-top:22px;text-align:center"><a href="{other[0]}">{esc(other[1])} ›</a></p>
 </main>
-<footer>우리 이야기 · uriyagi.kr</footer>
+{FOOT}
 </body></html>
 """
     d = os.path.join(ROOT, path.strip('/'))
