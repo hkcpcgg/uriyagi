@@ -1,6 +1,6 @@
-/* ★ 현재 버전 ▶ tools/check/card-walk.js · v0.1 · 270101 · 1번 우리창 · 명함 걷기 [총괄-0101-01 공정표 17번 · 대표 12/31 23:59 「시스템으로 막을 수 있는 거 최대한 다 막아서」]
+/* ★ 현재 버전 ▶ tools/check/card-walk.js · v0.2 · 270101 · ★v0.2 [1번 우리창 · 마케-0101-07 ⑤ ⑥ · 대표 1/1 17:40 「ok」] 저장 버튼을 실제로 눌러 그 명함의 연락처로 가는지 · 전화와 문자는 눈에 보이고 눌리는 것만 셈 · (이전) v0.1 · 1번 우리창 · 명함 걷기 [총괄-0101-01 공정표 17번 · 대표 12/31 23:59 「시스템으로 막을 수 있는 거 최대한 다 막아서」]
    명함을 받은 분처럼 봉투를 열고 버튼을 눌러 봄. 통과와 틀림은 프로그램이 정함
-   막는 것: ① 받는 분 앞에서 명함이 안 열림(12/18 ~ 20) ② 다시 열 때 봉투가 또 뜸(12/30 22:33) ③ 저장 버튼이 첫 화면 밖 ④ 전화와 문자 번호가 틀림 ⑤ 같은 이름의 버튼이 다른 화면으로 감(지적 234) ⑥ 봉인이 이름을 가림 ⑦ 옆으로 넘침과 화면 오류
+   막는 것: ① 받는 분 앞에서 명함이 안 열림(12/18 ~ 20) ② 다시 열 때 봉투가 또 뜸(12/30 22:33) ③ 저장 버튼이 첫 화면 밖 ④ 전화와 문자 번호가 틀림 ⑤ 같은 이름의 버튼이 다른 화면으로 감(지적 234) ⑥ 봉인이 이름을 가림 ⑦ 옆으로 넘침과 화면 오류 ⑧ 저장 버튼을 눌러도 아무 일이 없거나 다른 명함이 저장됨 ⑨ 전화와 문자 버튼이 숨거나 덮임(1/1 10:07) ⑩ 저장된 연락처에 번호가 빠짐(1/1 17:50 무료 명함에서 찾음)
    돌리기: node tools/check/card-walk.js · 「틀림 0」이어야 함 · 서버는 가짜 답 · 바깥으로는 안 나감(사랑흐름 부품은 LF_REPO 폴더, 없으면 실제 사이트에서 읽기만)
    못 보는 것: 실제 휴대폰 · 실제 카카오톡 · 실제 서버
    새 흠이 나오면: 고치기 앞에 여기에 한 줄을 더해 「틀림」을 먼저 봄 › 고친 뒤 「통과」
@@ -23,6 +23,20 @@ async function wire(c) {   /* 가짜 서버 · 아직 안 지어진 명함 주�
 const see = (p, s) => p.evaluate(s => { const e = document.querySelector(s); return !!e && e.checkVisibility(); }, s);
 const len = p => p.evaluate(() => { const e = document.getElementById('cenv'); return document.body.innerText.replace(e ? e.innerText : '', '').trim().length; });
 const hideOut = p => p.evaluate(() => { const k = document.getElementById('lfKkOut'); if (k) k.remove(); });
+/* 전화와 문자: 눈에 보이고(숨김 · 투명 · 크기 0 아님) 가운데를 누르면 그 버튼이 눌리는 것만 */
+const calls = p => p.evaluate(() => { const y = scrollY, a = [...document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]')].filter(e => { if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = e.getBoundingClientRect(), h = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return b.width > 9 && b.height > 9 && !!h && (e === h || e.contains(h)); }).map(e => e.getAttribute('href')); scrollTo({ top: y, behavior: 'instant' }); return a; });
+/* 저장: 눌러서 파일이 내려받아지거나 주소가 움직여야 함. 간 곳이 이 명함의 연락처인지까지 봄 */
+async function save(p, went, no, ua) {
+  let file = null; p.on('download', d => { file = d; }); const w = went.length;
+  const no1 = await p.locator('a:visible,button:visible', { hasText: '연락처에 저장' }).first().click({ timeout: 4000 }).then(() => '', () => '버튼이 안 눌림'); if (no1) return [false, no1];
+  for (let i = 0; i < 25 && !file && went.length === w; i++) await p.waitForTimeout(200);
+  if (file) { const v = fs.readFileSync(await file.path(), 'utf8'); return [!ua && /^BEGIN:VCARD/.test(v) && (file.url() + v).includes('/card/' + no + '/'), '파일 ' + file.suggestedFilename(), v.replace(/\D/g, '')]; }
+  if (went.length === w) return [false, '눌러도 아무 일이 없음'];
+  const u = went[w], a = u.startsWith('kakaotalk:') ? new URL(u).searchParams.get('url') || '' : u.replace(/^intent:/, 'https:').split('#')[0];
+  const way = !ua ? /^https:/ : ua === KA.안드로이드 ? /^intent:/ : /^kakaotalk:\/\/web\/openExternal/;   /* 카카오톡 안에서는 밖의 브라우저로 넘김 */
+  const mine = new RegExp('action=recCardVcf&no=' + no + '(&|$)|/card/' + no + '/[^/]+\\.vcf$' + (ua && no === 'C-9902' ? '|/card/' + no + '/$' : ''));   /* 무료 명함은 밖의 브라우저에서 명함을 다시 열어 저장 */
+  return [way.test(u) && mine.test(a), u.split(':')[0] + ' ' + a.slice(-40)];
+}
 run(async open => {
   const WHO = [['보통 360', undefined, 360], ['카카오톡 안드로이드', KA.안드로이드, 390], ['카카오톡 아이폰', KA.아이폰, 390]];
   const LIST = [['C-1001', '황규찬'], ['C-1003', ''], ['C-1005', ''], ['C-9901', '한나래'], ['C-9902', '']];
@@ -40,8 +54,12 @@ run(async open => {
     t(N + ' · 봉투 뒤에 명함이 보임', n > 80 && (no === 'C-9902' ? await p.evaluate(() => [...document.images].some(i => /og-image/.test(i.src) && i.naturalWidth > 100 && i.checkVisibility())) : !name || body.replace(/\s/g, '').includes(name)), n + '자');
     const S = await p.evaluate(() => { const a = [...document.querySelectorAll('button,a')].filter(e => /연락처\s*저장|휴대폰에 저장|저장/.test(e.innerText) && e.checkVisibility()); return a.length ? Math.round(Math.min(...a.map(e => e.getBoundingClientRect().bottom + scrollY))) : 0; });
     t(N + ' · 저장 버튼이 있음', S > 0); if (/^C-99/.test(no)) t(N + ' · 저장 버튼이 첫 화면 안', S > 0 && S <= 800, S);
-    const T = await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]')].map(a => a.getAttribute('href'))); if (/^C-99/.test(no)) t(N + ' · 전화와 문자 번호가 명함과 같음', T.length > 0 && T.every(h => /^(tel|sms):(010-?0000-?0000|031-?000-?0000)/.test(h)), T.slice(0, 3).join(' '));
-    t(N + ' · 옆으로 안 넘침', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1); t(N + ' · 화면 오류 0', !err.length, err[0]);
+    const T = await calls(p); t(N + ' · 전화와 문자 버튼이 보이고 눌림', T.length > 0, T.length + '개');
+    if (/^C-99/.test(no)) t(N + ' · 전화와 문자 번호가 명함과 같음', T.length > 0 && T.every(h => /^(tel|sms):(010-?0000-?0000|031-?000-?0000)/.test(h)), T.slice(0, 3).join(' '));
+    t(N + ' · 옆으로 안 넘침', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
+    const tels = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href').replace(/\D/g, '')))]), [ok, got, num] = await save(p, went, no, ua); t(N + ' · 저장 버튼을 누르면 이 명함이 저장됨', ok, got);
+    if (num) { const no2 = tels.filter(x => !num.includes(x)); t(N + ' · 저장된 연락처에 전화 버튼의 번호가 들어 있음', tels.length > 0 && !no2.length, no2.length ? '빠진 번호 ' + no2.join(' ') : ''); }   /* 서버가 짓는 파일은 가짜 서버라 못 봄 */
+    t(N + ' · 화면 오류 0', !err.length, err[0]);
     await p.goto(U + '/card/' + no + '/', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3200); t(N + ' · 다시 열면 봉투 없이 바로 명함', !(await see(p, '#cenv')) && (await len(p)) > 80);
     await c.close();
   }
