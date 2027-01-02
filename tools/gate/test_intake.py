@@ -61,6 +61,11 @@ for n, p in (('자동 작업 파일', '.github/workflows/x.yml'), ('대문자로
 t('낱장을 짓는 프로그램은 됨', True, [it('sc', br('sc', lambda: w(C, '.github/selfcheck/b.py', 'x')))], 'bot/release-')
 for n, p in (('짓는 자리인 척 1', '.github/selfcheck.yml'), ('짓는 자리인 척 2', '.GitHub/selfcheck/b.py'), ('짓는 자리인 척 3', '.github/selfcheckx/b.py')):
     t(n, False, [it('lk', br('lk', lambda p=p: w(C, p, 'zz')))], '대표만')
+# 처리방침과 약관 원문도 검수 둘과 대표 승인을 거쳐 바꿈 (270102 · 5번 운영창)
+LG = br('lg', lambda: w(C, '.github/legal/privacy.md', 'x')); t('처리방침 원문을 한 창만 보면 막힘', False, [it('lg', LG)], 'review2'); t('처리방침 원문을 두 창이 보면 됨', True, [it('lg', LG, review2='마케-1229-08')], 'bot/release-')
+for n, p in (('처리방침 자리인 척 1', '.github/legal.yml'), ('처리방침 자리인 척 2', '.GitHub/legal/privacy.md'), ('처리방침 자리인 척 3', '.github/legalx/a.md')):
+    t(n, False, [it('ll', br('ll', lambda p=p: w(C, p, 'zz')), review2='마케-1229-08')], '대표만')
+t('처리방침에 자동 작업을 섞음', False, [it('lm', br('lm', lambda: (w(C, '.github/legal/privacy.md', 'x'), w(C, '.github/workflows/z.yml', 'x'))), review2='마케-1229-08')], '대표만')
 t('짓는 프로그램에 자동 작업을 섞음', False, [it('mx', br('mx', lambda: (w(C, '.github/selfcheck/b.py', 'x'), w(C, '.github/workflows/z.yml', 'x'))))], '대표만')
 t('자동 작업 지우기', False, [it('lock', br('lock', lambda: os.remove(C + '/.github/workflows/x.yml')))], '대표만')
 t('바로 가기 파일', False, [it('ln', br('ln', lambda: os.symlink('/etc/passwd', C + '/p')))], '보통 파일')
