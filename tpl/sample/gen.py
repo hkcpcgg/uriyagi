@@ -202,11 +202,11 @@ page(dict(id='sample-council', title='견본 · ○○시의원 한도윤', sub=
   '<h2>민원 · 연락</h2><div class="box" style="margin-top:0"><b>지역 사무실 (가상)</b><span class="sub">○○로 12 · 평일 9시 ~ 6시 · 화요일 오후 주민 상담</span></div><a class="btn navy" href="#s" data-s="1">민원 접수</a>',
 ]))
 
-# ⑤ 보험 설계사
+# ⑤ 금융 컨설턴트
 SHIELD = '<rect x="14" y="11" width="20" height="24" rx="9" fill="#1E4A76"/><rect x="21" y="18" width="6" height="11" rx="2" fill="#fff"/><rect x="18.5" y="20.5" width="11" height="6" rx="2" fill="#fff"/>'
-page(dict(id='sample-insure', title='견본 · 김미래 보험 설계', sub='여러 보험사 비교 · 가입한 보험 점검 · 보상 청구 도움', desc='보험 설계사 모바일 홈페이지 견본 · 사랑흐름',
+page(dict(id='sample-insure', title='견본 · 김미래 보험 설계', sub='여러 보험사 비교 · 가입한 보험 점검 · 보상 청구 도움', desc='금융 컨설턴트 모바일 홈페이지 견본 · 사랑흐름',
   og=S + 'hike/h1.jpg', cover=S + 'hike/h1.jpg', mk=PAY, mini=MINI_P, body=[
-  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#C9A96E"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#C9A96E"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '김미래', '보험 설계사', '경력 15년 · 가상 인물 · 견본'),
+  owner(thumb_svg('<circle cx="24" cy="19" r="8" fill="#C9A96E"/><rect x="11" y="30" width="26" height="12" rx="6" fill="#C9A96E"/>', '#F3EEE6').replace('width:48px;height:48px', 'width:66px;height:66px'), '김미래', '금융 컨설턴트', '경력 15년 · 가상 인물 · 견본'),
   acts([('kakao', '카카오톡 상담'), ('call', '전화'), ('sms', '문자'), ('cal', '상담 예약')]),
   '<h2>상담 분야</h2>' + rows([
     (thumb_svg(SHIELD), '가입한 보험 점검', '겹치는 것 · 빠진 것 · 보험료 줄이기', ''),
@@ -234,7 +234,7 @@ page(dict(id='sample-clan', title='견본 · ○○ 김씨 ○○공파 종친�
 # ★261213 home/hall/index.html 은 손으로 고친 판(사용 안내를 주문 제작 신청 위로 · 총괄-1213-11) · 이 파일로 다시 만들지 말 것
 # ── 견본 모음 home/hall/index.html (261203 487번 마 · home/index.html 은 표준 입구 · 손으로 · lf/intro.js) ──
 LIST = [('단체 · 모임', [('sample-alumni', '학교 동창회', S + 'hike/h7.jpg'), ('sample-org', '동네 운동 모임', S + 'bike/b5.jpg'), ('sample-run', '러닝 크루', S + 'bike/b1.jpg'), ('sample-clan', '종친회', E + 'n06_hanok_room_color.jpg')]),
-        ('개인 · 영업', [('sample-car', '자동차 영업', tile(CAR_SEDAN, '#E8F0F8')), ('sample-insure', '보험 설계사', S + 'hike/h1.jpg'), ('sample-council', '지역 의원', S + 'hike/h6.jpg'), ('C-1001', '사랑흐름 대표 황규찬', '/card/C-1001/bg-book.jpg')])]
+        ('개인 · 영업', [('sample-car', '자동차 영업', tile(CAR_SEDAN, '#E8F0F8')), ('sample-insure', '금융 컨설턴트', S + 'hike/h1.jpg'), ('sample-council', '지역 의원', S + 'hike/h6.jpg'), ('C-1001', '사랑흐름 대표 황규찬', '/card/C-1001/bg-book.jpg')])]
 b = ['<div class="smpbar">견본 모음 · 누르면 견본이 열립니다</div>', '<header class="cover" style="height:150px"><div class="cv-img" style="%s"></div><div class="cv-t"><h1>모바일 홈페이지 견본</h1><p>이 모양으로 만들어 드립니다</p></div></header>' % bg(S + 'hike/h5.jpg')]
 for t, xs in LIST:
     b.append('<h2>%s</h2><div class="mg">' % e(t) + ''.join('<a class="mm" href="/home/%s/"><span class="noimg" style="%s"></span><b>%s</b><small>견본 보기 ›</small></a>' % (i, bg(u), e(n)) for i, n, u in xs) + '</div>')
