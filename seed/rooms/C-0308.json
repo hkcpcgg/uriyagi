@@ -1,0 +1,72 @@
+{
+ "com": "C-0308",
+ "name": "(견본) 한강 김씨 종친회",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「뿌리를 잇고, 정을 나눕니다」 한강 김씨 종친회의 종원 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-03",
+ "frameName": "기관 · 단체",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/leader/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000780",
+   "title": "함께하는 사람",
+   "text": "회장이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0308/R-000780.jpg"
+   ]
+  },
+  {
+   "id": "R-000779",
+   "title": "장학 사업",
+   "text": "장학 사업 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0308/R-000779.jpg"
+   ]
+  },
+  {
+   "id": "R-000778",
+   "title": "정기 총회 · 살림 알림",
+   "text": "정기 총회 · 살림 알림 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0308/R-000778.jpg"
+   ]
+  },
+  {
+   "id": "R-000777",
+   "title": "시제 · 제사 모시기",
+   "text": "시제 · 제사 모시기 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0308/R-000777.jpg"
+   ]
+  },
+  {
+   "id": "R-000776",
+   "title": "한강 김씨 종친회에 오신 것을 반겨요",
+   "text": "「뿌리를 잇고, 정을 나눕니다」\n한강 김씨 종친회 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0308/R-000776.jpg"
+   ]
+  }
+ ]
+}

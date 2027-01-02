@@ -1,0 +1,62 @@
+{
+ "com": "C-0311",
+ "name": "(견본) 미래모터스 강남지점 카마스터",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「차 고르는 것부터 출고까지」 미래모터스 강남지점 카마스터의 고객 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/car/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000793",
+   "title": "함께하는 사람",
+   "text": "카마스터가 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0311/R-000793.jpg"
+   ]
+  },
+  {
+   "id": "R-000792",
+   "title": "시승",
+   "text": "시승 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0311/R-000792.jpg"
+   ]
+  },
+  {
+   "id": "R-000791",
+   "title": "새 차 상담",
+   "text": "새 차 상담 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0311/R-000791.jpg"
+   ]
+  },
+  {
+   "id": "R-000790",
+   "title": "미래모터스 강남지점 카마스터에 오신 것을 반겨요",
+   "text": "「차 고르는 것부터 출고까지」\n미래모터스 강남지점 카마스터 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0311/R-000790.jpg"
+   ]
+  }
+ ]
+}

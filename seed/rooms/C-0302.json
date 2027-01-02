@@ -1,0 +1,72 @@
+{
+ "com": "C-0302",
+ "name": "(견본) 한강 솔한의원",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「몸이 보내는 말을 먼저 들어요」 한강 솔한의원의 환자 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/hanbang/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000750",
+   "title": "함께하는 사람",
+   "text": "원장 · 한의사이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0302/R-000750.jpg"
+   ]
+  },
+  {
+   "id": "R-000749",
+   "title": "자세 · 통증 상담",
+   "text": "자세 · 통증 상담 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0302/R-000749.jpg"
+   ]
+  },
+  {
+   "id": "R-000748",
+   "title": "한약 · 보약",
+   "text": "한약 · 보약 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0302/R-000748.jpg"
+   ]
+  },
+  {
+   "id": "R-000747",
+   "title": "침 · 뜸 · 부항",
+   "text": "침 · 뜸 · 부항 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0302/R-000747.jpg"
+   ]
+  },
+  {
+   "id": "R-000746",
+   "title": "한강 솔한의원에 오신 것을 반겨요",
+   "text": "「몸이 보내는 말을 먼저 들어요」\n한강 솔한의원 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0302/R-000746.jpg"
+   ]
+  }
+ ]
+}

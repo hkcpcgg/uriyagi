@@ -1,0 +1,72 @@
+{
+ "com": "C-0320",
+ "name": "(견본) 나눔 교육연구소",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「배운 것이 바로 쓰이도록」 나눔 교육연구소의 강의 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/lecture/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000838",
+   "title": "함께하는 사람",
+   "text": "윤상현이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0320/R-000838.jpg"
+   ]
+  },
+  {
+   "id": "R-000837",
+   "title": "1:1 상담",
+   "text": "1:1 상담 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0320/R-000837.jpg"
+   ]
+  },
+  {
+   "id": "R-000836",
+   "title": "소상공인 마케팅 교육",
+   "text": "소상공인 마케팅 교육 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0320/R-000836.jpg"
+   ]
+  },
+  {
+   "id": "R-000835",
+   "title": "기업 · 기관 강의",
+   "text": "기업 · 기관 강의 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0320/R-000835.jpg"
+   ]
+  },
+  {
+   "id": "R-000834",
+   "title": "나눔 교육연구소에 오신 것을 반겨요",
+   "text": "「배운 것이 바로 쓰이도록」\n나눔 교육연구소 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0320/R-000834.jpg"
+   ]
+  }
+ ]
+}

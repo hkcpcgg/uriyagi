@@ -1,0 +1,72 @@
+{
+ "com": "C-0301",
+ "name": "(견본) 한강바른치과",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「아프지 않게, 오래 쓰게」 한강바른치과의 환자 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/dental/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000745",
+   "title": "함께하는 사람",
+   "text": "대표원장이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0301/R-000745.jpg"
+   ]
+  },
+  {
+   "id": "R-000744",
+   "title": "어린이 치과",
+   "text": "어린이 치과 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0301/R-000744.jpg"
+   ]
+  },
+  {
+   "id": "R-000743",
+   "title": "임플란트 · 보철",
+   "text": "임플란트 · 보철 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0301/R-000743.jpg"
+   ]
+  },
+  {
+   "id": "R-000742",
+   "title": "일반 진료 · 스케일링",
+   "text": "일반 진료 · 스케일링 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0301/R-000742.jpg"
+   ]
+  },
+  {
+   "id": "R-000741",
+   "title": "한강바른치과에 오신 것을 반겨요",
+   "text": "「아프지 않게, 오래 쓰게」\n한강바른치과 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0301/R-000741.jpg"
+   ]
+  }
+ ]
+}

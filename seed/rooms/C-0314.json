@@ -1,0 +1,72 @@
+{
+ "com": "C-0314",
+ "name": "(견본) 산들과수원",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「땅이 키운 맛 그대로」 산들과수원의 과수원 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/farm/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000808",
+   "title": "함께하는 사람",
+   "text": "강덕수가 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0314/R-000808.jpg"
+   ]
+  },
+  {
+   "id": "R-000807",
+   "title": "과수원 체험",
+   "text": "과수원 체험 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0314/R-000807.jpg"
+   ]
+  },
+  {
+   "id": "R-000806",
+   "title": "선물 상자 주문",
+   "text": "선물 상자 주문 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0314/R-000806.jpg"
+   ]
+  },
+  {
+   "id": "R-000805",
+   "title": "사과 · 배 산지 직송",
+   "text": "사과 · 배 산지 직송 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0314/R-000805.jpg"
+   ]
+  },
+  {
+   "id": "R-000804",
+   "title": "산들과수원에 오신 것을 반겨요",
+   "text": "「땅이 키운 맛 그대로」\n산들과수원 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0314/R-000804.jpg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "com": "C-0321",
+ "name": "(견본) 결 네일 · 스킨",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「손끝까지 고운 하루」 결 네일 · 스킨의 고객 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/nail/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000843",
+   "title": "함께하는 사람",
+   "text": "송하은이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0321/R-000843.jpg"
+   ]
+  },
+  {
+   "id": "R-000842",
+   "title": "속눈썹",
+   "text": "속눈썹 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0321/R-000842.jpg"
+   ]
+  },
+  {
+   "id": "R-000841",
+   "title": "피부 관리",
+   "text": "피부 관리 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0321/R-000841.jpg"
+   ]
+  },
+  {
+   "id": "R-000840",
+   "title": "네일 아트 · 케어",
+   "text": "네일 아트 · 케어 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0321/R-000840.jpg"
+   ]
+  },
+  {
+   "id": "R-000839",
+   "title": "결 네일 · 스킨에 오신 것을 반겨요",
+   "text": "「손끝까지 고운 하루」\n결 네일 · 스킨 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0321/R-000839.jpg"
+   ]
+  }
+ ]
+}

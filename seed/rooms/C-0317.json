@@ -1,0 +1,72 @@
+{
+ "com": "C-0317",
+ "name": "(견본) 맑은물 렌털 방문상담",
+ "intro": "(견본) 이 방은 우리 이야기가 어떻게 쓰이는지 보여 드리려고 사랑흐름이 만든 견본입니다.\n「두 달마다 찾아가는 약속」 맑은물 렌털 방문상담의 관리 이야기가 사진으로 쌓이는 곳이에요.",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "디지털 명함",
+   "url": "https://uriyagi.kr/card/sample-v3/rental/"
+  }
+ ],
+ "cats": [
+  "소식",
+  "활동",
+  "사람"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000823",
+   "title": "함께하는 사람",
+   "text": "김미숙이 늘 이 자리에서 맞이합니다.",
+   "when": "",
+   "cat": "사람",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0317/R-000823.jpg"
+   ]
+  },
+  {
+   "id": "R-000822",
+   "title": "두 달마다 방문 관리",
+   "text": "두 달마다 방문 관리 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0317/R-000822.jpg"
+   ]
+  },
+  {
+   "id": "R-000821",
+   "title": "안마의자 · 비데",
+   "text": "안마의자 · 비데 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0317/R-000821.jpg"
+   ]
+  },
+  {
+   "id": "R-000820",
+   "title": "정수기 · 공기청정기",
+   "text": "정수기 · 공기청정기 이야기를 사진 한 장으로 남겨요.",
+   "when": "",
+   "cat": "활동",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0317/R-000820.jpg"
+   ]
+  },
+  {
+   "id": "R-000819",
+   "title": "맑은물 렌털 방문상담에 오신 것을 반겨요",
+   "text": "「두 달마다 찾아가는 약속」\n맑은물 렌털 방문상담 이야기방입니다. 사진을 보고 ♥를 누르거나 기억을 남겨 보세요.",
+   "when": "",
+   "cat": "소식",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0317/R-000819.jpg"
+   ]
+  }
+ ]
+}

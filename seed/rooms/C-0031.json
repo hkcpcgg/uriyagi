@@ -1,0 +1,253 @@
+{
+ "com": "C-0031",
+ "name": "프로방스마을 복요리 맛집 다복 이야기",
+ "intro": "소중한 분들과 함께하는 맛있는 행복",
+ "frame": "F-01",
+ "frameName": "음식점 · 매장",
+ "gos": [
+  {
+   "name": "길찾기",
+   "url": "https://map.naver.com/p/entry/place/1748542679"
+  },
+  {
+   "name": "예약",
+   "url": "https://map.naver.com/p/entry/place/1748542679?placePath=/booking"
+  },
+  {
+   "name": "전화",
+   "url": "tel:0319482714"
+  },
+  {
+   "name": "홈페이지",
+   "url": "https://dabok-bokyori-ishswpt.gamma.site/"
+  }
+ ],
+ "cats": [
+  "가게 이야기",
+  "손님",
+  "메뉴",
+  "오늘"
+ ],
+ "ups": [],
+ "downs": [],
+ "items": [
+  {
+   "id": "R-000614",
+   "title": "",
+   "text": "",
+   "when": "",
+   "cat": "",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000614.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000615.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000616.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000617.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000618.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000619.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000620.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000621.jpg"
+   ]
+  },
+  {
+   "id": "R-000386",
+   "title": "",
+   "text": "",
+   "when": "",
+   "cat": "",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000386.jpg"
+   ]
+  },
+  {
+   "id": "R-000118",
+   "title": "대나무",
+   "text": "",
+   "when": "",
+   "cat": "",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000118.jpg",
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000119.jpg"
+   ]
+  },
+  {
+   "id": "R-000084",
+   "title": "다복 한 상",
+   "text": "",
+   "when": "",
+   "cat": "메뉴",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000084.jpg"
+   ]
+  },
+  {
+   "id": "R-000083",
+   "title": "복 지리 한 냄비",
+   "text": "",
+   "when": "",
+   "cat": "메뉴",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000083.jpg"
+   ]
+  },
+  {
+   "id": "R-000082",
+   "title": "복 튀김",
+   "text": "",
+   "when": "",
+   "cat": "메뉴",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000082.jpg"
+   ]
+  },
+  {
+   "id": "R-000081",
+   "title": "다복 간판",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000081.jpg"
+   ]
+  },
+  {
+   "id": "R-000080",
+   "title": "다복 마당",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000080.jpg"
+   ]
+  },
+  {
+   "id": "R-000079",
+   "title": "밤의 대숲",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000079.jpg"
+   ]
+  },
+  {
+   "id": "R-000078",
+   "title": "현관 가는 돌길",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000078.jpg"
+   ]
+  },
+  {
+   "id": "R-000077",
+   "title": "대숲 돌계단",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000077.jpg"
+   ]
+  },
+  {
+   "id": "R-000076",
+   "title": "돌담길",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000076.jpg"
+   ]
+  },
+  {
+   "id": "R-000075",
+   "title": "대숲 사이 창",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000075.jpg"
+   ]
+  },
+  {
+   "id": "R-000074",
+   "title": "마당에서 본 앞산",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000074.jpg"
+   ]
+  },
+  {
+   "id": "R-000073",
+   "title": "이끼 연못",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000073.jpg"
+   ]
+  },
+  {
+   "id": "R-000072",
+   "title": "마당 손님 두꺼비",
+   "text": "",
+   "when": "",
+   "cat": "오늘",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000072.jpg"
+   ]
+  },
+  {
+   "id": "R-000071",
+   "title": "나뭇결 그대로 살린 문",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000071.jpg"
+   ]
+  },
+  {
+   "id": "R-000070",
+   "title": "돌 틈 다육 정원",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000070.jpg"
+   ]
+  },
+  {
+   "id": "R-000069",
+   "title": "손으로 쓴 간판",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000069.jpg"
+   ]
+  },
+  {
+   "id": "R-000068",
+   "title": "다복 가는 이정표",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000068.jpg"
+   ]
+  },
+  {
+   "id": "R-000067",
+   "title": "길가 다복 표지",
+   "text": "",
+   "when": "",
+   "cat": "가게 이야기",
+   "imgs": [
+    "https://kr.object.ncloudstorage.com/uriyagi-photo/s/C-0031/R-000067.jpg"
+   ]
+  }
+ ]
+}
