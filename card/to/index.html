@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- [우리이야기] card/to · v1 · 261231 · 1번 우리창 · 내 명함을 여러 분께 한 분씩 이름을 적어 보내기 [대표 12/31 11:54 「이름을 불러서 보내는 엔진이야 … 여기도 갖다 쓰시고」]
+     보내기는 2번 상품창의 공통 부품 card/sender.js(LFSender) · card/list.js(LFList) 를 부르기만 함. 여기는 명함 값 다섯만 줌
+     명단 · 번호 · 결과는 이 휴대폰에만(localStorage lfSendCard) · 우리 서버에 안 보냄 · 들어오는 곳 = card/out.js 「여러 명에게 보내기」
+     받는 화면(404.html)이 주소의 n= 을 읽어 봉투에 그분 이름을 적고, 읽자마자 주소에서 뗌 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>내 명함 보내기 · 우리 이야기</title><link rel="icon" href="/uri-favicon-48.png">
+<script>/* 카카오톡 안에서 온 분은 그 안에서 이어 보냄 — 바깥으로 넘기면 명단이 거기 없음 */(function(){try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]kk=0/.test(location.search))history.replaceState(history.state,"",location.pathname+location.search+(location.search?"&":"?")+"kk=0")}catch(e){}})();</script>
+<style>/* 작은 봉투에서는 회사와 직함 줄이 봉인에 가려져 안 보임(보내는 봉투에는 그대로) */.envh .wsb{display:none!important}body{margin:0;background:#FFFCF7}#tp{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #E6DDCF}#tp>div{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px}#tp button{border:0;background:none;font:26px/1 "Noto Sans KR",sans-serif;color:#1E4A76;min-width:44px;min-height:44px;cursor:pointer}#tp b{flex:1;font:800 18px/1.3 "Noto Sans KR",sans-serif;color:#1E4A76}</style>
+</head><body>
+<header id="tp"><div><button type="button" id="bk" aria-label="뒤로">‹</button><b id="tt">내 명함 보내기</b><button type="button" id="xx" aria-label="닫기">×</button></div></header>
+<main id="w"><p class="em" style="text-align:center;font:17px/1.5 'Noto Sans KR',sans-serif;color:#4A525C">명함을 불러오고 있어요</p></main>
+<div id="say" role="status" hidden></div>
+<script src="https://www.loveflow.ai.kr/lf/config.js?v=5"></script>
+<script src="/card/env.js?v=3.26"></script>
+<script src="https://www.loveflow.ai.kr/card/list.js?v=2"></script><script src="https://www.loveflow.ai.kr/card/sender.js?v=3"></script>
+<script>
+(function(){
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', NO=((/[?&]c=(C-\d{4,6})/i.exec(location.search)||[])[1]||'').toUpperCase(), MY='/card/my/'+(NO?'?m=1&c='+NO:'?m=1'), $=function(i){ return document.getElementById(i); };
+function quit(){ location.href=MY; }
+$('xx').onclick=quit; $('bk').onclick=function(){ if(!(window.LF_WAY&&LF_WAY.back())){ quit(); } };
+window.LFX_crumb=function(a,t){ $('tt').textContent=t&&t!=='받는 분'?t:'내 명함 보내기'; };   /* 부품이 화면을 바꿀 때마다 맨 위 이름 */
+function stop(t,h,b){ if(window.LFSender){ LFSender.stop(t,h,b); } else { $('w').innerHTML='<p style="text-align:center;font:17px/1.6 sans-serif">'+t+'<br><a href="'+h+'">'+b+'</a></p>'; } }
+if(!window.LFSender||!window.LFList){ stop('보내기 화면을 불러오지 못했어요','javascript:location.reload()','다시 불러오기 ›'); return; }
+if(!NO){ stop('보낼 명함을 먼저 골라 주세요',MY,'내 디지털 명함 관리 ›'); return; }
+fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recCardGet',no:NO})}).then(function(r){ return r.json(); }).then(function(c){
+  if(!c||c.status!=='ok'){ stop((c&&c.msg)||'명함을 찾지 못했어요',MY,'내 디지털 명함 관리 ›'); return; }
+  var n=c.name||c.co||'', who=[c.co&&c.co!==n?c.co:'',c.title||'',n].filter(Boolean).join(' ');
+  LFSender.start({ title:'내 명함', id:c.no, store:'lfSendCard', home:MY, later:MY, og:c.front||'https://uriyagi.kr/card/gift/og.jpg?v=3',
+    link:function(r){ return 'https://uriyagi.kr/card/'+c.no+'/?n='+LFSender.b64(r.t); },
+    env:function(r){ return {name:c.name,co:c.co,title:c.title,kind:c.kind,pk:c.pk,th:c.th,hanja:c.hanja,sig:c.sig,rcv:r.t,ds:who+'입니다. 명함을 보내 드립니다.'}; },
+    hello:function(){ return who+'입니다.\n명함을 보내 드립니다.'; } });
+  logs(c.no);
+}).catch(function(){ stop('인터넷이 느려 명함을 불러오지 못했어요','javascript:location.reload()','다시 불러오기 ›'); });
+/* 보낸 분을 「명함 보낸 기록」에도 적음(이 휴대폰에만 · card/out.js 와 같은 꼴) · 되돌리면 뺌 */
+function logs(no){ var LK='uri_sent_log', last=''; function go(){ try{ var o=(JSON.parse(localStorage.getItem('lfSendCard')||'{}')[no]||{}).L||[], S=o.filter(function(r){ return r.w; }).map(function(r){ var d=new Date(r.at||Date.now()); return {i:no,s:'m'+(r.at||0)+'-'+(r.o||0),n:r.n||r.t,p:r.p||'',c:r.h||'',d:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),w:r.w,f:0,e:1,m:1}; }), k=JSON.stringify(S); if(k===last){ return; } last=k;
+    var a=JSON.parse(localStorage.getItem(LK)||'[]').filter(function(x){ return !(x.m&&x.i===no); }); localStorage.setItem(LK,JSON.stringify(S.reverse().concat(a).slice(0,500))); }catch(e){} }
+  document.addEventListener('click',function(){ setTimeout(go,60); }); go(); }
+})();
+</script>
+</body></html>

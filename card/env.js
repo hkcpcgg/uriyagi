@@ -1,4 +1,5 @@
-/* [우리이야기] card/env.js · v3.25 · 270101 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · 6번 전수-27: 국민명함 봉투의 기본 우표 소나무가 크리스마스트리처럼 보여 까치로 · 손님이 직접 고른 우표는 그대로 · [무손] v3.24 전부 */
+/* [우리이야기] card/env.js · v3.26 · 270102 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · 받는 분 이름(n=)을 여기서도 읽고 주소에서 뗌 · 이름이 든 링크는 그 이름으로 처음 한 번 봉투가 뜸(마케-1231-23 · 24 · 30) · [무손] v3.25 전부 */
+/* (이전) [우리이야기] card/env.js · v3.25 · 270101 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · 6번 전수-27: 국민명함 봉투의 기본 우표 소나무가 크리스마스트리처럼 보여 까치로 · 손님이 직접 고른 우표는 그대로 · [무손] v3.24 전부 */
 /* (이전) [우리이야기] card/env.js · v3.24 · 270101 · 2번 상품창이 고치고 1번 우리창이 이음(상품-0101-10 · 상품-0101-08 ⑤ · 대표 1/1 18:24 · 18:51 「ok」) · 서명이 있는 봉투에서 긴 보내는 분 이름이 왼쪽 밖으로 나가던 것: 안 들어가면 두 줄 · 서명을 조금 줄임 · 짧은 이름은 그대로 · [무손] v3.23 전부 */
 /* (이전) [우리이야기] card/env.js · v3.23 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 22:33 OK 명함 시안 1] 받은 명함(/card/C-번호/)의 봉투는 그 휴대폰에서 처음 한 번만 · 열었거나 「바로 보기」를 누른 뒤부터 바로 명함 · 다시 보려면 주소 끝에 env=1 · 선물 받는 화면 · 마음 카드 · 견본 봉투는 그대로 · [상품-1230-20 ⑦ · 대표 12/30 22:40 「ok」 여러분께 보내기 흐름] 카톡 5초 막기는 같은 분께 같은 주소를 두 번 부를 때만(다음 분은 바로 됨) · [대표 12/30 23:41 「ok」] 업종을 안 고른 명함의 봉투도 명함 바탕색을 따라감(검게 보이던 남색 걷음 · 손님이 따로 고른 봉투는 그대로) · 이름도 상호도 없으면 사랑흐름 도장(총괄-1230-41 ③) */
 /* (이전) [우리이야기] card/env.js · v3.22 · 261230 · 1번 우리창(0번 총괄창 몫이라 가지로 드림) · [대표 12/30 18:23 OK] 업종 디자인 명함(c.th 가 t-…)은 봉투를 따로 안 고르면 명함과 같은 색 · 덮개 위 모서리가 봉투 밖으로 각지게 나오던 것 · [무손] v3.21 전부 */
@@ -100,9 +101,12 @@ function front(e,o){ if(!e||!o){ return; } var t=e.querySelector('.esT'), n=e.qu
   if(n&&o.name!==undefined){ n.querySelector('b').textContent=o.name?String(o.name).replace(/\s*드림$/,'')+' 드림':''; }
   if(n&&o.sig!==undefined){ g=n.querySelector('.wsg'); if(g){ g.remove(); } var h=n.querySelector('.lfpk-chop'); if(h){ h.style.display=o.sig?'none':''; } if(o.sig){ g=document.createElement('i'); g.className='wsg'; n.appendChild(g); sign(e,{sig:o.sig}); } } fit(e); }
 /* ★v3.23 받은 명함만 처음 한 번 — 이 휴대폰에 「열어 봄」을 적어 둠(명함 번호만) · 적을 수 없는 곳에서는 앞처럼 뜸 */
-function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase():''; }
-function cover(c){ if(!c){ return; } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
-  function seen(){ if(OK1){ try{ localStorage.setItem(OK1,'1'); }catch(e){} } }
+function once(c){ var m=/^\/card\/(C-\d+)(\/|$)/i.exec(location.pathname); return m&&!c.line&&what(c)==='명함'?'uri_env1_'+m[1].toUpperCase()+(window.LFN?'_'+tag(window.LFN):''):''; }   /* 261231 이름을 적어 보낸 링크는 그 이름으로 처음 한 번 더 뜸(마케-1231-24 ④) · 이름 대신 숫자로만 적어 둠 */
+function tag(t){ var h=5381; for(var i=0;i<t.length;i++){ h=(h*33+t.charCodeAt(i))%4294967291; } return h.toString(36); }
+/* 261231 여러 분께 보낸 링크의 받는 분 이름(n=) — 맨 위에서 못 읽은 화면(다시 지어지기 앞의 명함)도 여기서 읽고 주소에서 뗌 · 봉투에만 씀(공유할 때는 안 따라감) */
+if(window.LFN===undefined){ window.LFN=''; try{ var nq=/[?&]n=([\w-]{2,240})/.exec(location.search); if(nq&&/^\/card\/C-\d+/i.test(location.pathname)){ history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])n=[\w-]*&?/,'$1').replace(/[?&]$/,'')+location.hash); var nt=decodeURIComponent(escape(atob(nq[1].replace(/-/g,'+').replace(/_/g,'/')))); if(nt.length<=40&&!/[<>&"\x00-\x1f]|https?:|www\./i.test(nt)){ window.LFN=nt; } } }catch(eN){} }
+function cover(c){ if(!c){ return; } if(window.LFN&&!c.rcv&&!c.line&&what(c)==='명함'){ c=Object.assign({},c,{rcv:window.LFN}); } var OK1=once(c); try{ var ev=new URLSearchParams(location.search).get('env'); if(ev==='0'){ return; } if(OK1&&ev!=='1'&&localStorage.getItem(OK1)){ return; } }catch(e){}
+  function seen(){ if(OK1){ try{ localStorage.setItem(OK1,'1'); localStorage.setItem(OK1.replace(/^(uri_env1_C-\d+)_.*$/,'$1'),'1'); }catch(e){} } }   /* 261231 이름 링크로 처음 연 뒤 새로 고침해도 또 안 뜸(마케-1231-30 ④) */
   css(); var o=document.createElement('div'); o.className='cenv'; o.id='cenv'; o.innerHTML='<div class="cin"><p class="ct">'+(c.ct?esc(c.ct):noNm(c)?esc(came(c)):esc(nm(c))+' 님이 보낸 '+esc(what(c)))+'</p><div class="env" role="button" tabindex="0" aria-label="봉투 열기"></div><p class="ch">봉투를 눌러 열어 보세요</p><button type="button" class="sk">바로 보기</button></div>';
   document.body.appendChild(o); var ov=document.documentElement.style.overflow; document.documentElement.style.overflow='hidden';
   var e=o.querySelector('.env'), p=null, gone=0;
