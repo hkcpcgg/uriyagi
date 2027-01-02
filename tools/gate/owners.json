@@ -1,0 +1,27 @@
+{
+ "_": "화면 하나에 담당 창 하나 · 261230 · 0번 총괄창 · 우리 이야기 짝 · 근거: 대표 12/18 19:39(명함 · 모바일 홈은 1우리) · 총괄도 상품 화면을 고치지 않고 공통 부품만 · 봉투(card/env.js)는 사랑흐름 card/pack.js 와 짝인 공통 부품이라 0번 · 위에서부터 처음 맞는 줄 · 안 적힌 자리는 보이기만 함",
+ "names": {"0": "총괄", "1": "우리", "2": "상품", "3": "그때", "4": "AI", "5": "운영", "6": "마케"},
+ "_duty": "대표 12/29 17:38 수정 승인: 검수 0 · 1 · 2번 것 = 5번 / 3 · 4 · 5번 것 = 6번 · 넓은 검토 = 0번 / 총괄이 채운 것: 6번 것의 검수 = 5번 · 0번 것의 넓은 검토 = 6번 · 결제와 개인정보는 검수 둘(5번과 6번 · 5번 것은 6번과 4번 · 6번 것은 5번과 4번) · 0번이 만든 결제와 개인정보의 넓은 검토 = 4번",
+ "duty": {"review": {"0": "5", "1": "5", "2": "5", "3": "6", "4": "6", "5": "6", "6": "5"}, "second": {"0": "6", "1": "6", "2": "6", "3": "5", "4": "5", "5": "4", "6": "4"}, "wide": {"0": "6"}, "wide_two": {"0": "4"}, "wide_else": "0"},
+ "two": ["card/pay.js", "card/order/", "card/scan/", "card/parts.js", "card/out.js", "card/new/", "card/my/", "card/pkg/edit/", "card/gift/", "card/keep.js", "home/make/", "home/my/", "send/", "lf/kakao.js", "privacy/", "terms/", ".github/selfcheck/build_legal.py", ".github/selfcheck/build_cards.py", "404.html", "home/v/"],
+ "two_line": {"_": "이야기방 본체는 통째로가 아니라 바뀐 줄에 이 말이 있을 때만 검수 둘", "index.html": "전화|휴대폰|연락처|주민번호|계좌|동의|phone|consent|[Kk]akao|token|(?:\\b|_)ck\\b|\\btel\\b"},
+ "mate": ["card/env.js", "card/parts.js", "card/qrcode.js"],
+ "make": {"404.html": "손님 명함 모두(틀)", "home/v/index.html": "손님 모바일 홈 모두(틀)", "lf/config.js": "낱장을 짓는 서버 주소", ".github/selfcheck/build_cards.py": "명함 · 모바일 홈 · 선물 미리보기", ".github/selfcheck/fetch_rooms.py": "이야기방 소개", ".github/selfcheck/build_pages.py": "이야기방 소개", ".github/selfcheck/build_story.py": "이야기 화면", ".github/selfcheck/build_guide.py": "안내 화면", ".github/selfcheck/build_legal.py": "처리방침과 약관"},
+ "files": [
+  ["card/env.js", "0"],
+  ["tools/check/", "0"],
+  ["card/", "1"],
+  ["home/", "1"],
+  ["g/", "1"],
+  ["room/", "1"],
+  ["seed/", "1"],
+  ["send/", "1"],
+  ["story/", "1"],
+  ["guide/", "1"],
+  ["tpl/", "1"],
+  ["lf/", "1"],
+  ["index.html", "1"],
+  ["404.html", "1"],
+  [".github/selfcheck/", "1"]
+ ]
+}

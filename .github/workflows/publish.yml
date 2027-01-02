@@ -1,0 +1,55 @@
+# ★ 현재 버전 ▶ .github/workflows/publish.yml · v1 · 261228 · [공정표 12 준비 · 0번 총괄창] main(대표 OK) + auto-pages(자동 낱장)를 합쳐 사이트로 내보냄 · 5번 운영창 검수 전
+#   부르는 곳: main 에 올라왔을 때 · 명함 · 방 소개 작업이 낱장을 담은 뒤(자동 작업이 올린 것은 다른 작업을 저절로 못 깨워서 직접 부름) · 단추
+#   켜는 차례: 이 파일을 main 에 올림 › 저장소 설정 Pages 를 「GitHub Actions」로 바꿈 › 「명함 미리보기 페이지 만들기」를 단추로 한 번 돌림(auto-pages 가 생기고 첫 내보내기)
+#   auto-pages 가 아직 없으면 아무것도 안 하고 끝냄(사이트는 앞 판 그대로)
+name: 내보내기
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.c.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: c
+        name: 합치기 (어긋나면 여기서 멈춤 = 사이트는 앞 판 그대로)
+        shell: bash   # 앞 명령이 실패하면 뒤가 돼도 멈춤(pipefail)
+        run: |
+          if ! git rev-parse -q --verify refs/remotes/origin/auto-pages >/dev/null; then echo "::warning::auto-pages 가 아직 없음 · 내보내지 않음 · 「명함 미리보기 페이지 만들기」를 먼저 돌릴 것"; exit 0; fi
+          python3 -I tools/gate/compose.py . origin/main origin/auto-pages tools/gate/rules.json "$RUNNER_TEMP/site" history | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ready=1" >> "$GITHUB_OUTPUT"
+      - if: steps.c.outputs.ready == '1'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

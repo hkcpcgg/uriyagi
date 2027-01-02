@@ -1,32 +1,47 @@
+# ★ 현재 버전 ▶ .github/workflows/room-pages.yml · 261228 · [공정표 12 준비 · 0번 총괄창] main 에 쓰지 않음 · 낱장을 auto-pages 에 담고 내보냄 · 5번 운영창 검수 전
 # 검색용 방 소개 페이지 — 공개 방 게시물을 받아 /room/C-xxxx/ · sitemap 을 새로 만듦(261121) · 매일 새벽 + 손으로 · IndexNow 로 네이버 · 빙에 바로 알림
 name: 방 소개 페이지 만들기
 on:
   workflow_dispatch:
   schedule:
     - cron: '23 18 * * *'   # 매일 03:23 KST(261121 · 매주 → 매일)
-permissions:
-  contents: write
+permissions: { contents: read }
 concurrency: room-pages
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15   # 261228 8 › 15 · 보통 6분쯤 걸림(5운영-1228-29 ①)
+    permissions: { contents: write }
+    outputs: { changed: "${{ steps.s.outputs.changed }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          git config user.name 'room-pages'; git config user.email 'room-pages@uriyagi.kr'
+          bash tools/gate/save_auto.sh start tools/gate/rules.json
       - name: 받기 · 만들기
         run: |
           python3 .github/selfcheck/fetch_rooms.py
           python3 .github/selfcheck/build_pages.py
-      - name: 바뀐 것만 올림
-        run: |
-          git config user.name 'room-pages'; git config user.email 'room-pages@uriyagi.kr'
-          git add room seed/rooms sitemap.xml guide/index.html story/index.html
-          if git diff --cached --quiet; then echo '바뀐 것 없음'; exit 0; fi
-          git commit -q -m "[우리이야기] 방 소개 페이지 새로 $(date -u +%F)"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - id: s
+        name: 바뀐 것만 담음
+        run: bash tools/gate/save_auto.sh save tools/gate/rules.json "[우리이야기] 방 소개 페이지 새로 $(date -u +%F)" room seed/rooms sitemap.xml guide/index.html story/index.html
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == '1'
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/publish.yml
+  tell:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
       - name: 검색에 바로 알리기(IndexNow — 네이버 · 빙)
         run: |
-          sleep 75   # 페이지가 실사이트에 올라갈 때까지
+          sleep 20
+          git fetch -q origin auto-pages && git show FETCH_HEAD:sitemap.xml > sitemap.xml
           python3 - <<'PY'
           import json, re, urllib.request
           K = 'ff37e4880aa3be980f16fe865be5b8b5'
